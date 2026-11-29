@@ -271,3 +271,38 @@ def test_build_output_names_files_from_the_repo_root(monkeypatch, tmp_path):
         "[ERROR] Please refer to target/surefire-reports",
         "[INFO] Building in .",
     ]
+
+
+def test_build_output_reads_the_same_in_every_run(monkeypatch, tmp_path):
+    """Timings are replaced, so a repair request quoting the output is the same
+    request in every run and a re-run finds its saved reply."""
+
+    def output(elapsed, method, total, minutes, finished):
+        return (
+            "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, "
+            f"Time elapsed: {elapsed} s <<< FAILURE! -- in pkg.FooTest\n"
+            f"[ERROR] pkg.FooTest.works -- Time elapsed: {method} s <<< FAILURE!\n"
+            f"[INFO] Total time:  {total} s\n"
+            f"[INFO] Total time:  {minutes} min\n"
+            f"[INFO] Finished at: {finished}\n"
+        )
+
+    runs = [
+        output("0.022", "0.014", "2.345", "01:02", "2026-11-24T13:10:00-05:00"),
+        output("1.5", "1,207", "13.9", "10:47", "2026-11-25T09:01:59Z"),
+    ]
+    cleaned = []
+    for run in runs:
+        monkeypatch.setattr(pit, "_run", lambda cmd, cwd, run=run: (False, run))
+        cleaned.append(pit.run_test(tmp_path, "pkg.FooTest")[0][1])
+    assert cleaned[0] == cleaned[1]
+    assert cleaned[0].splitlines() == [
+        (
+            "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, "
+            "Time elapsed: [time] <<< FAILURE! -- in pkg.FooTest"
+        ),
+        "[ERROR] pkg.FooTest.works -- Time elapsed: [time] <<< FAILURE!",
+        "[INFO] Total time: [time]",
+        "[INFO] Total time: [time]",
+        "[INFO] Finished at: [date]",
+    ]

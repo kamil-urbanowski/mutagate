@@ -280,6 +280,11 @@ _TEST_NAME = re.compile(
 )
 _NESTED_CLASS = re.compile(r"\[nested-class:([\w$]+)\]")
 
+# Surefire's "Time elapsed: 0.022 s" and Maven's "Total time:  2.345 s" or
+# "Total time:  01:02 min", and Maven's "Finished at: 2026-11-24T13:10:00-05:00".
+_DURATION = re.compile(r"(Time elapsed|Total time): +[\d.,:]+ (?:s|sec|min|h)\b")
+_FINISHED = re.compile(r"Finished at: \S+")
+
 
 def _run(command: list[str], cwd: Path) -> tuple[bool, str]:
     result = subprocess.run(
@@ -292,11 +297,15 @@ def _mvn(workspace: Path, args: list[str]) -> tuple[bool, str]:
     """Run Maven in the copy. File paths in the output start at the repo root.
 
     The copy's location is random and machine-specific, so it is removed:
-    errors read `src/test/java/...`, the same in every run.
+    errors read `src/test/java/...`, the same in every run. Timings change
+    from run to run, so they are replaced too: a repair request quotes this
+    output, and a re-run finds a saved reply only for the same request.
     """
     ok, output = _run(["mvn", "-B", *args], workspace)
     for root in sorted({str(workspace.resolve()), str(workspace)}, key=len, reverse=True):
         output = output.replace(f"{root}/", "").replace(root, ".")
+    output = _DURATION.sub(r"\1: [time]", output)
+    output = _FINISHED.sub("Finished at: [date]", output)
     return ok, output
 
 
