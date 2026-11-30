@@ -6,9 +6,10 @@ Mutation testing finds places where code could be broken without any test
 failing. A language model writes a test aimed at that specific gap. The test
 is kept only if it provably catches the break.
 
-On two AI-generated Java repositories, the kept tests raised the mutation
+On three AI-generated Java repositories, the kept tests raised the mutation
 score, the share of small planted defects that the tests catch, from 60.4% to
-96.5% and from 39.9% to 96.7% ([Results](#results)).
+96.5%, from 39.9% to 96.7%, and, on a Spring Boot API, from 16.3% to 100% of
+the classes in scope ([Results](#results)).
 
 ## Why
 
@@ -67,16 +68,18 @@ method and no mutant named, measures what targeting adds.
 
 ## Results
 
-Every selected class of two repositories,
-[codegen](https://github.com/describeadmin/codegen) at `7697931` and
-[tarballfs](https://github.com/iachimoe/tarballfs) at `9d0d8eb`, with Claude
-Sonnet 5.5 at medium effort through Claude Code. The rest of the corpus
-follows.
+Every selected class of three repositories,
+[codegen](https://github.com/describeadmin/codegen) at `7697931`,
+[tarballfs](https://github.com/iachimoe/tarballfs) at `9d0d8eb`, and
+[hospital-management](https://github.com/infinteco/hospital-management) at
+`98de1b3`, with Claude Sonnet 5.5 at medium effort through Claude Code. The
+rest of the corpus follows.
 
-Both were written mostly by AI and have thin test suites, the case MutaGate
-focuses on: tarballfs's README says it was entirely generated with Cursor, 23
-of codegen's 28 commits have an AI co-author, and most classes in each have no
-test class of their own. How they were chosen is in [`corpus/`](corpus/).
+All three were written mostly by AI and have thin test suites, the case
+MutaGate focuses on: tarballfs's README says it was entirely generated with
+Cursor, 23 of codegen's 28 commits and all 13 of hospital-management's have an
+AI co-author, and most classes in each have no test class of their own. How
+they were chosen is in [`corpus/`](corpus/).
 
 | Repository | Run | Mutation score, whole module | Tests kept | Kept tests that added a new kill | Attempts per kept test |
 |---|---|---|---|---|---|
@@ -84,6 +87,8 @@ test class of their own. How they were chosen is in [`corpus/`](corpus/).
 | codegen | Control | 60.4% → 83.9% (139 → 193) | 17 of 27 (63%) | 12 | 1.59 |
 | tarballfs | Targeted | 39.9% → 96.7% (288 → 698 of 722 mutants) | 407 of 434 generated (94%) | 189 | 1.14 |
 | tarballfs | Control | 39.9% → 92.7% (288 → 669) | 190 of 243 (78%) | 117 | 1.35 |
+| hospital-management | Targeted | 16.3% → 100.0% (17 → 104 of 104 mutants in scope) | 86 of 87 generated (99%) | 73 | 1.03 |
+| hospital-management | Control | 16.3% → 88.5% (17 → 92) | 62 of 64 (97%) | 46 | 1.08 |
 
 The control asks for a test of one of the class's methods in place of a
 mutant: one request per method, longest first, and never more requests than
@@ -100,6 +105,18 @@ On tarballfs the gap is narrower; why is not yet known. Targeting killed 31
 mutants the control missed. The control killed 2 that targeting missed: with
 the targeted tests, both of those mutants timed out, and PIT names no test for
 a timeout, so the gate credited none.
+
+hospital-management is a Spring Boot REST API. Two of its classes need a
+running Spring application to test, and four are written by a code generator
+during the build, with no source for the model to see. These six are left
+out, and so are their mutants from its score, as PIT leaves out a class it is
+told to skip; counting them, the targeted run reaches 68.0%. Its one
+integration test needs a MySQL database in Docker, so it is left out of every
+run, and the scores measure its unit tests. No kept test needed Spring or a
+database: they call the classes directly, with Mockito standing in for the
+repositories. As on codegen, the control killed nothing targeting missed;
+targeting killed 12 more, 8 of them in two services with far more mutants
+than methods.
 
 Each request sends what every request about the class shares (the rules, the
 class, its collaborators, its tests) as the system prompt, so later requests
@@ -192,6 +209,7 @@ Run every command from this folder: MutaGate reads and writes `corpus/`,
 ```sh
 mutagate summarize codegen
 mutagate summarize tarballfs
+mutagate summarize hospital-management
 mutagate summarize codegen --provider cascade
 ```
 
