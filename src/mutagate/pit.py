@@ -27,7 +27,8 @@ TEST_SOURCES = Path("src/test/java")
 
 
 class PitError(Exception):
-    """A PIT run failed outright. Carries the build output."""
+    """A build or PIT step that cannot go on, such as a failed or incomplete PIT
+    run, the wrong JDK, or a pom MutaGate cannot edit. Carries the build output."""
 
     def __init__(self, message: str, output: str = ""):
         super().__init__(message)

@@ -47,7 +47,7 @@ class Request:
     attempt: int  # 1, or 2 for the repair
     reply: str
     tokens: dict[str, int] | None  # as the provider reported them; None if it reports none
-    reused: bool  # a saved reply from an earlier, stopped run; not sent again
+    reused: bool  # read from the saved replies instead of sent
     screen: Verdict | None = None  # the screen's rejection; None if it passed
     detail: str = ""
     provider: str = ""  # the name of the provider that answered it
@@ -92,8 +92,7 @@ class RunMetrics:
 
     @property
     def attempts_per_kept_test(self) -> float | None:
-        """Generations divided by tests kept. The efficiency measure, and the
-        one that stays meaningful across providers. None when nothing was kept."""
+        """Generations divided by tests kept; None when nothing was kept."""
         if not self.kept:
             return None
         return sum(r.candidate.attempts for r in self.ledger) / self.kept
@@ -205,9 +204,7 @@ def gate_rejections(runs: list[RunMetrics]) -> dict[str, int]:
 
 def redundant_kept(baseline: list[Mutant], runs: list[RunMetrics]) -> int:
     """Kept tests that killed no undetected mutant an earlier kept test in the
-    same class run had not already killed; in a targeted run, tests whose
-    target an earlier kept test had already killed. Reporting only; no verdict
-    changes."""
+    same class run had not already killed. Reporting only; no verdict changes."""
     redundant = 0
     for run in runs:
         undetected = set(select_targets(baseline, run.target_class))
@@ -323,8 +320,8 @@ def write_run(metrics: RunMetrics, root: Path = RESULTS_DIR) -> Path:
     """Save one run: its metrics, its run ledger and requests, and the source of
     every kept test.
 
-    Replaces the class's earlier run of the same kind with the same provider,
-    kept tests included.
+    Replaces the class's earlier run of the same kind in the same folder
+    (`SETUP_DIRS`), kept tests included.
     """
     folder = _folder(root, metrics.repo, metrics.setup.get("provider")) / metrics.kind.value.lower()
     path = folder / f"{metrics.target_class}.json"
