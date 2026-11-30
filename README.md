@@ -262,9 +262,13 @@ class in a package. A `pom.xml` that already declares PIT is not handled yet.
 2. Record, by fully qualified name, in `corpus/<name>/`:
    - `exclusions.json`: each class to leave out with a one-line reason, or
      `{}`. The corpus leaves out classes that need a Spring context, a
-     database, or another live service to run in a unit test.
-   - `failing-tests.json`: existing test classes that fail on the unmodified
-     code, or `[]`.
+     database, or another live service to run in a unit test, and classes the
+     build generates with no source file in `src/main/java` (such as
+     MapStruct's mapper implementations). Their mutants are left out of the
+     score.
+   - `failing-tests.json`: existing test classes to leave out of every PIT
+     run, or `[]`: those that fail on the unmodified code, and those that
+     cannot run without a live service, such as a database in Docker.
 
    MutaGate refuses to run without both.
 3. `mutagate baseline --repo work/<name>` runs PIT across the whole project,

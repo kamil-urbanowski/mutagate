@@ -163,7 +163,8 @@ def run_pit(workspace: Path, target_class: str | None, excluded_tests: set[str])
 
     `target_class` None mutates the whole module (the baseline run); a class
     name scopes the run to that class (verification). `excluded_tests` are the
-    repo's failing tests recorded in `corpus/`, left out of every run.
+    repo's tests listed in `corpus/` (failing, or needing a live service), left
+    out of every run.
     Raises PitError when the run fails.
 
     Classes and tests are named from the packages in the copy's source tree,

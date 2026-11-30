@@ -1,0 +1,2210 @@
+{
+  "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+  "date": "2026-11-30",
+  "java": "21.0.12.1",
+  "maven": "3.9.16",
+  "pitest_maven": "1.30.0",
+  "pitest_junit5_plugin": "1.2.3",
+  "mutants": [
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "book",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 56,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        14
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "book",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 67,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        68
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "book",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 80,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        123
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::book",
+      "status": "SURVIVED",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 92,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        35
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 98,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        58
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 89,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        29
+      ],
+      "description": "removed call to com/harsh/hospital/service/AccessGuard::requireAppointmentAccess",
+      "status": "SURVIVED",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 96,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        48
+      ],
+      "description": "removed call to com/harsh/hospital/domain/Appointment::setStatus",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 97,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        53
+      ],
+      "description": "removed call to com/harsh/hospital/domain/Appointment::setCancelledAt",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 98,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        67
+      ],
+      "description": "removed call to com/harsh/hospital/domain/Appointment::setCancelReason",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 99,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        74
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::cancel",
+      "status": "SURVIVED",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 107,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        29
+      ],
+      "description": "removed call to com/harsh/hospital/service/AccessGuard::requireAppointmentAccess",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 109,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        36
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::get",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "lambda$book$0",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 62,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::lambda$book$0",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "lambda$book$1",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 65,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::lambda$book$1",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "lambda$cancel$2",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 88,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::lambda$cancel$2",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "lambda$get$3",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 106,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::lambda$get$3",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "list",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 116,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "list",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 118,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        22
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "list",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 123,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        55
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::list",
+      "status": "SURVIVED",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "resolvePatientId",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+      "line": 127,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "resolvePatientId",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+      "line": 130,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        17
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "resolvePatientId",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+      "line": 128,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        11
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/service/AppointmentService::resolvePatientId",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+      ]
+    },
+    {
+      "source_file": "AppointmentService.java",
+      "mutated_class": "com.harsh.hospital.service.AppointmentService",
+      "mutated_method": "resolvePatientId",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+      "line": 133,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        30
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/service/AppointmentService::resolvePatientId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentDoctorFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/String;",
+      "line": 82,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentDoctorFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/String;",
+      "line": 83,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentDoctorFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentDoctorFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/String;",
+      "line": 85,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentDoctorFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentDoctorId",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/Long;",
+      "line": 74,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentDoctorId",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/Long;",
+      "line": 75,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentDoctorId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentDoctorId",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/Long;",
+      "line": 77,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentDoctorId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentPatientFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/String;",
+      "line": 66,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentPatientFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/String;",
+      "line": 67,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentPatientFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentPatientFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/String;",
+      "line": 69,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentPatientFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentPatientId",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/Long;",
+      "line": 58,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentPatientId",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/Long;",
+      "line": 59,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentPatientId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "appointmentPatientId",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Ljava/lang/Long;",
+      "line": 61,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/AppointmentMapperImpl::appointmentPatientId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 23,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.AppointmentMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/Appointment;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 53,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        133
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/mapper/AppointmentMapperImpl::toResponse",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordDoctorFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/String;",
+      "line": 76,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordDoctorFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/String;",
+      "line": 77,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordDoctorFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordDoctorFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/String;",
+      "line": 79,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordDoctorFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordDoctorId",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/Long;",
+      "line": 68,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordDoctorId",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/Long;",
+      "line": 69,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordDoctorId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordDoctorId",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/Long;",
+      "line": 71,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordDoctorId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordPatientFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/String;",
+      "line": 60,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordPatientFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/String;",
+      "line": 61,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordPatientFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordPatientFullName",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/String;",
+      "line": 63,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordPatientFullName",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordPatientId",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/Long;",
+      "line": 52,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordPatientId",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/Long;",
+      "line": 53,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        13
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordPatientId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "recordPatientId",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Ljava/lang/Long;",
+      "line": 55,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/mapper/MedicalRecordMapperImpl::recordPatientId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+      "line": 21,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.MedicalRecordMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/MedicalRecord;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+      "line": 47,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        113
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/mapper/MedicalRecordMapperImpl::toResponse",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "<init>",
+      "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+      "line": 31,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        40
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+        "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+      ]
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "<init>",
+      "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+      "line": 32,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        56
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+        "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+      ]
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getAuthorities",
+      "method_description": "()Ljava/util/Collection;",
+      "line": 53,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        11
+      ],
+      "description": "replaced return value with Collections.emptyList for com/harsh/hospital/security/AppUserDetails::getAuthorities",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getDoctorId",
+      "method_description": "()Ljava/lang/Long;",
+      "line": 48,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getDoctorId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getPassword",
+      "method_description": "()Ljava/lang/String;",
+      "line": 58,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/security/AppUserDetails::getPassword",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getPatientId",
+      "method_description": "()Ljava/lang/Long;",
+      "line": 44,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getPatientId",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+        "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+      ]
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getRole",
+      "method_description": "()Lcom/harsh/hospital/domain/Role;",
+      "line": 40,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/security/AppUserDetails::getRole",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+        "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled"
+      ]
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getUserId",
+      "method_description": "()Ljava/lang/Long;",
+      "line": 36,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getUserId",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "getUsername",
+      "method_description": "()Ljava/lang/String;",
+      "line": 63,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/security/AppUserDetails::getUsername",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "isAccountNonExpired",
+      "method_description": "()Z",
+      "line": 68,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isAccountNonExpired",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "isAccountNonLocked",
+      "method_description": "()Z",
+      "line": 73,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isAccountNonLocked",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "isCredentialsNonExpired",
+      "method_description": "()Z",
+      "line": 78,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isCredentialsNonExpired",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "isEnabled",
+      "method_description": "()Z",
+      "line": 83,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isEnabled",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppUserDetails.java",
+      "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+      "mutated_method": "isEnabled",
+      "method_description": "()Z",
+      "line": 83,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "replaced boolean return with true for com/harsh/hospital/security/AppUserDetails::isEnabled",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "authenticationManager",
+      "method_description": "(Lorg/springframework/security/authentication/dao/DaoAuthenticationProvider;)Lorg/springframework/security/authentication/AuthenticationManager;",
+      "line": 80,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/config/SecurityConfig::authenticationManager",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "authenticationProvider",
+      "method_description": "(Lcom/harsh/hospital/security/CustomUserDetailsService;Lorg/springframework/security/crypto/password/PasswordEncoder;)Lorg/springframework/security/authentication/dao/DaoAuthenticationProvider;",
+      "line": 73,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        11
+      ],
+      "description": "removed call to org/springframework/security/authentication/dao/DaoAuthenticationProvider::setUserDetailsService",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "authenticationProvider",
+      "method_description": "(Lcom/harsh/hospital/security/CustomUserDetailsService;Lorg/springframework/security/crypto/password/PasswordEncoder;)Lorg/springframework/security/authentication/dao/DaoAuthenticationProvider;",
+      "line": 74,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        16
+      ],
+      "description": "removed call to org/springframework/security/authentication/dao/DaoAuthenticationProvider::setPasswordEncoder",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "authenticationProvider",
+      "method_description": "(Lcom/harsh/hospital/security/CustomUserDetailsService;Lorg/springframework/security/crypto/password/PasswordEncoder;)Lorg/springframework/security/authentication/dao/DaoAuthenticationProvider;",
+      "line": 75,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        20
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/config/SecurityConfig::authenticationProvider",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "corsConfigurationSource",
+      "method_description": "()Lorg/springframework/web/cors/CorsConfigurationSource;",
+      "line": 62,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        24
+      ],
+      "description": "removed call to org/springframework/web/cors/CorsConfiguration::setAllowedMethods",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "corsConfigurationSource",
+      "method_description": "()Lorg/springframework/web/cors/CorsConfigurationSource;",
+      "line": 63,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        30
+      ],
+      "description": "removed call to org/springframework/web/cors/CorsConfiguration::setAllowedHeaders",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "corsConfigurationSource",
+      "method_description": "()Lorg/springframework/web/cors/CorsConfigurationSource;",
+      "line": 65,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        42
+      ],
+      "description": "removed call to org/springframework/web/cors/UrlBasedCorsConfigurationSource::registerCorsConfiguration",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "corsConfigurationSource",
+      "method_description": "()Lorg/springframework/web/cors/CorsConfigurationSource;",
+      "line": 66,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        46
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/config/SecurityConfig::corsConfigurationSource",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "filterChain",
+      "method_description": "(Lorg/springframework/security/config/annotation/web/builders/HttpSecurity;Lcom/fasterxml/jackson/databind/ObjectMapper;)Lorg/springframework/security/web/SecurityFilterChain;",
+      "line": 101,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        36
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/config/SecurityConfig::filterChain",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "lambda$filterChain$3",
+      "method_description": "(Lcom/fasterxml/jackson/databind/ObjectMapper;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/security/core/AuthenticationException;)V",
+      "line": 94,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        5
+      ],
+      "description": "removed call to jakarta/servlet/http/HttpServletResponse::setStatus",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "lambda$filterChain$3",
+      "method_description": "(Lcom/fasterxml/jackson/databind/ObjectMapper;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/security/core/AuthenticationException;)V",
+      "line": 95,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        10
+      ],
+      "description": "removed call to jakarta/servlet/http/HttpServletResponse::setContentType",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "lambda$filterChain$3",
+      "method_description": "(Lcom/fasterxml/jackson/databind/ObjectMapper;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/security/core/AuthenticationException;)V",
+      "line": 96,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        28
+      ],
+      "description": "removed call to com/fasterxml/jackson/databind/ObjectMapper::writeValue",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "SecurityConfig.java",
+      "mutated_class": "com.harsh.hospital.config.SecurityConfig",
+      "mutated_method": "passwordEncoder",
+      "method_description": "()Lorg/springframework/security/crypto/password/PasswordEncoder;",
+      "line": 49,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/config/SecurityConfig::passwordEncoder",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "formatFieldError",
+      "method_description": "(Lorg/springframework/validation/FieldError;)Ljava/lang/String;",
+      "line": 69,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/exception/GlobalExceptionHandler::formatFieldError",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleAccessDenied",
+      "method_description": "(Lorg/springframework/security/access/AccessDeniedException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 40,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleAccessDenied",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleBadCredentials",
+      "method_description": "(Lorg/springframework/security/authentication/BadCredentialsException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 45,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleBadCredentials",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleBusinessRule",
+      "method_description": "(Lcom/harsh/hospital/exception/BusinessRuleException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 30,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleBusinessRule",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleConflict",
+      "method_description": "(Lcom/harsh/hospital/exception/ConflictException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 25,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleConflict",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleDataIntegrity",
+      "method_description": "(Lorg/springframework/dao/DataIntegrityViolationException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 51,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleDataIntegrity",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleForbidden",
+      "method_description": "(Lcom/harsh/hospital/exception/ForbiddenException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 35,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleForbidden",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleNotFound",
+      "method_description": "(Lcom/harsh/hospital/exception/NotFoundException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 20,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleNotFound",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleValidation",
+      "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 64,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        29
+      ],
+      "description": "removed call to org/springframework/http/ProblemDetail::setProperty",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "handleValidation",
+      "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+      "line": 65,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        33
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleValidation",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "problem",
+      "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+      "line": 74,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        11
+      ],
+      "description": "removed call to org/springframework/http/ProblemDetail::setTitle",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "GlobalExceptionHandler.java",
+      "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+      "mutated_method": "problem",
+      "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+      "line": 75,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        15
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        10
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        14
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 42,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 49,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        61
+      ],
+      "description": "removed call to org/springframework/security/authentication/UsernamePasswordAuthenticationToken::setDetails",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 50,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        66
+      ],
+      "description": "removed call to org/springframework/security/core/context/SecurityContext::setAuthentication",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 54,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        76
+      ],
+      "description": "removed call to org/springframework/security/core/context/SecurityContextHolder::clearContext",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtAuthenticationFilter.java",
+      "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+      "mutated_method": "doFilterInternal",
+      "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+      "line": 57,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        83
+      ],
+      "description": "removed call to jakarta/servlet/FilterChain::doFilter",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+      "line": 43,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        5
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+      "line": 60,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        88
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::create",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "lambda$create$0",
+      "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 48,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$0",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "lambda$create$1",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 51,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$1",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "listForPatient",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 71,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        12
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "listForPatient",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 70,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        5
+      ],
+      "description": "removed call to com/harsh/hospital/service/AccessGuard::requirePatientAccess",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordService.java",
+      "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+      "mutated_method": "listForPatient",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 74,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        34
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::listForPatient",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AccessGuard.java",
+      "mutated_class": "com.harsh.hospital.service.AccessGuard",
+      "mutated_method": "requireAppointmentAccess",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Ljava/lang/Long;Ljava/lang/Long;)V",
+      "line": 38,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        17
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AccessGuard.java",
+      "mutated_class": "com.harsh.hospital.service.AccessGuard",
+      "mutated_method": "requireAppointmentAccess",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Ljava/lang/Long;Ljava/lang/Long;)V",
+      "line": 38,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        22
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AccessGuard.java",
+      "mutated_class": "com.harsh.hospital.service.AccessGuard",
+      "mutated_method": "requireAppointmentAccess",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Ljava/lang/Long;Ljava/lang/Long;)V",
+      "line": 43,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        35
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled"
+      ]
+    },
+    {
+      "source_file": "AccessGuard.java",
+      "mutated_class": "com.harsh.hospital.service.AccessGuard",
+      "mutated_method": "requireAppointmentAccess",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Ljava/lang/Long;Ljava/lang/Long;)V",
+      "line": 43,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        40
+      ],
+      "description": "negated conditional",
+      "status": "KILLED",
+      "killing_tests": [
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+        "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled"
+      ]
+    },
+    {
+      "source_file": "AccessGuard.java",
+      "mutated_class": "com.harsh.hospital.service.AccessGuard",
+      "mutated_method": "requirePatientAccess",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Ljava/lang/Long;)V",
+      "line": 21,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        17
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AccessGuard.java",
+      "mutated_class": "com.harsh.hospital.service.AccessGuard",
+      "mutated_method": "requirePatientAccess",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Ljava/lang/Long;)V",
+      "line": 21,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        22
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientService.java",
+      "mutated_class": "com.harsh.hospital.service.PatientService",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 30,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        18
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/PatientService::create",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientService.java",
+      "mutated_class": "com.harsh.hospital.service.PatientService",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+      "indexes": [
+        5
+      ],
+      "description": "removed call to com/harsh/hospital/service/AccessGuard::requirePatientAccess",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientService.java",
+      "mutated_class": "com.harsh.hospital.service.PatientService",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 45,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        27
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/PatientService::get",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientService.java",
+      "mutated_class": "com.harsh.hospital.service.PatientService",
+      "mutated_method": "lambda$get$0",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 44,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/PatientService::lambda$get$0",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientService.java",
+      "mutated_class": "com.harsh.hospital.service.PatientService",
+      "mutated_method": "list",
+      "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 35,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        14
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/PatientService::list",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentController.java",
+      "mutated_class": "com.harsh.hospital.web.AppointmentController",
+      "mutated_method": "book",
+      "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::book",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentController.java",
+      "mutated_class": "com.harsh.hospital.web.AppointmentController",
+      "mutated_method": "cancel",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 63,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::cancel",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentController.java",
+      "mutated_class": "com.harsh.hospital.web.AppointmentController",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+      "line": 54,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::get",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AppointmentController.java",
+      "mutated_class": "com.harsh.hospital.web.AppointmentController",
+      "mutated_method": "list",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 48,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::list",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorService.java",
+      "mutated_class": "com.harsh.hospital.service.DoctorService",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/DoctorDtos$DoctorRequest;)Lcom/harsh/hospital/dto/DoctorDtos$DoctorResponse;",
+      "line": 29,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        18
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/DoctorService::create",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorService.java",
+      "mutated_class": "com.harsh.hospital.service.DoctorService",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/dto/DoctorDtos$DoctorResponse;",
+      "line": 42,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        22
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/DoctorService::get",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorService.java",
+      "mutated_class": "com.harsh.hospital.service.DoctorService",
+      "mutated_method": "lambda$get$0",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        6
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/DoctorService::lambda$get$0",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorService.java",
+      "mutated_class": "com.harsh.hospital.service.DoctorService",
+      "mutated_method": "list",
+      "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 34,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        14
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/DoctorService::list",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.PatientMapperImpl",
+      "mutated_method": "toEntity",
+      "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/domain/Patient;",
+      "line": 44,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.PatientMapperImpl",
+      "mutated_method": "toEntity",
+      "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/domain/Patient;",
+      "line": 56,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        53
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/mapper/PatientMapperImpl::toEntity",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.PatientMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/Patient;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 19,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.PatientMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/Patient;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 39,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        79
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/mapper/PatientMapperImpl::toResponse",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.DoctorMapperImpl",
+      "mutated_method": "toEntity",
+      "method_description": "(Lcom/harsh/hospital/dto/DoctorDtos$DoctorRequest;)Lcom/harsh/hospital/domain/Doctor;",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.DoctorMapperImpl",
+      "mutated_method": "toEntity",
+      "method_description": "(Lcom/harsh/hospital/dto/DoctorDtos$DoctorRequest;)Lcom/harsh/hospital/domain/Doctor;",
+      "line": 52,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        46
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/mapper/DoctorMapperImpl::toEntity",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.DoctorMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/Doctor;)Lcom/harsh/hospital/dto/DoctorDtos$DoctorResponse;",
+      "line": 18,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        4
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorMapperImpl.java",
+      "mutated_class": "com.harsh.hospital.mapper.DoctorMapperImpl",
+      "mutated_method": "toResponse",
+      "method_description": "(Lcom/harsh/hospital/domain/Doctor;)Lcom/harsh/hospital/dto/DoctorDtos$DoctorResponse;",
+      "line": 36,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        69
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/mapper/DoctorMapperImpl::toResponse",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientController.java",
+      "mutated_class": "com.harsh.hospital.web.PatientController",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 43,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/PatientController::create",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientController.java",
+      "mutated_class": "com.harsh.hospital.web.PatientController",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+      "line": 56,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/PatientController::get",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientController.java",
+      "mutated_class": "com.harsh.hospital.web.PatientController",
+      "mutated_method": "list",
+      "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 50,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/PatientController::list",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "PatientController.java",
+      "mutated_class": "com.harsh.hospital.web.PatientController",
+      "mutated_method": "medicalRecords",
+      "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 65,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        9
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/PatientController::medicalRecords",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AuthService.java",
+      "mutated_class": "com.harsh.hospital.service.AuthService",
+      "mutated_method": "login",
+      "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$LoginRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+      "line": 50,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        40
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AuthService::login",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AuthService.java",
+      "mutated_class": "com.harsh.hospital.service.AuthService",
+      "mutated_method": "register",
+      "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+      "line": 56,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "negated conditional",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AuthService.java",
+      "mutated_class": "com.harsh.hospital.service.AuthService",
+      "mutated_method": "register",
+      "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+      "line": 76,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        114
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/service/AuthService::register",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorController.java",
+      "mutated_class": "com.harsh.hospital.web.DoctorController",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/DoctorDtos$DoctorRequest;)Lcom/harsh/hospital/dto/DoctorDtos$DoctorResponse;",
+      "line": 36,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/DoctorController::create",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorController.java",
+      "mutated_class": "com.harsh.hospital.web.DoctorController",
+      "mutated_method": "get",
+      "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/dto/DoctorDtos$DoctorResponse;",
+      "line": 46,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/DoctorController::get",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "DoctorController.java",
+      "mutated_class": "com.harsh.hospital.web.DoctorController",
+      "mutated_method": "list",
+      "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+      "line": 41,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/DoctorController::list",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtService.java",
+      "mutated_class": "com.harsh.hospital.security.JwtService",
+      "mutated_method": "extractUsername",
+      "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+      "line": 40,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::extractUsername",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtService.java",
+      "mutated_class": "com.harsh.hospital.security.JwtService",
+      "mutated_method": "generateToken",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/String;",
+      "line": 28,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+      "indexes": [
+        49
+      ],
+      "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::generateToken",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "JwtService.java",
+      "mutated_class": "com.harsh.hospital.security.JwtService",
+      "mutated_method": "parse",
+      "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+      "line": 44,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        12
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/security/JwtService::parse",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "CustomUserDetailsService.java",
+      "mutated_class": "com.harsh.hospital.security.CustomUserDetailsService",
+      "mutated_method": "lambda$loadUserByUsername$0",
+      "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+      "line": 26,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/security/CustomUserDetailsService::lambda$loadUserByUsername$0",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "CustomUserDetailsService.java",
+      "mutated_class": "com.harsh.hospital.security.CustomUserDetailsService",
+      "mutated_method": "loadUserByUsername",
+      "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UserDetails;",
+      "line": 23,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        21
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/security/CustomUserDetailsService::loadUserByUsername",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AuthController.java",
+      "mutated_class": "com.harsh.hospital.web.AuthController",
+      "mutated_method": "login",
+      "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$LoginRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+      "line": 31,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/AuthController::login",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AuthController.java",
+      "mutated_class": "com.harsh.hospital.web.AuthController",
+      "mutated_method": "register",
+      "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+      "line": 38,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        7
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/AuthController::register",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MedicalRecordController.java",
+      "mutated_class": "com.harsh.hospital.web.MedicalRecordController",
+      "mutated_method": "create",
+      "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+      "line": 35,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        8
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/MedicalRecordController::create",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "MeController.java",
+      "mutated_class": "com.harsh.hospital.web.MeController",
+      "mutated_method": "me",
+      "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MeResponse;",
+      "line": 19,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        19
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/web/MeController::me",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "AuthDtos.java",
+      "mutated_class": "com.harsh.hospital.dto.AuthDtos$AuthResponse",
+      "mutated_method": "bearer",
+      "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+      "line": 30,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        10
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/dto/AuthDtos$AuthResponse::bearer",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "NotFoundException.java",
+      "mutated_class": "com.harsh.hospital.exception.NotFoundException",
+      "mutated_method": "of",
+      "method_description": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/harsh/hospital/exception/NotFoundException;",
+      "line": 10,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        10
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/exception/NotFoundException::of",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    },
+    {
+      "source_file": "OpenApiConfig.java",
+      "mutated_class": "com.harsh.hospital.config.OpenApiConfig",
+      "mutated_method": "hospitalOpenApi",
+      "method_description": "()Lio/swagger/v3/oas/models/OpenAPI;",
+      "line": 19,
+      "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+      "indexes": [
+        59
+      ],
+      "description": "replaced return value with null for com/harsh/hospital/config/OpenApiConfig::hospitalOpenApi",
+      "status": "NO_COVERAGE",
+      "killing_tests": []
+    }
+  ]
+}

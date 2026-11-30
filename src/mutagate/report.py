@@ -116,7 +116,8 @@ def headline_scores(baseline: list[Mutant], runs: list[RunMetrics]) -> tuple[flo
     """Whole-module score before and after, for runs of one kind.
 
     "Before" is the baseline score. "After" adds every mutant that kept tests
-    newly killed across the runs. Excluded classes still count toward the total.
+    newly killed across the runs. The caller passes the baseline less the
+    excluded classes (`mutants.in_scope`).
     """
     if len({r.kind for r in runs}) > 1:
         raise ValueError("headline scores are for runs of one kind")
@@ -290,7 +291,8 @@ def read_exclusions(repo: str, root: Path = CORPUS_DIR) -> dict[str, str]:
 
 
 def read_failing_tests(repo: str, root: Path = CORPUS_DIR) -> set[str]:
-    """Existing test classes that fail on unmodified code, left out of every PIT run.
+    """Existing test classes left out of every PIT run: those that fail on
+    unmodified code, and those that cannot run without a live service.
 
     A missing file raises on purpose: a repo is reviewed before any run on it.
     """

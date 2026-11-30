@@ -44,19 +44,22 @@ def baseline(repo: Path) -> None:
         raise click.ClickException(f"{e}\n{e.output[-5000:]}") from e
     path = report.write_baseline(name, ledger, setup)
 
-    detected = sum(mutants.is_detected(m) for m in ledger)
+    scored = mutants.in_scope(ledger, excluded)
+    detected = sum(mutants.is_detected(m) for m in scored)
     click.echo(f"Saved {path}")
     click.echo(
         f"Measured on Java {setup['java']}, Maven {setup['maven']}, "
         f"pitest-maven {setup['pitest_maven']}, commit {setup['repo_commit'][:7]}"
     )
     click.echo(
-        f"Baseline mutation score: {detected}/{len(ledger)} = {mutants.mutation_score(ledger):.1%}"
+        f"Baseline mutation score: {detected}/{len(scored)} = {mutants.mutation_score(scored):.1%}"
     )
     for status in mutants.Status:
-        count = sum(m.status is status for m in ledger)
+        count = sum(m.status is status for m in scored)
         if count:
             click.echo(f"  {status.value}: {count}")
+    if len(scored) < len(ledger):
+        click.echo(f"Left out of the score with the excluded classes: {len(ledger) - len(scored)}")
 
     selected = mutants.select_classes(ledger, excluded)
     targets = {c: len(mutants.select_targets(ledger, c)) for c in selected}
@@ -159,8 +162,9 @@ def run(repo: Path, target: str, control: bool, provider: str, claude_model: str
 def summarize(repo_name: str, provider: str) -> None:
     """Compute the whole-module headline scores from every saved run, and
     compare targeted and control runs."""
-    baseline = report.read_baseline(repo_name)
-    selected = mutants.select_classes(baseline, report.read_exclusions(repo_name))
+    excluded = report.read_exclusions(repo_name)
+    baseline = mutants.in_scope(report.read_baseline(repo_name), excluded)
+    selected = mutants.select_classes(baseline, excluded)
     runs = report.read_runs(repo_name, provider=provider)
     if not runs:
         raise click.ClickException(f"no saved {provider} runs for {repo_name}")

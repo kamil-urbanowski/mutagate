@@ -3,7 +3,7 @@
 Committed run output, one folder per repository:
 
 ```
-<repo>/summary.json            whole-module headline scores and metrics, per run kind
+<repo>/summary.json            whole-module headline scores (excluded classes left out) and metrics, per run kind
 <repo>/targeted/<class>.json   one targeted run of one class
 <repo>/targeted/kept/          the kept tests, at their paths in the repository
 ```
