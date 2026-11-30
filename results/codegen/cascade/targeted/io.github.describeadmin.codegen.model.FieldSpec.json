@@ -1,0 +1,668 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.model.FieldSpec",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.375,
+  "score_after": 1.0,
+  "mutants_total": 8,
+  "undetected_before": 5,
+  "newly_detected": 5,
+  "candidates": 6,
+  "kept": 5,
+  "acceptance_rate": 0.8333333333333334,
+  "attempts_per_kept_test": 1.2,
+  "tokens": {
+    "input_tokens": 18459,
+    "output_tokens": 5178,
+    "cache_creation_input_tokens": 995,
+    "cache_read_input_tokens": 5724,
+    "thinking_tokens": 241
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldSpecMutaGate1Test.java",
+      "target": {
+        "source_file": "FieldSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+        "mutated_method": "sqlColumnType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 44,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          14
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate1Test {\n\n    @Test\n    void sqlColumnTypeWithLengthShouldRespectSpecifiedLength() {\n        // String type requires length, default is 255\n        FieldSpec field1 = new FieldSpec(\n                \"name1\",         // name\n                \"name1_col\",     // column\n                FieldType.STRING, // type\n                128,             // length\n                null,            // precision\n                null,            // scale\n                false,           // nullable\n                \"comment\",       // comment\n                FieldSpec.QueryMode.EQ, // query\n                false            // indexed\n        );\n        assertEquals(\"VARCHAR(128)\", field1.sqlColumnType(),\n                \"Type STRING should include specified length\");\n\n        // When length is null, default 255 should be used\n        FieldSpec field2 = new FieldSpec(\n                \"name2\",\n                \"name2_col\",\n                FieldType.STRING,\n                null,\n                null,\n                null,\n                false,\n                \"comment\",\n                FieldSpec.QueryMode.EQ,\n                false\n        );\n        assertEquals(\"VARCHAR(255)\", field2.sqlColumnType(),\n                \"Type STRING should default to length 255 when length is null\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldSpecMutaGate2Test.java",
+      "target": {
+        "source_file": "FieldSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+        "mutated_method": "sqlColumnType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 47,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          40
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "MISSED_TARGET",
+      "detail": "target ended SURVIVED",
+      "mutants_killed": [
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            32
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            66
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldSpec.QueryMode;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass FieldSpecMutaGate2Test {\n\n    @Test\n    void decimalPrecisionSqlTypeWorks() {\n        // DECIMAL requires precision/scale but not length\n        FieldSpec spec = new FieldSpec(\n                \"amount\",\n                \"amount\",\n                FieldType.DECIMAL,\n                null,            // length irrelevant\n                18,              // precision\n                2,               // scale\n                false,           // nullable\n                \"\",              // comment\n                QueryMode.NONE,  // query mode\n                false            // indexed\n        );\n\n        // With the original code this returns \"DECIMAL(18,2)\"\n        // If the mutation inverts the condition, it would return just \"DECIMAL\"\n        assertThat(spec.sqlColumnType()).isEqualTo(\"DECIMAL(18,2)\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldSpecMutaGate3Test.java",
+      "target": {
+        "source_file": "FieldSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+        "mutated_method": "sqlColumnType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 48,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          53
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            32
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            53
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            66
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate3Test {\n\n    @Test\n    void testSqlColumnTypeWithPrecisionAndNullScale() {\n        // DECIMAL types require precision, and if scale is null the code should\n        // default to 2. A negated conditional mutation would produce \"null\".\n        FieldSpec field = new FieldSpec(\n                \"budget\",          // name\n                \"budget\",          // column\n                FieldType.DECIMAL, // type\n                null,              // length (irrelevant for DECIMAL)\n                18,                // precision\n                null,              // scale\n                false,             // nullable\n                \"\u9884\u7b97\",             // comment\n                FieldSpec.QueryMode.NONE,\n                false              // indexed\n        );\n\n        // Expected: DECIMAL(18,2)\n        assertEquals(\"DECIMAL(18,2)\", field.sqlColumnType());\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldSpecMutaGate4Test.java",
+      "target": {
+        "source_file": "FieldSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+        "mutated_method": "sqlColumnType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 44,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          25
+        ],
+        "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldSpec.QueryMode;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate4Test {\n\n    @Test\n    void sqlColumnTypeIncorporatesLength() {\n        // FieldType.STRING requires a length; specify 128\n        FieldSpec fieldWithLength = new FieldSpec(\n                \"projectName\", // name\n                \"project_name\", // column\n                FieldType.STRING, // type\n                128, // length\n                null, // precision\n                null, // scale\n                false, // nullable\n                \"\u9879\u76ee\u540d\u79f0\", // comment\n                QueryMode.NONE, // query\n                false // indexed\n        );\n\n        assertEquals(\n                \"VARCHAR(128)\",\n                fieldWithLength.sqlColumnType(),\n                \"sqlColumnType() should include the explicitly provided length\");\n\n        // When length is null, it defaults to 255\n        FieldSpec fieldNullLength = new FieldSpec(\n                \"description\",\n                \"description\",\n                FieldType.STRING,\n                null, // default length\n                null,\n                null,\n                true,\n                \"\u63cf\u8ff0\",\n                QueryMode.NONE,\n                false\n        );\n\n        assertEquals(\n                \"VARCHAR(255)\",\n                fieldNullLength.sqlColumnType(),\n                \"sqlColumnType() should default to length 255 when not specified\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldSpecMutaGate5Test.java",
+      "target": {
+        "source_file": "FieldSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+        "mutated_method": "sqlColumnType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 50,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          73
+        ],
+        "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            32
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#decimalPrecisionSqlTypeWorks",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass FieldSpecMutaGate5Test {\n\n    @Test\n    void sqlColumnTypeReturnsCorrectSqlForIntegerType() {\n        FieldSpec field = new FieldSpec(\n                \"id\",          // name\n                \"id\",          // column\n                FieldType.INT, // type\n                null,          // length (not needed)\n                null,          // precision (not needed)\n                null,          // scale\n                false,         // nullable\n                null,          // comment\n                FieldSpec.QueryMode.NONE, // query\n                false          // indexed\n        );\n\n        // For a type that neither needs length nor precision, sqlColumnType\n        // must return its SQL type name, e.g. \"INT\".  If the method were\n        // mutated to return an empty string, this assertion would fail.\n        assertThat(field.sqlColumnType()).isEqualTo(\"INT\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldSpecMutaGate2Test.java",
+      "target": {
+        "source_file": "FieldSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+        "mutated_method": "sqlColumnType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 47,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          40
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test#sqlColumnTypeWithLengthShouldRespectSpecifiedLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test#sqlColumnTypeIncorporatesLength",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            32
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test#sqlColumnTypeReturnsCorrectSqlForIntegerType"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            53
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale"
+          ]
+        },
+        {
+          "source_file": "FieldSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldSpec",
+          "mutated_method": "sqlColumnType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            66
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldSpec::sqlColumnType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test#sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull",
+            "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test#testSqlColumnTypeWithPrecisionAndNullScale"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate2Test {\n\n    private static FieldSpec decimal(Integer precision, Integer scale) {\n        return new FieldSpec(\"amount\", \"amount\", FieldType.DECIMAL, null, precision, scale,\n                true, \"\u91d1\u989d\", FieldSpec.QueryMode.NONE, false);\n    }\n\n    @Test\n    void sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull() {\n        // precision null -> default 18\n        assertEquals(\"DECIMAL(18,2)\", decimal(null, null).sqlColumnType());\n        // precision given -> used as is\n        assertEquals(\"DECIMAL(10,2)\", decimal(10, null).sqlColumnType());\n        assertEquals(\"DECIMAL(10,4)\", decimal(10, 4).sqlColumnType());\n        // precision null, scale given\n        assertEquals(\"DECIMAL(18,5)\", decimal(null, 5).sqlColumnType());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate1Test {\n\n    @Test\n    void sqlColumnTypeWithLengthShouldRespectSpecifiedLength() {\n        // String type requires length, default is 255\n        FieldSpec field1 = new FieldSpec(\n                \"name1\",         // name\n                \"name1_col\",     // column\n                FieldType.STRING, // type\n                128,             // length\n                null,            // precision\n                null,            // scale\n                false,           // nullable\n                \"comment\",       // comment\n                FieldSpec.QueryMode.EQ, // query\n                false            // indexed\n        );\n        assertEquals(\"VARCHAR(128)\", field1.sqlColumnType(),\n                \"Type STRING should include specified length\");\n\n        // When length is null, default 255 should be used\n        FieldSpec field2 = new FieldSpec(\n                \"name2\",\n                \"name2_col\",\n                FieldType.STRING,\n                null,\n                null,\n                null,\n                false,\n                \"comment\",\n                FieldSpec.QueryMode.EQ,\n                false\n        );\n        assertEquals(\"VARCHAR(255)\", field2.sqlColumnType(),\n                \"Type STRING should default to length 255 when length is null\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3707,
+        "output_tokens": 982
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldSpec.QueryMode;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass FieldSpecMutaGate2Test {\n\n    @Test\n    void decimalPrecisionSqlTypeWorks() {\n        // DECIMAL requires precision/scale but not length\n        FieldSpec spec = new FieldSpec(\n                \"amount\",\n                \"amount\",\n                FieldType.DECIMAL,\n                null,            // length irrelevant\n                18,              // precision\n                2,               // scale\n                false,           // nullable\n                \"\",              // comment\n                QueryMode.NONE,  // query mode\n                false            // indexed\n        );\n\n        // With the original code this returns \"DECIMAL(18,2)\"\n        // If the mutation inverts the condition, it would return just \"DECIMAL\"\n        assertThat(spec.sqlColumnType()).isEqualTo(\"DECIMAL(18,2)\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3684,
+        "output_tokens": 814
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate3Test {\n\n    @Test\n    void testSqlColumnTypeWithPrecisionAndNullScale() {\n        // DECIMAL types require precision, and if scale is null the code should\n        // default to 2. A negated conditional mutation would produce \"null\".\n        FieldSpec field = new FieldSpec(\n                \"budget\",          // name\n                \"budget\",          // column\n                FieldType.DECIMAL, // type\n                null,              // length (irrelevant for DECIMAL)\n                18,                // precision\n                null,              // scale\n                false,             // nullable\n                \"\u9884\u7b97\",             // comment\n                FieldSpec.QueryMode.NONE,\n                false              // indexed\n        );\n\n        // Expected: DECIMAL(18,2)\n        assertEquals(\"DECIMAL(18,2)\", field.sqlColumnType());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3668,
+        "output_tokens": 1013
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldSpec.QueryMode;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate4Test {\n\n    @Test\n    void sqlColumnTypeIncorporatesLength() {\n        // FieldType.STRING requires a length; specify 128\n        FieldSpec fieldWithLength = new FieldSpec(\n                \"projectName\", // name\n                \"project_name\", // column\n                FieldType.STRING, // type\n                128, // length\n                null, // precision\n                null, // scale\n                false, // nullable\n                \"\u9879\u76ee\u540d\u79f0\", // comment\n                QueryMode.NONE, // query\n                false // indexed\n        );\n\n        assertEquals(\n                \"VARCHAR(128)\",\n                fieldWithLength.sqlColumnType(),\n                \"sqlColumnType() should include the explicitly provided length\");\n\n        // When length is null, it defaults to 255\n        FieldSpec fieldNullLength = new FieldSpec(\n                \"description\",\n                \"description\",\n                FieldType.STRING,\n                null, // default length\n                null,\n                null,\n                true,\n                \"\u63cf\u8ff0\",\n                QueryMode.NONE,\n                false\n        );\n\n        assertEquals(\n                \"VARCHAR(255)\",\n                fieldNullLength.sqlColumnType(),\n                \"sqlColumnType() should default to length 255 when not specified\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3725,
+        "output_tokens": 767
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass FieldSpecMutaGate5Test {\n\n    @Test\n    void sqlColumnTypeReturnsCorrectSqlForIntegerType() {\n        FieldSpec field = new FieldSpec(\n                \"id\",          // name\n                \"id\",          // column\n                FieldType.INT, // type\n                null,          // length (not needed)\n                null,          // precision (not needed)\n                null,          // scale\n                false,         // nullable\n                null,          // comment\n                FieldSpec.QueryMode.NONE, // query\n                false          // indexed\n        );\n\n        // For a type that neither needs length nor precision, sqlColumnType\n        // must return its SQL type name, e.g. \"INT\".  If the method were\n        // mutated to return an empty string, this assertion would fail.\n        assertThat(field.sqlColumnType()).isEqualTo(\"INT\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3673,
+        "output_tokens": 955
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldSpecMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldSpecMutaGate2Test {\n\n    private static FieldSpec decimal(Integer precision, Integer scale) {\n        return new FieldSpec(\"amount\", \"amount\", FieldType.DECIMAL, null, precision, scale,\n                true, \"\u91d1\u989d\", FieldSpec.QueryMode.NONE, false);\n    }\n\n    @Test\n    void sqlColumnTypeUsesPrecisionWhenGivenAndDefaultWhenNull() {\n        // precision null -> default 18\n        assertEquals(\"DECIMAL(18,2)\", decimal(null, null).sqlColumnType());\n        // precision given -> used as is\n        assertEquals(\"DECIMAL(10,2)\", decimal(10, null).sqlColumnType());\n        assertEquals(\"DECIMAL(10,4)\", decimal(10, 4).sqlColumnType());\n        // precision null, scale given\n        assertEquals(\"DECIMAL(18,5)\", decimal(null, 5).sqlColumnType());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 995,
+        "cache_read_input_tokens": 5724,
+        "output_tokens": 647,
+        "thinking_tokens": 241
+      },
+      "reused": true,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

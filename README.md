@@ -110,6 +110,37 @@ instead. On tarballfs, every request after a class's first read that system
 prompt from the cache; the targeted run read 2,404,864 input tokens from it
 and wrote 600,813.
 
+### The local model and the cascade
+
+MutaGate can also run gpt-oss-20b, OpenAI's open-weight model, on your own
+machine, using none of your Claude plan. It was chosen on size and fit, not on
+a comparison of quality. Of 11 open-weight builds shortlisted for a 24 GB Mac,
+it was the only mixture-of-experts model that left room beside the builds; a
+mixture of experts uses only part of the model for each token, so it answers
+faster than a dense model of the same size. The others were too big, too tight
+a fit, or smaller dense models.
+
+With the cascade, the local model writes a test for every missed mutant first,
+and Claude gets only the mutants its kept tests left undetected. On codegen,
+with the same Claude setup as above:
+
+| Run | Setup | Mutation score, whole module | Claude requests |
+|---|---|---|---|
+| Targeted | Claude alone | 60.4% → 96.5% | 100 |
+| Targeted | Local model alone | 60.4% → 87.4% | 0 |
+| Targeted | Cascade | 60.4% → 97.0% | 38 |
+| Control | Claude alone | 60.4% → 83.9% | 27 |
+| Control | Local model alone | 60.4% → 69.1% | 0 |
+| Control | Cascade | 60.4% → 74.3% | 15 |
+
+"Local model alone" is the cascade's first pass: the local model's kept tests,
+before Claude's turn. The targeted cascade caught as many mutants as Claude
+alone with 62% fewer Claude requests. The work moved to the local model: 128
+requests, and nearly twice as many attempts per kept test. The control cascade
+caught fewer than Claude alone. A control test is kept for any one new kill,
+so a weak local test keeps its request from Claude; a targeted test must kill
+its own mutant, so a kept local test closes the same gap a Claude test would.
+
 Measured on Java 21, Maven 3.9.16, and PIT 1.30.0. Every run's details,
 including each model reply and every kept test, are in [`results/`](results/).
 
@@ -161,10 +192,11 @@ Run every command from this folder: MutaGate reads and writes `corpus/`,
 ```sh
 mutagate summarize codegen
 mutagate summarize tarballfs
+mutagate summarize codegen --provider cascade
 ```
 
 Needs only the install. Each recomputes its repository's rows of the Results
-table above from the committed runs and prints them, with one line per class.
+tables above from the committed runs and prints them, with one line per class.
 
 ### Run it on codegen
 

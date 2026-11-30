@@ -1,0 +1,139 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.model.ModuleSpec",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.9,
+  "score_after": 1.0,
+  "mutants_total": 10,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 9111,
+    "output_tokens": 934
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.ModuleSpecMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/ModuleSpecMutaGate1Test.java",
+      "target": {
+        "source_file": "ModuleSpec.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.ModuleSpec",
+        "mutated_method": "lambda$queryFields$0",
+        "method_description": "(Lio/github/describeadmin/codegen/model/FieldSpec;)Z",
+        "line": 77,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+        "indexes": [
+          14
+        ],
+        "description": "replaced boolean return with true for io/github/describeadmin/codegen/model/ModuleSpec::lambda$queryFields$0",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "ModuleSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.ModuleSpec",
+          "mutated_method": "lambda$queryFields$0",
+          "method_description": "(Lio/github/describeadmin/codegen/model/FieldSpec;)Z",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#apiClient",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#searchBarGenerated",
+            "io.github.describeadmin.codegen.GeneratorTest#controllerActuallyFilters",
+            "io.github.describeadmin.codegen.GeneratorTest#parsersAreDelegatedToBaseController",
+            "io.github.describeadmin.codegen.model.ModuleSpecMutaGate1Test#queryFieldsKeepsOnlyFieldsWithNonNoneQueryMode"
+          ]
+        },
+        {
+          "source_file": "ModuleSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.ModuleSpec",
+          "mutated_method": "lambda$queryFields$0",
+          "method_description": "(Lio/github/describeadmin/codegen/model/FieldSpec;)Z",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced boolean return with true for io/github/describeadmin/codegen/model/ModuleSpec::lambda$queryFields$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.ModuleSpecMutaGate1Test#queryFieldsKeepsOnlyFieldsWithNonNoneQueryMode"
+          ]
+        },
+        {
+          "source_file": "ModuleSpec.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.ModuleSpec",
+          "mutated_method": "queryFields",
+          "method_description": "()Ljava/util/List;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with Collections.emptyList for io/github/describeadmin/codegen/model/ModuleSpec::queryFields",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#apiClient",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#searchBarGenerated",
+            "io.github.describeadmin.codegen.GeneratorTest#controllerActuallyFilters",
+            "io.github.describeadmin.codegen.GeneratorTest#parsersAreDelegatedToBaseController",
+            "io.github.describeadmin.codegen.model.ModuleSpecMutaGate1Test#queryFieldsKeepsOnlyFieldsWithNonNoneQueryMode"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.FieldSpec.QueryMode;\nimport io.github.describeadmin.codegen.model.Layout;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass ModuleSpecMutaGate1Test {\n\n    @Test\n    void queryFieldsKeepsOnlyFieldsWithNonNoneQueryMode() {\n        FieldSpec queryField = new FieldSpec(\n                \"name\",\n                \"name\",\n                FieldType.STRING,\n                128,\n                null,\n                null,\n                false,\n                null,\n                QueryMode.EQ,\n                false);\n\n        FieldSpec noneField = new FieldSpec(\n                \"title\",\n                \"title\",\n                FieldType.STRING,\n                128,\n                null,\n                null,\n                true,\n                null,\n                QueryMode.NONE,\n                false);\n\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example.demo\",\n                \"project\",\n                \"Project\",\n                \"biz_project\",\n                \"\u9879\u76ee\",\n                \"/api/project\",\n                Layout.NESTED,\n                \"default\",\n                List.of(queryField, noneField));\n\n        List<FieldSpec> filtered = spec.queryFields();\n\n        assertThat(filtered).hasSize(1);\n        assertThat(filtered).containsExactly(queryField);\n        assertThat(filtered).doesNotContain(noneField);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.ModuleSpecMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.FieldSpec.QueryMode;\nimport io.github.describeadmin.codegen.model.Layout;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass ModuleSpecMutaGate1Test {\n\n    @Test\n    void queryFieldsKeepsOnlyFieldsWithNonNoneQueryMode() {\n        FieldSpec queryField = new FieldSpec(\n                \"name\",\n                \"name\",\n                FieldType.STRING,\n                128,\n                null,\n                null,\n                false,\n                null,\n                QueryMode.EQ,\n                false);\n\n        FieldSpec noneField = new FieldSpec(\n                \"title\",\n                \"title\",\n                FieldType.STRING,\n                128,\n                null,\n                null,\n                true,\n                null,\n                QueryMode.NONE,\n                false);\n\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example.demo\",\n                \"project\",\n                \"Project\",\n                \"biz_project\",\n                \"\u9879\u76ee\",\n                \"/api/project\",\n                Layout.NESTED,\n                \"default\",\n                List.of(queryField, noneField));\n\n        List<FieldSpec> filtered = spec.queryFields();\n\n        assertThat(filtered).hasSize(1);\n        assertThat(filtered).containsExactly(queryField);\n        assertThat(filtered).doesNotContain(noneField);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 9111,
+        "output_tokens": 934
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    }
+  ]
+}

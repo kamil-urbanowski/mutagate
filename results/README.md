@@ -17,3 +17,7 @@ used. Only tests that passed the gate are written to `kept/`.
 
 Control runs go in `<repo>/control/` the same way. The summary reports each
 run kind separately and, for classes run both ways, compares them.
+
+Cascade runs, the local model first and Claude for what it left, go in
+`<repo>/cascade/`, with the same layout and their own `summary.json`. Each
+test and request there records which model wrote or answered it.

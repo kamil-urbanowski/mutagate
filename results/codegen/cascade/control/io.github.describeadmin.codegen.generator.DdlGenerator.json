@@ -1,0 +1,154 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.generator.DdlGenerator",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.42857142857142855,
+  "score_after": 0.8571428571428571,
+  "mutants_total": 7,
+  "undetected_before": 4,
+  "newly_detected": 3,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 4426,
+    "output_tokens": 3320
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/DdlGeneratorMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DdlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.DdlGenerator",
+          "mutated_method": "escape",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test#ddlEscapesCommentsAndNullable"
+          ]
+        },
+        {
+          "source_file": "DdlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.DdlGenerator",
+          "mutated_method": "escape",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/DdlGenerator::escape",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test#ddlEscapesCommentsAndNullable"
+          ]
+        },
+        {
+          "source_file": "DdlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.DdlGenerator",
+          "mutated_method": "generate",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 36,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            58
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test#ddlEscapesCommentsAndNullable"
+          ]
+        },
+        {
+          "source_file": "DdlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.DdlGenerator",
+          "mutated_method": "generate",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 59,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            237
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/DdlGenerator::generate",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#ddlHasAuditColumns",
+            "io.github.describeadmin.codegen.GeneratorTest#ddlIndexes",
+            "io.github.describeadmin.codegen.GeneratorTest#ddlRespectsRedLines",
+            "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test#ddlEscapesCommentsAndNullable"
+          ]
+        },
+        {
+          "source_file": "DdlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.DdlGenerator",
+          "mutated_method": "pad",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/DdlGenerator::pad",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#ddlHasAuditColumns",
+            "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test#ddlEscapesCommentsAndNullable"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\n@DisplayName(\"DDL Generator Mutagenic Tests\")\nclass DdlGeneratorMutaGate1Test {\n\n    @Test\n    @DisplayName(\"DDL properly escapes single quotes and respects nullable flag\")\n    void ddlEscapesCommentsAndNullable() {\n        // Prepare fields: one nullable with a single quote, one non\u2011nullable\n        List<FieldSpec> fields = new ArrayList<>();\n        fields.add(\n                new FieldSpec(\n                        \"name\",\n                        \"name\",\n                        FieldType.STRING,\n                        null,\n                        null,\n                        null,\n                        true,\n                        \"John's account\",\n                        FieldSpec.QueryMode.NONE,\n                        false));\n        fields.add(\n                new FieldSpec(\n                        \"title\",\n                        \"title\",\n                        FieldType.STRING,\n                        null,\n                        null,\n                        null,\n                        false,\n                        \"Title\",\n                        FieldSpec.QueryMode.NONE,\n                        false));\n\n        // Build a minimal ModuleSpec (only fields used by DdlGenerator)\n        ModuleSpec spec =\n                new ModuleSpec(\n                        \"pkg\",\n                        \"module\",\n                        \"entity\",\n                        \"test_table\",\n                        \"Test comment\",\n                        \"apiPrefix\",\n                        null,\n                        null,\n                        fields);\n\n        String ddl = DdlGenerator.generate(spec);\n\n        // The nullable field should use NOT NULL or NULL accordingly\n        assertThat(ddl).contains(\"name\");\n        assertThat(ddl)\n                .contains(\"NULL COMMENT 'John''s account'\")\n                .doesNotContain(\"John's account\");\n\n        // The non\u2011nullable field should use NOT NULL\n        assertThat(ddl).contains(\"title\");\n        assertThat(ddl).contains(\"NOT NULL COMMENT 'Title'\");\n\n        // Verify audit columns are still present (covered by existing tests)\n        assertThat(ddl)\n                .contains(\"create_by\")\n                .contains(\"deleted\")\n                .contains(\"PRIMARY KEY (id)\");\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.DdlGeneratorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\n@DisplayName(\"DDL Generator Mutagenic Tests\")\nclass DdlGeneratorMutaGate1Test {\n\n    @Test\n    @DisplayName(\"DDL properly escapes single quotes and respects nullable flag\")\n    void ddlEscapesCommentsAndNullable() {\n        // Prepare fields: one nullable with a single quote, one non\u2011nullable\n        List<FieldSpec> fields = new ArrayList<>();\n        fields.add(\n                new FieldSpec(\n                        \"name\",\n                        \"name\",\n                        FieldType.STRING,\n                        null,\n                        null,\n                        null,\n                        true,\n                        \"John's account\",\n                        FieldSpec.QueryMode.NONE,\n                        false));\n        fields.add(\n                new FieldSpec(\n                        \"title\",\n                        \"title\",\n                        FieldType.STRING,\n                        null,\n                        null,\n                        null,\n                        false,\n                        \"Title\",\n                        FieldSpec.QueryMode.NONE,\n                        false));\n\n        // Build a minimal ModuleSpec (only fields used by DdlGenerator)\n        ModuleSpec spec =\n                new ModuleSpec(\n                        \"pkg\",\n                        \"module\",\n                        \"entity\",\n                        \"test_table\",\n                        \"Test comment\",\n                        \"apiPrefix\",\n                        null,\n                        null,\n                        fields);\n\n        String ddl = DdlGenerator.generate(spec);\n\n        // The nullable field should use NOT NULL or NULL accordingly\n        assertThat(ddl).contains(\"name\");\n        assertThat(ddl)\n                .contains(\"NULL COMMENT 'John''s account'\")\n                .doesNotContain(\"John's account\");\n\n        // The non\u2011nullable field should use NOT NULL\n        assertThat(ddl).contains(\"title\");\n        assertThat(ddl).contains(\"NOT NULL COMMENT 'Title'\");\n\n        // Verify audit columns are still present (covered by existing tests)\n        assertThat(ddl)\n                .contains(\"create_by\")\n                .contains(\"deleted\")\n                .contains(\"PRIMARY KEY (id)\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 4426,
+        "output_tokens": 3320
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    }
+  ]
+}

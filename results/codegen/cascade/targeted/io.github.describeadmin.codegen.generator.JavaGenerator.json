@@ -1,0 +1,209 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.8823529411764706,
+  "score_after": 1.0,
+  "mutants_total": 17,
+  "undetected_before": 2,
+  "newly_detected": 2,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 13571,
+    "output_tokens": 3671
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/JavaGeneratorMutaGate1Test.java",
+      "target": {
+        "source_file": "JavaGenerator.java",
+        "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+        "mutated_method": "controller",
+        "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+        "line": 131,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          10
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "controller",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 131,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test#controllerShouldContainQueryDocWhenQueryFieldsNonEmpty"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "controller",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 156,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            209
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::controller",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#controller",
+            "io.github.describeadmin.codegen.GeneratorTest#controllerActuallyFilters",
+            "io.github.describeadmin.codegen.GeneratorTest#flatLayoutDropsModuleSegment",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.GeneratorTest#parsersAreDelegatedToBaseController",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test#controllerShouldContainQueryDocWhenQueryFieldsNonEmpty"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "lambda$controller$2",
+          "method_description": "(Lio/github/describeadmin/codegen/model/FieldSpec;)Ljava/lang/String;",
+          "line": 134,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::lambda$controller$2",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#javadocWellFormed",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test#controllerShouldContainQueryDocWhenQueryFieldsNonEmpty"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.nio.file.Paths;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"JavaGenerator mutation guard\")\nclass JavaGeneratorMutaGate1Test {\n\n    @Test\n    @DisplayName(\"Controller includes query docs when query fields exist\")\n    void controllerShouldContainQueryDocWhenQueryFieldsNonEmpty() throws Exception {\n        // Load the same spec used in the original tests\n        ModuleSpec spec = SpecLoader.load(Paths.get(\"examples/project.yaml\"));\n\n        // Generate the controller source\n        String src = JavaGenerator.controller(spec);\n\n        // The spec contains at least one query field (e.g. projectName),\n        // so the generated source must include its list\u2011item Javadoc fragment.\n        assertThat(src)\n                .as(\"Generated controller should contain query documentation\")\n                .contains(\" *   <li>{@code projectName}\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/JavaGeneratorMutaGate2Test.java",
+      "target": {
+        "source_file": "JavaGenerator.java",
+        "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+        "mutated_method": "controller",
+        "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+        "line": 149,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          78
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "controller",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 149,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            78
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#controllerWithoutQueryFieldsGuard"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "controller",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 208,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            193
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#controllerActuallyFilters",
+            "io.github.describeadmin.codegen.GeneratorTest#parsersAreDelegatedToBaseController",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#controllerWithoutQueryFieldsGuard"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"JavaGenerator mutation guard\")\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    @DisplayName(\"controller without query fields does not import or add listMethod\")\n    void controllerWithoutQueryFieldsGuard() throws Exception {\n        // load a spec that has query fields\n        ModuleSpec spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n\n        // create a copy with an empty field list \u2192 no query fields\n        ModuleSpec emptySpec = new ModuleSpec(\n                spec.basePackage(),\n                spec.module(),\n                spec.entity(),\n                spec.table(),\n                spec.comment(),\n                spec.apiPrefix(),\n                spec.layout(),\n                spec.layoutOrigin(),\n                List.of()\n        );\n\n        String src = JavaGenerator.controller(emptySpec);\n\n        // Verify that imports for query wrapper types are not added\n        assertThat(src).doesNotContain(\"com.baomidou.mybatisplus.core.conditions.Wrapper\");\n        assertThat(src).doesNotContain(\"com.baomidou.mybatisplus.core.conditions.query.QueryWrapper\");\n        assertThat(src).doesNotContain(\"java.util.Map\");\n\n        // Verify that the overridden buildListWrapper is not injected\n        assertThat(src).doesNotContain(\"buildListWrapper\");\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.nio.file.Paths;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"JavaGenerator mutation guard\")\nclass JavaGeneratorMutaGate1Test {\n\n    @Test\n    @DisplayName(\"Controller includes query docs when query fields exist\")\n    void controllerShouldContainQueryDocWhenQueryFieldsNonEmpty() throws Exception {\n        // Load the same spec used in the original tests\n        ModuleSpec spec = SpecLoader.load(Paths.get(\"examples/project.yaml\"));\n\n        // Generate the controller source\n        String src = JavaGenerator.controller(spec);\n\n        // The spec contains at least one query field (e.g. projectName),\n        // so the generated source must include its list\u2011item Javadoc fragment.\n        assertThat(src)\n                .as(\"Generated controller should contain query documentation\")\n                .contains(\" *   <li>{@code projectName}\");\n    }\n}\n```\n",
+      "tokens": {
+        "input_tokens": 6786,
+        "output_tokens": 1145
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"JavaGenerator mutation guard\")\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    @DisplayName(\"controller without query fields does not import or add listMethod\")\n    void controllerWithoutQueryFieldsGuard() throws Exception {\n        // load a spec that has query fields\n        ModuleSpec spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n\n        // create a copy with an empty field list \u2192 no query fields\n        ModuleSpec emptySpec = new ModuleSpec(\n                spec.basePackage(),\n                spec.module(),\n                spec.entity(),\n                spec.table(),\n                spec.comment(),\n                spec.apiPrefix(),\n                spec.layout(),\n                spec.layoutOrigin(),\n                List.of()\n        );\n\n        String src = JavaGenerator.controller(emptySpec);\n\n        // Verify that imports for query wrapper types are not added\n        assertThat(src).doesNotContain(\"com.baomidou.mybatisplus.core.conditions.Wrapper\");\n        assertThat(src).doesNotContain(\"com.baomidou.mybatisplus.core.conditions.query.QueryWrapper\");\n        assertThat(src).doesNotContain(\"java.util.Map\");\n\n        // Verify that the overridden buildListWrapper is not injected\n        assertThat(src).doesNotContain(\"buildListWrapper\");\n    }\n}\n```\n",
+      "tokens": {
+        "input_tokens": 6785,
+        "output_tokens": 2526
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    }
+  ]
+}

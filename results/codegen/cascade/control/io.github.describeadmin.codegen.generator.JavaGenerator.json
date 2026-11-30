@@ -1,0 +1,328 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.8823529411764706,
+  "score_after": 0.9411764705882353,
+  "mutants_total": 17,
+  "undetected_before": 2,
+  "newly_detected": 1,
+  "candidates": 3,
+  "kept": 1,
+  "acceptance_rate": 0.3333333333333333,
+  "attempts_per_kept_test": 4.0,
+  "tokens": {
+    "input_tokens": 19718,
+    "output_tokens": 9607,
+    "cache_creation_input_tokens": 1226,
+    "cache_read_input_tokens": 9650,
+    "thinking_tokens": 619
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/JavaGeneratorMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "controller",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 131,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test#controllerQueryDocIsRenderedCorrectly"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "controller",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 156,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            209
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::controller",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#controller",
+            "io.github.describeadmin.codegen.GeneratorTest#controllerActuallyFilters",
+            "io.github.describeadmin.codegen.GeneratorTest#flatLayoutDropsModuleSegment",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.GeneratorTest#parsersAreDelegatedToBaseController",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test#controllerQueryDocIsRenderedCorrectly"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "lambda$controller$2",
+          "method_description": "(Lio/github/describeadmin/codegen/model/FieldSpec;)Ljava/lang/String;",
+          "line": 134,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::lambda$controller$2",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#javadocWellFormed",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test#controllerQueryDocIsRenderedCorrectly"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass JavaGeneratorMutaGate1Test {\n\n    @Test\n    void controllerQueryDocIsRenderedCorrectly() throws Exception {\n        ModuleSpec spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n        String src = JavaGenerator.controller(spec);\n\n        // The Javadoc should contain the query document header\n        assertThat(src).contains(\"\\n * <p>\u5217\u8868\u67e5\u8be2\u652f\u6301\u7684\u6761\u4ef6\uff1a\");\n\n        // Verify each query field appears in the Javadoc list\n        List<FieldSpec> queryFields = spec.queryFields();\n        for (FieldSpec f : queryFields) {\n            String listItem = \"<li>{@code \" + f.name() + \"} \u2014\u2014 \" + f.comment()\n                    + \"\uff08\" + f.query().name().toLowerCase() + \"\uff09\";\n            assertThat(src).contains(listItem);\n        }\n\n        // The list should be closed properly\n        assertThat(src).contains(\"\\n * </ul>\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/JavaGeneratorMutaGate2Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "local",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "entity",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            51
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityImports",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#importsDoNotDuplicateForRepeatedFieldTypes"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "entity",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            136
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::entity",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityImports",
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.GeneratorTest#entityUsesLombokAccessors",
+            "io.github.describeadmin.codegen.GeneratorTest#flatLayoutDropsModuleSegment",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.GeneratorTest#nestedLayoutKeepsModuleSegment",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#importsDoNotDuplicateForRepeatedFieldTypes"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "lambda$entity$1",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::lambda$entity$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityImports",
+            "io.github.describeadmin.codegen.GeneratorTest#entityUsesLombokAccessors",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#importsDoNotDuplicateForRepeatedFieldTypes"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    void importsDoNotDuplicateForRepeatedFieldTypes() throws Exception {\n        // Load a baseline spec to reuse common metadata\n        ModuleSpec original = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n\n        // Create a custom list of fields, with duplicate types\n        List<FieldSpec> customFields = new ArrayList<>();\n        customFields.add(new FieldSpec(\n                \"totalAmount\",\n                \"total_amount\",\n                FieldType.DECIMAL,\n                10,\n                2,\n                0,\n                true,\n                \"\u603b\u91d1\u989d\",\n                FieldSpec.QueryMode.EQ,\n                false));\n        customFields.add(new FieldSpec(\n                \"description\",\n                \"description\",\n                FieldType.STRING,\n                null,\n                null,\n                null,\n                true,\n                \"\u63cf\u8ff0\",\n                FieldSpec.QueryMode.NONE,\n                false));\n        customFields.add(new FieldSpec(\n                \"totalAmountAgain\",\n                \"total_amount_again\",\n                FieldType.DECIMAL,\n                10,\n                2,\n                0,\n                true,\n                \"\u91cd\u590d\u91d1\u989d\",\n                FieldSpec.QueryMode.EQ,\n                false));\n\n        // Construct a new ModuleSpec with the same metadata but new fields\n        ModuleSpec spec = new ModuleSpec(\n                original.basePackage(),\n                original.module(),\n                original.entity(),\n                original.table(),\n                original.comment(),\n                original.apiPrefix(),\n                original.layout(),\n                original.layoutOrigin(),\n                customFields);\n\n        String src = JavaGenerator.entity(spec);\n\n        // Extract all import lines from the generated source\n        List<String> imports = src.lines()\n                .filter(line -> line.startsWith(\"import \"))\n                .collect(Collectors.toList());\n\n        // Mandatory imports (4) + one for BigDecimal (DECIMAL) = 5\n        assertEquals(5, imports.size(), \"Unexpected number of imports\");\n\n        // Verify the order: TableName, BaseEntity, Getter, Setter, BigDecimal\n        assertEquals(\"import com.baomidou.mybatisplus.annotation.TableName;\", imports.get(0));\n        assertEquals(\"import io.github.describeadmin.mybatis.api.BaseEntity;\", imports.get(1));\n        assertEquals(\"import lombok.Getter;\", imports.get(2));\n        assertEquals(\"import lombok.Setter;\", imports.get(3));\n        assertEquals(\"import java.math.BigDecimal;\", imports.get(4));\n\n        // Ensure no duplicate imports\n        long duplicateCount = imports.stream()\n                .collect(Collectors.groupingBy(i -> i, Collectors.counting()))\n                .values()\n                .stream()\n                .filter(count -> count > 1)\n                .count();\n        assertEquals(0, duplicateCount, \"Duplicate import found in generated entity\");\n\n        // java.lang.String should never be imported\n        assertFalse(imports.contains(\"import java.lang.String;\"),\n                \"Importing java.lang.String is unnecessary and should be omitted\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/JavaGeneratorMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "entity",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            51
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityImports",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#entityHasExactHeaderImportOrderAndFieldLayout"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "entity",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            136
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::entity",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityImports",
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.GeneratorTest#entityUsesLombokAccessors",
+            "io.github.describeadmin.codegen.GeneratorTest#flatLayoutDropsModuleSegment",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.GeneratorTest#nestedLayoutKeepsModuleSegment",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#entityHasExactHeaderImportOrderAndFieldLayout"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "lambda$entity$0",
+          "method_description": "(Lio/github/describeadmin/codegen/model/FieldSpec;)Ljava/lang/String;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            27
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::lambda$entity$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#entityHasExactHeaderImportOrderAndFieldLayout"
+          ]
+        },
+        {
+          "source_file": "JavaGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.JavaGenerator",
+          "mutated_method": "lambda$entity$1",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/JavaGenerator::lambda$entity$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityImports",
+            "io.github.describeadmin.codegen.GeneratorTest#entityUsesLombokAccessors",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test#entityHasExactHeaderImportOrderAndFieldLayout"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.LinkedHashSet;\nimport java.util.Set;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    void entityHasExactHeaderImportOrderAndFieldLayout() throws Exception {\n        ModuleSpec spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n        String src = JavaGenerator.entity(spec);\n\n        Set<String> imports = new LinkedHashSet<>();\n        imports.add(\"com.baomidou.mybatisplus.annotation.TableName\");\n        imports.add(\"io.github.describeadmin.mybatis.api.BaseEntity\");\n        imports.add(\"lombok.Getter\");\n        imports.add(\"lombok.Setter\");\n        for (FieldSpec f : spec.fields()) {\n            if (f.type().importName() != null) {\n                imports.add(f.type().importName());\n            }\n        }\n        String importBlock = imports.stream()\n                .map(i -> \"import \" + i + \";\")\n                .collect(Collectors.joining(\"\\n\"));\n\n        String expectedHead = \"package \" + spec.packageOf(\"entity\") + \";\\n\\n\"\n                + importBlock + \"\\n\\n\"\n                + \"/**\\n * \" + spec.comment() + \"\u3002\\n\";\n        assertTrue(src.startsWith(expectedHead),\n                \"header/import block mismatch:\\n\" + src);\n\n        String fieldDecls = spec.fields().stream()\n                .map(f -> \"    /** \" + f.comment() + \" */\\n    private \"\n                        + f.type().javaSimpleType() + \" \" + f.name() + \";\\n\")\n                .collect(Collectors.joining(\"\\n\"));\n        String expectedTail = \"@Getter\\n@Setter\\n@TableName(\\\"\" + spec.table() + \"\\\")\\n\"\n                + \"public class \" + spec.entityClass() + \" extends BaseEntity {\\n\\n\"\n                + fieldDecls + \"}\\n\";\n        assertTrue(src.endsWith(expectedTail),\n                \"class body mismatch:\\n\" + src);\n\n        // each import appears exactly once (no duplicates from repeated field types)\n        for (String i : imports) {\n            String line = \"import \" + i + \";\";\n            assertEquals(src.indexOf(line), src.lastIndexOf(line), \"duplicate: \" + line);\n        }\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass JavaGeneratorMutaGate1Test {\n\n    @Test\n    void controllerQueryDocIsRenderedCorrectly() throws Exception {\n        ModuleSpec spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n        String src = JavaGenerator.controller(spec);\n\n        // The Javadoc should contain the query document header\n        assertThat(src).contains(\"\\n * <p>\u5217\u8868\u67e5\u8be2\u652f\u6301\u7684\u6761\u4ef6\uff1a\");\n\n        // Verify each query field appears in the Javadoc list\n        List<FieldSpec> queryFields = spec.queryFields();\n        for (FieldSpec f : queryFields) {\n            String listItem = \"<li>{@code \" + f.name() + \"} \u2014\u2014 \" + f.comment()\n                    + \"\uff08\" + f.query().name().toLowerCase() + \"\uff09\";\n            assertThat(src).contains(listItem);\n        }\n\n        // The list should be closed properly\n        assertThat(src).contains(\"\\n * </ul>\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6633,
+        "output_tokens": 2335
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    void importsDoNotDuplicateForRepeatedFieldTypes() throws Exception {\n        // Load a baseline spec, then replace its fields with a custom list\n        ModuleSpec original = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n        List<FieldSpec> customFields = new ArrayList<>();\n\n        // First field \u2013 uses DECIMAL, which requires an import\n        customFields.add(new FieldSpec(\n                \"totalAmount\",\n                \"total_amount\",\n                FieldType.DECIMAL,\n                10,\n                2,\n                0,\n                true,\n                \"\u603b\u91d1\u989d\",\n                FieldSpec.QueryMode.EQ,\n                false));\n\n        // Second field \u2013 STRING, no import needed (java.lang.String)\n        customFields.add(new FieldSpec(\n                \"description\",\n                \"description\",\n                FieldType.STRING,\n                null,\n                null,\n                null,\n                true,\n                \"\u63cf\u8ff0\",\n                FieldSpec.QueryMode.NONE,\n                false));\n\n        // Third field \u2013 duplicate of the first, should not add a second import\n        customFields.add(new FieldSpec(\n                \"totalAmountAgain\",\n                \"total_amount_again\",\n                FieldType.DECIMAL,\n                10,\n                2,\n                0,\n                true,\n                \"\u91cd\u590d\u91d1\u989d\",\n                FieldSpec.QueryMode.EQ,\n                false));\n\n        ModuleSpec spec = original.withFields(customFields);\n\n        String src = JavaGenerator.entity(spec);\n\n        // Extract all import lines\n        List<String> imports = src.lines()\n                .filter(line -> line.startsWith(\"import \"))\n                .collect(Collectors.toList());\n\n        // There must be the 4 mandatory imports plus one for BigDecimal\n        assertEquals(5, imports.size(), \"Unexpected number of imports\");\n\n        // Verify the order: TableName, BaseEntity, Getter, Setter, BigDecimal\n        assertEquals(\"import com.baomidou.mybatisplus.annotation.TableName;\", imports.get(0));\n        assertEquals(\"import io.github.describeadmin.mybatis.api.BaseEntity;\", imports.get(1));\n        assertEquals(\"import lombok.Getter;\", imports.get(2));\n        assertEquals(\"import lombok.Setter;\", imports.get(3));\n        assertEquals(\"import java.math.BigDecimal;\", imports.get(4));\n\n        // No duplicate imports \u2013 every import appears exactly once\n        assertEquals(0,\n                imports.stream()\n                        .collect(Collectors.groupingBy(i -> i, Collectors.counting()))\n                        .values()\n                        .stream()\n                        .filter(count -> count > 1)\n                        .count(),\n                \"Duplicate import found in generated entity\");\n\n        // Ensure java.lang.String is never imported\n        assertFalse(imports.contains(\"import java.lang.String;\"),\n                \"Importing java.lang.String is unnecessary and should be omitted\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6134,
+        "output_tokens": 3246
+      },
+      "reused": false,
+      "screen": "DID_NOT_COMPILE",
+      "detail": "COMPILATION ERROR :\nsrc/test/java/io/github/describeadmin/codegen/generator/JavaGeneratorMutaGate2Test.java:[64,35] cannot find symbol\nFailed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project codegen: Compilation failure\nsymbol:   method withFields(java.util.List<io.github.describeadmin.codegen.model.FieldSpec>)\nlocation: variable original of type io.github.describeadmin.codegen.model.ModuleSpec",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "attempt": 2,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.FieldType;\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    void importsDoNotDuplicateForRepeatedFieldTypes() throws Exception {\n        // Load a baseline spec to reuse common metadata\n        ModuleSpec original = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n\n        // Create a custom list of fields, with duplicate types\n        List<FieldSpec> customFields = new ArrayList<>();\n        customFields.add(new FieldSpec(\n                \"totalAmount\",\n                \"total_amount\",\n                FieldType.DECIMAL,\n                10,\n                2,\n                0,\n                true,\n                \"\u603b\u91d1\u989d\",\n                FieldSpec.QueryMode.EQ,\n                false));\n        customFields.add(new FieldSpec(\n                \"description\",\n                \"description\",\n                FieldType.STRING,\n                null,\n                null,\n                null,\n                true,\n                \"\u63cf\u8ff0\",\n                FieldSpec.QueryMode.NONE,\n                false));\n        customFields.add(new FieldSpec(\n                \"totalAmountAgain\",\n                \"total_amount_again\",\n                FieldType.DECIMAL,\n                10,\n                2,\n                0,\n                true,\n                \"\u91cd\u590d\u91d1\u989d\",\n                FieldSpec.QueryMode.EQ,\n                false));\n\n        // Construct a new ModuleSpec with the same metadata but new fields\n        ModuleSpec spec = new ModuleSpec(\n                original.basePackage(),\n                original.module(),\n                original.entity(),\n                original.table(),\n                original.comment(),\n                original.apiPrefix(),\n                original.layout(),\n                original.layoutOrigin(),\n                customFields);\n\n        String src = JavaGenerator.entity(spec);\n\n        // Extract all import lines from the generated source\n        List<String> imports = src.lines()\n                .filter(line -> line.startsWith(\"import \"))\n                .collect(Collectors.toList());\n\n        // Mandatory imports (4) + one for BigDecimal (DECIMAL) = 5\n        assertEquals(5, imports.size(), \"Unexpected number of imports\");\n\n        // Verify the order: TableName, BaseEntity, Getter, Setter, BigDecimal\n        assertEquals(\"import com.baomidou.mybatisplus.annotation.TableName;\", imports.get(0));\n        assertEquals(\"import io.github.describeadmin.mybatis.api.BaseEntity;\", imports.get(1));\n        assertEquals(\"import lombok.Getter;\", imports.get(2));\n        assertEquals(\"import lombok.Setter;\", imports.get(3));\n        assertEquals(\"import java.math.BigDecimal;\", imports.get(4));\n\n        // Ensure no duplicate imports\n        long duplicateCount = imports.stream()\n                .collect(Collectors.groupingBy(i -> i, Collectors.counting()))\n                .values()\n                .stream()\n                .filter(count -> count > 1)\n                .count();\n        assertEquals(0, duplicateCount, \"Duplicate import found in generated entity\");\n\n        // java.lang.String should never be imported\n        assertFalse(imports.contains(\"import java.lang.String;\"),\n                \"Importing java.lang.String is unnecessary and should be omitted\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6949,
+        "output_tokens": 2433
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.JavaGeneratorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.model.FieldSpec;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\nimport java.util.LinkedHashSet;\nimport java.util.Set;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JavaGeneratorMutaGate2Test {\n\n    @Test\n    void entityHasExactHeaderImportOrderAndFieldLayout() throws Exception {\n        ModuleSpec spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n        String src = JavaGenerator.entity(spec);\n\n        Set<String> imports = new LinkedHashSet<>();\n        imports.add(\"com.baomidou.mybatisplus.annotation.TableName\");\n        imports.add(\"io.github.describeadmin.mybatis.api.BaseEntity\");\n        imports.add(\"lombok.Getter\");\n        imports.add(\"lombok.Setter\");\n        for (FieldSpec f : spec.fields()) {\n            if (f.type().importName() != null) {\n                imports.add(f.type().importName());\n            }\n        }\n        String importBlock = imports.stream()\n                .map(i -> \"import \" + i + \";\")\n                .collect(Collectors.joining(\"\\n\"));\n\n        String expectedHead = \"package \" + spec.packageOf(\"entity\") + \";\\n\\n\"\n                + importBlock + \"\\n\\n\"\n                + \"/**\\n * \" + spec.comment() + \"\u3002\\n\";\n        assertTrue(src.startsWith(expectedHead),\n                \"header/import block mismatch:\\n\" + src);\n\n        String fieldDecls = spec.fields().stream()\n                .map(f -> \"    /** \" + f.comment() + \" */\\n    private \"\n                        + f.type().javaSimpleType() + \" \" + f.name() + \";\\n\")\n                .collect(Collectors.joining(\"\\n\"));\n        String expectedTail = \"@Getter\\n@Setter\\n@TableName(\\\"\" + spec.table() + \"\\\")\\n\"\n                + \"public class \" + spec.entityClass() + \" extends BaseEntity {\\n\\n\"\n                + fieldDecls + \"}\\n\";\n        assertTrue(src.endsWith(expectedTail),\n                \"class body mismatch:\\n\" + src);\n\n        // each import appears exactly once (no duplicates from repeated field types)\n        for (String i : imports) {\n            String line = \"import \" + i + \";\";\n            assertEquals(src.indexOf(line), src.lastIndexOf(line), \"duplicate: \" + line);\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1226,
+        "cache_read_input_tokens": 9650,
+        "output_tokens": 1593,
+        "thinking_tokens": 619
+      },
+      "reused": true,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}
