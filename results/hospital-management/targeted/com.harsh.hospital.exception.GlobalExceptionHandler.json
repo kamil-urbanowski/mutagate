@@ -1,0 +1,1221 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 12,
+  "undetected_before": 12,
+  "newly_detected": 12,
+  "candidates": 12,
+  "kept": 11,
+  "acceptance_rate": 0.9166666666666666,
+  "attempts_per_kept_test": 1.0909090909090908,
+  "tokens": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 13801,
+    "cache_read_input_tokens": 20614,
+    "output_tokens": 5600,
+    "thinking_tokens": 452
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate1Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "formatFieldError",
+        "method_description": "(Lorg/springframework/validation/FieldError;)Ljava/lang/String;",
+        "line": 69,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with \"\" for com/harsh/hospital/exception/GlobalExceptionHandler::formatFieldError",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "formatFieldError",
+          "method_description": "(Lorg/springframework/validation/FieldError;)Ljava/lang/String;",
+          "line": 69,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/exception/GlobalExceptionHandler::formatFieldError",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidation",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            29
+          ],
+          "description": "removed call to org/springframework/http/ProblemDetail::setProperty",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidation",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleValidation",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            11
+          ],
+          "description": "removed call to org/springframework/http/ProblemDetail::setTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nclass GlobalExceptionHandlerMutaGate1Test {\n\n    @SuppressWarnings(\"unused\")\n    void sample(String arg) {\n    }\n\n    @Test\n    void validationErrorsAreFormattedAsFieldColonMessage() throws Exception {\n        BeanPropertyBindingResult bindingResult =\n                new BeanPropertyBindingResult(new Object(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"must not be blank\"));\n        bindingResult.addError(new FieldError(\"target\", \"age\", \"must be positive\"));\n\n        MethodParameter parameter = new MethodParameter(\n                GlobalExceptionHandlerMutaGate1Test.class.getDeclaredMethod(\"sample\", String.class), 0);\n        MethodArgumentNotValidException ex =\n                new MethodArgumentNotValidException(parameter, bindingResult);\n\n        ProblemDetail detail = new GlobalExceptionHandler().handleValidation(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST.value(), detail.getStatus());\n        assertEquals(\"Validation Failed\", detail.getTitle());\n        assertEquals(\n                List.of(\"name: must not be blank\", \"age: must be positive\"),\n                detail.getProperties().get(\"errors\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate2Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleAccessDenied",
+        "method_description": "(Lorg/springframework/security/access/AccessDeniedException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 40,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleAccessDenied",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleAccessDenied",
+          "method_description": "(Lorg/springframework/security/access/AccessDeniedException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleAccessDenied",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.security.access.AccessDeniedException;\n\nclass GlobalExceptionHandlerMutaGate2Test {\n\n    @Test\n    void handleAccessDeniedReturnsForbiddenProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleAccessDenied(new AccessDeniedException(\"secret reason\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.FORBIDDEN.value(), result.getStatus());\n        assertEquals(\"Forbidden\", result.getTitle());\n        assertEquals(\"Access is denied.\", result.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate3Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleBadCredentials",
+        "method_description": "(Lorg/springframework/security/authentication/BadCredentialsException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 45,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleBadCredentials",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleBadCredentials",
+          "method_description": "(Lorg/springframework/security/authentication/BadCredentialsException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleBadCredentials",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.security.authentication.BadCredentialsException;\n\nclass GlobalExceptionHandlerMutaGate3Test {\n\n    @Test\n    void handleBadCredentialsReturnsUnauthorizedProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleBadCredentials(new BadCredentialsException(\"secret internal\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.UNAUTHORIZED.value(), result.getStatus());\n        assertEquals(\"Unauthorized\", result.getTitle());\n        assertEquals(\"Invalid username or password.\", result.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate4Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleBusinessRule",
+        "method_description": "(Lcom/harsh/hospital/exception/BusinessRuleException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 30,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleBusinessRule",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleBusinessRule",
+          "method_description": "(Lcom/harsh/hospital/exception/BusinessRuleException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleBusinessRule",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate4Test {\n\n    @Test\n    void handleBusinessRuleReturnsUnprocessableEntityProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleBusinessRule(new BusinessRuleException(\"rule broken\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.UNPROCESSABLE_ENTITY.value(), result.getStatus());\n        assertEquals(\"Unprocessable Entity\", result.getTitle());\n        assertEquals(\"rule broken\", result.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate5Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleConflict",
+        "method_description": "(Lcom/harsh/hospital/exception/ConflictException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 25,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleConflict",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleConflict",
+          "method_description": "(Lcom/harsh/hospital/exception/ConflictException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 25,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleConflict",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate5Test {\n\n    @Test\n    void handleConflictReturnsConflictProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleConflict(new ConflictException(\"slot already taken\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.CONFLICT.value(), result.getStatus());\n        assertEquals(\"Conflict\", result.getTitle());\n        assertEquals(\"slot already taken\", result.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate6Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleDataIntegrity",
+        "method_description": "(Lorg/springframework/dao/DataIntegrityViolationException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 51,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleDataIntegrity",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleDataIntegrity",
+          "method_description": "(Lorg/springframework/dao/DataIntegrityViolationException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleDataIntegrity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.dao.DataIntegrityViolationException;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate6Test {\n\n    @Test\n    void handleDataIntegrityReturnsConflictProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail detail = handler.handleDataIntegrity(\n                new DataIntegrityViolationException(\"duplicate key\"));\n\n        assertNotNull(detail);\n        assertEquals(HttpStatus.CONFLICT.value(), detail.getStatus());\n        assertEquals(\"Conflict\", detail.getTitle());\n        assertEquals(\"The operation violates a uniqueness or integrity constraint.\", detail.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate7Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleForbidden",
+        "method_description": "(Lcom/harsh/hospital/exception/ForbiddenException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 35,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleForbidden",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleForbidden",
+          "method_description": "(Lcom/harsh/hospital/exception/ForbiddenException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 35,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleForbidden",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate7Test {\n\n    @Test\n    void handleForbiddenReturnsForbiddenProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleForbidden(new ForbiddenException(\"not allowed here\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.FORBIDDEN.value(), result.getStatus());\n        assertEquals(\"Forbidden\", result.getTitle());\n        assertEquals(\"not allowed here\", result.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate8Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleNotFound",
+        "method_description": "(Lcom/harsh/hospital/exception/NotFoundException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 20,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleNotFound",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleNotFound",
+          "method_description": "(Lcom/harsh/hospital/exception/NotFoundException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleNotFound",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate8Test {\n\n    @Test\n    void handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleNotFound(new NotFoundException(\"Patient 42 missing\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.NOT_FOUND.value(), result.getStatus());\n        assertEquals(\"Not Found\", result.getTitle());\n        assertEquals(\"Patient 42 missing\", result.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate9Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleValidation",
+        "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 64,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          29
+        ],
+        "description": "removed call to org/springframework/http/ProblemDetail::setProperty",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "formatFieldError",
+          "method_description": "(Lorg/springframework/validation/FieldError;)Ljava/lang/String;",
+          "line": 69,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/exception/GlobalExceptionHandler::formatFieldError",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidation",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            29
+          ],
+          "description": "removed call to org/springframework/http/ProblemDetail::setProperty",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidation",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleValidation",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            11
+          ],
+          "description": "removed call to org/springframework/http/ProblemDetail::setTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport java.lang.reflect.Method;\nimport java.util.List;\nimport java.util.Map;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nclass GlobalExceptionHandlerMutaGate9Test {\n\n    public static void sampleTarget(String value) {\n    }\n\n    @Test\n    void validationErrorsAreExposedAsProblemDetailProperty() throws Exception {\n        Method method = GlobalExceptionHandlerMutaGate9Test.class\n                .getDeclaredMethod(\"sampleTarget\", String.class);\n        MethodParameter parameter = new MethodParameter(method, 0);\n\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Object(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"must not be blank\"));\n        bindingResult.addError(new FieldError(\"target\", \"age\", \"must be positive\"));\n\n        MethodArgumentNotValidException ex = new MethodArgumentNotValidException(parameter, bindingResult);\n\n        ProblemDetail detail = new GlobalExceptionHandler().handleValidation(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST.value(), detail.getStatus());\n        assertEquals(\"Validation Failed\", detail.getTitle());\n        Map<String, Object> properties = detail.getProperties();\n        assertNotNull(properties);\n        assertEquals(\n                List.of(\"name: must not be blank\", \"age: must be positive\"),\n                properties.get(\"errors\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate10Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "handleValidation",
+        "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+        "line": 65,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          33
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleValidation",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "formatFieldError",
+          "method_description": "(Lorg/springframework/validation/FieldError;)Ljava/lang/String;",
+          "line": 69,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/exception/GlobalExceptionHandler::formatFieldError",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidation",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            29
+          ],
+          "description": "removed call to org/springframework/http/ProblemDetail::setProperty",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidation",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleValidation",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            11
+          ],
+          "description": "removed call to org/springframework/http/ProblemDetail::setTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nclass GlobalExceptionHandlerMutaGate10Test {\n\n    static class Target {\n        public void method(String arg) {\n        }\n    }\n\n    @Test\n    void handleValidationReturnsProblemDetailWithErrors() throws Exception {\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Object(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"must not be blank\"));\n        bindingResult.addError(new FieldError(\"target\", \"age\", \"must be positive\"));\n\n        MethodParameter parameter = new MethodParameter(\n                Target.class.getMethod(\"method\", String.class), 0);\n        MethodArgumentNotValidException ex =\n                new MethodArgumentNotValidException(parameter, bindingResult);\n\n        ProblemDetail detail = new GlobalExceptionHandler().handleValidation(ex);\n\n        assertNotNull(detail);\n        assertEquals(HttpStatus.BAD_REQUEST.value(), detail.getStatus());\n        assertEquals(\"Validation Failed\", detail.getTitle());\n        assertEquals(\"One or more fields are invalid.\", detail.getDetail());\n        assertNotNull(detail.getProperties());\n        assertEquals(\n                List.of(\"name: must not be blank\", \"age: must be positive\"),\n                detail.getProperties().get(\"errors\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate11Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "problem",
+        "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+        "line": 74,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          11
+        ],
+        "description": "removed call to org/springframework/http/ProblemDetail::setTitle",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "MISSED_TARGET",
+      "detail": "target KILLED, killed only by: com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors, com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage, com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleNotFound",
+          "method_description": "(Lcom/harsh/hospital/exception/NotFoundException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleNotFound",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate11Test {\n\n    @Test\n    void handleNotFoundSetsTitleStatusAndDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail detail = handler.handleNotFound(new NotFoundException(\"missing thing\"));\n\n        assertEquals(\"Not Found\", detail.getTitle());\n        assertEquals(HttpStatus.NOT_FOUND.value(), detail.getStatus());\n        assertEquals(\"missing thing\", detail.getDetail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test",
+      "path": "src/test/java/com/harsh/hospital/exception/GlobalExceptionHandlerMutaGate12Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+        "mutated_method": "problem",
+        "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+        "line": 75,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          15
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "handleNotFound",
+          "method_description": "(Lcom/harsh/hospital/exception/NotFoundException;)Lorg/springframework/http/ProblemDetail;",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::handleNotFound",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.harsh.hospital.exception.GlobalExceptionHandler",
+          "mutated_method": "problem",
+          "method_description": "(Lorg/springframework/http/HttpStatus;Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/http/ProblemDetail;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/exception/GlobalExceptionHandler::problem",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test#handleValidationReturnsProblemDetailWithErrors",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test#handleNotFoundSetsTitleStatusAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test#handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test#validationErrorsAreFormattedAsFieldColonMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test#handleAccessDeniedReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test#handleBadCredentialsReturnsUnauthorizedProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test#handleBusinessRuleReturnsUnprocessableEntityProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test#handleConflictReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test#handleDataIntegrityReturnsConflictProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test#handleForbiddenReturnsForbiddenProblemDetail",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test#handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage",
+            "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test#validationErrorsAreExposedAsProblemDetailProperty"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate12Test {\n\n    @Test\n    void handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleNotFound(new NotFoundException(\"missing thing\"));\n\n        assertNotNull(result);\n        assertEquals(404, result.getStatus());\n        assertEquals(\"Not Found\", result.getTitle());\n        assertEquals(\"missing thing\", result.getDetail());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nclass GlobalExceptionHandlerMutaGate1Test {\n\n    @SuppressWarnings(\"unused\")\n    void sample(String arg) {\n    }\n\n    @Test\n    void validationErrorsAreFormattedAsFieldColonMessage() throws Exception {\n        BeanPropertyBindingResult bindingResult =\n                new BeanPropertyBindingResult(new Object(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"must not be blank\"));\n        bindingResult.addError(new FieldError(\"target\", \"age\", \"must be positive\"));\n\n        MethodParameter parameter = new MethodParameter(\n                GlobalExceptionHandlerMutaGate1Test.class.getDeclaredMethod(\"sample\", String.class), 0);\n        MethodArgumentNotValidException ex =\n                new MethodArgumentNotValidException(parameter, bindingResult);\n\n        ProblemDetail detail = new GlobalExceptionHandler().handleValidation(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST.value(), detail.getStatus());\n        assertEquals(\"Validation Failed\", detail.getTitle());\n        assertEquals(\n                List.of(\"name: must not be blank\", \"age: must be positive\"),\n                detail.getProperties().get(\"errors\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2784,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 635,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.security.access.AccessDeniedException;\n\nclass GlobalExceptionHandlerMutaGate2Test {\n\n    @Test\n    void handleAccessDeniedReturnsForbiddenProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleAccessDenied(new AccessDeniedException(\"secret reason\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.FORBIDDEN.value(), result.getStatus());\n        assertEquals(\"Forbidden\", result.getTitle());\n        assertEquals(\"Access is denied.\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 997,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 365,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.security.authentication.BadCredentialsException;\n\nclass GlobalExceptionHandlerMutaGate3Test {\n\n    @Test\n    void handleBadCredentialsReturnsUnauthorizedProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleBadCredentials(new BadCredentialsException(\"secret internal\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.UNAUTHORIZED.value(), result.getStatus());\n        assertEquals(\"Unauthorized\", result.getTitle());\n        assertEquals(\"Invalid username or password.\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1015,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 374,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate4Test {\n\n    @Test\n    void handleBusinessRuleReturnsUnprocessableEntityProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleBusinessRule(new BusinessRuleException(\"rule broken\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.UNPROCESSABLE_ENTITY.value(), result.getStatus());\n        assertEquals(\"Unprocessable Entity\", result.getTitle());\n        assertEquals(\"rule broken\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1021,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 358,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate5Test {\n\n    @Test\n    void handleConflictReturnsConflictProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleConflict(new ConflictException(\"slot already taken\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.CONFLICT.value(), result.getStatus());\n        assertEquals(\"Conflict\", result.getTitle());\n        assertEquals(\"slot already taken\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 970,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 329,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.dao.DataIntegrityViolationException;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate6Test {\n\n    @Test\n    void handleDataIntegrityReturnsConflictProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail detail = handler.handleDataIntegrity(\n                new DataIntegrityViolationException(\"duplicate key\"));\n\n        assertNotNull(detail);\n        assertEquals(HttpStatus.CONFLICT.value(), detail.getStatus());\n        assertEquals(\"Conflict\", detail.getTitle());\n        assertEquals(\"The operation violates a uniqueness or integrity constraint.\", detail.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1046,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 387,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate7Test {\n\n    @Test\n    void handleForbiddenReturnsForbiddenProblemDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleForbidden(new ForbiddenException(\"not allowed here\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.FORBIDDEN.value(), result.getStatus());\n        assertEquals(\"Forbidden\", result.getTitle());\n        assertEquals(\"not allowed here\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 988,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 339,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate8Test {\n\n    @Test\n    void handleNotFoundReturnsProblemDetailWithNotFoundStatusTitleAndMessage() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleNotFound(new NotFoundException(\"Patient 42 missing\"));\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.NOT_FOUND.value(), result.getStatus());\n        assertEquals(\"Not Found\", result.getTitle());\n        assertEquals(\"Patient 42 missing\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 979,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 356,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport java.lang.reflect.Method;\nimport java.util.List;\nimport java.util.Map;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nclass GlobalExceptionHandlerMutaGate9Test {\n\n    public static void sampleTarget(String value) {\n    }\n\n    @Test\n    void validationErrorsAreExposedAsProblemDetailProperty() throws Exception {\n        Method method = GlobalExceptionHandlerMutaGate9Test.class\n                .getDeclaredMethod(\"sampleTarget\", String.class);\n        MethodParameter parameter = new MethodParameter(method, 0);\n\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Object(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"must not be blank\"));\n        bindingResult.addError(new FieldError(\"target\", \"age\", \"must be positive\"));\n\n        MethodArgumentNotValidException ex = new MethodArgumentNotValidException(parameter, bindingResult);\n\n        ProblemDetail detail = new GlobalExceptionHandler().handleValidation(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST.value(), detail.getStatus());\n        assertEquals(\"Validation Failed\", detail.getTitle());\n        Map<String, Object> properties = detail.getProperties();\n        assertNotNull(properties);\n        assertEquals(\n                List.of(\"name: must not be blank\", \"age: must be positive\"),\n                properties.get(\"errors\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1042,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 1163,
+        "thinking_tokens": 452
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nclass GlobalExceptionHandlerMutaGate10Test {\n\n    static class Target {\n        public void method(String arg) {\n        }\n    }\n\n    @Test\n    void handleValidationReturnsProblemDetailWithErrors() throws Exception {\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Object(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"must not be blank\"));\n        bindingResult.addError(new FieldError(\"target\", \"age\", \"must be positive\"));\n\n        MethodParameter parameter = new MethodParameter(\n                Target.class.getMethod(\"method\", String.class), 0);\n        MethodArgumentNotValidException ex =\n                new MethodArgumentNotValidException(parameter, bindingResult);\n\n        ProblemDetail detail = new GlobalExceptionHandler().handleValidation(ex);\n\n        assertNotNull(detail);\n        assertEquals(HttpStatus.BAD_REQUEST.value(), detail.getStatus());\n        assertEquals(\"Validation Failed\", detail.getTitle());\n        assertEquals(\"One or more fields are invalid.\", detail.getDetail());\n        assertNotNull(detail.getProperties());\n        assertEquals(\n                List.of(\"name: must not be blank\", \"age: must be positive\"),\n                detail.getProperties().get(\"errors\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1069,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 685,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate11Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate11Test {\n\n    @Test\n    void handleNotFoundSetsTitleStatusAndDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail detail = handler.handleNotFound(new NotFoundException(\"missing thing\"));\n\n        assertEquals(\"Not Found\", detail.getTitle());\n        assertEquals(HttpStatus.NOT_FOUND.value(), detail.getStatus());\n        assertEquals(\"missing thing\", detail.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 942,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 300,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.exception.GlobalExceptionHandlerMutaGate12Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.exception;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.ProblemDetail;\n\nclass GlobalExceptionHandlerMutaGate12Test {\n\n    @Test\n    void handleNotFoundReturnsProblemDetailWithStatusTitleAndDetail() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ProblemDetail result = handler.handleNotFound(new NotFoundException(\"missing thing\"));\n\n        assertNotNull(result);\n        assertEquals(404, result.getStatus());\n        assertEquals(\"Not Found\", result.getTitle());\n        assertEquals(\"missing thing\", result.getDetail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 948,
+        "cache_read_input_tokens": 1874,
+        "output_tokens": 309,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

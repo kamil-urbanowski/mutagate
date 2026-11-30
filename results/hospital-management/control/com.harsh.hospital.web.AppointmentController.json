@@ -1,0 +1,215 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.web.AppointmentController",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 4,
+  "undetected_before": 4,
+  "newly_detected": 4,
+  "candidates": 4,
+  "kept": 4,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3052,
+    "cache_read_input_tokens": 8632,
+    "output_tokens": 5943,
+    "thinking_tokens": 1864
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/web/AppointmentControllerMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentController.java",
+          "mutated_class": "com.harsh.hospital.web.AppointmentController",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 41,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::book",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.AppointmentControllerMutaGate1Test#bookDelegatesToServiceAndDeclaresCreatedStatusAndRoleRestriction"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentRequest;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.dto.AppointmentDtos.CancelRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.lang.reflect.Method;\nimport java.time.Instant;\nimport java.time.LocalDateTime;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.web.bind.annotation.ResponseStatus;\n\nclass AppointmentControllerMutaGate1Test {\n\n    static class CapturingService extends AppointmentService {\n        AppointmentRequest seenRequest;\n        AppUserDetails seenCaller;\n        int bookCalls;\n        final AppointmentResponse toReturn;\n\n        CapturingService(AppointmentResponse toReturn) {\n            super(null, null, null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public AppointmentResponse book(AppointmentRequest request, AppUserDetails caller) {\n            bookCalls++;\n            seenRequest = request;\n            seenCaller = caller;\n            return toReturn;\n        }\n\n        @Override\n        public AppointmentResponse cancel(Long id, CancelRequest request, AppUserDetails caller) {\n            throw new AssertionError(\"cancel must not be called\");\n        }\n\n        @Override\n        public AppointmentResponse get(Long id, AppUserDetails caller) {\n            throw new AssertionError(\"get must not be called\");\n        }\n\n        @Override\n        public Page<AppointmentResponse> list(AppUserDetails caller, Pageable pageable) {\n            throw new AssertionError(\"list must not be called\");\n        }\n    }\n\n    @Test\n    void bookDelegatesToServiceAndDeclaresCreatedStatusAndRoleRestriction() throws Exception {\n        AppointmentResponse expected = new AppointmentResponse(\n                10L, 1L, \"Pat\", 2L, \"Doc\",\n                LocalDateTime.of(2030, 1, 1, 9, 0),\n                null, \"checkup\", Instant.EPOCH, null, null);\n        CapturingService service = new CapturingService(expected);\n        AppointmentController controller = new AppointmentController(service);\n\n        AppointmentRequest request = new AppointmentRequest(\n                1L, 2L, LocalDateTime.of(2030, 1, 1, 9, 0), \"checkup\");\n\n        AppointmentResponse actual = controller.book(request, null);\n\n        assertSame(expected, actual);\n        assertEquals(1, service.bookCalls);\n        assertSame(request, service.seenRequest);\n        assertNull(service.seenCaller);\n\n        Method method = AppointmentController.class.getMethod(\n                \"book\", AppointmentRequest.class, AppUserDetails.class);\n\n        ResponseStatus status = method.getAnnotation(ResponseStatus.class);\n        assertNotNull(status);\n        assertEquals(HttpStatus.CREATED, status.value());\n\n        PreAuthorize preAuthorize = method.getAnnotation(PreAuthorize.class);\n        assertNotNull(preAuthorize);\n        assertEquals(\"hasAnyRole('PATIENT', 'ADMIN')\", preAuthorize.value());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/web/AppointmentControllerMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentController.java",
+          "mutated_class": "com.harsh.hospital.web.AppointmentController",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::cancel",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.AppointmentControllerMutaGate2Test#cancelDelegatesArgumentsAndReturnsServiceResponse"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.dto.AppointmentDtos.CancelRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass AppointmentControllerMutaGate2Test {\n\n    static class RecordingService extends AppointmentService {\n        final List<Long> ids = new ArrayList<>();\n        final List<CancelRequest> requests = new ArrayList<>();\n        final List<AppUserDetails> callers = new ArrayList<>();\n        final List<AppointmentResponse> responses = new ArrayList<>();\n\n        RecordingService() {\n            super(null, null, null, null);\n        }\n\n        @Override\n        public AppointmentResponse cancel(Long id, CancelRequest request, AppUserDetails caller) {\n            ids.add(id);\n            requests.add(request);\n            callers.add(caller);\n            AppointmentResponse response = new AppointmentResponse(\n                    id, null, null, null, null, null, null, null, null, null,\n                    request == null ? null : request.reason());\n            responses.add(response);\n            return response;\n        }\n    }\n\n    @Test\n    void cancelDelegatesArgumentsAndReturnsServiceResponse() {\n        RecordingService service = new RecordingService();\n        AppointmentController controller = new AppointmentController(service);\n\n        CancelRequest request = new CancelRequest(\"patient is away\");\n        AppointmentResponse first = controller.cancel(42L, request, null);\n\n        assertEquals(1, service.ids.size());\n        assertEquals(42L, service.ids.get(0));\n        assertSame(request, service.requests.get(0));\n        assertNull(service.callers.get(0));\n        assertSame(service.responses.get(0), first);\n        assertEquals(42L, first.id());\n        assertEquals(\"patient is away\", first.cancelReason());\n\n        AppointmentResponse second = controller.cancel(7L, null, null);\n\n        assertEquals(2, service.ids.size());\n        assertEquals(7L, service.ids.get(1));\n        assertNull(service.requests.get(1));\n        assertSame(service.responses.get(1), second);\n        assertEquals(7L, second.id());\n        assertNull(second.cancelReason());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/web/AppointmentControllerMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentController.java",
+          "mutated_class": "com.harsh.hospital.web.AppointmentController",
+          "mutated_method": "list",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::list",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.AppointmentControllerMutaGate3Test#listDelegatesToServiceAndDeclaresPageableDefaults"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertArrayEquals;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.lang.reflect.Method;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.web.PageableDefault;\n\nclass AppointmentControllerMutaGate3Test {\n\n    static class RecordingService extends AppointmentService {\n        AppUserDetails seenCaller;\n        Pageable seenPageable;\n        int calls;\n        Page<AppointmentResponse> result;\n\n        RecordingService() {\n            super(null, null, null, null);\n        }\n\n        @Override\n        public Page<AppointmentResponse> list(AppUserDetails caller, Pageable pageable) {\n            calls++;\n            seenCaller = caller;\n            seenPageable = pageable;\n            return result;\n        }\n    }\n\n    @Test\n    void listDelegatesToServiceAndDeclaresPageableDefaults() throws Exception {\n        RecordingService service = new RecordingService();\n        Page<AppointmentResponse> expected = new PageImpl<>(List.of(), PageRequest.of(2, 5), 0);\n        service.result = expected;\n        AppointmentController controller = new AppointmentController(service);\n        Pageable pageable = PageRequest.of(2, 5);\n\n        Page<AppointmentResponse> actual = controller.list(null, pageable);\n\n        assertSame(expected, actual);\n        assertEquals(1, service.calls);\n        assertSame(pageable, service.seenPageable);\n        assertEquals(null, service.seenCaller);\n\n        Method method = AppointmentController.class.getMethod(\"list\", AppUserDetails.class, Pageable.class);\n        PageableDefault def = null;\n        for (java.lang.annotation.Annotation a : method.getParameterAnnotations()[1]) {\n            if (a instanceof PageableDefault) {\n                def = (PageableDefault) a;\n            }\n        }\n        assertNotNull(def);\n        assertEquals(20, def.size());\n        assertArrayEquals(new String[] {\"startTime\"}, def.sort());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/web/AppointmentControllerMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentController.java",
+          "mutated_class": "com.harsh.hospital.web.AppointmentController",
+          "mutated_method": "get",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/AppointmentController::get",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.AppointmentControllerMutaGate4Test#getDelegatesToServiceAndReturnsItsResultOrPropagatesFailure"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.time.LocalDateTime;\nimport org.junit.jupiter.api.Test;\n\nclass AppointmentControllerMutaGate4Test {\n\n    static class RecordingService extends AppointmentService {\n        Long receivedId;\n        AppUserDetails receivedCaller;\n        int calls;\n        AppointmentResponse toReturn;\n        RuntimeException toThrow;\n\n        RecordingService() {\n            super(null, null, null, null);\n        }\n\n        @Override\n        public AppointmentResponse get(Long id, AppUserDetails caller) {\n            calls++;\n            receivedId = id;\n            receivedCaller = caller;\n            if (toThrow != null) {\n                throw toThrow;\n            }\n            return toReturn;\n        }\n    }\n\n    @Test\n    void getDelegatesToServiceAndReturnsItsResultOrPropagatesFailure() {\n        RecordingService service = new RecordingService();\n        AppointmentResponse response = new AppointmentResponse(\n                42L, 1L, \"Pat\", 2L, \"Doc\",\n                LocalDateTime.of(2030, 1, 1, 10, 0),\n                null, \"checkup\", null, null, null);\n        service.toReturn = response;\n        AppointmentController controller = new AppointmentController(service);\n\n        AppointmentResponse result = controller.get(42L, null);\n\n        assertSame(response, result);\n        assertEquals(42L, service.receivedId);\n        assertNull(service.receivedCaller);\n        assertEquals(1, service.calls);\n\n        IllegalStateException failure = new IllegalStateException(\"not allowed\");\n        service.toThrow = failure;\n        IllegalStateException thrown =\n                assertThrows(IllegalStateException.class, () -> controller.get(7L, null));\n        assertSame(failure, thrown);\n        assertEquals(7L, service.receivedId);\n        assertEquals(2, service.calls);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentRequest;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.dto.AppointmentDtos.CancelRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.lang.reflect.Method;\nimport java.time.Instant;\nimport java.time.LocalDateTime;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.security.access.prepost.PreAuthorize;\nimport org.springframework.web.bind.annotation.ResponseStatus;\n\nclass AppointmentControllerMutaGate1Test {\n\n    static class CapturingService extends AppointmentService {\n        AppointmentRequest seenRequest;\n        AppUserDetails seenCaller;\n        int bookCalls;\n        final AppointmentResponse toReturn;\n\n        CapturingService(AppointmentResponse toReturn) {\n            super(null, null, null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public AppointmentResponse book(AppointmentRequest request, AppUserDetails caller) {\n            bookCalls++;\n            seenRequest = request;\n            seenCaller = caller;\n            return toReturn;\n        }\n\n        @Override\n        public AppointmentResponse cancel(Long id, CancelRequest request, AppUserDetails caller) {\n            throw new AssertionError(\"cancel must not be called\");\n        }\n\n        @Override\n        public AppointmentResponse get(Long id, AppUserDetails caller) {\n            throw new AssertionError(\"get must not be called\");\n        }\n\n        @Override\n        public Page<AppointmentResponse> list(AppUserDetails caller, Pageable pageable) {\n            throw new AssertionError(\"list must not be called\");\n        }\n    }\n\n    @Test\n    void bookDelegatesToServiceAndDeclaresCreatedStatusAndRoleRestriction() throws Exception {\n        AppointmentResponse expected = new AppointmentResponse(\n                10L, 1L, \"Pat\", 2L, \"Doc\",\n                LocalDateTime.of(2030, 1, 1, 9, 0),\n                null, \"checkup\", Instant.EPOCH, null, null);\n        CapturingService service = new CapturingService(expected);\n        AppointmentController controller = new AppointmentController(service);\n\n        AppointmentRequest request = new AppointmentRequest(\n                1L, 2L, LocalDateTime.of(2030, 1, 1, 9, 0), \"checkup\");\n\n        AppointmentResponse actual = controller.book(request, null);\n\n        assertSame(expected, actual);\n        assertEquals(1, service.bookCalls);\n        assertSame(request, service.seenRequest);\n        assertNull(service.seenCaller);\n\n        Method method = AppointmentController.class.getMethod(\n                \"book\", AppointmentRequest.class, AppUserDetails.class);\n\n        ResponseStatus status = method.getAnnotation(ResponseStatus.class);\n        assertNotNull(status);\n        assertEquals(HttpStatus.CREATED, status.value());\n\n        PreAuthorize preAuthorize = method.getAnnotation(PreAuthorize.class);\n        assertNotNull(preAuthorize);\n        assertEquals(\"hasAnyRole('PATIENT', 'ADMIN')\", preAuthorize.value());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 795,
+        "cache_read_input_tokens": 2158,
+        "output_tokens": 1906,
+        "thinking_tokens": 544
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.dto.AppointmentDtos.CancelRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass AppointmentControllerMutaGate2Test {\n\n    static class RecordingService extends AppointmentService {\n        final List<Long> ids = new ArrayList<>();\n        final List<CancelRequest> requests = new ArrayList<>();\n        final List<AppUserDetails> callers = new ArrayList<>();\n        final List<AppointmentResponse> responses = new ArrayList<>();\n\n        RecordingService() {\n            super(null, null, null, null);\n        }\n\n        @Override\n        public AppointmentResponse cancel(Long id, CancelRequest request, AppUserDetails caller) {\n            ids.add(id);\n            requests.add(request);\n            callers.add(caller);\n            AppointmentResponse response = new AppointmentResponse(\n                    id, null, null, null, null, null, null, null, null, null,\n                    request == null ? null : request.reason());\n            responses.add(response);\n            return response;\n        }\n    }\n\n    @Test\n    void cancelDelegatesArgumentsAndReturnsServiceResponse() {\n        RecordingService service = new RecordingService();\n        AppointmentController controller = new AppointmentController(service);\n\n        CancelRequest request = new CancelRequest(\"patient is away\");\n        AppointmentResponse first = controller.cancel(42L, request, null);\n\n        assertEquals(1, service.ids.size());\n        assertEquals(42L, service.ids.get(0));\n        assertSame(request, service.requests.get(0));\n        assertNull(service.callers.get(0));\n        assertSame(service.responses.get(0), first);\n        assertEquals(42L, first.id());\n        assertEquals(\"patient is away\", first.cancelReason());\n\n        AppointmentResponse second = controller.cancel(7L, null, null);\n\n        assertEquals(2, service.ids.size());\n        assertEquals(7L, service.ids.get(1));\n        assertNull(service.requests.get(1));\n        assertSame(service.responses.get(1), second);\n        assertEquals(7L, second.id());\n        assertNull(second.cancelReason());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 771,
+        "cache_read_input_tokens": 2158,
+        "output_tokens": 1311,
+        "thinking_tokens": 386
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertArrayEquals;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.lang.reflect.Method;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.web.PageableDefault;\n\nclass AppointmentControllerMutaGate3Test {\n\n    static class RecordingService extends AppointmentService {\n        AppUserDetails seenCaller;\n        Pageable seenPageable;\n        int calls;\n        Page<AppointmentResponse> result;\n\n        RecordingService() {\n            super(null, null, null, null);\n        }\n\n        @Override\n        public Page<AppointmentResponse> list(AppUserDetails caller, Pageable pageable) {\n            calls++;\n            seenCaller = caller;\n            seenPageable = pageable;\n            return result;\n        }\n    }\n\n    @Test\n    void listDelegatesToServiceAndDeclaresPageableDefaults() throws Exception {\n        RecordingService service = new RecordingService();\n        Page<AppointmentResponse> expected = new PageImpl<>(List.of(), PageRequest.of(2, 5), 0);\n        service.result = expected;\n        AppointmentController controller = new AppointmentController(service);\n        Pageable pageable = PageRequest.of(2, 5);\n\n        Page<AppointmentResponse> actual = controller.list(null, pageable);\n\n        assertSame(expected, actual);\n        assertEquals(1, service.calls);\n        assertSame(pageable, service.seenPageable);\n        assertEquals(null, service.seenCaller);\n\n        Method method = AppointmentController.class.getMethod(\"list\", AppUserDetails.class, Pageable.class);\n        PageableDefault def = null;\n        for (java.lang.annotation.Annotation a : method.getParameterAnnotations()[1]) {\n            if (a instanceof PageableDefault) {\n                def = (PageableDefault) a;\n            }\n        }\n        assertNotNull(def);\n        assertEquals(20, def.size());\n        assertArrayEquals(new String[] {\"startTime\"}, def.sort());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 753,
+        "cache_read_input_tokens": 2158,
+        "output_tokens": 1462,
+        "thinking_tokens": 508
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AppointmentControllerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.AppointmentService;\nimport java.time.LocalDateTime;\nimport org.junit.jupiter.api.Test;\n\nclass AppointmentControllerMutaGate4Test {\n\n    static class RecordingService extends AppointmentService {\n        Long receivedId;\n        AppUserDetails receivedCaller;\n        int calls;\n        AppointmentResponse toReturn;\n        RuntimeException toThrow;\n\n        RecordingService() {\n            super(null, null, null, null);\n        }\n\n        @Override\n        public AppointmentResponse get(Long id, AppUserDetails caller) {\n            calls++;\n            receivedId = id;\n            receivedCaller = caller;\n            if (toThrow != null) {\n                throw toThrow;\n            }\n            return toReturn;\n        }\n    }\n\n    @Test\n    void getDelegatesToServiceAndReturnsItsResultOrPropagatesFailure() {\n        RecordingService service = new RecordingService();\n        AppointmentResponse response = new AppointmentResponse(\n                42L, 1L, \"Pat\", 2L, \"Doc\",\n                LocalDateTime.of(2030, 1, 1, 10, 0),\n                null, \"checkup\", null, null, null);\n        service.toReturn = response;\n        AppointmentController controller = new AppointmentController(service);\n\n        AppointmentResponse result = controller.get(42L, null);\n\n        assertSame(response, result);\n        assertEquals(42L, service.receivedId);\n        assertNull(service.receivedCaller);\n        assertEquals(1, service.calls);\n\n        IllegalStateException failure = new IllegalStateException(\"not allowed\");\n        service.toThrow = failure;\n        IllegalStateException thrown =\n                assertThrows(IllegalStateException.class, () -> controller.get(7L, null));\n        assertSame(failure, thrown);\n        assertEquals(7L, service.receivedId);\n        assertEquals(2, service.calls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 733,
+        "cache_read_input_tokens": 2158,
+        "output_tokens": 1264,
+        "thinking_tokens": 426
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

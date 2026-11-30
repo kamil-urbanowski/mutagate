@@ -1,0 +1,233 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.service.PatientService",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 0.8,
+  "mutants_total": 5,
+  "undetected_before": 5,
+  "newly_detected": 4,
+  "candidates": 4,
+  "kept": 4,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2943,
+    "cache_read_input_tokens": 7372,
+    "output_tokens": 7766,
+    "thinking_tokens": 2743
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/service/PatientServiceMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientService.java",
+          "mutated_class": "com.harsh.hospital.service.PatientService",
+          "mutated_method": "get",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            27
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/PatientService::get",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.PatientServiceMutaGate1Test#getReturnsMappedPatientWhenFoundAndThrowsNotFoundWhenMissing"
+          ]
+        },
+        {
+          "source_file": "PatientService.java",
+          "mutated_class": "com.harsh.hospital.service.PatientService",
+          "mutated_method": "lambda$get$0",
+          "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/PatientService::lambda$get$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.PatientServiceMutaGate1Test#getReturnsMappedPatientWhenFoundAndThrowsNotFoundWhenMissing"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.lang.reflect.Constructor;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Method;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass PatientServiceMutaGate1Test {\n\n    private static AppUserDetails adminCaller() throws Exception {\n        Constructor<?> detailsCtor = AppUserDetails.class.getConstructors()[0];\n        Class<?> userType = detailsCtor.getParameterTypes()[0];\n        Constructor<?> userCtor = userType.getDeclaredConstructor();\n        userCtor.setAccessible(true);\n        Object user = userCtor.newInstance();\n\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n        Object admin = Enum.valueOf((Class) roleType, \"ADMIN\");\n        for (Method m : userType.getMethods()) {\n            if (m.getName().equals(\"setRole\") && m.getParameterCount() == 1) {\n                m.invoke(user, admin);\n            }\n        }\n        return (AppUserDetails) detailsCtor.newInstance(user);\n    }\n\n    @Test\n    void getReturnsMappedPatientWhenFoundAndThrowsNotFoundWhenMissing() throws Exception {\n        Patient stored = Patient.builder().build();\n        Map<Long, Patient> data = new HashMap<>();\n        data.put(7L, stored);\n        List<Object> lookedUp = new ArrayList<>();\n        List<Object> mapped = new ArrayList<>();\n\n        InvocationHandler repoHandler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"findById\":\n                    lookedUp.add(args[0]);\n                    return Optional.ofNullable(data.get((Long) args[0]));\n                case \"toString\":\n                    return \"repoProxy\";\n                case \"hashCode\":\n                    return 1;\n                case \"equals\":\n                    return proxy == args[0];\n                default:\n                    throw new UnsupportedOperationException(method.getName());\n            }\n        };\n        PatientRepository repo = (PatientRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(), new Class<?>[] {PatientRepository.class}, repoHandler);\n\n        PatientResponse expected = new PatientResponse(7L, \"Jane Doe\", \"j@d.com\", \"123\", null, \"F\");\n        InvocationHandler mapperHandler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"toResponse\":\n                    mapped.add(args[0]);\n                    return expected;\n                case \"toString\":\n                    return \"mapperProxy\";\n                case \"hashCode\":\n                    return 2;\n                case \"equals\":\n                    return proxy == args[0];\n                default:\n                    throw new UnsupportedOperationException(method.getName());\n            }\n        };\n        PatientMapper mapper = (PatientMapper) Proxy.newProxyInstance(\n                getClass().getClassLoader(), new Class<?>[] {PatientMapper.class}, mapperHandler);\n\n        PatientService service = new PatientService(repo, mapper);\n        AppUserDetails caller = adminCaller();\n\n        PatientResponse result = service.get(7L, caller);\n\n        assertSame(expected, result);\n        assertEquals(1, mapped.size());\n        assertSame(stored, mapped.get(0));\n        assertEquals(List.of(7L), lookedUp);\n\n        mapped.clear();\n        assertThrows(NotFoundException.class, () -> service.get(99L, caller));\n        assertEquals(List.of(7L, 99L), lookedUp);\n        assertEquals(0, mapped.size());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/service/PatientServiceMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientService.java",
+          "mutated_class": "com.harsh.hospital.service.PatientService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/PatientService::create",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.PatientServiceMutaGate2Test#createSavesMappedEntityAndMapsSavedResultToResponse",
+            "com.harsh.hospital.service.PatientServiceMutaGate3Test#constructorStoresBothDependenciesAndCreateUsesThem"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotSame;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass PatientServiceMutaGate2Test {\n\n    private static class RecordingMapper implements PatientMapper {\n        final Patient mappedEntity = new Patient();\n        final PatientResponse mappedResponse =\n                new PatientResponse(7L, \"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n        final List<Object> toEntityArgs = new ArrayList<>();\n        final List<Object> toResponseArgs = new ArrayList<>();\n\n        @Override\n        public PatientResponse toResponse(Patient patient) {\n            toResponseArgs.add(patient);\n            return mappedResponse;\n        }\n\n        @Override\n        public Patient toEntity(PatientRequest request) {\n            toEntityArgs.add(request);\n            return mappedEntity;\n        }\n    }\n\n    @Test\n    void createSavesMappedEntityAndMapsSavedResultToResponse() {\n        RecordingMapper mapper = new RecordingMapper();\n        Patient persisted = new Patient();\n        List<Object> saveArgs = new ArrayList<>();\n\n        PatientRepository repository = (PatientRepository) Proxy.newProxyInstance(\n                PatientRepository.class.getClassLoader(),\n                new Class<?>[] {PatientRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"save\")) {\n                        saveArgs.add(args[0]);\n                        return persisted;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientService service = new PatientService(repository, mapper);\n        PatientRequest request =\n                new PatientRequest(\"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n\n        PatientResponse result = service.create(request);\n\n        assertEquals(1, mapper.toEntityArgs.size());\n        assertSame(request, mapper.toEntityArgs.get(0));\n        assertEquals(1, saveArgs.size());\n        assertSame(mapper.mappedEntity, saveArgs.get(0));\n        assertNotSame(mapper.mappedEntity, persisted);\n        assertEquals(1, mapper.toResponseArgs.size());\n        assertSame(persisted, mapper.toResponseArgs.get(0));\n        assertSame(mapper.mappedResponse, result);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/service/PatientServiceMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientService.java",
+          "mutated_class": "com.harsh.hospital.service.PatientService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/PatientService::create",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.PatientServiceMutaGate2Test#createSavesMappedEntityAndMapsSavedResultToResponse",
+            "com.harsh.hospital.service.PatientServiceMutaGate3Test#constructorStoresBothDependenciesAndCreateUsesThem"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass PatientServiceMutaGate3Test {\n\n    @Test\n    void constructorStoresBothDependenciesAndCreateUsesThem() {\n        Patient mapped = new Patient();\n        Patient saved = new Patient();\n        PatientRequest request =\n                new PatientRequest(\"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n        PatientResponse expected =\n                new PatientResponse(7L, \"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n\n        List<Object> savedArgs = new ArrayList<>();\n        List<Object> toEntityArgs = new ArrayList<>();\n        List<Object> toResponseArgs = new ArrayList<>();\n\n        PatientRepository repository = (PatientRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientRepository.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"save\":\n                            savedArgs.add(args[0]);\n                            return saved;\n                        case \"hashCode\":\n                            return System.identityHashCode(proxy);\n                        case \"equals\":\n                            return proxy == args[0];\n                        case \"toString\":\n                            return \"repositoryStub\";\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        PatientMapper mapper = (PatientMapper) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientMapper.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"toEntity\":\n                            toEntityArgs.add(args[0]);\n                            return mapped;\n                        case \"toResponse\":\n                            toResponseArgs.add(args[0]);\n                            return expected;\n                        case \"hashCode\":\n                            return System.identityHashCode(proxy);\n                        case \"equals\":\n                            return proxy == args[0];\n                        case \"toString\":\n                            return \"mapperStub\";\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        PatientService service = new PatientService(repository, mapper);\n\n        PatientResponse actual = service.create(request);\n\n        assertSame(expected, actual);\n        assertEquals(1, toEntityArgs.size());\n        assertSame(request, toEntityArgs.get(0));\n        assertEquals(1, savedArgs.size());\n        assertSame(mapped, savedArgs.get(0));\n        assertEquals(1, toResponseArgs.size());\n        assertSame(saved, toResponseArgs.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/service/PatientServiceMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientService.java",
+          "mutated_class": "com.harsh.hospital.service.PatientService",
+          "mutated_method": "list",
+          "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 35,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/PatientService::list",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.PatientServiceMutaGate4Test#listPassesPageableToRepositoryAndMapsEachElementPreservingPagingMetadata"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.IdentityHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass PatientServiceMutaGate4Test {\n\n    @Test\n    void listPassesPageableToRepositoryAndMapsEachElementPreservingPagingMetadata() {\n        Patient first = new Patient();\n        Patient second = new Patient();\n        PatientResponse firstResponse = new PatientResponse(1L, \"First\", null, null, null, null);\n        PatientResponse secondResponse = new PatientResponse(2L, \"Second\", null, null, null, null);\n\n        Map<Patient, PatientResponse> responses = new IdentityHashMap<>();\n        responses.put(first, firstResponse);\n        responses.put(second, secondResponse);\n\n        Pageable pageable = PageRequest.of(1, 2);\n        List<Pageable> received = new ArrayList<>();\n\n        PatientRepository repository = (PatientRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"findAll\")\n                            && args != null\n                            && args.length == 1\n                            && args[0] instanceof Pageable) {\n                        received.add((Pageable) args[0]);\n                        return new PageImpl<>(List.of(first, second), (Pageable) args[0], 5);\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientMapper mapper = new PatientMapper() {\n            @Override\n            public PatientResponse toResponse(Patient patient) {\n                return responses.get(patient);\n            }\n\n            @Override\n            public Patient toEntity(PatientRequest request) {\n                throw new UnsupportedOperationException();\n            }\n        };\n\n        PatientService service = new PatientService(repository, mapper);\n\n        Page<PatientResponse> result = service.list(pageable);\n\n        assertEquals(1, received.size());\n        assertSame(pageable, received.get(0));\n        assertEquals(2, result.getContent().size());\n        assertSame(firstResponse, result.getContent().get(0));\n        assertSame(secondResponse, result.getContent().get(1));\n        assertEquals(5, result.getTotalElements());\n        assertEquals(3, result.getTotalPages());\n        assertEquals(1, result.getNumber());\n        assertEquals(2, result.getSize());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.lang.reflect.Constructor;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Method;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass PatientServiceMutaGate1Test {\n\n    private static AppUserDetails adminCaller() throws Exception {\n        Constructor<?> detailsCtor = AppUserDetails.class.getConstructors()[0];\n        Class<?> userType = detailsCtor.getParameterTypes()[0];\n        Constructor<?> userCtor = userType.getDeclaredConstructor();\n        userCtor.setAccessible(true);\n        Object user = userCtor.newInstance();\n\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n        Object admin = Enum.valueOf((Class) roleType, \"ADMIN\");\n        for (Method m : userType.getMethods()) {\n            if (m.getName().equals(\"setRole\") && m.getParameterCount() == 1) {\n                m.invoke(user, admin);\n            }\n        }\n        return (AppUserDetails) detailsCtor.newInstance(user);\n    }\n\n    @Test\n    void getReturnsMappedPatientWhenFoundAndThrowsNotFoundWhenMissing() throws Exception {\n        Patient stored = Patient.builder().build();\n        Map<Long, Patient> data = new HashMap<>();\n        data.put(7L, stored);\n        List<Object> lookedUp = new ArrayList<>();\n        List<Object> mapped = new ArrayList<>();\n\n        InvocationHandler repoHandler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"findById\":\n                    lookedUp.add(args[0]);\n                    return Optional.ofNullable(data.get((Long) args[0]));\n                case \"toString\":\n                    return \"repoProxy\";\n                case \"hashCode\":\n                    return 1;\n                case \"equals\":\n                    return proxy == args[0];\n                default:\n                    throw new UnsupportedOperationException(method.getName());\n            }\n        };\n        PatientRepository repo = (PatientRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(), new Class<?>[] {PatientRepository.class}, repoHandler);\n\n        PatientResponse expected = new PatientResponse(7L, \"Jane Doe\", \"j@d.com\", \"123\", null, \"F\");\n        InvocationHandler mapperHandler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"toResponse\":\n                    mapped.add(args[0]);\n                    return expected;\n                case \"toString\":\n                    return \"mapperProxy\";\n                case \"hashCode\":\n                    return 2;\n                case \"equals\":\n                    return proxy == args[0];\n                default:\n                    throw new UnsupportedOperationException(method.getName());\n            }\n        };\n        PatientMapper mapper = (PatientMapper) Proxy.newProxyInstance(\n                getClass().getClassLoader(), new Class<?>[] {PatientMapper.class}, mapperHandler);\n\n        PatientService service = new PatientService(repo, mapper);\n        AppUserDetails caller = adminCaller();\n\n        PatientResponse result = service.get(7L, caller);\n\n        assertSame(expected, result);\n        assertEquals(1, mapped.size());\n        assertSame(stored, mapped.get(0));\n        assertEquals(List.of(7L), lookedUp);\n\n        mapped.clear();\n        assertThrows(NotFoundException.class, () -> service.get(99L, caller));\n        assertEquals(List.of(7L, 99L), lookedUp);\n        assertEquals(0, mapped.size());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 781,
+        "cache_read_input_tokens": 1843,
+        "output_tokens": 2802,
+        "thinking_tokens": 1214
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotSame;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass PatientServiceMutaGate2Test {\n\n    private static class RecordingMapper implements PatientMapper {\n        final Patient mappedEntity = new Patient();\n        final PatientResponse mappedResponse =\n                new PatientResponse(7L, \"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n        final List<Object> toEntityArgs = new ArrayList<>();\n        final List<Object> toResponseArgs = new ArrayList<>();\n\n        @Override\n        public PatientResponse toResponse(Patient patient) {\n            toResponseArgs.add(patient);\n            return mappedResponse;\n        }\n\n        @Override\n        public Patient toEntity(PatientRequest request) {\n            toEntityArgs.add(request);\n            return mappedEntity;\n        }\n    }\n\n    @Test\n    void createSavesMappedEntityAndMapsSavedResultToResponse() {\n        RecordingMapper mapper = new RecordingMapper();\n        Patient persisted = new Patient();\n        List<Object> saveArgs = new ArrayList<>();\n\n        PatientRepository repository = (PatientRepository) Proxy.newProxyInstance(\n                PatientRepository.class.getClassLoader(),\n                new Class<?>[] {PatientRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"save\")) {\n                        saveArgs.add(args[0]);\n                        return persisted;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientService service = new PatientService(repository, mapper);\n        PatientRequest request =\n                new PatientRequest(\"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n\n        PatientResponse result = service.create(request);\n\n        assertEquals(1, mapper.toEntityArgs.size());\n        assertSame(request, mapper.toEntityArgs.get(0));\n        assertEquals(1, saveArgs.size());\n        assertSame(mapper.mappedEntity, saveArgs.get(0));\n        assertNotSame(mapper.mappedEntity, persisted);\n        assertEquals(1, mapper.toResponseArgs.size());\n        assertSame(persisted, mapper.toResponseArgs.get(0));\n        assertSame(mapper.mappedResponse, result);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 723,
+        "cache_read_input_tokens": 1843,
+        "output_tokens": 1551,
+        "thinking_tokens": 446
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass PatientServiceMutaGate3Test {\n\n    @Test\n    void constructorStoresBothDependenciesAndCreateUsesThem() {\n        Patient mapped = new Patient();\n        Patient saved = new Patient();\n        PatientRequest request =\n                new PatientRequest(\"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n        PatientResponse expected =\n                new PatientResponse(7L, \"Jane Doe\", \"jane@example.com\", \"555\", LocalDate.of(1990, 1, 1), \"F\");\n\n        List<Object> savedArgs = new ArrayList<>();\n        List<Object> toEntityArgs = new ArrayList<>();\n        List<Object> toResponseArgs = new ArrayList<>();\n\n        PatientRepository repository = (PatientRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientRepository.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"save\":\n                            savedArgs.add(args[0]);\n                            return saved;\n                        case \"hashCode\":\n                            return System.identityHashCode(proxy);\n                        case \"equals\":\n                            return proxy == args[0];\n                        case \"toString\":\n                            return \"repositoryStub\";\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        PatientMapper mapper = (PatientMapper) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientMapper.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"toEntity\":\n                            toEntityArgs.add(args[0]);\n                            return mapped;\n                        case \"toResponse\":\n                            toResponseArgs.add(args[0]);\n                            return expected;\n                        case \"hashCode\":\n                            return System.identityHashCode(proxy);\n                        case \"equals\":\n                            return proxy == args[0];\n                        case \"toString\":\n                            return \"mapperStub\";\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        PatientService service = new PatientService(repository, mapper);\n\n        PatientResponse actual = service.create(request);\n\n        assertSame(expected, actual);\n        assertEquals(1, toEntityArgs.size());\n        assertSame(request, toEntityArgs.get(0));\n        assertEquals(1, savedArgs.size());\n        assertSame(mapped, savedArgs.get(0));\n        assertEquals(1, toResponseArgs.size());\n        assertSame(saved, toResponseArgs.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 718,
+        "cache_read_input_tokens": 1843,
+        "output_tokens": 1666,
+        "thinking_tokens": 473
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.PatientServiceMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.mapper.PatientMapper;\nimport com.harsh.hospital.repository.PatientRepository;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.IdentityHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass PatientServiceMutaGate4Test {\n\n    @Test\n    void listPassesPageableToRepositoryAndMapsEachElementPreservingPagingMetadata() {\n        Patient first = new Patient();\n        Patient second = new Patient();\n        PatientResponse firstResponse = new PatientResponse(1L, \"First\", null, null, null, null);\n        PatientResponse secondResponse = new PatientResponse(2L, \"Second\", null, null, null, null);\n\n        Map<Patient, PatientResponse> responses = new IdentityHashMap<>();\n        responses.put(first, firstResponse);\n        responses.put(second, secondResponse);\n\n        Pageable pageable = PageRequest.of(1, 2);\n        List<Pageable> received = new ArrayList<>();\n\n        PatientRepository repository = (PatientRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"findAll\")\n                            && args != null\n                            && args.length == 1\n                            && args[0] instanceof Pageable) {\n                        received.add((Pageable) args[0]);\n                        return new PageImpl<>(List.of(first, second), (Pageable) args[0], 5);\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientMapper mapper = new PatientMapper() {\n            @Override\n            public PatientResponse toResponse(Patient patient) {\n                return responses.get(patient);\n            }\n\n            @Override\n            public Patient toEntity(PatientRequest request) {\n                throw new UnsupportedOperationException();\n            }\n        };\n\n        PatientService service = new PatientService(repository, mapper);\n\n        Page<PatientResponse> result = service.list(pageable);\n\n        assertEquals(1, received.size());\n        assertSame(pageable, received.get(0));\n        assertEquals(2, result.getContent().size());\n        assertSame(firstResponse, result.getContent().get(0));\n        assertSame(secondResponse, result.getContent().get(1));\n        assertEquals(5, result.getTotalElements());\n        assertEquals(3, result.getTotalPages());\n        assertEquals(1, result.getNumber());\n        assertEquals(2, result.getSize());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 721,
+        "cache_read_input_tokens": 1843,
+        "output_tokens": 1747,
+        "thinking_tokens": 610
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

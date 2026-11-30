@@ -1,0 +1,153 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.web.AuthController",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 2,
+  "undetected_before": 2,
+  "newly_detected": 2,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3156,
+    "cache_read_input_tokens": 1294,
+    "output_tokens": 1693,
+    "thinking_tokens": 448
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.web.AuthControllerMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/web/AuthControllerMutaGate1Test.java",
+      "target": {
+        "source_file": "AuthController.java",
+        "mutated_class": "com.harsh.hospital.web.AuthController",
+        "mutated_method": "login",
+        "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$LoginRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+        "line": 31,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/web/AuthController::login",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.harsh.hospital.web.AuthController",
+          "mutated_method": "login",
+          "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$LoginRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/AuthController::login",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.AuthControllerMutaGate1Test#loginReturnsResponseFromAuthService"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.service.AuthService;\nimport org.junit.jupiter.api.Test;\n\nclass AuthControllerMutaGate1Test {\n\n    private static class StubAuthService extends AuthService {\n        private final AuthResponse response;\n        private LoginRequest received;\n\n        StubAuthService(AuthResponse response) {\n            super(null, null, null, null, null);\n            this.response = response;\n        }\n\n        @Override\n        public AuthResponse login(LoginRequest request) {\n            this.received = request;\n            return response;\n        }\n    }\n\n    @Test\n    void loginReturnsResponseFromAuthService() {\n        AuthResponse expected = AuthResponse.bearer(\"jwt-token\", \"alice\", \"PATIENT\");\n        StubAuthService service = new StubAuthService(expected);\n        AuthController controller = new AuthController(service);\n        LoginRequest request = new LoginRequest(\"alice\", \"secret123\");\n\n        AuthResponse actual = controller.login(request);\n\n        assertNotNull(actual);\n        assertSame(expected, actual);\n        assertSame(request, service.received);\n        assertEquals(\"jwt-token\", actual.token());\n        assertEquals(\"alice\", actual.username());\n        assertEquals(\"PATIENT\", actual.role());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AuthControllerMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/web/AuthControllerMutaGate2Test.java",
+      "target": {
+        "source_file": "AuthController.java",
+        "mutated_class": "com.harsh.hospital.web.AuthController",
+        "mutated_method": "register",
+        "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+        "line": 38,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/web/AuthController::register",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.harsh.hospital.web.AuthController",
+          "mutated_method": "register",
+          "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+          "line": 38,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/AuthController::register",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.AuthControllerMutaGate2Test#registerReturnsServiceResponse"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.dto.AuthDtos.RegisterRequest;\nimport com.harsh.hospital.service.AuthService;\nimport java.time.LocalDate;\nimport org.junit.jupiter.api.Test;\n\nclass AuthControllerMutaGate2Test {\n\n    private static class StubAuthService extends AuthService {\n        RegisterRequest received;\n        final AuthResponse toReturn = AuthResponse.bearer(\"tok-123\", \"alice\", \"PATIENT\");\n\n        StubAuthService() {\n            super(null, null, null, null, null);\n        }\n\n        @Override\n        public AuthResponse register(RegisterRequest request) {\n            this.received = request;\n            return toReturn;\n        }\n\n        @Override\n        public AuthResponse login(LoginRequest request) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void registerReturnsServiceResponse() {\n        StubAuthService service = new StubAuthService();\n        AuthController controller = new AuthController(service);\n        RegisterRequest request = new RegisterRequest(\n                \"alice\", \"password123\", \"Alice Smith\", \"alice@example.com\",\n                \"555-1234\", LocalDate.of(1990, 1, 1), \"F\");\n\n        AuthResponse response = controller.register(request);\n\n        assertNotNull(response);\n        assertSame(service.toReturn, response);\n        assertSame(request, service.received);\n        assertEquals(\"tok-123\", response.token());\n        assertEquals(\"alice\", response.username());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.web.AuthControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.service.AuthService;\nimport org.junit.jupiter.api.Test;\n\nclass AuthControllerMutaGate1Test {\n\n    private static class StubAuthService extends AuthService {\n        private final AuthResponse response;\n        private LoginRequest received;\n\n        StubAuthService(AuthResponse response) {\n            super(null, null, null, null, null);\n            this.response = response;\n        }\n\n        @Override\n        public AuthResponse login(LoginRequest request) {\n            this.received = request;\n            return response;\n        }\n    }\n\n    @Test\n    void loginReturnsResponseFromAuthService() {\n        AuthResponse expected = AuthResponse.bearer(\"jwt-token\", \"alice\", \"PATIENT\");\n        StubAuthService service = new StubAuthService(expected);\n        AuthController controller = new AuthController(service);\n        LoginRequest request = new LoginRequest(\"alice\", \"secret123\");\n\n        AuthResponse actual = controller.login(request);\n\n        assertNotNull(actual);\n        assertSame(expected, actual);\n        assertSame(request, service.received);\n        assertEquals(\"jwt-token\", actual.token());\n        assertEquals(\"alice\", actual.username());\n        assertEquals(\"PATIENT\", actual.role());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2218,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 714,
+        "thinking_tokens": 134
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.AuthControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.dto.AuthDtos.RegisterRequest;\nimport com.harsh.hospital.service.AuthService;\nimport java.time.LocalDate;\nimport org.junit.jupiter.api.Test;\n\nclass AuthControllerMutaGate2Test {\n\n    private static class StubAuthService extends AuthService {\n        RegisterRequest received;\n        final AuthResponse toReturn = AuthResponse.bearer(\"tok-123\", \"alice\", \"PATIENT\");\n\n        StubAuthService() {\n            super(null, null, null, null, null);\n        }\n\n        @Override\n        public AuthResponse register(RegisterRequest request) {\n            this.received = request;\n            return toReturn;\n        }\n\n        @Override\n        public AuthResponse login(LoginRequest request) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void registerReturnsServiceResponse() {\n        StubAuthService service = new StubAuthService();\n        AuthController controller = new AuthController(service);\n        RegisterRequest request = new RegisterRequest(\n                \"alice\", \"password123\", \"Alice Smith\", \"alice@example.com\",\n                \"555-1234\", LocalDate.of(1990, 1, 1), \"F\");\n\n        AuthResponse response = controller.register(request);\n\n        assertNotNull(response);\n        assertSame(service.toReturn, response);\n        assertSame(request, service.received);\n        assertEquals(\"tok-123\", response.token());\n        assertEquals(\"alice\", response.username());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 938,
+        "cache_read_input_tokens": 1294,
+        "output_tokens": 979,
+        "thinking_tokens": 314
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}
