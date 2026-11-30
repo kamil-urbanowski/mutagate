@@ -1,0 +1,271 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.CodegenCli",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 0.13043478260869565,
+  "mutants_total": 46,
+  "undetected_before": 46,
+  "newly_detected": 6,
+  "candidates": 4,
+  "kept": 2,
+  "acceptance_rate": 0.5,
+  "attempts_per_kept_test": 3.0,
+  "tokens": {
+    "input_tokens": 18090,
+    "output_tokens": 12843,
+    "cache_creation_input_tokens": 811,
+    "cache_read_input_tokens": 4862,
+    "thinking_tokens": 688
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/CodegenCliMutaGate1Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "CodegenCli.java",
+          "mutated_class": "io.github.describeadmin.codegen.CodegenCli",
+          "mutated_method": "printUsage",
+          "method_description": "(Ljava/io/PrintStream;)V",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            5
+          ],
+          "description": "removed call to java/io/PrintStream::println",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.CodegenCliMutaGate1Test#testHelpOptionProducesUsageAndReturnsZero"
+          ]
+        },
+        {
+          "source_file": "CodegenCli.java",
+          "mutated_class": "io.github.describeadmin.codegen.CodegenCli",
+          "mutated_method": "run",
+          "method_description": "([Ljava/lang/String;Ljava/io/PrintStream;)I",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.CodegenCliMutaGate1Test#testHelpOptionProducesUsageAndReturnsZero"
+          ]
+        },
+        {
+          "source_file": "CodegenCli.java",
+          "mutated_class": "io.github.describeadmin.codegen.CodegenCli",
+          "mutated_method": "run",
+          "method_description": "([Ljava/lang/String;Ljava/io/PrintStream;)I",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            27
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.CodegenCliMutaGate1Test#testHelpOptionProducesUsageAndReturnsZero"
+          ]
+        },
+        {
+          "source_file": "CodegenCli.java",
+          "mutated_class": "io.github.describeadmin.codegen.CodegenCli",
+          "mutated_method": "run",
+          "method_description": "([Ljava/lang/String;Ljava/io/PrintStream;)I",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            22
+          ],
+          "description": "removed call to io/github/describeadmin/codegen/CodegenCli::printUsage",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.CodegenCliMutaGate1Test#testHelpOptionProducesUsageAndReturnsZero"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nimport java.io.ByteArrayOutputStream;\nimport java.io.PrintStream;\nimport java.nio.charset.StandardCharsets;\n\nimport org.junit.jupiter.api.Test;\n\nfinal class CodegenCliMutaGate1Test {\n\n    @Test\n    void testHelpOptionProducesUsageAndReturnsZero() throws Exception {\n        ByteArrayOutputStream baos = new ByteArrayOutputStream();\n        PrintStream out = new PrintStream(baos, true, StandardCharsets.UTF_8);\n\n        int status = CodegenCli.run(new String[] { \"-h\" }, out);\n\n        assertEquals(0, status, \"Help option should return exit code 0\");\n        String output = baos.toString(StandardCharsets.UTF_8);\n        assertTrue(output.contains(\"describeadmin codegen \u2014\u2014 \u4ee5 YAML \u4e3a\u8f93\u5165\u751f\u6210\u8584\u4e1a\u52a1\u4ee3\u7801\"),\n                \"Usage output should contain the codegen banner\");\n        assertTrue(output.contains(\"\u7528\u6cd5:\"), \"Usage output should explain the usage section\");\n        assertTrue(output.contains(\"--out DIR\"), \"Usage should list the --out option\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/CodegenCliMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "CodegenCli.java",
+          "mutated_class": "io.github.describeadmin.codegen.CodegenCli",
+          "mutated_method": "pkgPath",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 181,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/CodegenCli::pkgPath",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.CodegenCliMutaGate2Test#plan_ShouldGenerateAllExpectedFilesWithCorrectPathsAndContents"
+          ]
+        },
+        {
+          "source_file": "CodegenCli.java",
+          "mutated_class": "io.github.describeadmin.codegen.CodegenCli",
+          "mutated_method": "plan",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;Ljava/nio/file/Path;Ljava/nio/file/Path;)Ljava/util/Map;",
+          "line": 164,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            173
+          ],
+          "description": "replaced return value with Collections.emptyMap for io/github/describeadmin/codegen/CodegenCli::plan",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.CodegenCliMutaGate2Test#plan_ShouldGenerateAllExpectedFilesWithCorrectPathsAndContents"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen;\n\nimport io.github.describeadmin.codegen.generator.DdlGenerator;\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.generator.MenuSqlGenerator;\nimport io.github.describeadmin.codegen.generator.VueGenerator;\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport static org.junit.jupiter.api.Assertions.assertAll;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport org.junit.jupiter.api.Test;\n\nclass CodegenCliMutaGate2Test {\n\n    /** Utility matching the private pkgPath implementation in CodegenCli. */\n    private static String pkgPath(String pkg) {\n        return pkg.replace('.', '/');\n    }\n\n    @Test\n    void plan_ShouldGenerateAllExpectedFilesWithCorrectPathsAndContents()\n            throws Exception {\n\n        // Arrange \u2013 create temporary directories for out & frontend outputs\n        Path outDir = Files.createTempDirectory(\"outDir\");\n        Path frontendOut = Files.createTempDirectory(\"frontendOut\");\n\n        // Prepare a minimal ModuleSpec instance\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",            // basePackage\n                \"blog\",                   // module\n                \"Blog\",                   // entity\n                \"blog\",                   // table\n                \"Blog module comment\",    // comment\n                \"/api/blog\",              // apiPrefix\n                Layout.NESTED,            // layout\n                \"spec.yaml\",              // layoutOrigin\n                List.of()                 // fields\n        );\n\n        // Act \u2013 invoke the method under test\n        Map<Path, String> files = CodegenCli.plan(spec, outDir, frontendOut);\n\n        // Build expected paths using the same logic as CodegenCli\n        Path javaRoot = outDir.resolve(\"src/main/java\");\n\n        Path entityPath = javaRoot.resolve(pkgPath(spec.packageOf(\"entity\")))\n                .resolve(spec.entityClass() + \".java\");\n        Path mapperPath = javaRoot.resolve(pkgPath(spec.packageOf(\"mapper\")))\n                .resolve(spec.mapperClass() + \".java\");\n        Path servicePath = javaRoot.resolve(pkgPath(spec.packageOf(\"service\")))\n                .resolve(spec.serviceClass() + \".java\");\n        Path controllerPath = javaRoot.resolve(pkgPath(spec.packageOf(\"controller\")))\n                .resolve(spec.controllerClass() + \".java\");\n        Path ddlPath = outDir.resolve(\"src/main/resources/db\")\n                .resolve(\"schema-\" + spec.table() + \".sql\");\n        Path menuPath = outDir.resolve(\"src/main/resources/db\")\n                .resolve(\"menu-\" + spec.table() + \".sql\");\n        Path apiPath = frontendOut.resolve(\"src/api\")\n                .resolve(spec.module() + \".ts\");\n        Path pagePath = frontendOut.resolve(\"src/views\")\n                .resolve(spec.module())\n                .resolve(\"index.vue\");\n\n        List<Path> expectedOrder = List.of(\n                entityPath,\n                mapperPath,\n                servicePath,\n                controllerPath,\n                ddlPath,\n                menuPath,\n                apiPath,\n                pagePath\n        );\n\n        // Assert collection size and order\n        assertAll(\n                () -> assertEquals(8, files.size(), \"Map should contain 8 file entries\"),\n                () -> assertEquals(expectedOrder, new ArrayList<>(files.keySet()),\n                        \"Entries should be in the expected order\")\n        );\n\n        // Assert each key is present and its value matches the generator output\n        assertAll(\n                () -> assertEquals(JavaGenerator.entity(spec), files.get(entityPath)),\n                () -> assertEquals(JavaGenerator.mapper(spec), files.get(mapperPath)),\n                () -> assertEquals(JavaGenerator.service(spec), files.get(servicePath)),\n                () -> assertEquals(JavaGenerator.controller(spec), files.get(controllerPath)),\n                () -> assertEquals(DdlGenerator.generate(spec), files.get(ddlPath)),\n                () -> assertEquals(MenuSqlGenerator.generate(spec), files.get(menuPath)),\n                () -> assertEquals(VueGenerator.api(spec), files.get(apiPath)),\n                () -> assertEquals(VueGenerator.page(spec), files.get(pagePath))\n        );\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate3Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/CodegenCliMutaGate3Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "local",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [],
+      "source": "package io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport org.junit.jupiter.api.Test;\n\n/**\n * Tests for {@link CodegenCli#main(String[])} that avoid using a custom\n * SecurityManager by spawning a separate Java process for each run. This\n * works reliably on all Java versions, including those where setting a\n * SecurityManager is forbidden.\n */\nclass CodegenCliMutaGate3Test {\n\n    /** Result of launching a subprocess that runs {@code CodegenCli}. */\n    private record Result(int exitCode, String output) {}\n\n    /**\n     * Invokes {@code io.github.describeadmin.codegen.CodegenCli} in a\n     * separate JVM and returns its exit code and collected stdout/stderr.\n     *\n     * @param args the arguments to pass to {@code CodegenCli.main}\n     * @return the {@link Result} of the execution\n     * @throws IOException          if a communication error occurs\n     * @throws InterruptedException if the subprocess is interrupted\n     */\n    private Result run(String... args) throws IOException, InterruptedException {\n        // Build command: java -cp <classpath> io.github.describeadmin.codegen.CodegenCli [args...]\n        String cp = System.getProperty(\"java.class.path\");\n        var command = new StringBuilder(\"java\")\n                .append(\" -cp \").append(cp)\n                .append(\" io.github.describeadmin.codegen.CodegenCli\");\n        for (String a : args) command.append(\" \").append(a);\n\n        ProcessBuilder pb = new ProcessBuilder(command.toString().split(\" \"));\n        pb.redirectErrorStream(true); // merge stderr into stdout\n\n        Process process = pb.start();\n        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);\n        int exitCode = process.waitFor();\n        return new Result(exitCode, output);\n    }\n\n    @Test\n    void testMainBehaviors() throws Exception {\n        // 1. No arguments \u2013 expects usage printed and exit code 1\n        Result r1 = run();\n        assertEquals(1, r1.exitCode(), \"Exit code should be 1 when no args are provided\");\n        assertTrue(r1.output().contains(\"describeadmin codegen\"),\n                \"Output when no args should include the usage header\");\n\n        // 2. Spec file does not exist \u2013 expects error message and exit code 1\n        Result r2 = run(\"nonexistent-spec.yaml\");\n        assertEquals(1, r2.exitCode(), \"Exit code should be 1 when spec file is missing\");\n        assertTrue(r2.output().contains(\"\u2717 Spec \u6587\u4ef6\u4e0d\u5b58\u5728\"),\n                \"Output should report the missing spec file\");\n\n        // 3. Help flag \u2013 expects usage printed and exit code 0\n        Result r3 = run(\"-h\");\n        assertEquals(0, r3.exitCode(), \"Exit code should be 0 for help flag\");\n        assertTrue(r3.output().contains(\"describeadmin codegen\"),\n                \"Output when using help flag should include the usage header\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate3Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/CodegenCliMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [],
+      "source": "package io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.concurrent.TimeUnit;\n\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.io.TempDir;\n\nclass CodegenCliMutaGate3Test {\n\n    private static final class Result {\n        final int exit;\n        final String output;\n\n        Result(int exit, String output) {\n            this.exit = exit;\n            this.output = output;\n        }\n    }\n\n    private static Result runMain(String... args) throws IOException, InterruptedException {\n        String javaBin = Path.of(System.getProperty(\"java.home\"), \"bin\", \"java\").toString();\n        List<String> cmd = new ArrayList<>();\n        cmd.add(javaBin);\n        cmd.add(\"-cp\");\n        cmd.add(System.getProperty(\"java.class.path\"));\n        cmd.add(CodegenCli.class.getName());\n        for (String a : args) {\n            cmd.add(a);\n        }\n        Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();\n        byte[] bytes = p.getInputStream().readAllBytes();\n        assertTrue(p.waitFor(60, TimeUnit.SECONDS), \"child process timed out\");\n        return new Result(p.exitValue(), new String(bytes, StandardCharsets.UTF_8));\n    }\n\n    @Test\n    void mainPropagatesRunResultAsProcessExitCode(@TempDir Path tmp) throws Exception {\n        // --help: run returns 0, main must exit with 0 and print usage\n        Result help = runMain(\"--help\");\n        assertEquals(0, help.exit, help.output);\n        assertTrue(help.output.contains(\"codegen\"), help.output);\n\n        // missing spec file: run returns 1, main exits with 1 and prints the failure marker\n        Path missing = tmp.resolve(\"no-such-spec.yaml\");\n        Result missingSpec = runMain(missing.toString());\n        assertEquals(1, missingSpec.exit, missingSpec.output);\n        assertTrue(missingSpec.output.contains(\"\\u2717 Spec \"), missingSpec.output);\n        assertTrue(missingSpec.output.contains(\"no-such-spec.yaml\"), missingSpec.output);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.io.ByteArrayOutputStream;\nimport java.io.PrintStream;\nimport java.nio.file.Path;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nfinal class CodegenCliMutaGate1Test {\n\n    private Result runAndCapture(String... args) throws Exception {\n        ByteArrayOutputStream baos = new ByteArrayOutputStream();\n        PrintStream out = new PrintStream(baos, true, \"UTF-8\");\n        int code = CodegenCli.run(args, out);\n        out.flush();\n        return new Result(code, baos.toString(\"UTF-8\"));\n    }\n\n    @Test\n    void testRunEmptyArgs() throws Exception {\n        Result r = runAndCapture();\n        assertEquals(1, r.code);\n        // The usage block starts with the program description\n        assertTrue(r.output.contains(\"describeadmin codegen\"), \"Usage should mention the tool name\");\n        // Should also start with a blank line before the block\n        assertTrue(r.output.startsWith(\"\\n\"), \"Output should start with a newline before the usage message\");\n    }\n\n    @Test\n    void testRunHelpArg() throws Exception {\n        Result r = runAndCapture(\"-h\");\n        assertEquals(0, r.code);\n        assertTrue(r.output.contains(\"describeadmin codegen\"), \"Help output should contain tool description\");\n        // It should contain the selectable options section\n        assertTrue(r.output.contains(\"--out\"), \"Help should list the --out option\");\n    }\n\n    @Test\n    void testRunUnknownParameter() throws Exception {\n        Result r = runAndCapture(\"some.yaml\", \"--unknown\");\n        assertEquals(1, r.code);\n        // The error message should be printed before the usage\n        assertTrue(r.output.contains(\"\u2717 \u672a\u77e5\u53c2\u6570: --unknown\"), \"Unknown argument error should be reported\");\n        // Then usage should follow\n        assertTrue(r.output.contains(\"describeadmin codegen\"), \"Usage should be printed after unknown argument\");\n    }\n\n    @Test\n    void testRunMissingSpecFile() throws Exception {\n        // Choose a path that is almost certainly non\u2011existent\n        Path nonexistent = Path.of(\"does_not_exist_9876543210.yaml\");\n        Result r = runAndCapture(nonexistent.toString());\n        assertEquals(1, r.code);\n        // Error message should reference the absolute path of the missing file\n        String expectedPath = nonexistent.toAbsolutePath().toString().replace('\\\\', '/');\n        assertTrue(r.output.contains(\"\u2717 Spec \u6587\u4ef6\u4e0d\u5b58\u5728: \" + expectedPath),\n                \"Missing spec message should contain the absolute path\");\n    }\n\n    /** Simple holder for the result of a run call. */\n    private record Result(int code, String output) {}\n}\n```",
+      "tokens": {
+        "input_tokens": 3781,
+        "output_tokens": 1958
+      },
+      "reused": false,
+      "screen": "NO_USABLE_TEST",
+      "detail": "the reply held no usable test",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate1Test",
+      "attempt": 2,
+      "reply": "```java\npackage io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nimport java.io.ByteArrayOutputStream;\nimport java.io.PrintStream;\nimport java.nio.charset.StandardCharsets;\n\nimport org.junit.jupiter.api.Test;\n\nfinal class CodegenCliMutaGate1Test {\n\n    @Test\n    void testHelpOptionProducesUsageAndReturnsZero() throws Exception {\n        ByteArrayOutputStream baos = new ByteArrayOutputStream();\n        PrintStream out = new PrintStream(baos, true, StandardCharsets.UTF_8);\n\n        int status = CodegenCli.run(new String[] { \"-h\" }, out);\n\n        assertEquals(0, status, \"Help option should return exit code 0\");\n        String output = baos.toString(StandardCharsets.UTF_8);\n        assertTrue(output.contains(\"describeadmin codegen \u2014\u2014 \u4ee5 YAML \u4e3a\u8f93\u5165\u751f\u6210\u8584\u4e1a\u52a1\u4ee3\u7801\"),\n                \"Usage output should contain the codegen banner\");\n        assertTrue(output.contains(\"\u7528\u6cd5:\"), \"Usage output should explain the usage section\");\n        assertTrue(output.contains(\"--out DIR\"), \"Usage should list the --out option\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3853,
+        "output_tokens": 848
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen;\n\nimport io.github.describeadmin.codegen.generator.DdlGenerator;\nimport io.github.describeadmin.codegen.generator.JavaGenerator;\nimport io.github.describeadmin.codegen.generator.MenuSqlGenerator;\nimport io.github.describeadmin.codegen.generator.VueGenerator;\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport static org.junit.jupiter.api.Assertions.assertAll;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport org.junit.jupiter.api.Test;\n\nclass CodegenCliMutaGate2Test {\n\n    /** Utility matching the private pkgPath implementation in CodegenCli. */\n    private static String pkgPath(String pkg) {\n        return pkg.replace('.', '/');\n    }\n\n    @Test\n    void plan_ShouldGenerateAllExpectedFilesWithCorrectPathsAndContents()\n            throws Exception {\n\n        // Arrange \u2013 create temporary directories for out & frontend outputs\n        Path outDir = Files.createTempDirectory(\"outDir\");\n        Path frontendOut = Files.createTempDirectory(\"frontendOut\");\n\n        // Prepare a minimal ModuleSpec instance\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",            // basePackage\n                \"blog\",                   // module\n                \"Blog\",                   // entity\n                \"blog\",                   // table\n                \"Blog module comment\",    // comment\n                \"/api/blog\",              // apiPrefix\n                Layout.NESTED,            // layout\n                \"spec.yaml\",              // layoutOrigin\n                List.of()                 // fields\n        );\n\n        // Act \u2013 invoke the method under test\n        Map<Path, String> files = CodegenCli.plan(spec, outDir, frontendOut);\n\n        // Build expected paths using the same logic as CodegenCli\n        Path javaRoot = outDir.resolve(\"src/main/java\");\n\n        Path entityPath = javaRoot.resolve(pkgPath(spec.packageOf(\"entity\")))\n                .resolve(spec.entityClass() + \".java\");\n        Path mapperPath = javaRoot.resolve(pkgPath(spec.packageOf(\"mapper\")))\n                .resolve(spec.mapperClass() + \".java\");\n        Path servicePath = javaRoot.resolve(pkgPath(spec.packageOf(\"service\")))\n                .resolve(spec.serviceClass() + \".java\");\n        Path controllerPath = javaRoot.resolve(pkgPath(spec.packageOf(\"controller\")))\n                .resolve(spec.controllerClass() + \".java\");\n        Path ddlPath = outDir.resolve(\"src/main/resources/db\")\n                .resolve(\"schema-\" + spec.table() + \".sql\");\n        Path menuPath = outDir.resolve(\"src/main/resources/db\")\n                .resolve(\"menu-\" + spec.table() + \".sql\");\n        Path apiPath = frontendOut.resolve(\"src/api\")\n                .resolve(spec.module() + \".ts\");\n        Path pagePath = frontendOut.resolve(\"src/views\")\n                .resolve(spec.module())\n                .resolve(\"index.vue\");\n\n        List<Path> expectedOrder = List.of(\n                entityPath,\n                mapperPath,\n                servicePath,\n                controllerPath,\n                ddlPath,\n                menuPath,\n                apiPath,\n                pagePath\n        );\n\n        // Assert collection size and order\n        assertAll(\n                () -> assertEquals(8, files.size(), \"Map should contain 8 file entries\"),\n                () -> assertEquals(expectedOrder, new ArrayList<>(files.keySet()),\n                        \"Entries should be in the expected order\")\n        );\n\n        // Assert each key is present and its value matches the generator output\n        assertAll(\n                () -> assertEquals(JavaGenerator.entity(spec), files.get(entityPath)),\n                () -> assertEquals(JavaGenerator.mapper(spec), files.get(mapperPath)),\n                () -> assertEquals(JavaGenerator.service(spec), files.get(servicePath)),\n                () -> assertEquals(JavaGenerator.controller(spec), files.get(controllerPath)),\n                () -> assertEquals(DdlGenerator.generate(spec), files.get(ddlPath)),\n                () -> assertEquals(MenuSqlGenerator.generate(spec), files.get(menuPath)),\n                () -> assertEquals(VueGenerator.api(spec), files.get(apiPath)),\n                () -> assertEquals(VueGenerator.page(spec), files.get(pagePath))\n        );\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3294,
+        "output_tokens": 2446
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nimport java.io.ByteArrayOutputStream;\nimport java.io.EOFException;\nimport java.io.PrintStream;\nimport java.security.Permission;\nimport org.junit.jupiter.api.Test;\n\nclass CodegenCliMutaGate3Test {\n\n    /** Custom SecurityManager that throws an exception instead of terminating the VM. */\n    private static class ExitSecurityManager extends SecurityManager {\n        static final class ExitException extends SecurityException {\n            final int status;\n            ExitException(int status) { super(\"forced exit\"); this.status = status; }\n        }\n\n        @Override\n        public void checkExit(int status) {\n            throw new ExitException(status);\n        }\n\n        @Override\n        public void checkPermission(Permission perm) {\n            // Allow everything else\n        }\n    }\n\n    @Test\n    void testMainBehaviors() throws Exception {\n        // Preserve original System.out and SecurityManager\n        PrintStream originalOut = System.out;\n        SecurityManager originalSM = System.getSecurityManager();\n\n        // ------------------------------------------------------------\n        // 1. No arguments \u2192 prints usage, exits with 1\n        // ------------------------------------------------------------\n        ByteArrayOutputStream out1 = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(out1, true, \"UTF-8\"));\n        System.setSecurityManager(new ExitSecurityManager());\n        try {\n            CodegenCli.main(new String[]{});\n            fail(\"Expected ExitSecurityManager.ExitException was not thrown\");\n        } catch (ExitSecurityManager.ExitException e) {\n            assertEquals(1, e.status, \"Exit code should be 1 for missing args\");\n            String output = out1.toString(\"UTF-8\");\n            assertTrue(output.contains(\"describeadmin codegen\"),\n                    \"Output should contain usage header\");\n        } finally {\n            System.setSecurityManager(originalSM);\n            System.setOut(originalOut);\n        }\n\n        // ------------------------------------------------------------\n        // 2. Non\u2011existent spec file \u2192 prints error, exits with 1\n        // ------------------------------------------------------------\n        ByteArrayOutputStream out2 = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(out2, true, \"UTF-8\"));\n        System.setSecurityManager(new ExitSecurityManager());\n        try {\n            CodegenCli.main(new String[]{\"nonexistent-spec.yaml\"});\n            fail(\"Expected ExitSecurityManager.ExitException was not thrown\");\n        } catch (ExitSecurityManager.ExitException e) {\n            assertEquals(1, e.status, \"Exit code should be 1 for missing spec file\");\n            String output = out2.toString(\"UTF-8\");\n            assertTrue(output.contains(\"\u2717 Spec \u6587\u4ef6\u4e0d\u5b58\u5728\"),\n                    \"Output should report missing spec file\");\n        } finally {\n            System.setSecurityManager(originalSM);\n            System.setOut(originalOut);\n        }\n\n        // ------------------------------------------------------------\n        // 3. Help flag \u2192 prints usage, exits with 0\n        // ------------------------------------------------------------\n        ByteArrayOutputStream out3 = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(out3, true, \"UTF-8\"));\n        System.setSecurityManager(new ExitSecurityManager());\n        try {\n            CodegenCli.main(new String[]{\"-h\"});\n            fail(\"Expected ExitSecurityManager.ExitException was not thrown\");\n        } catch (ExitSecurityManager.ExitException e) {\n            assertEquals(0, e.status, \"Exit code should be 0 for help flag\");\n            String output = out3.toString(\"UTF-8\");\n            assertTrue(output.contains(\"describeadmin codegen\"),\n                    \"Output should contain usage header for help flag\");\n        } finally {\n            System.setSecurityManager(originalSM);\n            System.setOut(originalOut);\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3075,
+        "output_tokens": 3490
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in io.github.describeadmin.codegen.CodegenCliMutaGate3Test\nio.github.describeadmin.codegen.CodegenCliMutaGate3Test.testMainBehaviors -- Time elapsed: [time] <<< ERROR!\nErrors:\nCodegenCliMutaGate3Test.testMainBehaviors:42 \u00bb UnsupportedOperation The Security Manager is deprecated and will be removed in a future release\nTests run: 1, Failures: 0, Errors: 1, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project codegen:\nSee target/surefire-reports for the individual test results.\nSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate3Test",
+      "attempt": 2,
+      "reply": "```java\npackage io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.*;\n\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport org.junit.jupiter.api.Test;\n\n/**\n * Tests for {@link CodegenCli#main(String[])} that avoid using a custom\n * SecurityManager by spawning a separate Java process for each run. This\n * works reliably on all Java versions, including those where setting a\n * SecurityManager is forbidden.\n */\nclass CodegenCliMutaGate3Test {\n\n    /** Result of launching a subprocess that runs {@code CodegenCli}. */\n    private record Result(int exitCode, String output) {}\n\n    /**\n     * Invokes {@code io.github.describeadmin.codegen.CodegenCli} in a\n     * separate JVM and returns its exit code and collected stdout/stderr.\n     *\n     * @param args the arguments to pass to {@code CodegenCli.main}\n     * @return the {@link Result} of the execution\n     * @throws IOException          if a communication error occurs\n     * @throws InterruptedException if the subprocess is interrupted\n     */\n    private Result run(String... args) throws IOException, InterruptedException {\n        // Build command: java -cp <classpath> io.github.describeadmin.codegen.CodegenCli [args...]\n        String cp = System.getProperty(\"java.class.path\");\n        var command = new StringBuilder(\"java\")\n                .append(\" -cp \").append(cp)\n                .append(\" io.github.describeadmin.codegen.CodegenCli\");\n        for (String a : args) command.append(\" \").append(a);\n\n        ProcessBuilder pb = new ProcessBuilder(command.toString().split(\" \"));\n        pb.redirectErrorStream(true); // merge stderr into stdout\n\n        Process process = pb.start();\n        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);\n        int exitCode = process.waitFor();\n        return new Result(exitCode, output);\n    }\n\n    @Test\n    void testMainBehaviors() throws Exception {\n        // 1. No arguments \u2013 expects usage printed and exit code 1\n        Result r1 = run();\n        assertEquals(1, r1.exitCode(), \"Exit code should be 1 when no args are provided\");\n        assertTrue(r1.output().contains(\"describeadmin codegen\"),\n                \"Output when no args should include the usage header\");\n\n        // 2. Spec file does not exist \u2013 expects error message and exit code 1\n        Result r2 = run(\"nonexistent-spec.yaml\");\n        assertEquals(1, r2.exitCode(), \"Exit code should be 1 when spec file is missing\");\n        assertTrue(r2.output().contains(\"\u2717 Spec \u6587\u4ef6\u4e0d\u5b58\u5728\"),\n                \"Output should report the missing spec file\");\n\n        // 3. Help flag \u2013 expects usage printed and exit code 0\n        Result r3 = run(\"-h\");\n        assertEquals(0, r3.exitCode(), \"Exit code should be 0 for help flag\");\n        assertTrue(r3.output().contains(\"describeadmin codegen\"),\n                \"Output when using help flag should include the usage header\");\n    }\n}\n```\n",
+      "tokens": {
+        "input_tokens": 4085,
+        "output_tokens": 2532
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.CodegenCliMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.concurrent.TimeUnit;\n\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.io.TempDir;\n\nclass CodegenCliMutaGate3Test {\n\n    private static final class Result {\n        final int exit;\n        final String output;\n\n        Result(int exit, String output) {\n            this.exit = exit;\n            this.output = output;\n        }\n    }\n\n    private static Result runMain(String... args) throws IOException, InterruptedException {\n        String javaBin = Path.of(System.getProperty(\"java.home\"), \"bin\", \"java\").toString();\n        List<String> cmd = new ArrayList<>();\n        cmd.add(javaBin);\n        cmd.add(\"-cp\");\n        cmd.add(System.getProperty(\"java.class.path\"));\n        cmd.add(CodegenCli.class.getName());\n        for (String a : args) {\n            cmd.add(a);\n        }\n        Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();\n        byte[] bytes = p.getInputStream().readAllBytes();\n        assertTrue(p.waitFor(60, TimeUnit.SECONDS), \"child process timed out\");\n        return new Result(p.exitValue(), new String(bytes, StandardCharsets.UTF_8));\n    }\n\n    @Test\n    void mainPropagatesRunResultAsProcessExitCode(@TempDir Path tmp) throws Exception {\n        // --help: run returns 0, main must exit with 0 and print usage\n        Result help = runMain(\"--help\");\n        assertEquals(0, help.exit, help.output);\n        assertTrue(help.output.contains(\"codegen\"), help.output);\n\n        // missing spec file: run returns 1, main exits with 1 and prints the failure marker\n        Path missing = tmp.resolve(\"no-such-spec.yaml\");\n        Result missingSpec = runMain(missing.toString());\n        assertEquals(1, missingSpec.exit, missingSpec.output);\n        assertTrue(missingSpec.output.contains(\"\\u2717 Spec \"), missingSpec.output);\n        assertTrue(missingSpec.output.contains(\"no-such-spec.yaml\"), missingSpec.output);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 811,
+        "cache_read_input_tokens": 4862,
+        "output_tokens": 1569,
+        "thinking_tokens": 688
+      },
+      "reused": true,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

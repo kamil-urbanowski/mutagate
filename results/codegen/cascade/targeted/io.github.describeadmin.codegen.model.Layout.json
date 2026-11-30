@@ -1,0 +1,99 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.model.Layout",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.5,
+  "score_after": 1.0,
+  "mutants_total": 2,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 3341,
+    "output_tokens": 607
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.LayoutMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/LayoutMutaGate1Test.java",
+      "target": {
+        "source_file": "Layout.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.Layout",
+        "mutated_method": "key",
+        "method_description": "()Ljava/lang/String;",
+        "line": 27,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/Layout::key",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "Layout.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.Layout",
+          "mutated_method": "key",
+          "method_description": "()Ljava/lang/String;",
+          "line": 27,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/Layout::key",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.LayoutMutaGate1Test#keyProducesCorrectLowercaseIdentifier"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\nimport static org.assertj.core.api.Assertions.assertThat;\nimport java.util.Locale;\n\nclass LayoutMutaGate1Test {\n\n    @Test\n    void keyProducesCorrectLowercaseIdentifier() {\n        for (Layout layout : Layout.values()) {\n            String expected = layout.name().toLowerCase(Locale.ROOT);\n            assertThat(layout.key())\n                .describedAs(\"key for %s\", layout)\n                .isEqualTo(expected)\n                .isNotEmpty();\n        }\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.LayoutMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\nimport static org.assertj.core.api.Assertions.assertThat;\nimport java.util.Locale;\n\nclass LayoutMutaGate1Test {\n\n    @Test\n    void keyProducesCorrectLowercaseIdentifier() {\n        for (Layout layout : Layout.values()) {\n            String expected = layout.name().toLowerCase(Locale.ROOT);\n            assertThat(layout.key())\n                .describedAs(\"key for %s\", layout)\n                .isEqualTo(expected)\n                .isNotEmpty();\n        }\n    }\n}\n```\n",
+      "tokens": {
+        "input_tokens": 3341,
+        "output_tokens": 607
+      },
+      "reused": true,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    }
+  ]
+}

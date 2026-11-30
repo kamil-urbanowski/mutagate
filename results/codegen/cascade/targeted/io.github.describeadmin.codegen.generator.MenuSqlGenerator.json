@@ -1,0 +1,193 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.6666666666666666,
+  "score_after": 1.0,
+  "mutants_total": 6,
+  "undetected_before": 2,
+  "newly_detected": 2,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 9527,
+    "output_tokens": 2648
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/MenuSqlGeneratorMutaGate1Test.java",
+      "target": {
+        "source_file": "MenuSqlGenerator.java",
+        "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+        "mutated_method": "grantToAdmin",
+        "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+        "line": 112,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          20
+        ],
+        "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::grantToAdmin",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "generate",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            153
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::generate",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#buttonPermissionsMatchPage",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuComponentMatchesGeneratedFile",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuSqlRespectsRedLines",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#grantToAdminFragmentMustAppearInGeneratedSql",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate2Test#headerIsPresentInGenerate"
+          ]
+        },
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "grantToAdmin",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::grantToAdmin",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#grantToAdminFragmentMustAppearInGeneratedSql"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass MenuSqlGeneratorMutaGate1Test {\n\n    @Test\n    void grantToAdminFragmentMustAppearInGeneratedSql() {\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",\n                \"project\",\n                \"Project\",\n                \"project\",\n                \"\u9879\u76ee\u7ba1\u7406\",\n                \"/api/project\",\n                null,   // Layout can be null for this test\n                null,   // layoutOrigin can be null\n                List.of() // empty fields list\n        );\n\n        String sql = MenuSqlGenerator.generate(spec);\n\n        // The grantToAdmin method should add a row to sys_role_menu.\n        // If the method returns an empty string, this line will be missing.\n        assertThat(sql).contains(\"INSERT INTO sys_role_menu\")\n                       .contains(\"project:%\")   // LIKE '%module:%' part\n                       .contains(\"/biz\");       // ROOT_PATH part\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/MenuSqlGeneratorMutaGate2Test.java",
+      "target": {
+        "source_file": "MenuSqlGenerator.java",
+        "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+        "mutated_method": "header",
+        "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+        "line": 49,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          27
+        ],
+        "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::header",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "generate",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            153
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::generate",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#buttonPermissionsMatchPage",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuComponentMatchesGeneratedFile",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuSqlRespectsRedLines",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#grantToAdminFragmentMustAppearInGeneratedSql",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate2Test#headerIsPresentInGenerate"
+          ]
+        },
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "header",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            27
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::header",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate2Test#headerIsPresentInGenerate"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport org.junit.jupiter.api.BeforeAll;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"MenuSqlGenerator header validation\")\nclass MenuSqlGeneratorMutaGate2Test {\n\n    private static ModuleSpec spec;\n\n    @BeforeAll\n    static void load() throws Exception {\n        spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n    }\n\n    @Test\n    @DisplayName(\"Header comments must appear in generated SQL\")\n    void headerIsPresentInGenerate() {\n        String sql = MenuSqlGenerator.generate(spec);\n        assertThat(sql).contains(\"\u83dc\u5355\u4e0e\u6743\u9650\u70b9\")\n                       .contains(\"-- \u7531 codegen \u751f\u6210\");\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.model.Layout;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass MenuSqlGeneratorMutaGate1Test {\n\n    @Test\n    void grantToAdminFragmentMustAppearInGeneratedSql() {\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",\n                \"project\",\n                \"Project\",\n                \"project\",\n                \"\u9879\u76ee\u7ba1\u7406\",\n                \"/api/project\",\n                null,   // Layout can be null for this test\n                null,   // layoutOrigin can be null\n                List.of() // empty fields list\n        );\n\n        String sql = MenuSqlGenerator.generate(spec);\n\n        // The grantToAdmin method should add a row to sys_role_menu.\n        // If the method returns an empty string, this line will be missing.\n        assertThat(sql).contains(\"INSERT INTO sys_role_menu\")\n                       .contains(\"project:%\")   // LIKE '%module:%' part\n                       .contains(\"/biz\");       // ROOT_PATH part\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 4761,
+        "output_tokens": 1545
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport io.github.describeadmin.codegen.parser.SpecLoader;\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport org.junit.jupiter.api.BeforeAll;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.nio.file.Path;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"MenuSqlGenerator header validation\")\nclass MenuSqlGeneratorMutaGate2Test {\n\n    private static ModuleSpec spec;\n\n    @BeforeAll\n    static void load() throws Exception {\n        spec = SpecLoader.load(Path.of(\"examples/project.yaml\"));\n    }\n\n    @Test\n    @DisplayName(\"Header comments must appear in generated SQL\")\n    void headerIsPresentInGenerate() {\n        String sql = MenuSqlGenerator.generate(spec);\n        assertThat(sql).contains(\"\u83dc\u5355\u4e0e\u6743\u9650\u70b9\")\n                       .contains(\"-- \u7531 codegen \u751f\u6210\");\n    }\n}\n```\n",
+      "tokens": {
+        "input_tokens": 4766,
+        "output_tokens": 1103
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.6666666666666666,
+  "score_after": 0.8333333333333334,
+  "mutants_total": 6,
+  "undetected_before": 2,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 2.0,
+  "tokens": {
+    "input_tokens": 10022,
+    "output_tokens": 7719
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/generator/MenuSqlGeneratorMutaGate1Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "buttonRow",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+          "line": 100,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::buttonRow",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#buttonPermissionsMatchPage",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#testGenerateRouteAndPerms"
+          ]
+        },
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "generate",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            153
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::generate",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#buttonPermissionsMatchPage",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuComponentMatchesGeneratedFile",
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuSqlRespectsRedLines",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#testGenerateRouteAndPerms"
+          ]
+        },
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "grantToAdmin",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;)Ljava/lang/String;",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::grantToAdmin",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#testGenerateRouteAndPerms"
+          ]
+        },
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "menuRow",
+          "method_description": "(Lio/github/describeadmin/codegen/model/ModuleSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+          "line": 84,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            36
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::menuRow",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuComponentMatchesGeneratedFile",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#testGenerateRouteAndPerms"
+          ]
+        },
+        {
+          "source_file": "MenuSqlGenerator.java",
+          "mutated_class": "io.github.describeadmin.codegen.generator.MenuSqlGenerator",
+          "mutated_method": "rootDir",
+          "method_description": "()Ljava/lang/String;",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/generator/MenuSqlGenerator::rootDir",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.FrontendGeneratorTest#menuComponentMatchesGeneratedFile",
+            "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test#testGenerateRouteAndPerms"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.generator;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.Collections;\nimport org.junit.jupiter.api.Test;\n\nclass MenuSqlGeneratorMutaGate1Test {\n\n    @Test\n    void testGenerateRouteAndPerms() {\n        // Arrange: a simple ModuleSpec that does not start with \"/api\"\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",\n                \"testmod\",\n                \"TestEntity\",\n                \"test_entity\",\n                \"Some test module\",\n                \"/foo\",               // apiPrefix without /api prefix\n                null,                 // layout\n                null,                 // layoutOrigin\n                Collections.emptyList()\n        );\n\n        // Act\n        String sql = MenuSqlGenerator.generate(spec);\n\n        // Basic sanity checks on insert counts\n        int menuInsertCount = sql.split(\"INSERT INTO sys_menu\").length - 1;\n        int roleInsertCount = sql.split(\"INSERT INTO sys_role_menu\").length - 1;\n        assertThat(menuInsertCount).as(\"Expected 5 sys_menu inserts (root, menu, 3 buttons)\")\n                .isEqualTo(5);\n        assertThat(roleInsertCount).as(\"Expected 1 sys_role_menu insert\")\n                .isEqualTo(1);\n\n        // Existential checks for each permission code\n        assertThat(sql).contains(\"'testmod:add'\").contains(\"'testmod:edit'\")\n                .contains(\"'testmod:remove'\").contains(\"'testmod:list'\");\n\n        // Verify that the permissions appear in the expected order (add, edit, remove)\n        int idxAdd = sql.indexOf(\"'testmod:add'\");\n        int idxEdit = sql.indexOf(\"'testmod:edit'\");\n        int idxRemove = sql.indexOf(\"'testmod:remove'\");\n        assertThat(idxAdd).as(\"'add' appears before 'edit'\").isLessThan(idxEdit);\n        assertThat(idxEdit).as(\"'edit' appears before 'remove'\").isLessThan(idxRemove);\n\n        // Verify that the route was not prefixed by /api\n        assertThat(sql).contains(\"'/foo'\").doesNotContain(\"'/api/foo'\");\n        // Verify that the root path used in the generated root directory remains unchanged\n        assertThat(sql).contains(\"'/biz'\");\n        // Verify that the root directory uses the expected layout\n        assertThat(sql).contains(\"'BasicLayout'\");\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.Collections;\nimport org.junit.jupiter.api.Test;\n\nclass MenuSqlGeneratorMutaGate1Test {\n\n    @Test\n    void testGeneratedSqlContainsExpectedInsertCountsAndOrder() {\n        // Arrange: a simple ModuleSpec with all needed fields\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",            // basePackage\n                \"foo\",                    // module\n                \"FooEntity\",              // entity\n                \"foo_entity\",             // table\n                \"Test module\",            // comment\n                \"/api/foo\",               // apiPrefix\n                null,                     // layout\n                null,                     // layoutOrigin\n                Collections.emptyList()   // fields\n        );\n\n        // Act\n        String sql = MenuSqlGenerator.generate(spec);\n\n        // Count INSERT statements\n        int menuInsertCount = sql.split(\"INSERT INTO sys_menu\").length - 1;\n        int roleInsertCount = sql.split(\"INSERT INTO sys_role_menu\").length - 1;\n\n        // Assert the expected numbers of INSERT statements\n        assertThat(menuInsertCount).as(\"sys_menu insert count\").isEqualTo(5);\n        assertThat(roleInsertCount).as(\"sys_role_menu insert count\").isEqualTo(1);\n\n        // Verify each permission appears exactly once\n        assertThat(sql).contains(\"'foo:add'\")\n                .contains(\"'foo:edit'\")\n                .contains(\"'foo:remove'\")\n                .contains(\"'foo:list'\");\n        assertThat(getOccurrences(sql, \"'foo:add'\")).as(\"'foo:add' count\").isEqualTo(1);\n        assertThat(getOccurrences(sql, \"'foo:edit'\")).as(\"'foo:edit' count\").isEqualTo(1);\n        assertThat(getOccurrences(sql, \"'foo:remove'\")).as(\"'foo:remove' count\").isEqualTo(1);\n        assertThat(getOccurrences(sql, \"'foo:list'\")).as(\"'foo:list' count\").isEqualTo(1);\n\n        // Verify the order of button permissions: add -> edit -> remove\n        int idxAdd = sql.indexOf(\"'foo:add'\");\n        int idxEdit = sql.indexOf(\"'foo:edit'\");\n        int idxRemove = sql.indexOf(\"'foo:remove'\");\n        assertThat(idxAdd).as(\"index of 'foo:add'\").isLessThan(idxEdit);\n        assertThat(idxEdit).as(\"index of 'foo:edit'\").isLessThan(idxRemove);\n\n        // Ensure the route is correctly stripped from /api prefix\n        assertThat(sql).contains(\"'/foo'\")\n                .doesNotContain(\"'/api/foo'\");\n    }\n\n    /** Helper to count occurrences of a literal substring in a string. */\n    private int getOccurrences(String source, String target) {\n        int count = 0;\n        int idx = 0;\n        while ((idx = source.indexOf(target, idx)) != -1) {\n            count++;\n            idx += target.length();\n        }\n        return count;\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 4563,
+        "output_tokens": 3936
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test\nio.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test.testGeneratedSqlContainsExpectedInsertCountsAndOrder -- Time elapsed: [time] <<< FAILURE!\nFailures:\nMenuSqlGeneratorMutaGate1Test.testGeneratedSqlContainsExpectedInsertCountsAndOrder:42 ['foo:add' count]\nTests run: 1, Failures: 1, Errors: 0, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project codegen: There are test failures.\nSee target/surefire-reports for the individual test results.\nSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.generator.MenuSqlGeneratorMutaGate1Test",
+      "attempt": 2,
+      "reply": "```java\npackage io.github.describeadmin.codegen.generator;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport io.github.describeadmin.codegen.model.ModuleSpec;\nimport java.util.Collections;\nimport org.junit.jupiter.api.Test;\n\nclass MenuSqlGeneratorMutaGate1Test {\n\n    @Test\n    void testGenerateRouteAndPerms() {\n        // Arrange: a simple ModuleSpec that does not start with \"/api\"\n        ModuleSpec spec = new ModuleSpec(\n                \"com.example\",\n                \"testmod\",\n                \"TestEntity\",\n                \"test_entity\",\n                \"Some test module\",\n                \"/foo\",               // apiPrefix without /api prefix\n                null,                 // layout\n                null,                 // layoutOrigin\n                Collections.emptyList()\n        );\n\n        // Act\n        String sql = MenuSqlGenerator.generate(spec);\n\n        // Basic sanity checks on insert counts\n        int menuInsertCount = sql.split(\"INSERT INTO sys_menu\").length - 1;\n        int roleInsertCount = sql.split(\"INSERT INTO sys_role_menu\").length - 1;\n        assertThat(menuInsertCount).as(\"Expected 5 sys_menu inserts (root, menu, 3 buttons)\")\n                .isEqualTo(5);\n        assertThat(roleInsertCount).as(\"Expected 1 sys_role_menu insert\")\n                .isEqualTo(1);\n\n        // Existential checks for each permission code\n        assertThat(sql).contains(\"'testmod:add'\").contains(\"'testmod:edit'\")\n                .contains(\"'testmod:remove'\").contains(\"'testmod:list'\");\n\n        // Verify that the permissions appear in the expected order (add, edit, remove)\n        int idxAdd = sql.indexOf(\"'testmod:add'\");\n        int idxEdit = sql.indexOf(\"'testmod:edit'\");\n        int idxRemove = sql.indexOf(\"'testmod:remove'\");\n        assertThat(idxAdd).as(\"'add' appears before 'edit'\").isLessThan(idxEdit);\n        assertThat(idxEdit).as(\"'edit' appears before 'remove'\").isLessThan(idxRemove);\n\n        // Verify that the route was not prefixed by /api\n        assertThat(sql).contains(\"'/foo'\").doesNotContain(\"'/api/foo'\");\n        // Verify that the root path used in the generated root directory remains unchanged\n        assertThat(sql).contains(\"'/biz'\");\n        // Verify that the root directory uses the expected layout\n        assertThat(sql).contains(\"'BasicLayout'\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 5459,
+        "output_tokens": 3783
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    }
+  ]
+}

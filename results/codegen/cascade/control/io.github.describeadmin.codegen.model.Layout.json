@@ -1,0 +1,157 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.model.Layout",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.5,
+  "score_after": 1.0,
+  "mutants_total": 2,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 2,
+  "kept": 1,
+  "acceptance_rate": 0.5,
+  "attempts_per_kept_test": 2.0,
+  "tokens": {
+    "input_tokens": 3244,
+    "output_tokens": 1865,
+    "cache_creation_input_tokens": 6072,
+    "cache_read_input_tokens": 0,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.LayoutMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/LayoutMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "Layout.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.Layout",
+          "mutated_method": "of",
+          "method_description": "(Ljava/lang/String;)Ljava/util/Optional;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#flatLayoutDropsModuleSegment",
+            "io.github.describeadmin.codegen.SpecLoaderTest$PackageLayout#cliOverridesSpec",
+            "io.github.describeadmin.codegen.SpecLoaderTest$PackageLayout#precedence",
+            "io.github.describeadmin.codegen.SpecLoaderTest$PackageLayout#specKeyFlat",
+            "io.github.describeadmin.codegen.model.LayoutMutaGate1Test#ofHandlesVariousInputs"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.util.Optional;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass LayoutMutaGate1Test {\n\n    @Test\n    void ofHandlesVariousInputs() {\n        // null value\n        assertThat(Layout.of(null)).isEqualTo(Optional.empty());\n\n        // empty or whitespace only\n        assertThat(Layout.of(\"\")).isEqualTo(Optional.empty());\n        assertThat(Layout.of(\"   \")).isEqualTo(Optional.empty());\n\n        // valid keys \u2013 case\u2011insensitive and trimmed\n        assertThat(Layout.of(\"nested\")).isEqualTo(Optional.of(Layout.NESTED));\n        assertThat(Layout.of(\"NESTED\")).isEqualTo(Optional.of(Layout.NESTED));\n        assertThat(Layout.of(\"   nested   \")).isEqualTo(Optional.of(Layout.NESTED));\n\n        assertThat(Layout.of(\"flat\")).isEqualTo(Optional.of(Layout.FLAT));\n        assertThat(Layout.of(\"flat   \")).isEqualTo(Optional.of(Layout.FLAT));\n        assertThat(Layout.of(\"   FLAT   \")).isEqualTo(Optional.of(Layout.FLAT));\n\n        // invalid key\n        assertThat(Layout.of(\"sideways\")).isEqualTo(Optional.empty());\n        assertThat(Layout.of(\"nestedflat\")).isEqualTo(Optional.empty());\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.LayoutMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/LayoutMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "Layout.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.Layout",
+          "mutated_method": "key",
+          "method_description": "()Ljava/lang/String;",
+          "line": 27,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/Layout::key",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.LayoutMutaGate1Test#ofHandlesNullCaseWhitespaceAndInvalidInputs"
+          ]
+        },
+        {
+          "source_file": "Layout.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.Layout",
+          "mutated_method": "of",
+          "method_description": "(Ljava/lang/String;)Ljava/util/Optional;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#flatLayoutDropsModuleSegment",
+            "io.github.describeadmin.codegen.SpecLoaderTest$PackageLayout#cliOverridesSpec",
+            "io.github.describeadmin.codegen.SpecLoaderTest$PackageLayout#precedence",
+            "io.github.describeadmin.codegen.SpecLoaderTest$PackageLayout#specKeyFlat",
+            "io.github.describeadmin.codegen.model.LayoutMutaGate1Test#ofHandlesNullCaseWhitespaceAndInvalidInputs"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.util.Optional;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass LayoutMutaGate1Test {\n\n    @Test\n    void ofHandlesNullCaseWhitespaceAndInvalidInputs() {\n        assertEquals(Optional.empty(), Layout.of(null));\n        assertEquals(Optional.empty(), Layout.of(\"\"));\n        assertEquals(Optional.empty(), Layout.of(\"   \"));\n        assertEquals(Optional.empty(), Layout.of(\"nest\"));\n        assertEquals(Optional.empty(), Layout.of(\"nested flat\"));\n        assertEquals(Optional.empty(), Layout.of(\"ne sted\"));\n\n        assertSame(Layout.NESTED, Layout.of(\"nested\").orElseThrow());\n        assertSame(Layout.NESTED, Layout.of(\"NESTED\").orElseThrow());\n        assertSame(Layout.NESTED, Layout.of(\"  NeStEd\\t\").orElseThrow());\n        assertSame(Layout.NESTED, Layout.of(\"\\nnested\\n\").orElseThrow());\n\n        assertSame(Layout.FLAT, Layout.of(\"flat\").orElseThrow());\n        assertSame(Layout.FLAT, Layout.of(\"FLAT\").orElseThrow());\n        assertSame(Layout.FLAT, Layout.of(\"  fLaT \").orElseThrow());\n        assertSame(Layout.FLAT, Layout.of(\"\\tflat\\r\\n\").orElseThrow());\n\n        for (Layout l : Layout.values()) {\n            assertSame(l, Layout.of(l.key()).orElseThrow());\n            assertSame(l, Layout.of(l.name()).orElseThrow());\n        }\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.LayoutMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.util.Optional;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass LayoutMutaGate1Test {\n\n    @Test\n    void ofHandlesVariousInputs() {\n        // null value\n        assertThat(Layout.of(null)).isEqualTo(Optional.empty());\n\n        // empty or whitespace only\n        assertThat(Layout.of(\"\")).isEqualTo(Optional.empty());\n        assertThat(Layout.of(\"   \")).isEqualTo(Optional.empty());\n\n        // valid keys \u2013 case\u2011insensitive and trimmed\n        assertThat(Layout.of(\"nested\")).isEqualTo(Optional.of(Layout.NESTED));\n        assertThat(Layout.of(\"NESTED\")).isEqualTo(Optional.of(Layout.NESTED));\n        assertThat(Layout.of(\"   nested   \")).isEqualTo(Optional.of(Layout.NESTED));\n\n        assertThat(Layout.of(\"flat\")).isEqualTo(Optional.of(Layout.FLAT));\n        assertThat(Layout.of(\"flat   \")).isEqualTo(Optional.of(Layout.FLAT));\n        assertThat(Layout.of(\"   FLAT   \")).isEqualTo(Optional.of(Layout.FLAT));\n\n        // invalid key\n        assertThat(Layout.of(\"sideways\")).isEqualTo(Optional.empty());\n        assertThat(Layout.of(\"nestedflat\")).isEqualTo(Optional.empty());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 3242,
+        "output_tokens": 1198
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.LayoutMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.util.Optional;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass LayoutMutaGate1Test {\n\n    @Test\n    void ofHandlesNullCaseWhitespaceAndInvalidInputs() {\n        assertEquals(Optional.empty(), Layout.of(null));\n        assertEquals(Optional.empty(), Layout.of(\"\"));\n        assertEquals(Optional.empty(), Layout.of(\"   \"));\n        assertEquals(Optional.empty(), Layout.of(\"nest\"));\n        assertEquals(Optional.empty(), Layout.of(\"nested flat\"));\n        assertEquals(Optional.empty(), Layout.of(\"ne sted\"));\n\n        assertSame(Layout.NESTED, Layout.of(\"nested\").orElseThrow());\n        assertSame(Layout.NESTED, Layout.of(\"NESTED\").orElseThrow());\n        assertSame(Layout.NESTED, Layout.of(\"  NeStEd\\t\").orElseThrow());\n        assertSame(Layout.NESTED, Layout.of(\"\\nnested\\n\").orElseThrow());\n\n        assertSame(Layout.FLAT, Layout.of(\"flat\").orElseThrow());\n        assertSame(Layout.FLAT, Layout.of(\"FLAT\").orElseThrow());\n        assertSame(Layout.FLAT, Layout.of(\"  fLaT \").orElseThrow());\n        assertSame(Layout.FLAT, Layout.of(\"\\tflat\\r\\n\").orElseThrow());\n\n        for (Layout l : Layout.values()) {\n            assertSame(l, Layout.of(l.key()).orElseThrow());\n            assertSame(l, Layout.of(l.name()).orElseThrow());\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6072,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 667,
+        "thinking_tokens": 0
+      },
+      "reused": true,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

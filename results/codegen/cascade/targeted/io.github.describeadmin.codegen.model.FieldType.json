@@ -1,0 +1,522 @@
+{
+  "repo": "codegen",
+  "class": "io.github.describeadmin.codegen.model.FieldType",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "7697931d89755fe35b6cd149d774babd85af9bd5",
+    "date": "2026-11-29",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "036a5781fdb1d47a5c8ef1881565cd91c0855065",
+    "provider": "cascade",
+    "first_provider": "local",
+    "first_provider_version": "mlx-lm 0.32.2, mlx 0.32.4, transformers 5.24.1",
+    "first_model": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+    "first_revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+    "first_effort": "medium",
+    "first_temperature": "1.0",
+    "first_top_p": "1.0",
+    "first_max_tokens": "8192",
+    "second_provider": "claude-code",
+    "second_provider_version": "2.1.332",
+    "second_model": "claude-sonnet-5-5",
+    "second_effort": "medium",
+    "second_system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.6875,
+  "score_after": 1.0,
+  "mutants_total": 16,
+  "undetected_before": 5,
+  "newly_detected": 5,
+  "candidates": 6,
+  "kept": 5,
+  "acceptance_rate": 0.8333333333333334,
+  "attempts_per_kept_test": 1.2,
+  "tokens": {
+    "input_tokens": 30855,
+    "output_tokens": 4942,
+    "cache_creation_input_tokens": 944,
+    "cache_read_input_tokens": 10266,
+    "thinking_tokens": 458
+  },
+  "ledger": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate1Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldTypeMutaGate1Test.java",
+      "target": {
+        "source_file": "FieldType.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+        "mutated_method": "allKeys",
+        "method_description": "()Ljava/util/List;",
+        "line": 54,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with Collections.emptyList for io/github/describeadmin/codegen/model/FieldType::allKeys",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "allKeys",
+          "method_description": "()Ljava/util/List;",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with Collections.emptyList for io/github/describeadmin/codegen/model/FieldType::allKeys",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate1Test#allKeysShouldReturnKeysOfAllValues"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n/**\n * Mutation test guard for {@link FieldType#allKeys()}.\n *\n * <p>Ensures that the static method returns a list containing all enum keys. If the implementation\n * is replaced with {@link java.util.Collections#emptyList()}, this test will fail.\n */\n@DisplayName(\"FieldType allKeys() mutation guard\")\nclass FieldTypeMutaGate1Test {\n\n    @Test\n    @DisplayName(\"allKeys should return a non\u2011empty list of enum keys\")\n    void allKeysShouldReturnKeysOfAllValues() {\n        List<String> keys = FieldType.allKeys();\n        // The list must not be empty.\n        assertThat(keys).isNotEmpty();\n\n        // It should contain one entry per enum constant.\n        assertThat(keys).hasSize(FieldType.values().length);\n\n        // Each enum constant's key must appear in the returned list.\n        for (FieldType type : FieldType.values()) {\n            assertThat(keys).contains(type.key());\n        }\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldTypeMutaGate2Test.java",
+      "target": {
+        "source_file": "FieldType.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+        "mutated_method": "javaSimpleType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 64,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          11
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "MISSED_TARGET",
+      "detail": "target ended SURVIVED",
+      "mutants_killed": [
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            21
+          ],
+          "description": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeReturnsWithoutPackage"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeReturnsWithoutPackage"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldType::javaSimpleType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeReturnsWithoutPackage"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"FieldType javaSimpleType contract\")\nclass FieldTypeMutaGate2Test {\n\n    @Test\n    @DisplayName(\"simple names must be returned without the package prefix\")\n    void javaSimpleTypeReturnsWithoutPackage() {\n        assertThat(FieldType.STRING.javaSimpleType()).isEqualTo(\"String\");\n        assertThat(FieldType.TEXT.javaSimpleType()).isEqualTo(\"String\");\n        assertThat(FieldType.INT.javaSimpleType()).isEqualTo(\"Integer\");\n        assertThat(FieldType.LONG.javaSimpleType()).isEqualTo(\"Long\");\n        assertThat(FieldType.DECIMAL.javaSimpleType()).isEqualTo(\"BigDecimal\");\n        assertThat(FieldType.FLAG.javaSimpleType()).isEqualTo(\"Integer\");\n        assertThat(FieldType.DATE.javaSimpleType()).isEqualTo(\"LocalDate\");\n        assertThat(FieldType.DATETIME.javaSimpleType()).isEqualTo(\"LocalDateTime\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate3Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldTypeMutaGate3Test.java",
+      "target": {
+        "source_file": "FieldType.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+        "mutated_method": "key",
+        "method_description": "()Ljava/lang/String;",
+        "line": 58,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldType::key",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "key",
+          "method_description": "()Ljava/lang/String;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldType::key",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate3Test#keyReturnsCorrectString"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldType;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass FieldTypeMutaGate3Test {\n\n    @Test\n    void keyReturnsCorrectString() {\n        assertThat(FieldType.STRING.key()).isEqualTo(\"string\");\n        assertThat(FieldType.TEXT.key()).isEqualTo(\"text\");\n        assertThat(FieldType.INT.key()).isEqualTo(\"int\");\n        assertThat(FieldType.LONG.key()).isEqualTo(\"long\");\n        assertThat(FieldType.DECIMAL.key()).isEqualTo(\"decimal\");\n        assertThat(FieldType.FLAG.key()).isEqualTo(\"flag\");\n        assertThat(FieldType.DATE.key()).isEqualTo(\"date\");\n        assertThat(FieldType.DATETIME.key()).isEqualTo(\"datetime\");\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate4Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldTypeMutaGate4Test.java",
+      "target": {
+        "source_file": "FieldType.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+        "mutated_method": "needsLength",
+        "method_description": "()Z",
+        "line": 77,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced boolean return with false for io/github/describeadmin/codegen/model/FieldType::needsLength",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "needsLength",
+          "method_description": "()Z",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with false for io/github/describeadmin/codegen/model/FieldType::needsLength",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate4Test#needsLengthFlagAccuracy"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "needsLength",
+          "method_description": "()Z",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with true for io/github/describeadmin/codegen/model/FieldType::needsLength",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate4Test#needsLengthFlagAccuracy"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "needsPrecision",
+          "method_description": "()Z",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with false for io/github/describeadmin/codegen/model/FieldType::needsPrecision",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate4Test#needsLengthFlagAccuracy",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate5Test#testNeedsPrecisionMatchesEnumDefinition"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\n@DisplayName(\"FieldType mutation guard\")\nclass FieldTypeMutaGate4Test {\n\n    @Test\n    @DisplayName(\"\u5b57\u6bb5\u7c7b\u578b\u662f\u5426\u9700\u8981\u957f\u5ea6\u4fee\u9970\u7b26\")\n    void needsLengthFlagAccuracy() {\n        // \u666e\u901a\u5b57\u7b26\u4e32\u5b57\u6bb5\u9700\u8981\u957f\u5ea6\n        assertThat(FieldType.STRING.needsLength())\n                .as(\"STRING should require a length\")\n                .isTrue();\n\n        // TEXT \u5b57\u6bb5\u4e0d\u9700\u8981\u957f\u5ea6\n        assertThat(FieldType.TEXT.needsLength())\n                .as(\"TEXT should not require a length\")\n                .isFalse();\n\n        // DECIMAL \u5b57\u6bb5\u4e0d\u9700\u8981\u957f\u5ea6\uff0c\u4f46\u9700\u8981\u7cbe\u5ea6\n        assertThat(FieldType.DECIMAL.needsLength())\n                .as(\"DECIMAL should not require a length\")\n                .isFalse();\n\n        // FLAG\u3001INT \u7b49\u5b57\u6bb5\u4e0d\u9700\u8981\u957f\u5ea6\n        for (FieldType t : new FieldType[] {\n                FieldType.FLAG, FieldType.INT, FieldType.LONG, FieldType.DATE, FieldType.DATETIME\n        }) {\n            assertThat(t.needsLength())\n                    .as(t + \" should not require a length\")\n                    .isFalse();\n        }\n\n        // \u590d\u5408\u5b57\u6bb5\u7684\u7cbe\u5ea6\u68c0\u67e5\n        assertThat(FieldType.DECIMAL.needsPrecision())\n                .as(\"DECIMAL should require precision\")\n                .isTrue();\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate5Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldTypeMutaGate5Test.java",
+      "target": {
+        "source_file": "FieldType.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+        "mutated_method": "needsPrecision",
+        "method_description": "()Z",
+        "line": 81,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced boolean return with true for io/github/describeadmin/codegen/model/FieldType::needsPrecision",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "local",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "needsPrecision",
+          "method_description": "()Z",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with false for io/github/describeadmin/codegen/model/FieldType::needsPrecision",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate4Test#needsLengthFlagAccuracy",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate5Test#testNeedsPrecisionMatchesEnumDefinition"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "needsPrecision",
+          "method_description": "()Z",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with true for io/github/describeadmin/codegen/model/FieldType::needsPrecision",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate5Test#testNeedsPrecisionMatchesEnumDefinition"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport org.junit.jupiter.api.Test;\n\n/**\n * Tests the {@link FieldType#needsPrecision()} method against mutation that\n * forces it to always return {@code true}.  The original implementation\n * should give the correct value for each enum constant.\n */\nclass FieldTypeMutaGate5Test {\n\n    @Test\n    void testNeedsPrecisionMatchesEnumDefinition() {\n        // DECIMAL explicitly needs precision\n        assertThat(FieldType.DECIMAL.needsPrecision()).isTrue();\n        // All other types should not need precision\n        assertThat(FieldType.STRING.needsPrecision()).isFalse();\n        assertThat(FieldType.TEXT.needsPrecision()).isFalse();\n        assertThat(FieldType.INT.needsPrecision()).isFalse();\n        assertThat(FieldType.LONG.needsPrecision()).isFalse();\n        assertThat(FieldType.FLAG.needsPrecision()).isFalse();\n        assertThat(FieldType.DATE.needsPrecision()).isFalse();\n        assertThat(FieldType.DATETIME.needsPrecision()).isFalse();\n    }\n}\n"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test",
+      "path": "src/test/java/io/github/describeadmin/codegen/model/FieldTypeMutaGate2Test.java",
+      "target": {
+        "source_file": "FieldType.java",
+        "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+        "mutated_method": "javaSimpleType",
+        "method_description": "()Ljava/lang/String;",
+        "line": 64,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          11
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            11
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeHandlesDotAtIndexZero"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            21
+          ],
+          "description": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeHandlesDotAtIndexZero"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeHandlesDotAtIndexZero"
+          ]
+        },
+        {
+          "source_file": "FieldType.java",
+          "mutated_class": "io.github.describeadmin.codegen.model.FieldType",
+          "mutated_method": "javaSimpleType",
+          "method_description": "()Ljava/lang/String;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with \"\" for io/github/describeadmin/codegen/model/FieldType::javaSimpleType",
+          "status": "KILLED",
+          "killing_tests": [
+            "io.github.describeadmin.codegen.GeneratorTest#entityIsThin",
+            "io.github.describeadmin.codegen.GeneratorTest#generatedJavaHasAllImports",
+            "io.github.describeadmin.codegen.SpecLoaderTest#typeMapping",
+            "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test#javaSimpleTypeHandlesDotAtIndexZero"
+          ]
+        }
+      ],
+      "source": "package io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldTypeMutaGate2Test {\n\n    @Test\n    void javaSimpleTypeHandlesDotAtIndexZero() throws Exception {\n        // Normal cases: no dot (index -1) and a fully qualified name\n        assertEquals(\"String\", FieldType.TEXT.javaSimpleType());\n        assertEquals(\"BigDecimal\", FieldType.DECIMAL.javaSimpleType());\n\n        // Boundary case: a dot at index 0 must still be stripped.\n        // The enum constants never hit this, so set the field via reflection temporarily.\n        Field f = FieldType.class.getDeclaredField(\"javaType\");\n        f.setAccessible(true);\n        String original = (String) f.get(FieldType.STRING);\n        try {\n            f.set(FieldType.STRING, \".Foo\");\n            assertEquals(\"Foo\", FieldType.STRING.javaSimpleType());\n        } finally {\n            f.set(FieldType.STRING, original);\n        }\n        assertEquals(\"String\", FieldType.STRING.javaSimpleType());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n/**\n * Mutation test guard for {@link FieldType#allKeys()}.\n *\n * <p>Ensures that the static method returns a list containing all enum keys. If the implementation\n * is replaced with {@link java.util.Collections#emptyList()}, this test will fail.\n */\n@DisplayName(\"FieldType allKeys() mutation guard\")\nclass FieldTypeMutaGate1Test {\n\n    @Test\n    @DisplayName(\"allKeys should return a non\u2011empty list of enum keys\")\n    void allKeysShouldReturnKeysOfAllValues() {\n        List<String> keys = FieldType.allKeys();\n        // The list must not be empty.\n        assertThat(keys).isNotEmpty();\n\n        // It should contain one entry per enum constant.\n        assertThat(keys).hasSize(FieldType.values().length);\n\n        // Each enum constant's key must appear in the returned list.\n        for (FieldType type : FieldType.values()) {\n            assertThat(keys).contains(type.key());\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6176,
+        "output_tokens": 697
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@DisplayName(\"FieldType javaSimpleType contract\")\nclass FieldTypeMutaGate2Test {\n\n    @Test\n    @DisplayName(\"simple names must be returned without the package prefix\")\n    void javaSimpleTypeReturnsWithoutPackage() {\n        assertThat(FieldType.STRING.javaSimpleType()).isEqualTo(\"String\");\n        assertThat(FieldType.TEXT.javaSimpleType()).isEqualTo(\"String\");\n        assertThat(FieldType.INT.javaSimpleType()).isEqualTo(\"Integer\");\n        assertThat(FieldType.LONG.javaSimpleType()).isEqualTo(\"Long\");\n        assertThat(FieldType.DECIMAL.javaSimpleType()).isEqualTo(\"BigDecimal\");\n        assertThat(FieldType.FLAG.javaSimpleType()).isEqualTo(\"Integer\");\n        assertThat(FieldType.DATE.javaSimpleType()).isEqualTo(\"LocalDate\");\n        assertThat(FieldType.DATETIME.javaSimpleType()).isEqualTo(\"LocalDateTime\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6222,
+        "output_tokens": 1199
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport io.github.describeadmin.codegen.model.FieldType;\nimport org.junit.jupiter.api.Test;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nclass FieldTypeMutaGate3Test {\n\n    @Test\n    void keyReturnsCorrectString() {\n        assertThat(FieldType.STRING.key()).isEqualTo(\"string\");\n        assertThat(FieldType.TEXT.key()).isEqualTo(\"text\");\n        assertThat(FieldType.INT.key()).isEqualTo(\"int\");\n        assertThat(FieldType.LONG.key()).isEqualTo(\"long\");\n        assertThat(FieldType.DECIMAL.key()).isEqualTo(\"decimal\");\n        assertThat(FieldType.FLAG.key()).isEqualTo(\"flag\");\n        assertThat(FieldType.DATE.key()).isEqualTo(\"date\");\n        assertThat(FieldType.DATETIME.key()).isEqualTo(\"datetime\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6164,
+        "output_tokens": 742
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\n@DisplayName(\"FieldType mutation guard\")\nclass FieldTypeMutaGate4Test {\n\n    @Test\n    @DisplayName(\"\u5b57\u6bb5\u7c7b\u578b\u662f\u5426\u9700\u8981\u957f\u5ea6\u4fee\u9970\u7b26\")\n    void needsLengthFlagAccuracy() {\n        // \u666e\u901a\u5b57\u7b26\u4e32\u5b57\u6bb5\u9700\u8981\u957f\u5ea6\n        assertThat(FieldType.STRING.needsLength())\n                .as(\"STRING should require a length\")\n                .isTrue();\n\n        // TEXT \u5b57\u6bb5\u4e0d\u9700\u8981\u957f\u5ea6\n        assertThat(FieldType.TEXT.needsLength())\n                .as(\"TEXT should not require a length\")\n                .isFalse();\n\n        // DECIMAL \u5b57\u6bb5\u4e0d\u9700\u8981\u957f\u5ea6\uff0c\u4f46\u9700\u8981\u7cbe\u5ea6\n        assertThat(FieldType.DECIMAL.needsLength())\n                .as(\"DECIMAL should not require a length\")\n                .isFalse();\n\n        // FLAG\u3001INT \u7b49\u5b57\u6bb5\u4e0d\u9700\u8981\u957f\u5ea6\n        for (FieldType t : new FieldType[] {\n                FieldType.FLAG, FieldType.INT, FieldType.LONG, FieldType.DATE, FieldType.DATETIME\n        }) {\n            assertThat(t.needsLength())\n                    .as(t + \" should not require a length\")\n                    .isFalse();\n        }\n\n        // \u590d\u5408\u5b57\u6bb5\u7684\u7cbe\u5ea6\u68c0\u67e5\n        assertThat(FieldType.DECIMAL.needsPrecision())\n                .as(\"DECIMAL should require precision\")\n                .isTrue();\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6149,
+        "output_tokens": 600
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport org.junit.jupiter.api.Test;\n\n/**\n * Tests the {@link FieldType#needsPrecision()} method against mutation that\n * forces it to always return {@code true}.  The original implementation\n * should give the correct value for each enum constant.\n */\nclass FieldTypeMutaGate5Test {\n\n    @Test\n    void testNeedsPrecisionMatchesEnumDefinition() {\n        // DECIMAL explicitly needs precision\n        assertThat(FieldType.DECIMAL.needsPrecision()).isTrue();\n        // All other types should not need precision\n        assertThat(FieldType.STRING.needsPrecision()).isFalse();\n        assertThat(FieldType.TEXT.needsPrecision()).isFalse();\n        assertThat(FieldType.INT.needsPrecision()).isFalse();\n        assertThat(FieldType.LONG.needsPrecision()).isFalse();\n        assertThat(FieldType.FLAG.needsPrecision()).isFalse();\n        assertThat(FieldType.DATE.needsPrecision()).isFalse();\n        assertThat(FieldType.DATETIME.needsPrecision()).isFalse();\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 6142,
+        "output_tokens": 803
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "local"
+    },
+    {
+      "test_class": "io.github.describeadmin.codegen.model.FieldTypeMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage io.github.describeadmin.codegen.model;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass FieldTypeMutaGate2Test {\n\n    @Test\n    void javaSimpleTypeHandlesDotAtIndexZero() throws Exception {\n        // Normal cases: no dot (index -1) and a fully qualified name\n        assertEquals(\"String\", FieldType.TEXT.javaSimpleType());\n        assertEquals(\"BigDecimal\", FieldType.DECIMAL.javaSimpleType());\n\n        // Boundary case: a dot at index 0 must still be stripped.\n        // The enum constants never hit this, so set the field via reflection temporarily.\n        Field f = FieldType.class.getDeclaredField(\"javaType\");\n        f.setAccessible(true);\n        String original = (String) f.get(FieldType.STRING);\n        try {\n            f.set(FieldType.STRING, \".Foo\");\n            assertEquals(\"Foo\", FieldType.STRING.javaSimpleType());\n        } finally {\n            f.set(FieldType.STRING, original);\n        }\n        assertEquals(\"String\", FieldType.STRING.javaSimpleType());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 944,
+        "cache_read_input_tokens": 10266,
+        "output_tokens": 901,
+        "thinking_tokens": 458
+      },
+      "reused": true,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}
