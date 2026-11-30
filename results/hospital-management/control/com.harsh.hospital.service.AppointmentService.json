@@ -1,0 +1,563 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.service.AppointmentService",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.4782608695652174,
+  "score_after": 0.782608695652174,
+  "mutants_total": 23,
+  "undetected_before": 12,
+  "newly_detected": 7,
+  "candidates": 5,
+  "kept": 5,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 4586,
+    "cache_read_input_tokens": 35150,
+    "output_tokens": 8764,
+    "thinking_tokens": 1823
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/service/AppointmentServiceMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            68
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            123
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::book",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "resolvePatientId",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+          "line": 127,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "resolvePatientId",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+          "line": 130,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "resolvePatientId",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+          "line": 133,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            30
+          ],
+          "description": "replaced Long return value with 0L for com/harsh/hospital/service/AppointmentService::resolvePatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentRequest;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nclass AppointmentServiceMutaGate1Test {\n\n    @Test\n    void book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse() {\n        AppointmentRepository appointmentRepository = mock(AppointmentRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        AppointmentMapper mapper = mock(AppointmentMapper.class);\n        AppointmentService service =\n                new AppointmentService(appointmentRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails admin = mock(AppUserDetails.class);\n        when(admin.getRole()).thenReturn(Role.ADMIN);\n\n        Long patientId = 42L;\n        Long doctorId = 7L;\n        LocalDateTime when = LocalDateTime.now().plusDays(2);\n\n        Patient patient = Patient.builder().id(patientId).build();\n        Doctor doctor = Doctor.builder().id(doctorId).build();\n        when(patientRepository.findById(patientId)).thenReturn(Optional.of(patient));\n        when(doctorRepository.findById(doctorId)).thenReturn(Optional.of(doctor));\n        when(appointmentRepository.existsByDoctorIdAndStartTimeAndStatusNot(\n                        doctorId, when, AppointmentStatus.CANCELLED))\n                .thenReturn(false);\n        when(appointmentRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));\n\n        AppointmentResponse expected = new AppointmentResponse(\n                1L, patientId, null, doctorId, null, when, AppointmentStatus.SCHEDULED,\n                \"follow-up\", null, null, null);\n        when(mapper.toResponse(any(Appointment.class))).thenReturn(expected);\n\n        AppointmentResponse actual =\n                service.book(new AppointmentRequest(patientId, doctorId, when, \"follow-up\"), admin);\n\n        ArgumentCaptor<Appointment> captor = ArgumentCaptor.forClass(Appointment.class);\n        verify(appointmentRepository).save(captor.capture());\n        Appointment saved = captor.getValue();\n        assertThat(saved.getPatient()).isSameAs(patient);\n        assertThat(saved.getDoctor()).isSameAs(doctor);\n        assertThat(saved.getStartTime()).isEqualTo(when);\n        assertThat(saved.getReason()).isEqualTo(\"follow-up\");\n        assertThat(saved.getStatus()).isEqualTo(AppointmentStatus.SCHEDULED);\n        assertThat(actual).isSameAs(expected);\n        verify(mapper).toResponse(saved);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/service/AppointmentServiceMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 92,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate2Test#cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            58
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate2Test#cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            48
+          ],
+          "description": "removed call to com/harsh/hospital/domain/Appointment::setStatus",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate2Test#cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 97,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            53
+          ],
+          "description": "removed call to com/harsh/hospital/domain/Appointment::setCancelledAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate2Test#cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            67
+          ],
+          "description": "removed call to com/harsh/hospital/domain/Appointment::setCancelReason",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate2Test#cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "cancel",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/dto/AppointmentDtos$CancelRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            74
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::cancel",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate2Test#cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.Instant;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass AppointmentServiceMutaGate2Test {\n\n    @Test\n    void cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse() {\n        AppointmentRepository appointmentRepository = mock(AppointmentRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        AppointmentMapper mapper = mock(AppointmentMapper.class);\n        AppointmentService service =\n                new AppointmentService(appointmentRepository, patientRepository, doctorRepository, mapper);\n\n        Patient patient = Patient.builder().id(1L).fullName(\"Alice\").build();\n        User user = User.builder()\n                .id(10L)\n                .username(\"alice\")\n                .password(\"x\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .patient(patient)\n                .build();\n        AppUserDetails caller = new AppUserDetails(user);\n\n        Appointment appt = Appointment.builder()\n                .id(77L)\n                .patient(Patient.builder().id(1L).build())\n                .doctor(Doctor.builder().id(5L).build())\n                .startTime(LocalDateTime.now().plusDays(2))\n                .status(AppointmentStatus.SCHEDULED)\n                .cancelReason(\"stale reason\")\n                .build();\n        when(appointmentRepository.findById(77L)).thenReturn(Optional.of(appt));\n\n        AppointmentResponse expected = new AppointmentResponse(\n                77L, 1L, \"Alice\", 5L, null, null, AppointmentStatus.CANCELLED, null, null, null, null);\n        when(mapper.toResponse(appt)).thenReturn(expected);\n\n        Instant before = Instant.now();\n        AppointmentResponse actual = service.cancel(77L, null, caller);\n        Instant after = Instant.now();\n\n        assertThat(actual).isSameAs(expected);\n        assertThat(appt.getStatus()).isEqualTo(AppointmentStatus.CANCELLED);\n        assertThat(appt.getCancelReason()).isNull();\n        assertThat(appt.getCancelledAt()).isNotNull();\n        assertThat(appt.getCancelledAt()).isBetween(before, after);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/service/AppointmentServiceMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "list",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate3Test#list_forDoctorAndAdmin_usesRoleScopedQueryAndMapsContent",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "list",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate3Test#list_forDoctorAndAdmin_usesRoleScopedQueryAndMapsContent",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "list",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 123,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            55
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::list",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate3Test#list_forDoctorAndAdmin_usesRoleScopedQueryAndMapsContent"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\n@ExtendWith(MockitoExtension.class)\nclass AppointmentServiceMutaGate3Test {\n\n    @Mock private AppointmentRepository appointmentRepository;\n    @Mock private PatientRepository patientRepository;\n    @Mock private DoctorRepository doctorRepository;\n    @Mock private AppointmentMapper appointmentMapper;\n    @Mock private AppUserDetails doctorCaller;\n    @Mock private AppUserDetails adminCaller;\n\n    private static AppointmentResponse response(long id) {\n        return new AppointmentResponse(\n                id, null, null, null, null, null, AppointmentStatus.SCHEDULED, null, null, null, null);\n    }\n\n    @Test\n    void list_forDoctorAndAdmin_usesRoleScopedQueryAndMapsContent() {\n        AppointmentService service = new AppointmentService(\n                appointmentRepository, patientRepository, doctorRepository, appointmentMapper);\n        Pageable pageable = PageRequest.of(0, 10);\n\n        Appointment a1 = Appointment.builder().id(1L).build();\n        Appointment a2 = Appointment.builder().id(2L).build();\n        AppointmentResponse r1 = response(1L);\n        AppointmentResponse r2 = response(2L);\n        when(appointmentMapper.toResponse(a1)).thenReturn(r1);\n        when(appointmentMapper.toResponse(a2)).thenReturn(r2);\n\n        // Doctor\n        when(doctorCaller.getRole()).thenReturn(Role.DOCTOR);\n        when(doctorCaller.getDoctorId()).thenReturn(5L);\n        when(appointmentRepository.findByDoctorId(5L, pageable))\n                .thenReturn(new PageImpl<>(List.of(a1, a2), pageable, 2));\n\n        Page<AppointmentResponse> doctorResult = service.list(doctorCaller, pageable);\n\n        assertThat(doctorResult.getContent()).containsExactly(r1, r2);\n        assertThat(doctorResult.getTotalElements()).isEqualTo(2);\n        verify(appointmentRepository).findByDoctorId(5L, pageable);\n        verify(appointmentRepository, never()).findByPatientId(any(), any());\n        verify(appointmentRepository, never()).findAll(pageable);\n\n        // Admin\n        when(adminCaller.getRole()).thenReturn(Role.ADMIN);\n        when(appointmentRepository.findAll(pageable))\n                .thenReturn(new PageImpl<>(List.of(a2), pageable, 1));\n\n        Page<AppointmentResponse> adminResult = service.list(adminCaller, pageable);\n\n        assertThat(adminResult.getContent()).containsExactly(r2);\n        assertThat(adminResult.getTotalElements()).isEqualTo(1);\n        verify(appointmentRepository).findAll(pageable);\n        verify(appointmentRepository, never()).findByPatientId(any(), any());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/service/AppointmentServiceMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            68
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "book",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            123
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::book",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "resolvePatientId",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+          "line": 127,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate1Test#book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse",
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "resolvePatientId",
+          "method_description": "(Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentRequest;Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/Long;",
+          "line": 128,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced Long return value with 0L for com/harsh/hospital/service/AppointmentService::resolvePatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate4Test#constructor_wiresEachDependencyToItsOwnRole",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentRequest;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nclass AppointmentServiceMutaGate4Test {\n\n    @Test\n    void constructor_wiresEachDependencyToItsOwnRole() {\n        AppointmentRepository appointmentRepository = mock(AppointmentRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        AppointmentMapper appointmentMapper = mock(AppointmentMapper.class);\n\n        AppointmentService service = new AppointmentService(\n                appointmentRepository, patientRepository, doctorRepository, appointmentMapper);\n\n        Long patientId = 1L;\n        Long doctorId = 5L;\n        LocalDateTime when = LocalDateTime.now().plusDays(2);\n\n        Patient patient = Patient.builder().id(patientId).fullName(\"Alice\").build();\n        Doctor doctor = Doctor.builder().id(doctorId).build();\n        User user = User.builder()\n                .id(10L)\n                .username(\"alice\")\n                .password(\"x\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .patient(patient)\n                .build();\n        AppUserDetails caller = new AppUserDetails(user);\n\n        AppointmentResponse expected = new AppointmentResponse(\n                77L, patientId, \"Alice\", doctorId, \"Doc\", when,\n                AppointmentStatus.SCHEDULED, \"checkup\", null, null, null);\n\n        when(patientRepository.findById(patientId)).thenReturn(Optional.of(patient));\n        when(doctorRepository.findById(doctorId)).thenReturn(Optional.of(doctor));\n        when(appointmentRepository.existsByDoctorIdAndStartTimeAndStatusNot(\n                        doctorId, when, AppointmentStatus.CANCELLED))\n                .thenReturn(false);\n        when(appointmentRepository.save(any(Appointment.class)))\n                .thenAnswer(inv -> inv.getArgument(0));\n        when(appointmentMapper.toResponse(any(Appointment.class))).thenReturn(expected);\n\n        AppointmentResponse actual =\n                service.book(new AppointmentRequest(null, doctorId, when, \"checkup\"), caller);\n\n        assertThat(actual).isSameAs(expected);\n\n        ArgumentCaptor<Appointment> saved = ArgumentCaptor.forClass(Appointment.class);\n        verify(appointmentRepository).save(saved.capture());\n        assertThat(saved.getValue().getPatient()).isSameAs(patient);\n        assertThat(saved.getValue().getDoctor()).isSameAs(doctor);\n        assertThat(saved.getValue().getStartTime()).isEqualTo(when);\n        assertThat(saved.getValue().getReason()).isEqualTo(\"checkup\");\n\n        verify(patientRepository).findById(patientId);\n        verify(doctorRepository).findById(doctorId);\n        verify(appointmentMapper).toResponse(saved.getValue());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate5Test",
+      "path": "src/test/java/com/harsh/hospital/service/AppointmentServiceMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "get",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/AppointmentDtos$AppointmentResponse;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            36
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::get",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate5Test#get_returnsMappedResponseForOwner_andThrowsNotFoundForMissingId"
+          ]
+        },
+        {
+          "source_file": "AppointmentService.java",
+          "mutated_class": "com.harsh.hospital.service.AppointmentService",
+          "mutated_method": "lambda$get$3",
+          "method_description": "(Ljava/lang/Long;)Lcom/harsh/hospital/exception/NotFoundException;",
+          "line": 106,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AppointmentService::lambda$get$3",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AppointmentServiceMutaGate5Test#get_returnsMappedResponseForOwner_andThrowsNotFoundForMissingId"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\n@ExtendWith(MockitoExtension.class)\nclass AppointmentServiceMutaGate5Test {\n\n    @Mock private AppointmentRepository appointmentRepository;\n    @Mock private PatientRepository patientRepository;\n    @Mock private DoctorRepository doctorRepository;\n    @Mock private AppointmentMapper appointmentMapper;\n\n    @Test\n    void get_returnsMappedResponseForOwner_andThrowsNotFoundForMissingId() {\n        AppointmentService service = new AppointmentService(\n                appointmentRepository, patientRepository, doctorRepository, appointmentMapper);\n\n        Patient patient = Patient.builder().id(1L).fullName(\"Alice\").build();\n        User user = User.builder()\n                .id(10L)\n                .username(\"alice\")\n                .password(\"x\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .patient(patient)\n                .build();\n        AppUserDetails caller = new AppUserDetails(user);\n\n        Appointment appt = Appointment.builder()\n                .id(77L)\n                .patient(patient)\n                .doctor(Doctor.builder().id(5L).build())\n                .startTime(LocalDateTime.now().plusDays(2))\n                .status(AppointmentStatus.SCHEDULED)\n                .build();\n        AppointmentResponse expected = new AppointmentResponse(\n                77L, 1L, \"Alice\", 5L, \"Dr X\", appt.getStartTime(),\n                AppointmentStatus.SCHEDULED, null, null, null, null);\n\n        when(appointmentRepository.findById(77L)).thenReturn(Optional.of(appt));\n        when(appointmentMapper.toResponse(appt)).thenReturn(expected);\n\n        AppointmentResponse actual = service.get(77L, caller);\n\n        assertThat(actual).isSameAs(expected);\n        verify(appointmentMapper).toResponse(appt);\n\n        when(appointmentRepository.findById(404L)).thenReturn(Optional.empty());\n\n        assertThatThrownBy(() -> service.get(404L, caller))\n                .isInstanceOf(NotFoundException.class);\n        verifyNoInteractions(patientRepository, doctorRepository);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentRequest;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nclass AppointmentServiceMutaGate1Test {\n\n    @Test\n    void book_asAdmin_usesRequestPatientIdKeepsReasonAndReturnsMappedResponse() {\n        AppointmentRepository appointmentRepository = mock(AppointmentRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        AppointmentMapper mapper = mock(AppointmentMapper.class);\n        AppointmentService service =\n                new AppointmentService(appointmentRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails admin = mock(AppUserDetails.class);\n        when(admin.getRole()).thenReturn(Role.ADMIN);\n\n        Long patientId = 42L;\n        Long doctorId = 7L;\n        LocalDateTime when = LocalDateTime.now().plusDays(2);\n\n        Patient patient = Patient.builder().id(patientId).build();\n        Doctor doctor = Doctor.builder().id(doctorId).build();\n        when(patientRepository.findById(patientId)).thenReturn(Optional.of(patient));\n        when(doctorRepository.findById(doctorId)).thenReturn(Optional.of(doctor));\n        when(appointmentRepository.existsByDoctorIdAndStartTimeAndStatusNot(\n                        doctorId, when, AppointmentStatus.CANCELLED))\n                .thenReturn(false);\n        when(appointmentRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));\n\n        AppointmentResponse expected = new AppointmentResponse(\n                1L, patientId, null, doctorId, null, when, AppointmentStatus.SCHEDULED,\n                \"follow-up\", null, null, null);\n        when(mapper.toResponse(any(Appointment.class))).thenReturn(expected);\n\n        AppointmentResponse actual =\n                service.book(new AppointmentRequest(patientId, doctorId, when, \"follow-up\"), admin);\n\n        ArgumentCaptor<Appointment> captor = ArgumentCaptor.forClass(Appointment.class);\n        verify(appointmentRepository).save(captor.capture());\n        Appointment saved = captor.getValue();\n        assertThat(saved.getPatient()).isSameAs(patient);\n        assertThat(saved.getDoctor()).isSameAs(doctor);\n        assertThat(saved.getStartTime()).isEqualTo(when);\n        assertThat(saved.getReason()).isEqualTo(\"follow-up\");\n        assertThat(saved.getStatus()).isEqualTo(AppointmentStatus.SCHEDULED);\n        assertThat(actual).isSameAs(expected);\n        verify(mapper).toResponse(saved);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1117,
+        "cache_read_input_tokens": 7030,
+        "output_tokens": 1811,
+        "thinking_tokens": 374
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.Instant;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass AppointmentServiceMutaGate2Test {\n\n    @Test\n    void cancel_withNullRequest_clearsReasonStampsTimeAndReturnsMappedResponse() {\n        AppointmentRepository appointmentRepository = mock(AppointmentRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        AppointmentMapper mapper = mock(AppointmentMapper.class);\n        AppointmentService service =\n                new AppointmentService(appointmentRepository, patientRepository, doctorRepository, mapper);\n\n        Patient patient = Patient.builder().id(1L).fullName(\"Alice\").build();\n        User user = User.builder()\n                .id(10L)\n                .username(\"alice\")\n                .password(\"x\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .patient(patient)\n                .build();\n        AppUserDetails caller = new AppUserDetails(user);\n\n        Appointment appt = Appointment.builder()\n                .id(77L)\n                .patient(Patient.builder().id(1L).build())\n                .doctor(Doctor.builder().id(5L).build())\n                .startTime(LocalDateTime.now().plusDays(2))\n                .status(AppointmentStatus.SCHEDULED)\n                .cancelReason(\"stale reason\")\n                .build();\n        when(appointmentRepository.findById(77L)).thenReturn(Optional.of(appt));\n\n        AppointmentResponse expected = new AppointmentResponse(\n                77L, 1L, \"Alice\", 5L, null, null, AppointmentStatus.CANCELLED, null, null, null, null);\n        when(mapper.toResponse(appt)).thenReturn(expected);\n\n        Instant before = Instant.now();\n        AppointmentResponse actual = service.cancel(77L, null, caller);\n        Instant after = Instant.now();\n\n        assertThat(actual).isSameAs(expected);\n        assertThat(appt.getStatus()).isEqualTo(AppointmentStatus.CANCELLED);\n        assertThat(appt.getCancelReason()).isNull();\n        assertThat(appt.getCancelledAt()).isNotNull();\n        assertThat(appt.getCancelledAt()).isBetween(before, after);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 959,
+        "cache_read_input_tokens": 7030,
+        "output_tokens": 1483,
+        "thinking_tokens": 290
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\n@ExtendWith(MockitoExtension.class)\nclass AppointmentServiceMutaGate3Test {\n\n    @Mock private AppointmentRepository appointmentRepository;\n    @Mock private PatientRepository patientRepository;\n    @Mock private DoctorRepository doctorRepository;\n    @Mock private AppointmentMapper appointmentMapper;\n    @Mock private AppUserDetails doctorCaller;\n    @Mock private AppUserDetails adminCaller;\n\n    private static AppointmentResponse response(long id) {\n        return new AppointmentResponse(\n                id, null, null, null, null, null, AppointmentStatus.SCHEDULED, null, null, null, null);\n    }\n\n    @Test\n    void list_forDoctorAndAdmin_usesRoleScopedQueryAndMapsContent() {\n        AppointmentService service = new AppointmentService(\n                appointmentRepository, patientRepository, doctorRepository, appointmentMapper);\n        Pageable pageable = PageRequest.of(0, 10);\n\n        Appointment a1 = Appointment.builder().id(1L).build();\n        Appointment a2 = Appointment.builder().id(2L).build();\n        AppointmentResponse r1 = response(1L);\n        AppointmentResponse r2 = response(2L);\n        when(appointmentMapper.toResponse(a1)).thenReturn(r1);\n        when(appointmentMapper.toResponse(a2)).thenReturn(r2);\n\n        // Doctor\n        when(doctorCaller.getRole()).thenReturn(Role.DOCTOR);\n        when(doctorCaller.getDoctorId()).thenReturn(5L);\n        when(appointmentRepository.findByDoctorId(5L, pageable))\n                .thenReturn(new PageImpl<>(List.of(a1, a2), pageable, 2));\n\n        Page<AppointmentResponse> doctorResult = service.list(doctorCaller, pageable);\n\n        assertThat(doctorResult.getContent()).containsExactly(r1, r2);\n        assertThat(doctorResult.getTotalElements()).isEqualTo(2);\n        verify(appointmentRepository).findByDoctorId(5L, pageable);\n        verify(appointmentRepository, never()).findByPatientId(any(), any());\n        verify(appointmentRepository, never()).findAll(pageable);\n\n        // Admin\n        when(adminCaller.getRole()).thenReturn(Role.ADMIN);\n        when(appointmentRepository.findAll(pageable))\n                .thenReturn(new PageImpl<>(List.of(a2), pageable, 1));\n\n        Page<AppointmentResponse> adminResult = service.list(adminCaller, pageable);\n\n        assertThat(adminResult.getContent()).containsExactly(r2);\n        assertThat(adminResult.getTotalElements()).isEqualTo(1);\n        verify(appointmentRepository).findAll(pageable);\n        verify(appointmentRepository, never()).findByPatientId(any(), any());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 880,
+        "cache_read_input_tokens": 7030,
+        "output_tokens": 1969,
+        "thinking_tokens": 454
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentRequest;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nclass AppointmentServiceMutaGate4Test {\n\n    @Test\n    void constructor_wiresEachDependencyToItsOwnRole() {\n        AppointmentRepository appointmentRepository = mock(AppointmentRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        AppointmentMapper appointmentMapper = mock(AppointmentMapper.class);\n\n        AppointmentService service = new AppointmentService(\n                appointmentRepository, patientRepository, doctorRepository, appointmentMapper);\n\n        Long patientId = 1L;\n        Long doctorId = 5L;\n        LocalDateTime when = LocalDateTime.now().plusDays(2);\n\n        Patient patient = Patient.builder().id(patientId).fullName(\"Alice\").build();\n        Doctor doctor = Doctor.builder().id(doctorId).build();\n        User user = User.builder()\n                .id(10L)\n                .username(\"alice\")\n                .password(\"x\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .patient(patient)\n                .build();\n        AppUserDetails caller = new AppUserDetails(user);\n\n        AppointmentResponse expected = new AppointmentResponse(\n                77L, patientId, \"Alice\", doctorId, \"Doc\", when,\n                AppointmentStatus.SCHEDULED, \"checkup\", null, null, null);\n\n        when(patientRepository.findById(patientId)).thenReturn(Optional.of(patient));\n        when(doctorRepository.findById(doctorId)).thenReturn(Optional.of(doctor));\n        when(appointmentRepository.existsByDoctorIdAndStartTimeAndStatusNot(\n                        doctorId, when, AppointmentStatus.CANCELLED))\n                .thenReturn(false);\n        when(appointmentRepository.save(any(Appointment.class)))\n                .thenAnswer(inv -> inv.getArgument(0));\n        when(appointmentMapper.toResponse(any(Appointment.class))).thenReturn(expected);\n\n        AppointmentResponse actual =\n                service.book(new AppointmentRequest(null, doctorId, when, \"checkup\"), caller);\n\n        assertThat(actual).isSameAs(expected);\n\n        ArgumentCaptor<Appointment> saved = ArgumentCaptor.forClass(Appointment.class);\n        verify(appointmentRepository).save(saved.capture());\n        assertThat(saved.getValue().getPatient()).isSameAs(patient);\n        assertThat(saved.getValue().getDoctor()).isSameAs(doctor);\n        assertThat(saved.getValue().getStartTime()).isEqualTo(when);\n        assertThat(saved.getValue().getReason()).isEqualTo(\"checkup\");\n\n        verify(patientRepository).findById(patientId);\n        verify(doctorRepository).findById(doctorId);\n        verify(appointmentMapper).toResponse(saved.getValue());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 807,
+        "cache_read_input_tokens": 7030,
+        "output_tokens": 1810,
+        "thinking_tokens": 294
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AppointmentServiceMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Appointment;\nimport com.harsh.hospital.domain.AppointmentStatus;\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AppointmentDtos.AppointmentResponse;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.AppointmentMapper;\nimport com.harsh.hospital.repository.AppointmentRepository;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\n@ExtendWith(MockitoExtension.class)\nclass AppointmentServiceMutaGate5Test {\n\n    @Mock private AppointmentRepository appointmentRepository;\n    @Mock private PatientRepository patientRepository;\n    @Mock private DoctorRepository doctorRepository;\n    @Mock private AppointmentMapper appointmentMapper;\n\n    @Test\n    void get_returnsMappedResponseForOwner_andThrowsNotFoundForMissingId() {\n        AppointmentService service = new AppointmentService(\n                appointmentRepository, patientRepository, doctorRepository, appointmentMapper);\n\n        Patient patient = Patient.builder().id(1L).fullName(\"Alice\").build();\n        User user = User.builder()\n                .id(10L)\n                .username(\"alice\")\n                .password(\"x\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .patient(patient)\n                .build();\n        AppUserDetails caller = new AppUserDetails(user);\n\n        Appointment appt = Appointment.builder()\n                .id(77L)\n                .patient(patient)\n                .doctor(Doctor.builder().id(5L).build())\n                .startTime(LocalDateTime.now().plusDays(2))\n                .status(AppointmentStatus.SCHEDULED)\n                .build();\n        AppointmentResponse expected = new AppointmentResponse(\n                77L, 1L, \"Alice\", 5L, \"Dr X\", appt.getStartTime(),\n                AppointmentStatus.SCHEDULED, null, null, null, null);\n\n        when(appointmentRepository.findById(77L)).thenReturn(Optional.of(appt));\n        when(appointmentMapper.toResponse(appt)).thenReturn(expected);\n\n        AppointmentResponse actual = service.get(77L, caller);\n\n        assertThat(actual).isSameAs(expected);\n        verify(appointmentMapper).toResponse(appt);\n\n        when(appointmentRepository.findById(404L)).thenReturn(Optional.empty());\n\n        assertThatThrownBy(() -> service.get(404L, caller))\n                .isInstanceOf(NotFoundException.class);\n        verifyNoInteractions(patientRepository, doctorRepository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 823,
+        "cache_read_input_tokens": 7030,
+        "output_tokens": 1691,
+        "thinking_tokens": 411
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

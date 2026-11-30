@@ -1,0 +1,267 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.web.PatientController",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 4,
+  "undetected_before": 4,
+  "newly_detected": 4,
+  "candidates": 4,
+  "kept": 4,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6215,
+    "cache_read_input_tokens": 7155,
+    "output_tokens": 3785,
+    "thinking_tokens": 996
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/web/PatientControllerMutaGate1Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.harsh.hospital.web.PatientController",
+        "mutated_method": "create",
+        "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+        "line": 43,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/web/PatientController::create",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.harsh.hospital.web.PatientController",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/PatientDtos$PatientRequest;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/PatientController::create",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.PatientControllerMutaGate1Test#createReturnsServiceResultAndPassesRequest"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.service.PatientService;\nimport java.time.LocalDate;\nimport org.junit.jupiter.api.Test;\n\nclass PatientControllerMutaGate1Test {\n\n    static class StubPatientService extends PatientService {\n        PatientRequest received;\n        final PatientResponse toReturn;\n\n        StubPatientService(PatientResponse toReturn) {\n            super(null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public PatientResponse create(PatientRequest request) {\n            this.received = request;\n            return toReturn;\n        }\n    }\n\n    @Test\n    void createReturnsServiceResultAndPassesRequest() {\n        PatientResponse expected =\n                new PatientResponse(\n                        1L, \"Jane Doe\", \"jane@example.com\", \"123\", LocalDate.of(1990, 1, 1), \"F\");\n        StubPatientService service = new StubPatientService(expected);\n        PatientController controller = new PatientController(service, null);\n        PatientRequest request =\n                new PatientRequest(\"Jane Doe\", \"jane@example.com\", \"123\", LocalDate.of(1990, 1, 1), \"F\");\n\n        PatientResponse actual = controller.create(request);\n\n        assertNotNull(actual);\n        assertSame(expected, actual);\n        assertSame(request, service.received);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/web/PatientControllerMutaGate2Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.harsh.hospital.web.PatientController",
+        "mutated_method": "get",
+        "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+        "line": 56,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/web/PatientController::get",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.harsh.hospital.web.PatientController",
+          "mutated_method": "get",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/PatientDtos$PatientResponse;",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/PatientController::get",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.PatientControllerMutaGate2Test#getReturnsServiceResultAndPassesArguments"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.MedicalRecordService;\nimport com.harsh.hospital.service.PatientService;\nimport java.time.LocalDate;\nimport org.junit.jupiter.api.Test;\n\nclass PatientControllerMutaGate2Test {\n\n    static class StubPatientService extends PatientService {\n        Long receivedId;\n        AppUserDetails receivedCaller;\n        final PatientResponse toReturn;\n\n        StubPatientService(PatientResponse toReturn) {\n            super(null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public PatientResponse get(Long id, AppUserDetails caller) {\n            this.receivedId = id;\n            this.receivedCaller = caller;\n            return toReturn;\n        }\n    }\n\n    static class StubMedicalRecordService extends MedicalRecordService {\n        StubMedicalRecordService() {\n            super(null, null, null, null);\n        }\n    }\n\n    @Test\n    void getReturnsServiceResultAndPassesArguments() {\n        PatientResponse expected =\n                new PatientResponse(\n                        7L, \"Jane Doe\", \"jane@example.com\", \"555-1234\",\n                        LocalDate.of(1990, 1, 1), \"F\");\n        StubPatientService service = new StubPatientService(expected);\n        PatientController controller =\n                new PatientController(service, new StubMedicalRecordService());\n\n        PatientResponse actual = controller.get(7L, null);\n\n        assertSame(expected, actual);\n        assertEquals(7L, service.receivedId);\n        assertNull(service.receivedCaller);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/web/PatientControllerMutaGate3Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.harsh.hospital.web.PatientController",
+        "mutated_method": "list",
+        "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+        "line": 50,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/web/PatientController::list",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.harsh.hospital.web.PatientController",
+          "mutated_method": "list",
+          "method_description": "(Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/PatientController::list",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.PatientControllerMutaGate3Test#listReturnsPageFromServiceUsingGivenPageable"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.service.PatientService;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass PatientControllerMutaGate3Test {\n\n    static class StubPatientService extends PatientService {\n        Pageable receivedPageable;\n        final Page<PatientResponse> toReturn;\n\n        StubPatientService(Page<PatientResponse> toReturn) {\n            super(null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public Page<PatientResponse> list(Pageable pageable) {\n            this.receivedPageable = pageable;\n            return toReturn;\n        }\n    }\n\n    @Test\n    void listReturnsPageFromServiceUsingGivenPageable() {\n        PatientResponse patient = new PatientResponse(1L, \"Jane Doe\", \"jane@example.com\", \"555\", null, \"F\");\n        Page<PatientResponse> page = new PageImpl<>(List.of(patient));\n        StubPatientService service = new StubPatientService(page);\n        PatientController controller = new PatientController(service, null);\n        Pageable pageable = PageRequest.of(2, 5);\n\n        Page<PatientResponse> result = controller.list(pageable);\n\n        assertNotNull(result);\n        assertSame(page, result);\n        assertSame(pageable, service.receivedPageable);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/web/PatientControllerMutaGate4Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.harsh.hospital.web.PatientController",
+        "mutated_method": "medicalRecords",
+        "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+        "line": 65,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/web/PatientController::medicalRecords",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.harsh.hospital.web.PatientController",
+          "mutated_method": "medicalRecords",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/PatientController::medicalRecords",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.PatientControllerMutaGate4Test#medicalRecordsReturnsPageFromServiceAndPassesArguments"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.MedicalRecordService;\nimport com.harsh.hospital.service.PatientService;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass PatientControllerMutaGate4Test {\n\n    static class StubMedicalRecordService extends MedicalRecordService {\n        Long seenId;\n        AppUserDetails seenCaller;\n        Pageable seenPageable;\n        final Page<MedicalRecordResponse> toReturn;\n\n        StubMedicalRecordService(Page<MedicalRecordResponse> toReturn) {\n            super(null, null, null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public Page<MedicalRecordResponse> listForPatient(\n                Long patientId, AppUserDetails caller, Pageable pageable) {\n            this.seenId = patientId;\n            this.seenCaller = caller;\n            this.seenPageable = pageable;\n            return toReturn;\n        }\n    }\n\n    @Test\n    void medicalRecordsReturnsPageFromServiceAndPassesArguments() {\n        MedicalRecordResponse record =\n                new MedicalRecordResponse(\n                        1L, 7L, \"Pat\", 3L, \"Doc\", \"Flu\", \"Rest\", \"None\", null);\n        Page<MedicalRecordResponse> page = new PageImpl<>(List.of(record));\n        StubMedicalRecordService recordService = new StubMedicalRecordService(page);\n        PatientController controller =\n                new PatientController(new PatientService(null, null), recordService);\n        Pageable pageable = PageRequest.of(2, 5);\n\n        Page<MedicalRecordResponse> result = controller.medicalRecords(7L, null, pageable);\n\n        assertNotNull(result);\n        assertSame(page, result);\n        assertEquals(7L, recordService.seenId);\n        assertSame(pageable, recordService.seenPageable);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.PatientDtos.PatientRequest;\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.service.PatientService;\nimport java.time.LocalDate;\nimport org.junit.jupiter.api.Test;\n\nclass PatientControllerMutaGate1Test {\n\n    static class StubPatientService extends PatientService {\n        PatientRequest received;\n        final PatientResponse toReturn;\n\n        StubPatientService(PatientResponse toReturn) {\n            super(null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public PatientResponse create(PatientRequest request) {\n            this.received = request;\n            return toReturn;\n        }\n    }\n\n    @Test\n    void createReturnsServiceResultAndPassesRequest() {\n        PatientResponse expected =\n                new PatientResponse(\n                        1L, \"Jane Doe\", \"jane@example.com\", \"123\", LocalDate.of(1990, 1, 1), \"F\");\n        StubPatientService service = new StubPatientService(expected);\n        PatientController controller = new PatientController(service, null);\n        PatientRequest request =\n                new PatientRequest(\"Jane Doe\", \"jane@example.com\", \"123\", LocalDate.of(1990, 1, 1), \"F\");\n\n        PatientResponse actual = controller.create(request);\n\n        assertNotNull(actual);\n        assertSame(expected, actual);\n        assertSame(request, service.received);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3334,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 852,
+        "thinking_tokens": 270
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.MedicalRecordService;\nimport com.harsh.hospital.service.PatientService;\nimport java.time.LocalDate;\nimport org.junit.jupiter.api.Test;\n\nclass PatientControllerMutaGate2Test {\n\n    static class StubPatientService extends PatientService {\n        Long receivedId;\n        AppUserDetails receivedCaller;\n        final PatientResponse toReturn;\n\n        StubPatientService(PatientResponse toReturn) {\n            super(null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public PatientResponse get(Long id, AppUserDetails caller) {\n            this.receivedId = id;\n            this.receivedCaller = caller;\n            return toReturn;\n        }\n    }\n\n    static class StubMedicalRecordService extends MedicalRecordService {\n        StubMedicalRecordService() {\n            super(null, null, null, null);\n        }\n    }\n\n    @Test\n    void getReturnsServiceResultAndPassesArguments() {\n        PatientResponse expected =\n                new PatientResponse(\n                        7L, \"Jane Doe\", \"jane@example.com\", \"555-1234\",\n                        LocalDate.of(1990, 1, 1), \"F\");\n        StubPatientService service = new StubPatientService(expected);\n        PatientController controller =\n                new PatientController(service, new StubMedicalRecordService());\n\n        PatientResponse actual = controller.get(7L, null);\n\n        assertSame(expected, actual);\n        assertEquals(7L, service.receivedId);\n        assertNull(service.receivedCaller);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 931,
+        "cache_read_input_tokens": 2385,
+        "output_tokens": 952,
+        "thinking_tokens": 263
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.PatientDtos.PatientResponse;\nimport com.harsh.hospital.service.PatientService;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass PatientControllerMutaGate3Test {\n\n    static class StubPatientService extends PatientService {\n        Pageable receivedPageable;\n        final Page<PatientResponse> toReturn;\n\n        StubPatientService(Page<PatientResponse> toReturn) {\n            super(null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public Page<PatientResponse> list(Pageable pageable) {\n            this.receivedPageable = pageable;\n            return toReturn;\n        }\n    }\n\n    @Test\n    void listReturnsPageFromServiceUsingGivenPageable() {\n        PatientResponse patient = new PatientResponse(1L, \"Jane Doe\", \"jane@example.com\", \"555\", null, \"F\");\n        Page<PatientResponse> page = new PageImpl<>(List.of(patient));\n        StubPatientService service = new StubPatientService(page);\n        PatientController controller = new PatientController(service, null);\n        Pageable pageable = PageRequest.of(2, 5);\n\n        Page<PatientResponse> result = controller.list(pageable);\n\n        assertNotNull(result);\n        assertSame(page, result);\n        assertSame(pageable, service.receivedPageable);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 950,
+        "cache_read_input_tokens": 2385,
+        "output_tokens": 809,
+        "thinking_tokens": 180
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.web.PatientControllerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.service.MedicalRecordService;\nimport com.harsh.hospital.service.PatientService;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass PatientControllerMutaGate4Test {\n\n    static class StubMedicalRecordService extends MedicalRecordService {\n        Long seenId;\n        AppUserDetails seenCaller;\n        Pageable seenPageable;\n        final Page<MedicalRecordResponse> toReturn;\n\n        StubMedicalRecordService(Page<MedicalRecordResponse> toReturn) {\n            super(null, null, null, null);\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public Page<MedicalRecordResponse> listForPatient(\n                Long patientId, AppUserDetails caller, Pageable pageable) {\n            this.seenId = patientId;\n            this.seenCaller = caller;\n            this.seenPageable = pageable;\n            return toReturn;\n        }\n    }\n\n    @Test\n    void medicalRecordsReturnsPageFromServiceAndPassesArguments() {\n        MedicalRecordResponse record =\n                new MedicalRecordResponse(\n                        1L, 7L, \"Pat\", 3L, \"Doc\", \"Flu\", \"Rest\", \"None\", null);\n        Page<MedicalRecordResponse> page = new PageImpl<>(List.of(record));\n        StubMedicalRecordService recordService = new StubMedicalRecordService(page);\n        PatientController controller =\n                new PatientController(new PatientService(null, null), recordService);\n        Pageable pageable = PageRequest.of(2, 5);\n\n        Page<MedicalRecordResponse> result = controller.medicalRecords(7L, null, pageable);\n\n        assertNotNull(result);\n        assertSame(page, result);\n        assertEquals(7L, recordService.seenId);\n        assertSame(pageable, recordService.seenPageable);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1000,
+        "cache_read_input_tokens": 2385,
+        "output_tokens": 1172,
+        "thinking_tokens": 283
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

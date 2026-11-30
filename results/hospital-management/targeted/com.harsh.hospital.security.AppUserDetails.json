@@ -1,0 +1,1219 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.security.AppUserDetails",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.2857142857142857,
+  "score_after": 1.0,
+  "mutants_total": 14,
+  "undetected_before": 10,
+  "newly_detected": 10,
+  "candidates": 10,
+  "kept": 10,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 12508,
+    "cache_read_input_tokens": 36927,
+    "output_tokens": 2871,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate1Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "getAuthorities",
+        "method_description": "()Ljava/util/Collection;",
+        "line": 53,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          11
+        ],
+        "description": "replaced return value with Collections.emptyList for com/harsh/hospital/security/AppUserDetails::getAuthorities",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "getAuthorities",
+          "method_description": "()Ljava/util/Collection;",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with Collections.emptyList for com/harsh/hospital/security/AppUserDetails::getAuthorities",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport java.util.List;\nimport java.util.stream.Collectors;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.GrantedAuthority;\n\nclass AppUserDetailsMutaGate1Test {\n\n    @Test\n    void getAuthorities_returnsSingleRolePrefixedAuthority() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"doc\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        List<String> authorities = details.getAuthorities().stream()\n                .map(GrantedAuthority::getAuthority)\n                .collect(Collectors.toList());\n\n        assertThat(authorities).containsExactly(\"ROLE_DOCTOR\");\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate2Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "getDoctorId",
+        "method_description": "()Ljava/lang/Long;",
+        "line": 48,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getDoctorId",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "getDoctorId",
+          "method_description": "()Ljava/lang/Long;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getDoctorId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate2Test {\n\n    @Test\n    void getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor() {\n        Doctor doctor = Doctor.builder().id(42L).build();\n        User withDoctor = User.builder()\n                .id(7L)\n                .username(\"drsmith\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(true)\n                .doctor(doctor)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(withDoctor);\n        assertEquals(Long.valueOf(42L), details.getDoctorId());\n\n        User withoutDoctor = User.builder()\n                .id(8L)\n                .username(\"admin\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        assertNull(new AppUserDetails(withoutDoctor).getDoctorId());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate3Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "getPassword",
+        "method_description": "()Ljava/lang/String;",
+        "line": 58,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced return value with \"\" for com/harsh/hospital/security/AppUserDetails::getPassword",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "getPassword",
+          "method_description": "()Ljava/lang/String;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/AppUserDetails::getPassword",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate3Test {\n\n    @Test\n    void getPassword_returnsPasswordFromUser() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"secret-hash\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertEquals(\"secret-hash\", details.getPassword());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate4Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "getUserId",
+        "method_description": "()Ljava/lang/Long;",
+        "line": 36,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getUserId",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "getUserId",
+          "method_description": "()Ljava/lang/Long;",
+          "line": 36,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced Long return value with 0L for com/harsh/hospital/security/AppUserDetails::getUserId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate4Test {\n\n    @Test\n    void getUserId_returnsIdOfUserPassedToConstructor() {\n        User user = User.builder()\n                .id(42L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertEquals(Long.valueOf(42L), details.getUserId());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate5Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate5Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "getUsername",
+        "method_description": "()Ljava/lang/String;",
+        "line": 63,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced return value with \"\" for com/harsh/hospital/security/AppUserDetails::getUsername",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/AppUserDetails::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate5Test {\n\n    @Test\n    void getUsername_returnsUsernameFromUser() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"alice\")\n                .password(\"secret\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertEquals(\"alice\", details.getUsername());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate6Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate6Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "isAccountNonExpired",
+        "method_description": "()Z",
+        "line": 68,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          4
+        ],
+        "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isAccountNonExpired",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "isAccountNonExpired",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isAccountNonExpired",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate6Test {\n\n    @Test\n    void isAccountNonExpired_returnsTrue() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isAccountNonExpired());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate7Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate7Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "isAccountNonLocked",
+        "method_description": "()Z",
+        "line": 73,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          4
+        ],
+        "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isAccountNonLocked",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "isAccountNonLocked",
+          "method_description": "()Z",
+          "line": 73,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isAccountNonLocked",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate7Test {\n\n    @Test\n    void isAccountNonLocked_returnsTrue() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isAccountNonLocked());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate8Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate8Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "isCredentialsNonExpired",
+        "method_description": "()Z",
+        "line": 78,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          4
+        ],
+        "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isCredentialsNonExpired",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "isCredentialsNonExpired",
+          "method_description": "()Z",
+          "line": 78,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isCredentialsNonExpired",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate8Test {\n\n    @Test\n    void isCredentialsNonExpired_returnsTrue() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"secret\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isCredentialsNonExpired());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate9Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate9Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "isEnabled",
+        "method_description": "()Z",
+        "line": 83,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isEnabled",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "isEnabled",
+          "method_description": "()Z",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with false for com/harsh/hospital/security/AppUserDetails::isEnabled",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate9Test {\n\n    @Test\n    void isEnabled_returnsTrue_whenUserEnabled() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isEnabled());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate10Test",
+      "path": "src/test/java/com/harsh/hospital/security/AppUserDetailsMutaGate10Test.java",
+      "target": {
+        "source_file": "AppUserDetails.java",
+        "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+        "mutated_method": "isEnabled",
+        "method_description": "()Z",
+        "line": 83,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "replaced boolean return with true for com/harsh/hospital/security/AppUserDetails::isEnabled",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "<init>",
+          "method_description": "(Lcom/harsh/hospital/domain/User;)V",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate1Test#getAuthorities_returnsSingleRolePrefixedAuthority",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate2Test#getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate3Test#getPassword_returnsPasswordFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate4Test#getUserId_returnsIdOfUserPassedToConstructor",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate5Test#getUsername_returnsUsernameFromUser",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate6Test#isAccountNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate7Test#isAccountNonLocked_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate8Test#isCredentialsNonExpired_returnsTrue",
+            "com.harsh.hospital.security.AppUserDetailsMutaGate9Test#isEnabled_returnsTrue_whenUserEnabled",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_savesScheduledAppointment_whenSlotFree",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsBusinessRule_whenTimeInPast",
+            "com.harsh.hospital.service.AppointmentServiceTest#book_throwsConflict_whenDoctorSlotTaken",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_marksCancelledAndStampsAudit",
+            "com.harsh.hospital.service.AppointmentServiceTest#cancel_throwsBusinessRule_whenAlreadyCancelled",
+            "com.harsh.hospital.service.AppointmentServiceTest#list_forPatient_usesPatientScopedQuery"
+          ]
+        },
+        {
+          "source_file": "AppUserDetails.java",
+          "mutated_class": "com.harsh.hospital.security.AppUserDetails",
+          "mutated_method": "isEnabled",
+          "method_description": "()Z",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with true for com/harsh/hospital/security/AppUserDetails::isEnabled",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.AppUserDetailsMutaGate10Test#isEnabled_returnsFalse_whenUserDisabled"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate10Test {\n\n    @Test\n    void isEnabled_returnsFalse_whenUserDisabled() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(false)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertFalse(details.isEnabled());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport java.util.List;\nimport java.util.stream.Collectors;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.GrantedAuthority;\n\nclass AppUserDetailsMutaGate1Test {\n\n    @Test\n    void getAuthorities_returnsSingleRolePrefixedAuthority() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"doc\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        List<String> authorities = details.getAuthorities().stream()\n                .map(GrantedAuthority::getAuthority)\n                .collect(Collectors.toList());\n\n        assertThat(authorities).containsExactly(\"ROLE_DOCTOR\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5023,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 366,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate2Test {\n\n    @Test\n    void getDoctorId_returnsLinkedDoctorId_andNullWhenNoDoctor() {\n        Doctor doctor = Doctor.builder().id(42L).build();\n        User withDoctor = User.builder()\n                .id(7L)\n                .username(\"drsmith\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(true)\n                .doctor(doctor)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(withDoctor);\n        assertEquals(Long.valueOf(42L), details.getDoctorId());\n\n        User withoutDoctor = User.builder()\n                .id(8L)\n                .username(\"admin\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        assertNull(new AppUserDetails(withoutDoctor).getDoctorId());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 832,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 467,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate3Test {\n\n    @Test\n    void getPassword_returnsPasswordFromUser() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"secret-hash\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertEquals(\"secret-hash\", details.getPassword());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 821,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 256,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate4Test {\n\n    @Test\n    void getUserId_returnsIdOfUserPassedToConstructor() {\n        User user = User.builder()\n                .id(42L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertEquals(Long.valueOf(42L), details.getUserId());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 827,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 264,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate5Test {\n\n    @Test\n    void getUsername_returnsUsernameFromUser() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"alice\")\n                .password(\"secret\")\n                .role(Role.PATIENT)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertEquals(\"alice\", details.getUsername());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 820,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 250,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate6Test {\n\n    @Test\n    void isAccountNonExpired_returnsTrue() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isAccountNonExpired());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 840,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 252,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate7Test {\n\n    @Test\n    void isAccountNonLocked_returnsTrue() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isAccountNonLocked());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 840,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 253,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate8Test {\n\n    @Test\n    void isCredentialsNonExpired_returnsTrue() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"secret\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isCredentialsNonExpired());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 848,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 256,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate9Test {\n\n    @Test\n    void isEnabled_returnsTrue_whenUserEnabled() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertTrue(details.isEnabled());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 828,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 253,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.AppUserDetailsMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport org.junit.jupiter.api.Test;\n\nclass AppUserDetailsMutaGate10Test {\n\n    @Test\n    void isEnabled_returnsFalse_whenUserDisabled() {\n        User user = User.builder()\n                .id(1L)\n                .username(\"bob\")\n                .password(\"pw\")\n                .role(Role.DOCTOR)\n                .enabled(false)\n                .build();\n\n        AppUserDetails details = new AppUserDetails(user);\n\n        assertFalse(details.isEnabled());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 829,
+        "cache_read_input_tokens": 4103,
+        "output_tokens": 254,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

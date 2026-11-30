@@ -1,0 +1,568 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.service.MedicalRecordService",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 7,
+  "undetected_before": 7,
+  "newly_detected": 7,
+  "candidates": 7,
+  "kept": 7,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.1428571428571428,
+  "tokens": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 13500,
+    "cache_read_input_tokens": 20223,
+    "output_tokens": 13608,
+    "thinking_tokens": 5967
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate1Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "create",
+        "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+        "line": 43,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "negated conditional",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test#createRejectsNonDoctorAndProceedsForDoctor",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test#createReturnsMappedResponseOfSavedRecord",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test#createThrowsNotFoundExceptionWhenPatientMissing",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test#createThrowsNotFoundExceptionWhenDoctorDoesNotExist"
+          ]
+        },
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "lambda$create$0",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;)Lcom/harsh/hospital/exception/NotFoundException;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test#createRejectsNonDoctorAndProceedsForDoctor",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test#createThrowsNotFoundExceptionWhenPatientMissing"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.exception.BusinessRuleException;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass MedicalRecordServiceMutaGate1Test {\n\n    static class StubCaller extends AppUserDetails {\n        Long doctorId;\n\n        StubCaller() {\n            super(null);\n        }\n\n        @Override\n        public Long getDoctorId() {\n            return doctorId;\n        }\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T emptyRepo(Class<T> type) {\n        return (T) Proxy.newProxyInstance(\n                type.getClassLoader(), new Class<?>[] {type}, (proxy, method, args) -> {\n                    if (method.getName().equals(\"findById\")) {\n                        return Optional.empty();\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n    }\n\n    private static StubCaller caller(Long doctorId) {\n        StubCaller c = new ObjenesisStd().newInstance(StubCaller.class);\n        c.doctorId = doctorId;\n        return c;\n    }\n\n    @Test\n    void createRejectsNonDoctorAndProceedsForDoctor() {\n        MedicalRecordService service = new MedicalRecordService(\n                emptyRepo(MedicalRecordRepository.class),\n                emptyRepo(PatientRepository.class),\n                emptyRepo(DoctorRepository.class),\n                (MedicalRecordMapper) null);\n        MedicalRecordRequest request = new MedicalRecordRequest(1L, \"diagnosis\", \"treatment\", \"notes\");\n\n        // No doctor id: must be rejected by the business rule before any lookup.\n        assertThrows(BusinessRuleException.class, () -> service.create(request, caller(null)));\n\n        // Doctor id present: passes the guard, then fails on the missing patient.\n        assertThrows(NotFoundException.class, () -> service.create(request, caller(5L)));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate2Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "create",
+        "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+        "line": 60,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          88
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::create",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test#createRejectsNonDoctorAndProceedsForDoctor",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test#createReturnsMappedResponseOfSavedRecord",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test#createThrowsNotFoundExceptionWhenPatientMissing",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test#createThrowsNotFoundExceptionWhenDoctorDoesNotExist"
+          ]
+        },
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+          "line": 60,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            88
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::create",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test#createReturnsMappedResponseOfSavedRecord"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.MedicalRecord;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.Instant;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass MedicalRecordServiceMutaGate2Test {\n\n    @Test\n    void createReturnsMappedResponseOfSavedRecord() {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        when(caller.getDoctorId()).thenReturn(7L);\n\n        Patient patient = new Patient();\n        Doctor doctor = new Doctor();\n        when(patientRepository.findById(3L)).thenReturn(Optional.of(patient));\n        when(doctorRepository.findById(7L)).thenReturn(Optional.of(doctor));\n\n        MedicalRecord saved = new MedicalRecord();\n        when(recordRepository.save(any(MedicalRecord.class))).thenReturn(saved);\n\n        MedicalRecordResponse expected = new MedicalRecordResponse(\n                1L, 3L, \"Pat\", 7L, \"Doc\", \"Flu\", \"Rest\", \"Notes\", Instant.EPOCH);\n        when(mapper.toResponse(saved)).thenReturn(expected);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        MedicalRecordResponse actual =\n                service.create(new MedicalRecordRequest(3L, \"Flu\", \"Rest\", \"Notes\"), caller);\n\n        assertSame(expected, actual);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate3Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "lambda$create$0",
+        "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;)Lcom/harsh/hospital/exception/NotFoundException;",
+        "line": 48,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$0",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test#createRejectsNonDoctorAndProceedsForDoctor",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test#createReturnsMappedResponseOfSavedRecord",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test#createThrowsNotFoundExceptionWhenPatientMissing",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test#createThrowsNotFoundExceptionWhenDoctorDoesNotExist"
+          ]
+        },
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "lambda$create$0",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;)Lcom/harsh/hospital/exception/NotFoundException;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test#createRejectsNonDoctorAndProceedsForDoctor",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test#createThrowsNotFoundExceptionWhenPatientMissing"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass MedicalRecordServiceMutaGate3Test {\n\n    @Test\n    void createThrowsNotFoundExceptionWhenPatientMissing() {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        when(patientRepository.findById(99L)).thenReturn(Optional.empty());\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        when(caller.getDoctorId()).thenReturn(5L);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        MedicalRecordRequest request = new MedicalRecordRequest(99L, \"Flu\", \"Rest\", \"Notes\");\n\n        assertThrows(NotFoundException.class, () -> service.create(request, caller));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate4Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "lambda$create$1",
+        "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/exception/NotFoundException;",
+        "line": 51,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$1",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "create",
+          "method_description": "(Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordRequest;Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MedicalRecordDtos$MedicalRecordResponse;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test#createRejectsNonDoctorAndProceedsForDoctor",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test#createReturnsMappedResponseOfSavedRecord",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test#createThrowsNotFoundExceptionWhenPatientMissing",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test#createThrowsNotFoundExceptionWhenDoctorDoesNotExist"
+          ]
+        },
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "lambda$create$1",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/exception/NotFoundException;",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::lambda$create$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test#createThrowsNotFoundExceptionWhenDoctorDoesNotExist"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass MedicalRecordServiceMutaGate4Test {\n\n    @Test\n    void createThrowsNotFoundExceptionWhenDoctorDoesNotExist() {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n        AppUserDetails caller = mock(AppUserDetails.class);\n\n        when(caller.getDoctorId()).thenReturn(2L);\n        when(patientRepository.findById(1L)).thenReturn(Optional.of(new Patient()));\n        when(doctorRepository.findById(2L)).thenReturn(Optional.empty());\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        MedicalRecordRequest request = new MedicalRecordRequest(1L, \"diagnosis\", \"treatment\", \"notes\");\n\n        assertThrows(NotFoundException.class, () -> service.create(request, caller));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate5Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate5Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "listForPatient",
+        "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+        "line": 71,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          12
+        ],
+        "description": "negated conditional",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "listForPatient",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 71,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate5Test#listForPatientThrowsWhenPatientMissingAndReturnsPageWhenPresent",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test#listForPatientReturnsMappedPage"
+          ]
+        },
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "listForPatient",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::listForPatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate5Test#listForPatientThrowsWhenPatientMissingAndReturnsPageWhenPresent",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test#listForPatientReturnsMappedPage"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate5Test {\n\n    @Test\n    void listForPatientThrowsWhenPatientMissingAndReturnsPageWhenPresent() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object admin = null;\n        for (Object constant : roleType.getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"ADMIN\")) {\n                admin = constant;\n            }\n        }\n        doReturn(admin).when(caller).getRole();\n\n        Pageable pageable = PageRequest.of(0, 10);\n\n        // Missing patient: must raise NotFoundException and never query records.\n        when(patientRepository.existsById(1L)).thenReturn(false);\n        assertThrows(NotFoundException.class, () -> service.listForPatient(1L, caller, pageable));\n        verify(recordRepository, never()).findByPatientId(any(), any());\n\n        // Existing patient: returns the (empty) page from the repository.\n        when(patientRepository.existsById(2L)).thenReturn(true);\n        when(recordRepository.findByPatientId(2L, pageable)).thenReturn(new PageImpl<>(List.of()));\n        Page<MedicalRecordResponse> result = service.listForPatient(2L, caller, pageable);\n        assertEquals(0, result.getTotalElements());\n        assertTrue(result.getContent().isEmpty());\n        verify(recordRepository).findByPatientId(2L, pageable);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate6Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate6Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "listForPatient",
+        "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+        "line": 70,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          5
+        ],
+        "description": "removed call to com/harsh/hospital/service/AccessGuard::requirePatientAccess",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "listForPatient",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            5
+          ],
+          "description": "removed call to com/harsh/hospital/service/AccessGuard::requirePatientAccess",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate6Test#patientCannotListAnotherPatientsRecords"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\n\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate6Test {\n\n    @Test\n    void patientCannotListAnotherPatientsRecords() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        doReturn(true).when(patientRepository).existsById(1L);\n        doReturn(Page.empty()).when(recordRepository).findByPatientId(any(Long.class), any(Pageable.class));\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object patientRole = null;\n        for (Object constant : roleType.getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"PATIENT\")) {\n                patientRole = constant;\n            }\n        }\n        doReturn(patientRole).when(caller).getRole();\n        doReturn(2L).when(caller).getPatientId();\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        assertThrows(\n                RuntimeException.class,\n                () -> service.listForPatient(1L, caller, PageRequest.of(0, 10)));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test",
+      "path": "src/test/java/com/harsh/hospital/service/MedicalRecordServiceMutaGate7Test.java",
+      "target": {
+        "source_file": "MedicalRecordService.java",
+        "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+        "mutated_method": "listForPatient",
+        "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+        "line": 74,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          34
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::listForPatient",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "listForPatient",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 71,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate5Test#listForPatientThrowsWhenPatientMissingAndReturnsPageWhenPresent",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test#listForPatientReturnsMappedPage"
+          ]
+        },
+        {
+          "source_file": "MedicalRecordService.java",
+          "mutated_class": "com.harsh.hospital.service.MedicalRecordService",
+          "mutated_method": "listForPatient",
+          "method_description": "(Ljava/lang/Long;Lcom/harsh/hospital/security/AppUserDetails;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/MedicalRecordService::listForPatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate5Test#listForPatientThrowsWhenPatientMissingAndReturnsPageWhenPresent",
+            "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test#listForPatientReturnsMappedPage"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.MedicalRecord;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate7Test {\n\n    @Test\n    void listForPatientReturnsMappedPage() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Object adminRole = null;\n        for (Object constant : AppUserDetails.class.getMethod(\"getRole\")\n                .getReturnType().getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"ADMIN\")) {\n                adminRole = constant;\n            }\n        }\n        assertNotNull(adminRole);\n        doReturn(adminRole).when(caller).getRole();\n\n        Long patientId = 5L;\n        Pageable pageable = PageRequest.of(0, 10);\n        MedicalRecord record = new MedicalRecord();\n        MedicalRecordResponse response =\n                new MedicalRecordResponse(1L, patientId, \"P\", 2L, \"D\", \"dx\", \"tx\", \"notes\", null);\n\n        when(patientRepository.existsById(patientId)).thenReturn(true);\n        when(recordRepository.findByPatientId(patientId, pageable))\n                .thenReturn(new PageImpl<>(List.of(record), pageable, 1));\n        when(mapper.toResponse(any(MedicalRecord.class))).thenReturn(response);\n\n        Page<MedicalRecordResponse> result = service.listForPatient(patientId, caller, pageable);\n\n        assertNotNull(result);\n        assertEquals(1, result.getTotalElements());\n        assertSame(response, result.getContent().get(0));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.exception.BusinessRuleException;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass MedicalRecordServiceMutaGate1Test {\n\n    static class StubCaller extends AppUserDetails {\n        Long doctorId;\n\n        StubCaller() {\n            super(null);\n        }\n\n        @Override\n        public Long getDoctorId() {\n            return doctorId;\n        }\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T emptyRepo(Class<T> type) {\n        return (T) Proxy.newProxyInstance(\n                type.getClassLoader(), new Class<?>[] {type}, (proxy, method, args) -> {\n                    if (method.getName().equals(\"findById\")) {\n                        return Optional.empty();\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n    }\n\n    private static StubCaller caller(Long doctorId) {\n        StubCaller c = new ObjenesisStd().newInstance(StubCaller.class);\n        c.doctorId = doctorId;\n        return c;\n    }\n\n    @Test\n    void createRejectsNonDoctorAndProceedsForDoctor() {\n        MedicalRecordService service = new MedicalRecordService(\n                emptyRepo(MedicalRecordRepository.class),\n                emptyRepo(PatientRepository.class),\n                emptyRepo(DoctorRepository.class),\n                (MedicalRecordMapper) null);\n        MedicalRecordRequest request = new MedicalRecordRequest(1L, \"diagnosis\", \"treatment\", \"notes\");\n\n        // No doctor id: must be rejected by the business rule before any lookup.\n        assertThrows(BusinessRuleException.class, () -> service.create(request, caller(null)));\n\n        // Doctor id present: passes the guard, then fails on the missing patient.\n        assertThrows(NotFoundException.class, () -> service.create(request, caller(5L)));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4109,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1846,
+        "thinking_tokens": 906
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Doctor;\nimport com.harsh.hospital.domain.MedicalRecord;\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.time.Instant;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass MedicalRecordServiceMutaGate2Test {\n\n    @Test\n    void createReturnsMappedResponseOfSavedRecord() {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        when(caller.getDoctorId()).thenReturn(7L);\n\n        Patient patient = new Patient();\n        Doctor doctor = new Doctor();\n        when(patientRepository.findById(3L)).thenReturn(Optional.of(patient));\n        when(doctorRepository.findById(7L)).thenReturn(Optional.of(doctor));\n\n        MedicalRecord saved = new MedicalRecord();\n        when(recordRepository.save(any(MedicalRecord.class))).thenReturn(saved);\n\n        MedicalRecordResponse expected = new MedicalRecordResponse(\n                1L, 3L, \"Pat\", 7L, \"Doc\", \"Flu\", \"Rest\", \"Notes\", Instant.EPOCH);\n        when(mapper.toResponse(saved)).thenReturn(expected);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        MedicalRecordResponse actual =\n                service.create(new MedicalRecordRequest(3L, \"Flu\", \"Rest\", \"Notes\"), caller);\n\n        assertSame(expected, actual);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1161,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 1546,
+        "thinking_tokens": 563
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass MedicalRecordServiceMutaGate3Test {\n\n    @Test\n    void createThrowsNotFoundExceptionWhenPatientMissing() {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        when(patientRepository.findById(99L)).thenReturn(Optional.empty());\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        when(caller.getDoctorId()).thenReturn(5L);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        MedicalRecordRequest request = new MedicalRecordRequest(99L, \"Flu\", \"Rest\", \"Notes\");\n\n        assertThrows(NotFoundException.class, () -> service.create(request, caller));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1242,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 1304,
+        "thinking_tokens": 640
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordRequest;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\n\nclass MedicalRecordServiceMutaGate4Test {\n\n    @Test\n    void createThrowsNotFoundExceptionWhenDoctorDoesNotExist() {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n        AppUserDetails caller = mock(AppUserDetails.class);\n\n        when(caller.getDoctorId()).thenReturn(2L);\n        when(patientRepository.findById(1L)).thenReturn(Optional.of(new Patient()));\n        when(doctorRepository.findById(2L)).thenReturn(Optional.empty());\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        MedicalRecordRequest request = new MedicalRecordRequest(1L, \"diagnosis\", \"treatment\", \"notes\");\n\n        assertThrows(NotFoundException.class, () -> service.create(request, caller));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1259,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 1452,
+        "thinking_tokens": 727
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.exception.NotFoundException;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate5Test {\n\n    @Test\n    void listForPatientThrowsWhenPatientMissingAndReturnsPageWhenPresent() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object admin = null;\n        for (Object constant : roleType.getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"ADMIN\")) {\n                admin = constant;\n            }\n        }\n        doReturn(admin).when(caller).getRole();\n\n        Pageable pageable = PageRequest.of(0, 10);\n\n        // Missing patient: must raise NotFoundException and never query records.\n        when(patientRepository.existsById(1L)).thenReturn(false);\n        assertThrows(NotFoundException.class, () -> service.listForPatient(1L, caller, pageable));\n        verify(recordRepository, never()).findByPatientId(any(), any());\n\n        // Existing patient: returns the (empty) page from the repository.\n        when(patientRepository.existsById(2L)).thenReturn(true);\n        when(recordRepository.findByPatientId(2L, pageable)).thenReturn(new PageImpl<>(List.of()));\n        Page<MedicalRecordResponse> result = service.listForPatient(2L, caller, pageable);\n        assertEquals(0, result.getTotalElements());\n        assertTrue(result.getContent().isEmpty());\n        verify(recordRepository).findByPatientId(2L, pageable);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1075,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 2297,
+        "thinking_tokens": 1093
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\n\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate6Test {\n\n    @Test\n    void patientCannotListAnotherPatientsRecords() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        doReturn(true).when(patientRepository).existsById(1L);\n        doReturn(Page.empty()).when(recordRepository).findByPatientId(any(Long.class), any(Pageable.class));\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object patientRole = null;\n        for (Object constant : roleType.getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"PATIENT\")) {\n                patientRole = constant;\n            }\n        }\n        doReturn(patientRole).when(caller).getRole();\n        doReturn(2L).when(caller).getPatientId();\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        assertThrows(\n                RuntimeException.class,\n                () -> service.listForPatient(1L, caller, PageRequest.of(0, 10)));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1078,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 1609,
+        "thinking_tokens": 788
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.MedicalRecord;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate7Test {\n\n    @Test\n    void listForPatientReturnsMappedPage() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Object adminRole = null;\n        for (Object constant : caller.getClass().getSuperclass()\n                .getMethod(\"getRole\").getReturnType().getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"ADMIN\")) {\n                adminRole = constant;\n            }\n        }\n        assertNotNull(adminRole);\n        doReturn(adminRole).when(caller).getRole();\n\n        Long patientId = 5L;\n        Pageable pageable = PageRequest.of(0, 10);\n        MedicalRecord record = new MedicalRecord();\n        MedicalRecordResponse response =\n                new MedicalRecordResponse(1L, patientId, \"P\", 2L, \"D\", \"dx\", \"tx\", \"notes\", null);\n\n        when(patientRepository.existsById(patientId)).thenReturn(true);\n        when(recordRepository.findByPatientId(patientId, pageable))\n                .thenReturn(new PageImpl<>(List.of(record), pageable, 1));\n        when(mapper.toResponse(any(MedicalRecord.class))).thenReturn(response);\n\n        Page<MedicalRecordResponse> result = service.listForPatient(patientId, caller, pageable);\n\n        assertNotNull(result);\n        assertEquals(1, result.getTotalElements());\n        assertSame(response, result.getContent().get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1033,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 2037,
+        "thinking_tokens": 883
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test\ncom.harsh.hospital.service.MedicalRecordServiceMutaGate7Test.listForPatientReturnsMappedPage -- Time elapsed: [time] <<< ERROR!\nErrors:\nMedicalRecordServiceMutaGate7Test.listForPatientReturnsMappedPage:40 \u00bb NoSuchMethod java.lang.Object.getRole()\nTests run: 1, Failures: 0, Errors: 1, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project hospital-management:",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.MedicalRecordServiceMutaGate7Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.domain.MedicalRecord;\nimport com.harsh.hospital.dto.MedicalRecordDtos.MedicalRecordResponse;\nimport com.harsh.hospital.mapper.MedicalRecordMapper;\nimport com.harsh.hospital.repository.DoctorRepository;\nimport com.harsh.hospital.repository.MedicalRecordRepository;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\n\nclass MedicalRecordServiceMutaGate7Test {\n\n    @Test\n    void listForPatientReturnsMappedPage() throws Exception {\n        MedicalRecordRepository recordRepository = mock(MedicalRecordRepository.class);\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        DoctorRepository doctorRepository = mock(DoctorRepository.class);\n        MedicalRecordMapper mapper = mock(MedicalRecordMapper.class);\n\n        MedicalRecordService service =\n                new MedicalRecordService(recordRepository, patientRepository, doctorRepository, mapper);\n\n        AppUserDetails caller = mock(AppUserDetails.class);\n        Object adminRole = null;\n        for (Object constant : AppUserDetails.class.getMethod(\"getRole\")\n                .getReturnType().getEnumConstants()) {\n            if (((Enum<?>) constant).name().equals(\"ADMIN\")) {\n                adminRole = constant;\n            }\n        }\n        assertNotNull(adminRole);\n        doReturn(adminRole).when(caller).getRole();\n\n        Long patientId = 5L;\n        Pageable pageable = PageRequest.of(0, 10);\n        MedicalRecord record = new MedicalRecord();\n        MedicalRecordResponse response =\n                new MedicalRecordResponse(1L, patientId, \"P\", 2L, \"D\", \"dx\", \"tx\", \"notes\", null);\n\n        when(patientRepository.existsById(patientId)).thenReturn(true);\n        when(recordRepository.findByPatientId(patientId, pageable))\n                .thenReturn(new PageImpl<>(List.of(record), pageable, 1));\n        when(mapper.toResponse(any(MedicalRecord.class))).thenReturn(response);\n\n        Page<MedicalRecordResponse> result = service.listForPatient(patientId, caller, pageable);\n\n        assertNotNull(result);\n        assertEquals(1, result.getTotalElements());\n        assertSame(response, result.getContent().get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2543,
+        "cache_read_input_tokens": 2889,
+        "output_tokens": 1517,
+        "thinking_tokens": 367
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

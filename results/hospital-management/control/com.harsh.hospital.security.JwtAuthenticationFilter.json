@@ -1,0 +1,263 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 0.8571428571428571,
+  "mutants_total": 7,
+  "undetected_before": 7,
+  "newly_detected": 6,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1851,
+    "cache_read_input_tokens": 2952,
+    "output_tokens": 5027,
+    "thinking_tokens": 2164
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/security/JwtAuthenticationFilterMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 6 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 41,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 41,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 42,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            61
+          ],
+          "description": "removed call to org/springframework/security/authentication/UsernamePasswordAuthenticationToken::setDetails",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            66
+          ],
+          "description": "removed call to org/springframework/security/core/context/SecurityContext::setAuthentication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            83
+          ],
+          "description": "removed call to jakarta/servlet/FilterChain::doFilter",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertInstanceOf;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport java.lang.reflect.Proxy;\nimport java.util.List;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.authority.SimpleGrantedAuthority;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.User;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.web.authentication.WebAuthenticationDetails;\n\nclass JwtAuthenticationFilterMutaGate1Test {\n\n    static class StubJwtService extends JwtService {\n        String receivedToken;\n\n        private StubJwtService() {\n            super(null);\n        }\n\n        @Override\n        public String extractUsername(String token) {\n            receivedToken = token;\n            return \"alice\";\n        }\n    }\n\n    static class StubUserDetailsService extends CustomUserDetailsService {\n        String requestedUsername;\n        UserDetails toReturn;\n\n        private StubUserDetailsService() {\n            super(null);\n        }\n\n        @Override\n        public UserDetails loadUserByUsername(String username) {\n            requestedUsername = username;\n            return toReturn;\n        }\n    }\n\n    private static Object defaultValue(Class<?> type) {\n        if (type == boolean.class) {\n            return false;\n        }\n        if (type == int.class) {\n            return 0;\n        }\n        if (type == long.class) {\n            return 0L;\n        }\n        return null;\n    }\n\n    @Test\n    void validBearerTokenAuthenticatesUserAndContinuesChain() throws Exception {\n        SecurityContextHolder.clearContext();\n        try {\n            ObjenesisStd objenesis = new ObjenesisStd();\n            StubJwtService jwtService = objenesis.newInstance(StubJwtService.class);\n            StubUserDetailsService userDetailsService =\n                    objenesis.newInstance(StubUserDetailsService.class);\n            UserDetails user = new User(\n                    \"alice\", \"pw\", List.of(new SimpleGrantedAuthority(\"ROLE_DOCTOR\")));\n            userDetailsService.toReturn = user;\n\n            HttpServletRequest request = (HttpServletRequest) Proxy.newProxyInstance(\n                    getClass().getClassLoader(),\n                    new Class<?>[] {HttpServletRequest.class},\n                    (proxy, method, args) -> {\n                        if (method.getName().equals(\"getHeader\")\n                                && \"Authorization\".equals(args[0])) {\n                            return \"Bearer my.jwt.token\";\n                        }\n                        return defaultValue(method.getReturnType());\n                    });\n            HttpServletResponse response = (HttpServletResponse) Proxy.newProxyInstance(\n                    getClass().getClassLoader(),\n                    new Class<?>[] {HttpServletResponse.class},\n                    (proxy, method, args) -> defaultValue(method.getReturnType()));\n\n            AtomicInteger chainCalls = new AtomicInteger();\n            FilterChain chain = (req, res) -> chainCalls.incrementAndGet();\n\n            JwtAuthenticationFilter filter =\n                    new JwtAuthenticationFilter(jwtService, userDetailsService);\n            filter.doFilterInternal(request, response, chain);\n\n            assertEquals(\"my.jwt.token\", jwtService.receivedToken);\n            assertEquals(\"alice\", userDetailsService.requestedUsername);\n\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertInstanceOf(UsernamePasswordAuthenticationToken.class, auth);\n            assertSame(user, auth.getPrincipal());\n            assertNull(auth.getCredentials());\n            assertTrue(auth.isAuthenticated());\n            assertEquals(1, auth.getAuthorities().size());\n            assertTrue(auth.getAuthorities().contains(new SimpleGrantedAuthority(\"ROLE_DOCTOR\")));\n            assertInstanceOf(WebAuthenticationDetails.class, auth.getDetails());\n            assertEquals(1, chainCalls.get());\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/security/JwtAuthenticationFilterMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 41,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 41,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 42,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.harsh.hospital.security.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            66
+          ],
+          "description": "removed call to org/springframework/security/core/context/SecurityContext::setAuthentication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test#validBearerTokenAuthenticatesUserAndContinuesChain",
+            "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test#constructorStoresCollaboratorsAndFilterUsesThem"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.mock.web.MockFilterChain;\nimport org.springframework.mock.web.MockHttpServletRequest;\nimport org.springframework.mock.web.MockHttpServletResponse;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.User;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.core.authority.AuthorityUtils;\n\nclass JwtAuthenticationFilterMutaGate2Test {\n\n    static class StubJwtService extends JwtService {\n        String seenToken;\n\n        StubJwtService() {\n            super(null);\n        }\n\n        @Override\n        public String extractUsername(String token) {\n            seenToken = token;\n            return \"alice\";\n        }\n    }\n\n    static class StubUserDetailsService extends CustomUserDetailsService {\n        String seenUsername;\n        UserDetails result;\n\n        StubUserDetailsService() {\n            super(null);\n        }\n\n        @Override\n        public UserDetails loadUserByUsername(String username) {\n            seenUsername = username;\n            return result;\n        }\n    }\n\n    @Test\n    void constructorStoresCollaboratorsAndFilterUsesThem() throws Exception {\n        ObjenesisStd objenesis = new ObjenesisStd();\n        StubJwtService jwt = objenesis.newInstance(StubJwtService.class);\n        StubUserDetailsService users = objenesis.newInstance(StubUserDetailsService.class);\n        UserDetails user = new User(\"alice\", \"pw\", AuthorityUtils.createAuthorityList(\"ROLE_DOCTOR\"));\n        users.result = user;\n\n        SecurityContextHolder.clearContext();\n        try {\n            JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwt, users);\n\n            MockHttpServletRequest request = new MockHttpServletRequest();\n            request.addHeader(\"Authorization\", \"Bearer my.token.value\");\n            MockHttpServletResponse response = new MockHttpServletResponse();\n            MockFilterChain chain = new MockFilterChain();\n\n            filter.doFilter(request, response, chain);\n\n            assertEquals(\"my.token.value\", jwt.seenToken);\n            assertEquals(\"alice\", users.seenUsername);\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertSame(user, auth.getPrincipal());\n            assertEquals(1, auth.getAuthorities().size());\n            assertEquals(\"ROLE_DOCTOR\", auth.getAuthorities().iterator().next().getAuthority());\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertInstanceOf;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport java.lang.reflect.Proxy;\nimport java.util.List;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.authority.SimpleGrantedAuthority;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.User;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.web.authentication.WebAuthenticationDetails;\n\nclass JwtAuthenticationFilterMutaGate1Test {\n\n    static class StubJwtService extends JwtService {\n        String receivedToken;\n\n        private StubJwtService() {\n            super(null);\n        }\n\n        @Override\n        public String extractUsername(String token) {\n            receivedToken = token;\n            return \"alice\";\n        }\n    }\n\n    static class StubUserDetailsService extends CustomUserDetailsService {\n        String requestedUsername;\n        UserDetails toReturn;\n\n        private StubUserDetailsService() {\n            super(null);\n        }\n\n        @Override\n        public UserDetails loadUserByUsername(String username) {\n            requestedUsername = username;\n            return toReturn;\n        }\n    }\n\n    private static Object defaultValue(Class<?> type) {\n        if (type == boolean.class) {\n            return false;\n        }\n        if (type == int.class) {\n            return 0;\n        }\n        if (type == long.class) {\n            return 0L;\n        }\n        return null;\n    }\n\n    @Test\n    void validBearerTokenAuthenticatesUserAndContinuesChain() throws Exception {\n        SecurityContextHolder.clearContext();\n        try {\n            ObjenesisStd objenesis = new ObjenesisStd();\n            StubJwtService jwtService = objenesis.newInstance(StubJwtService.class);\n            StubUserDetailsService userDetailsService =\n                    objenesis.newInstance(StubUserDetailsService.class);\n            UserDetails user = new User(\n                    \"alice\", \"pw\", List.of(new SimpleGrantedAuthority(\"ROLE_DOCTOR\")));\n            userDetailsService.toReturn = user;\n\n            HttpServletRequest request = (HttpServletRequest) Proxy.newProxyInstance(\n                    getClass().getClassLoader(),\n                    new Class<?>[] {HttpServletRequest.class},\n                    (proxy, method, args) -> {\n                        if (method.getName().equals(\"getHeader\")\n                                && \"Authorization\".equals(args[0])) {\n                            return \"Bearer my.jwt.token\";\n                        }\n                        return defaultValue(method.getReturnType());\n                    });\n            HttpServletResponse response = (HttpServletResponse) Proxy.newProxyInstance(\n                    getClass().getClassLoader(),\n                    new Class<?>[] {HttpServletResponse.class},\n                    (proxy, method, args) -> defaultValue(method.getReturnType()));\n\n            AtomicInteger chainCalls = new AtomicInteger();\n            FilterChain chain = (req, res) -> chainCalls.incrementAndGet();\n\n            JwtAuthenticationFilter filter =\n                    new JwtAuthenticationFilter(jwtService, userDetailsService);\n            filter.doFilterInternal(request, response, chain);\n\n            assertEquals(\"my.jwt.token\", jwtService.receivedToken);\n            assertEquals(\"alice\", userDetailsService.requestedUsername);\n\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertInstanceOf(UsernamePasswordAuthenticationToken.class, auth);\n            assertSame(user, auth.getPrincipal());\n            assertNull(auth.getCredentials());\n            assertTrue(auth.isAuthenticated());\n            assertEquals(1, auth.getAuthorities().size());\n            assertTrue(auth.getAuthorities().contains(new SimpleGrantedAuthority(\"ROLE_DOCTOR\")));\n            assertInstanceOf(WebAuthenticationDetails.class, auth.getDetails());\n            assertEquals(1, chainCalls.get());\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1108,
+        "cache_read_input_tokens": 1476,
+        "output_tokens": 3115,
+        "thinking_tokens": 1343
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtAuthenticationFilterMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.mock.web.MockFilterChain;\nimport org.springframework.mock.web.MockHttpServletRequest;\nimport org.springframework.mock.web.MockHttpServletResponse;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\nimport org.springframework.security.core.userdetails.User;\nimport org.springframework.security.core.userdetails.UserDetails;\nimport org.springframework.security.core.authority.AuthorityUtils;\n\nclass JwtAuthenticationFilterMutaGate2Test {\n\n    static class StubJwtService extends JwtService {\n        String seenToken;\n\n        StubJwtService() {\n            super(null);\n        }\n\n        @Override\n        public String extractUsername(String token) {\n            seenToken = token;\n            return \"alice\";\n        }\n    }\n\n    static class StubUserDetailsService extends CustomUserDetailsService {\n        String seenUsername;\n        UserDetails result;\n\n        StubUserDetailsService() {\n            super(null);\n        }\n\n        @Override\n        public UserDetails loadUserByUsername(String username) {\n            seenUsername = username;\n            return result;\n        }\n    }\n\n    @Test\n    void constructorStoresCollaboratorsAndFilterUsesThem() throws Exception {\n        ObjenesisStd objenesis = new ObjenesisStd();\n        StubJwtService jwt = objenesis.newInstance(StubJwtService.class);\n        StubUserDetailsService users = objenesis.newInstance(StubUserDetailsService.class);\n        UserDetails user = new User(\"alice\", \"pw\", AuthorityUtils.createAuthorityList(\"ROLE_DOCTOR\"));\n        users.result = user;\n\n        SecurityContextHolder.clearContext();\n        try {\n            JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwt, users);\n\n            MockHttpServletRequest request = new MockHttpServletRequest();\n            request.addHeader(\"Authorization\", \"Bearer my.token.value\");\n            MockHttpServletResponse response = new MockHttpServletResponse();\n            MockFilterChain chain = new MockFilterChain();\n\n            filter.doFilter(request, response, chain);\n\n            assertEquals(\"my.token.value\", jwt.seenToken);\n            assertEquals(\"alice\", users.seenUsername);\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertSame(user, auth.getPrincipal());\n            assertEquals(1, auth.getAuthorities().size());\n            assertEquals(\"ROLE_DOCTOR\", auth.getAuthorities().iterator().next().getAuthority());\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 743,
+        "cache_read_input_tokens": 1476,
+        "output_tokens": 1912,
+        "thinking_tokens": 821
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

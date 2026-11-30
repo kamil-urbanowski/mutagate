@@ -1,0 +1,96 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.dto.AuthDtos",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 1,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1695,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 282,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.dto.AuthDtosMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/dto/AuthDtosMutaGate1Test.java",
+      "target": {
+        "source_file": "AuthDtos.java",
+        "mutated_class": "com.harsh.hospital.dto.AuthDtos$AuthResponse",
+        "mutated_method": "bearer",
+        "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+        "line": 30,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          10
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/dto/AuthDtos$AuthResponse::bearer",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthDtos.java",
+          "mutated_class": "com.harsh.hospital.dto.AuthDtos$AuthResponse",
+          "mutated_method": "bearer",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/dto/AuthDtos$AuthResponse::bearer",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.dto.AuthDtosMutaGate1Test#bearerCreatesResponseWithBearerTokenType"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.dto;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\n\nclass AuthDtosMutaGate1Test {\n\n    @Test\n    void bearerCreatesResponseWithBearerTokenType() {\n        AuthDtos.AuthResponse response = AuthDtos.AuthResponse.bearer(\"abc.def.ghi\", \"alice\", \"ADMIN\");\n\n        assertNotNull(response);\n        assertEquals(\"abc.def.ghi\", response.token());\n        assertEquals(\"Bearer\", response.tokenType());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"ADMIN\", response.role());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.dto.AuthDtosMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.dto;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport org.junit.jupiter.api.Test;\n\nclass AuthDtosMutaGate1Test {\n\n    @Test\n    void bearerCreatesResponseWithBearerTokenType() {\n        AuthDtos.AuthResponse response = AuthDtos.AuthResponse.bearer(\"abc.def.ghi\", \"alice\", \"ADMIN\");\n\n        assertNotNull(response);\n        assertEquals(\"abc.def.ghi\", response.token());\n        assertEquals(\"Bearer\", response.tokenType());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"ADMIN\", response.role());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1695,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 282,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

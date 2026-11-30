@@ -1,0 +1,281 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.security.JwtService",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 3,
+  "undetected_before": 3,
+  "newly_detected": 3,
+  "candidates": 3,
+  "kept": 3,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.3333333333333333,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4753,
+    "cache_read_input_tokens": 4876,
+    "output_tokens": 7858,
+    "thinking_tokens": 3300
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/security/JwtServiceMutaGate1Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration",
+            "com.harsh.hospital.security.JwtServiceMutaGate3Test#extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes"
+          ]
+        },
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/String;",
+          "line": 28,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration"
+          ]
+        },
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "parse",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/security/JwtService::parse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration",
+            "com.harsh.hospital.security.JwtServiceMutaGate3Test#extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.Jws;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.lang.reflect.Method;\nimport java.nio.charset.StandardCharsets;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.cglib.proxy.Callback;\nimport org.springframework.cglib.proxy.Enhancer;\nimport org.springframework.cglib.proxy.Factory;\nimport org.springframework.cglib.proxy.MethodInterceptor;\nimport org.springframework.cglib.proxy.MethodProxy;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass JwtServiceMutaGate1Test {\n\n    private static final String SECRET = \"unit-test-secret-key-which-is-at-least-32-bytes-long!\";\n    private static final long EXPIRATION_MS = 3_600_000L;\n\n    private static AppUserDetails stubUser(String username, Long userId, Object roleValue) {\n        MethodInterceptor interceptor = new MethodInterceptor() {\n            @Override\n            public Object intercept(Object obj, Method method, Object[] args, MethodProxy proxy) {\n                switch (method.getName()) {\n                    case \"getUsername\":\n                        return username;\n                    case \"getUserId\":\n                        return userId;\n                    case \"getRole\":\n                        return roleValue;\n                    default:\n                        return null;\n                }\n            }\n        };\n        Enhancer enhancer = new Enhancer();\n        enhancer.setSuperclass(AppUserDetails.class);\n        enhancer.setCallbackType(MethodInterceptor.class);\n        Class<?> proxyClass = enhancer.createClass();\n        Object instance = new ObjenesisStd().newInstance(proxyClass);\n        ((Factory) instance).setCallbacks(new Callback[] {interceptor});\n        return (AppUserDetails) instance;\n    }\n\n    @Test\n    void generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature() throws Exception {\n        JwtService service = new JwtService(new JwtProperties(SECRET, EXPIRATION_MS));\n\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object[] roles = roleType.getEnumConstants();\n        Object role = roles[roles.length - 1];\n        String expectedRoleName = ((Enum<?>) role).name();\n\n        AppUserDetails user = stubUser(\"dr.smith\", 42L, role);\n\n        String token = service.generateToken(user);\n        assertNotNull(token);\n\n        SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));\n        Jws<Claims> jws = Jwts.parser().verifyWith(key).build().parseSignedClaims(token);\n        Claims claims = jws.getPayload();\n\n        // jjwt selects the HMAC strength from the key length; this 52-byte secret yields HS384\n        assertEquals(\"HS384\", jws.getHeader().getAlgorithm());\n        assertEquals(\"dr.smith\", claims.getSubject());\n        assertEquals(expectedRoleName, claims.get(\"role\", String.class));\n        assertEquals(42L, claims.get(\"uid\", Number.class).longValue());\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        assertEquals(\n                EXPIRATION_MS,\n                claims.getExpiration().getTime() - claims.getIssuedAt().getTime());\n        assertEquals(\"dr.smith\", service.extractUsername(token));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/security/JwtServiceMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration",
+            "com.harsh.hospital.security.JwtServiceMutaGate3Test#extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes"
+          ]
+        },
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Ljava/lang/String;",
+          "line": 28,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration"
+          ]
+        },
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "parse",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/security/JwtService::parse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration",
+            "com.harsh.hospital.security.JwtServiceMutaGate3Test#extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.nio.charset.StandardCharsets;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\n\nclass JwtServiceMutaGate2Test {\n\n    @Test\n    void constructorDerivesKeyFromSecretAndStoresExpiration() throws Exception {\n        String secret = \"0123456789-0123456789-0123456789-0123456789\";\n        String otherSecret = \"abcdefghij-abcdefghij-abcdefghij-abcdefghij\";\n        long expirationMs = 60_000L;\n\n        AppUserDetails user = mock(AppUserDetails.class);\n        when(user.getUsername()).thenReturn(\"alice\");\n        when(user.getUserId()).thenReturn(7L);\n        Object role = AppUserDetails.class.getMethod(\"getRole\").getReturnType().getEnumConstants()[0];\n        doReturn(role).when(user).getRole();\n\n        JwtService service = new JwtService(new JwtProperties(secret, expirationMs));\n        String token = service.generateToken(user);\n\n        SecretKey expectedKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));\n        Claims claims = Jwts.parser().verifyWith(expectedKey).build()\n                .parseSignedClaims(token).getPayload();\n\n        assertEquals(\"alice\", claims.getSubject());\n        assertEquals(expirationMs,\n                claims.getExpiration().getTime() - claims.getIssuedAt().getTime());\n        assertEquals(\"alice\", service.extractUsername(token));\n\n        JwtService otherService = new JwtService(new JwtProperties(otherSecret, expirationMs));\n        assertThrows(JwtException.class, () -> otherService.extractUsername(token));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/security/JwtServiceMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/harsh/hospital/security/JwtService::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration",
+            "com.harsh.hospital.security.JwtServiceMutaGate3Test#extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes"
+          ]
+        },
+        {
+          "source_file": "JwtService.java",
+          "mutated_class": "com.harsh.hospital.security.JwtService",
+          "mutated_method": "parse",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/security/JwtService::parse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.JwtServiceMutaGate1Test#generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature",
+            "com.harsh.hospital.security.JwtServiceMutaGate2Test#constructorDerivesKeyFromSecretAndStoresExpiration",
+            "com.harsh.hospital.security.JwtServiceMutaGate3Test#extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Date;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\n\nclass JwtServiceMutaGate3Test {\n\n    private static final String SECRET = \"unit-test-secret-key-that-is-at-least-32-bytes-long!!\";\n    private static final String OTHER_SECRET = \"another-different-secret-key-that-is-32-bytes-or-more!\";\n\n    @Test\n    void extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes() {\n        JwtService service = new JwtService(new JwtProperties(SECRET, 3_600_000L));\n        SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));\n        SecretKey otherKey = Keys.hmacShaKeyFor(OTHER_SECRET.getBytes(StandardCharsets.UTF_8));\n\n        long now = System.currentTimeMillis();\n\n        // Valid token: subject is returned\n        String valid = Jwts.builder()\n                .subject(\"alice\")\n                .issuedAt(new Date(now))\n                .expiration(new Date(now + 600_000L))\n                .signWith(key)\n                .compact();\n        assertEquals(\"alice\", service.extractUsername(valid));\n\n        // Token signed with a different key is rejected\n        String wrongKey = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(now + 600_000L))\n                .signWith(otherKey)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractUsername(wrongKey));\n\n        // Expired token is rejected\n        String expired = Jwts.builder()\n                .subject(\"alice\")\n                .issuedAt(new Date(now - 120_000L))\n                .expiration(new Date(now - 60_000L))\n                .signWith(key)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractUsername(expired));\n\n        // Unsigned token is rejected\n        String unsigned = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(now + 600_000L))\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractUsername(unsigned));\n\n        // Malformed token is rejected\n        assertThrows(JwtException.class, () -> service.extractUsername(\"not-a-jwt\"));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.Jws;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.lang.reflect.Method;\nimport java.nio.charset.StandardCharsets;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.cglib.proxy.Callback;\nimport org.springframework.cglib.proxy.Enhancer;\nimport org.springframework.cglib.proxy.Factory;\nimport org.springframework.cglib.proxy.MethodInterceptor;\nimport org.springframework.cglib.proxy.MethodProxy;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass JwtServiceMutaGate1Test {\n\n    private static final String SECRET = \"unit-test-secret-key-which-is-at-least-32-bytes-long!\";\n    private static final long EXPIRATION_MS = 3_600_000L;\n\n    private static AppUserDetails stubUser(String username, Long userId, Object roleValue) {\n        MethodInterceptor interceptor = new MethodInterceptor() {\n            @Override\n            public Object intercept(Object obj, Method method, Object[] args, MethodProxy proxy) {\n                switch (method.getName()) {\n                    case \"getUsername\":\n                        return username;\n                    case \"getUserId\":\n                        return userId;\n                    case \"getRole\":\n                        return roleValue;\n                    default:\n                        return null;\n                }\n            }\n        };\n        Enhancer enhancer = new Enhancer();\n        enhancer.setSuperclass(AppUserDetails.class);\n        enhancer.setCallbackType(MethodInterceptor.class);\n        Class<?> proxyClass = enhancer.createClass();\n        Object instance = new ObjenesisStd().newInstance(proxyClass);\n        ((Factory) instance).setCallbacks(new Callback[] {interceptor});\n        return (AppUserDetails) instance;\n    }\n\n    @Test\n    void generateTokenEmbedsSubjectRoleUidAndExpiryWithHs256Signature() throws Exception {\n        JwtService service = new JwtService(new JwtProperties(SECRET, EXPIRATION_MS));\n\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object[] roles = roleType.getEnumConstants();\n        Object role = roles[roles.length - 1];\n        String expectedRoleName = ((Enum<?>) role).name();\n\n        AppUserDetails user = stubUser(\"dr.smith\", 42L, role);\n\n        String token = service.generateToken(user);\n        assertNotNull(token);\n\n        SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));\n        Jws<Claims> jws = Jwts.parser().verifyWith(key).build().parseSignedClaims(token);\n        Claims claims = jws.getPayload();\n\n        assertEquals(\"HS256\", jws.getHeader().getAlgorithm());\n        assertEquals(\"dr.smith\", claims.getSubject());\n        assertEquals(expectedRoleName, claims.get(\"role\", String.class));\n        assertEquals(42L, claims.get(\"uid\", Number.class).longValue());\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        assertEquals(\n                EXPIRATION_MS,\n                claims.getExpiration().getTime() - claims.getIssuedAt().getTime());\n        assertEquals(\"dr.smith\", service.extractUsername(token));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 798,
+        "cache_read_input_tokens": 1219,
+        "output_tokens": 3225,
+        "thinking_tokens": 1869
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.harsh.hospital.security.JwtServiceMutaGate1Test\ncom.harsh.hospital.security.JwtServiceMutaGate1Test.generateTokenEmbedsSubjectRoleUidAndExpiryWithHs256Signature -- Time elapsed: [time] <<< FAILURE!\nFailures:\nJwtServiceMutaGate1Test.generateTokenEmbedsSubjectRoleUidAndExpiryWithHs256Signature:70 expected: <HS256> but was: <HS384>\nTests run: 1, Failures: 1, Errors: 0, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project hospital-management: There are test failures.",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate1Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.Jws;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.lang.reflect.Method;\nimport java.nio.charset.StandardCharsets;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.cglib.proxy.Callback;\nimport org.springframework.cglib.proxy.Enhancer;\nimport org.springframework.cglib.proxy.Factory;\nimport org.springframework.cglib.proxy.MethodInterceptor;\nimport org.springframework.cglib.proxy.MethodProxy;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass JwtServiceMutaGate1Test {\n\n    private static final String SECRET = \"unit-test-secret-key-which-is-at-least-32-bytes-long!\";\n    private static final long EXPIRATION_MS = 3_600_000L;\n\n    private static AppUserDetails stubUser(String username, Long userId, Object roleValue) {\n        MethodInterceptor interceptor = new MethodInterceptor() {\n            @Override\n            public Object intercept(Object obj, Method method, Object[] args, MethodProxy proxy) {\n                switch (method.getName()) {\n                    case \"getUsername\":\n                        return username;\n                    case \"getUserId\":\n                        return userId;\n                    case \"getRole\":\n                        return roleValue;\n                    default:\n                        return null;\n                }\n            }\n        };\n        Enhancer enhancer = new Enhancer();\n        enhancer.setSuperclass(AppUserDetails.class);\n        enhancer.setCallbackType(MethodInterceptor.class);\n        Class<?> proxyClass = enhancer.createClass();\n        Object instance = new ObjenesisStd().newInstance(proxyClass);\n        ((Factory) instance).setCallbacks(new Callback[] {interceptor});\n        return (AppUserDetails) instance;\n    }\n\n    @Test\n    void generateTokenEmbedsSubjectRoleUidAndExpiryWithHmacSignature() throws Exception {\n        JwtService service = new JwtService(new JwtProperties(SECRET, EXPIRATION_MS));\n\n        Class<?> roleType = AppUserDetails.class.getMethod(\"getRole\").getReturnType();\n        Object[] roles = roleType.getEnumConstants();\n        Object role = roles[roles.length - 1];\n        String expectedRoleName = ((Enum<?>) role).name();\n\n        AppUserDetails user = stubUser(\"dr.smith\", 42L, role);\n\n        String token = service.generateToken(user);\n        assertNotNull(token);\n\n        SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));\n        Jws<Claims> jws = Jwts.parser().verifyWith(key).build().parseSignedClaims(token);\n        Claims claims = jws.getPayload();\n\n        // jjwt selects the HMAC strength from the key length; this 52-byte secret yields HS384\n        assertEquals(\"HS384\", jws.getHeader().getAlgorithm());\n        assertEquals(\"dr.smith\", claims.getSubject());\n        assertEquals(expectedRoleName, claims.get(\"role\", String.class));\n        assertEquals(42L, claims.get(\"uid\", Number.class).longValue());\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        assertEquals(\n                EXPIRATION_MS,\n                claims.getExpiration().getTime() - claims.getIssuedAt().getTime());\n        assertEquals(\"dr.smith\", service.extractUsername(token));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2540,
+        "cache_read_input_tokens": 1219,
+        "output_tokens": 1551,
+        "thinking_tokens": 161
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.nio.charset.StandardCharsets;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\n\nclass JwtServiceMutaGate2Test {\n\n    @Test\n    void constructorDerivesKeyFromSecretAndStoresExpiration() throws Exception {\n        String secret = \"0123456789-0123456789-0123456789-0123456789\";\n        String otherSecret = \"abcdefghij-abcdefghij-abcdefghij-abcdefghij\";\n        long expirationMs = 60_000L;\n\n        AppUserDetails user = mock(AppUserDetails.class);\n        when(user.getUsername()).thenReturn(\"alice\");\n        when(user.getUserId()).thenReturn(7L);\n        Object role = AppUserDetails.class.getMethod(\"getRole\").getReturnType().getEnumConstants()[0];\n        doReturn(role).when(user).getRole();\n\n        JwtService service = new JwtService(new JwtProperties(secret, expirationMs));\n        String token = service.generateToken(user);\n\n        SecretKey expectedKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));\n        Claims claims = Jwts.parser().verifyWith(expectedKey).build()\n                .parseSignedClaims(token).getPayload();\n\n        assertEquals(\"alice\", claims.getSubject());\n        assertEquals(expirationMs,\n                claims.getExpiration().getTime() - claims.getIssuedAt().getTime());\n        assertEquals(\"alice\", service.extractUsername(token));\n\n        JwtService otherService = new JwtService(new JwtProperties(otherSecret, expirationMs));\n        assertThrows(JwtException.class, () -> otherService.extractUsername(token));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 735,
+        "cache_read_input_tokens": 1219,
+        "output_tokens": 1723,
+        "thinking_tokens": 895
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.JwtServiceMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.config.JwtProperties;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Date;\nimport javax.crypto.SecretKey;\nimport org.junit.jupiter.api.Test;\n\nclass JwtServiceMutaGate3Test {\n\n    private static final String SECRET = \"unit-test-secret-key-that-is-at-least-32-bytes-long!!\";\n    private static final String OTHER_SECRET = \"another-different-secret-key-that-is-32-bytes-or-more!\";\n\n    @Test\n    void extractUsernameReturnsSubjectForValidTokenAndRejectsInvalidOnes() {\n        JwtService service = new JwtService(new JwtProperties(SECRET, 3_600_000L));\n        SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));\n        SecretKey otherKey = Keys.hmacShaKeyFor(OTHER_SECRET.getBytes(StandardCharsets.UTF_8));\n\n        long now = System.currentTimeMillis();\n\n        // Valid token: subject is returned\n        String valid = Jwts.builder()\n                .subject(\"alice\")\n                .issuedAt(new Date(now))\n                .expiration(new Date(now + 600_000L))\n                .signWith(key)\n                .compact();\n        assertEquals(\"alice\", service.extractUsername(valid));\n\n        // Token signed with a different key is rejected\n        String wrongKey = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(now + 600_000L))\n                .signWith(otherKey)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractUsername(wrongKey));\n\n        // Expired token is rejected\n        String expired = Jwts.builder()\n                .subject(\"alice\")\n                .issuedAt(new Date(now - 120_000L))\n                .expiration(new Date(now - 60_000L))\n                .signWith(key)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractUsername(expired));\n\n        // Unsigned token is rejected\n        String unsigned = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(now + 600_000L))\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractUsername(unsigned));\n\n        // Malformed token is rejected\n        assertThrows(JwtException.class, () -> service.extractUsername(\"not-a-jwt\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 680,
+        "cache_read_input_tokens": 1219,
+        "output_tokens": 1359,
+        "thinking_tokens": 375
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

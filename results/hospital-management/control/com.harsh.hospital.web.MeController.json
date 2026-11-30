@@ -1,0 +1,83 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.web.MeController",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 1,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 737,
+    "cache_read_input_tokens": 937,
+    "output_tokens": 2506,
+    "thinking_tokens": 1658
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.web.MeControllerMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/web/MeControllerMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MeController.java",
+          "mutated_class": "com.harsh.hospital.web.MeController",
+          "mutated_method": "me",
+          "method_description": "(Lcom/harsh/hospital/security/AppUserDetails;)Lcom/harsh/hospital/dto/MeResponse;",
+          "line": 19,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/web/MeController::me",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.web.MeControllerMutaGate1Test#meMapsPrincipalFieldsIntoResponse"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.dto.MeResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Modifier;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass MeControllerMutaGate1Test {\n\n    private static final ObjenesisStd OBJENESIS = new ObjenesisStd();\n\n    private static Object populate(Class<?> type, int depth) throws Exception {\n        Object instance = OBJENESIS.newInstance(type);\n        for (Class<?> c = type; c != null && c != Object.class; c = c.getSuperclass()) {\n            for (Field f : c.getDeclaredFields()) {\n                if (Modifier.isStatic(f.getModifiers())) {\n                    continue;\n                }\n                String name = f.getName().toLowerCase();\n                Class<?> ft = f.getType();\n                Object value = null;\n                if (ft == String.class) {\n                    value = \"alice\";\n                } else if (ft.isEnum()) {\n                    value = ft.getEnumConstants()[0];\n                } else if (ft == Long.class || ft == long.class) {\n                    value = name.contains(\"patient\") ? 7L : name.contains(\"doctor\") ? 9L : 1L;\n                } else if (!ft.isPrimitive()\n                        && ft.getName().startsWith(\"com.harsh.\")\n                        && depth < 3) {\n                    value = populate(ft, depth + 1);\n                }\n                if (value != null) {\n                    f.setAccessible(true);\n                    f.set(instance, value);\n                }\n            }\n        }\n        return instance;\n    }\n\n    @Test\n    void meMapsPrincipalFieldsIntoResponse() throws Exception {\n        AppUserDetails principal = (AppUserDetails) populate(AppUserDetails.class, 0);\n\n        MeResponse response = new MeController().me(principal);\n\n        assertNotNull(response);\n        assertEquals(principal.getUsername(), response.username());\n        assertEquals(principal.getRole().name(), response.role());\n        assertEquals(principal.getPatientId(), response.patientId());\n        assertEquals(principal.getDoctorId(), response.doctorId());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.web.MeControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.web;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.dto.MeResponse;\nimport com.harsh.hospital.security.AppUserDetails;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Modifier;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\n\nclass MeControllerMutaGate1Test {\n\n    private static final ObjenesisStd OBJENESIS = new ObjenesisStd();\n\n    private static Object populate(Class<?> type, int depth) throws Exception {\n        Object instance = OBJENESIS.newInstance(type);\n        for (Class<?> c = type; c != null && c != Object.class; c = c.getSuperclass()) {\n            for (Field f : c.getDeclaredFields()) {\n                if (Modifier.isStatic(f.getModifiers())) {\n                    continue;\n                }\n                String name = f.getName().toLowerCase();\n                Class<?> ft = f.getType();\n                Object value = null;\n                if (ft == String.class) {\n                    value = \"alice\";\n                } else if (ft.isEnum()) {\n                    value = ft.getEnumConstants()[0];\n                } else if (ft == Long.class || ft == long.class) {\n                    value = name.contains(\"patient\") ? 7L : name.contains(\"doctor\") ? 9L : 1L;\n                } else if (!ft.isPrimitive()\n                        && ft.getName().startsWith(\"com.harsh.\")\n                        && depth < 3) {\n                    value = populate(ft, depth + 1);\n                }\n                if (value != null) {\n                    f.setAccessible(true);\n                    f.set(instance, value);\n                }\n            }\n        }\n        return instance;\n    }\n\n    @Test\n    void meMapsPrincipalFieldsIntoResponse() throws Exception {\n        AppUserDetails principal = (AppUserDetails) populate(AppUserDetails.class, 0);\n\n        MeResponse response = new MeController().me(principal);\n\n        assertNotNull(response);\n        assertEquals(principal.getUsername(), response.username());\n        assertEquals(principal.getRole().name(), response.role());\n        assertEquals(principal.getPatientId(), response.patientId());\n        assertEquals(principal.getDoctorId(), response.doctorId());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 737,
+        "cache_read_input_tokens": 937,
+        "output_tokens": 2506,
+        "thinking_tokens": 1658
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

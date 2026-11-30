@@ -1,0 +1,186 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.service.AuthService",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 3,
+  "undetected_before": 3,
+  "newly_detected": 3,
+  "candidates": 3,
+  "kept": 2,
+  "acceptance_rate": 0.6666666666666666,
+  "attempts_per_kept_test": 2.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 4419,
+    "cache_read_input_tokens": 10614,
+    "output_tokens": 8355,
+    "thinking_tokens": 3279
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/service/AuthServiceMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AuthService.java",
+          "mutated_class": "com.harsh.hospital.service.AuthService",
+          "mutated_method": "register",
+          "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AuthServiceMutaGate1Test#registerSavesPatientThenEncodedPatientUserAndIssuesToken"
+          ]
+        },
+        {
+          "source_file": "AuthService.java",
+          "mutated_class": "com.harsh.hospital.service.AuthService",
+          "mutated_method": "register",
+          "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$RegisterRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+          "line": 76,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            114
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AuthService::register",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AuthServiceMutaGate1Test#registerSavesPatientThenEncodedPatientUserAndIssuesToken"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.RegisterRequest;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.repository.UserRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.security.JwtService;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nclass AuthServiceMutaGate1Test {\n\n    static class StubJwtService extends JwtService {\n        AppUserDetails received;\n\n        StubJwtService() {\n            super(null);\n        }\n\n        @Override\n        public String generateToken(AppUserDetails user) {\n            this.received = user;\n            return \"token-for-\" + user.getUsername();\n        }\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type, InvocationHandler handler) {\n        return (T) Proxy.newProxyInstance(\n                type.getClassLoader(), new Class<?>[] {type}, (p, m, args) -> {\n                    switch (m.getName()) {\n                        case \"hashCode\":\n                            return System.identityHashCode(p);\n                        case \"equals\":\n                            return p == args[0];\n                        case \"toString\":\n                            return \"proxy\";\n                        default:\n                            return handler.invoke(p, m, args);\n                    }\n                });\n    }\n\n    @Test\n    void registerSavesPatientThenEncodedPatientUserAndIssuesToken() {\n        List<Object> saved = new ArrayList<>();\n\n        UserRepository userRepository = proxy(UserRepository.class, (p, m, args) -> {\n            if (m.getName().equals(\"existsByUsername\")) {\n                return false;\n            }\n            if (m.getName().equals(\"save\")) {\n                saved.add(args[0]);\n                return args[0];\n            }\n            throw new UnsupportedOperationException(m.getName());\n        });\n        PatientRepository patientRepository = proxy(PatientRepository.class, (p, m, args) -> {\n            if (m.getName().equals(\"save\")) {\n                saved.add(args[0]);\n                return args[0];\n            }\n            throw new UnsupportedOperationException(m.getName());\n        });\n        PasswordEncoder encoder = proxy(PasswordEncoder.class, (p, m, args) -> {\n            if (m.getName().equals(\"encode\")) {\n                return \"ENC:\" + args[0];\n            }\n            throw new UnsupportedOperationException(m.getName());\n        });\n        StubJwtService jwt = new ObjenesisStd().newInstance(StubJwtService.class);\n\n        AuthService service = new AuthService(null, jwt, userRepository, patientRepository, encoder);\n\n        LocalDate dob = LocalDate.of(1990, 5, 17);\n        RegisterRequest request = new RegisterRequest(\n                \"alice\", \"secret-pass-1\", \"Alice Smith\", \"alice@example.com\", \"555-0100\", dob, \"F\");\n\n        AuthResponse response = service.register(request);\n\n        assertEquals(2, saved.size());\n        assertTrue(saved.get(0) instanceof Patient);\n        assertTrue(saved.get(1) instanceof User);\n\n        Patient patient = (Patient) saved.get(0);\n        assertEquals(\"Alice Smith\", patient.getFullName());\n        assertEquals(\"alice@example.com\", patient.getEmail());\n        assertEquals(\"555-0100\", patient.getPhone());\n        assertEquals(dob, patient.getDateOfBirth());\n        assertEquals(\"F\", patient.getGender());\n\n        User user = (User) saved.get(1);\n        assertEquals(\"alice\", user.getUsername());\n        assertEquals(\"ENC:secret-pass-1\", user.getPassword());\n        assertNotEquals(\"secret-pass-1\", user.getPassword());\n        assertEquals(Role.PATIENT, user.getRole());\n        assertSame(patient, user.getPatient());\n\n        assertNotNull(jwt.received);\n        assertEquals(\"alice\", jwt.received.getUsername());\n        assertEquals(Role.PATIENT, jwt.received.getRole());\n        assertTrue(jwt.received.isEnabled());\n\n        assertEquals(\"token-for-alice\", response.token());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"PATIENT\", response.role());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/service/AuthServiceMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.repository.UserRepository;\nimport com.harsh.hospital.security.JwtService;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nclass AuthServiceMutaGate2Test {\n\n    private static final InvocationHandler HANDLER = (proxy, method, args) -> {\n        switch (method.getName()) {\n            case \"hashCode\":\n                return System.identityHashCode(proxy);\n            case \"equals\":\n                return proxy == args[0];\n            case \"toString\":\n                return \"proxy@\" + System.identityHashCode(proxy);\n            default:\n                return null;\n        }\n    }; \n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type) {\n        return (T) Proxy.newProxyInstance(\n                AuthServiceMutaGate2Test.class.getClassLoader(), new Class<?>[] {type}, HANDLER);\n    }\n\n    private static Object field(Object target, String name) throws Exception {\n        Field f = AuthService.class.getDeclaredField(name);\n        f.setAccessible(true);\n        return f.get(target);\n    }\n\n    @Test\n    void constructorStoresEachDependencyInItsOwnField() throws Exception {\n        AuthenticationManager authenticationManager = proxy(AuthenticationManager.class);\n        JwtService jwtService = new ObjenesisStd().newInstance(JwtService.class);\n        UserRepository userRepository = proxy(UserRepository.class);\n        PatientRepository patientRepository = proxy(PatientRepository.class);\n        PasswordEncoder passwordEncoder = proxy(PasswordEncoder.class);\n\n        AuthService service = new AuthService(\n                authenticationManager, jwtService, userRepository, patientRepository, passwordEncoder);\n\n        assertNotNull(service);\n        assertSame(authenticationManager, field(service, \"authenticationManager\"));\n        assertSame(jwtService, field(service, \"jwtService\"));\n        assertSame(userRepository, field(service, \"userRepository\"));\n        assertSame(patientRepository, field(service, \"patientRepository\"));\n        assertSame(passwordEncoder, field(service, \"passwordEncoder\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate3Test",
+      "path": "src/test/java/com/harsh/hospital/service/AuthServiceMutaGate3Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AuthService.java",
+          "mutated_class": "com.harsh.hospital.service.AuthService",
+          "mutated_method": "login",
+          "method_description": "(Lcom/harsh/hospital/dto/AuthDtos$LoginRequest;)Lcom/harsh/hospital/dto/AuthDtos$AuthResponse;",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            40
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/service/AuthService::login",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.service.AuthServiceMutaGate3Test#loginPassesCredentialsToManagerAndBuildsResponseFromPrincipal"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.security.JwtService;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\n\nclass AuthServiceMutaGate3Test {\n\n    static class RecordingJwt extends JwtService {\n        static final List<AppUserDetails> RECEIVED = new ArrayList<>();\n\n        RecordingJwt() {\n            super(null);\n        }\n\n        @Override\n        public String generateToken(AppUserDetails user) {\n            RECEIVED.add(user);\n            return \"token-for-\" + user.getUsername();\n        }\n    }\n\n    @Test\n    void loginPassesCredentialsToManagerAndBuildsResponseFromPrincipal() {\n        RecordingJwt.RECEIVED.clear();\n\n        User user = User.builder()\n                .username(\"alice\")\n                .password(\"hashed\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n        AppUserDetails principal = new AppUserDetails(user);\n\n        List<Authentication> requests = new ArrayList<>();\n        AuthenticationManager manager = authentication -> {\n            requests.add(authentication);\n            return new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());\n        };\n\n        // Instantiate without running the constructor (it requires real JwtProperties).\n        JwtService jwt = new ObjenesisStd().newInstance(RecordingJwt.class);\n\n        AuthService service = new AuthService(manager, jwt, null, null, null);\n\n        AuthResponse response = service.login(new LoginRequest(\"alice\", \"secret-pw\"));\n\n        assertEquals(1, requests.size());\n        assertEquals(\"alice\", requests.get(0).getPrincipal());\n        assertEquals(\"secret-pw\", requests.get(0).getCredentials());\n\n        assertEquals(1, RecordingJwt.RECEIVED.size());\n        assertSame(principal, RecordingJwt.RECEIVED.get(0));\n\n        AuthResponse expected = AuthResponse.bearer(\"token-for-alice\", \"alice\", \"ADMIN\");\n        assertEquals(expected, response);\n        assertEquals(\"token-for-alice\", response.token());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"ADMIN\", response.role());\n        assertEquals(expected.tokenType(), response.tokenType());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.harsh.hospital.domain.Patient;\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.RegisterRequest;\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.repository.UserRepository;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.security.JwtService;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nclass AuthServiceMutaGate1Test {\n\n    static class StubJwtService extends JwtService {\n        AppUserDetails received;\n\n        StubJwtService() {\n            super(null);\n        }\n\n        @Override\n        public String generateToken(AppUserDetails user) {\n            this.received = user;\n            return \"token-for-\" + user.getUsername();\n        }\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type, InvocationHandler handler) {\n        return (T) Proxy.newProxyInstance(\n                type.getClassLoader(), new Class<?>[] {type}, (p, m, args) -> {\n                    switch (m.getName()) {\n                        case \"hashCode\":\n                            return System.identityHashCode(p);\n                        case \"equals\":\n                            return p == args[0];\n                        case \"toString\":\n                            return \"proxy\";\n                        default:\n                            return handler.invoke(p, m, args);\n                    }\n                });\n    }\n\n    @Test\n    void registerSavesPatientThenEncodedPatientUserAndIssuesToken() {\n        List<Object> saved = new ArrayList<>();\n\n        UserRepository userRepository = proxy(UserRepository.class, (p, m, args) -> {\n            if (m.getName().equals(\"existsByUsername\")) {\n                return false;\n            }\n            if (m.getName().equals(\"save\")) {\n                saved.add(args[0]);\n                return args[0];\n            }\n            throw new UnsupportedOperationException(m.getName());\n        });\n        PatientRepository patientRepository = proxy(PatientRepository.class, (p, m, args) -> {\n            if (m.getName().equals(\"save\")) {\n                saved.add(args[0]);\n                return args[0];\n            }\n            throw new UnsupportedOperationException(m.getName());\n        });\n        PasswordEncoder encoder = proxy(PasswordEncoder.class, (p, m, args) -> {\n            if (m.getName().equals(\"encode\")) {\n                return \"ENC:\" + args[0];\n            }\n            throw new UnsupportedOperationException(m.getName());\n        });\n        StubJwtService jwt = new ObjenesisStd().newInstance(StubJwtService.class);\n\n        AuthService service = new AuthService(null, jwt, userRepository, patientRepository, encoder);\n\n        LocalDate dob = LocalDate.of(1990, 5, 17);\n        RegisterRequest request = new RegisterRequest(\n                \"alice\", \"secret-pass-1\", \"Alice Smith\", \"alice@example.com\", \"555-0100\", dob, \"F\");\n\n        AuthResponse response = service.register(request);\n\n        assertEquals(2, saved.size());\n        assertTrue(saved.get(0) instanceof Patient);\n        assertTrue(saved.get(1) instanceof User);\n\n        Patient patient = (Patient) saved.get(0);\n        assertEquals(\"Alice Smith\", patient.getFullName());\n        assertEquals(\"alice@example.com\", patient.getEmail());\n        assertEquals(\"555-0100\", patient.getPhone());\n        assertEquals(dob, patient.getDateOfBirth());\n        assertEquals(\"F\", patient.getGender());\n\n        User user = (User) saved.get(1);\n        assertEquals(\"alice\", user.getUsername());\n        assertEquals(\"ENC:secret-pass-1\", user.getPassword());\n        assertNotEquals(\"secret-pass-1\", user.getPassword());\n        assertEquals(Role.PATIENT, user.getRole());\n        assertSame(patient, user.getPatient());\n\n        assertNotNull(jwt.received);\n        assertEquals(\"alice\", jwt.received.getUsername());\n        assertEquals(Role.PATIENT, jwt.received.getRole());\n        assertTrue(jwt.received.isEnabled());\n\n        assertEquals(\"token-for-alice\", response.token());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"PATIENT\", response.role());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 376,
+        "cache_read_input_tokens": 3093,
+        "output_tokens": 3035,
+        "thinking_tokens": 1225
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.repository.PatientRepository;\nimport com.harsh.hospital.repository.UserRepository;\nimport com.harsh.hospital.security.JwtService;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nclass AuthServiceMutaGate2Test {\n\n    private static final InvocationHandler HANDLER = (proxy, method, args) -> {\n        switch (method.getName()) {\n            case \"hashCode\":\n                return System.identityHashCode(proxy);\n            case \"equals\":\n                return proxy == args[0];\n            case \"toString\":\n                return \"proxy@\" + System.identityHashCode(proxy);\n            default:\n                return null;\n        }\n    }; \n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type) {\n        return (T) Proxy.newProxyInstance(\n                AuthServiceMutaGate2Test.class.getClassLoader(), new Class<?>[] {type}, HANDLER);\n    }\n\n    private static Object field(Object target, String name) throws Exception {\n        Field f = AuthService.class.getDeclaredField(name);\n        f.setAccessible(true);\n        return f.get(target);\n    }\n\n    @Test\n    void constructorStoresEachDependencyInItsOwnField() throws Exception {\n        AuthenticationManager authenticationManager = proxy(AuthenticationManager.class);\n        JwtService jwtService = new ObjenesisStd().newInstance(JwtService.class);\n        UserRepository userRepository = proxy(UserRepository.class);\n        PatientRepository patientRepository = proxy(PatientRepository.class);\n        PasswordEncoder passwordEncoder = proxy(PasswordEncoder.class);\n\n        AuthService service = new AuthService(\n                authenticationManager, jwtService, userRepository, patientRepository, passwordEncoder);\n\n        assertNotNull(service);\n        assertSame(authenticationManager, field(service, \"authenticationManager\"));\n        assertSame(jwtService, field(service, \"jwtService\"));\n        assertSame(userRepository, field(service, \"userRepository\"));\n        assertSame(patientRepository, field(service, \"patientRepository\"));\n        assertSame(passwordEncoder, field(service, \"passwordEncoder\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 815,
+        "cache_read_input_tokens": 2507,
+        "output_tokens": 1711,
+        "thinking_tokens": 747
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.security.JwtService;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\n\nclass AuthServiceMutaGate3Test {\n\n    static class StubJwtService extends JwtService {\n        StubJwtService() {\n            super(null);\n        }\n\n        final List<AppUserDetails> received = new ArrayList<>();\n\n        @Override\n        public String generateToken(AppUserDetails user) {\n            received.add(user);\n            return \"token-for-\" + user.getUsername();\n        }\n    }\n\n    @Test\n    void loginPassesCredentialsToManagerAndBuildsResponseFromPrincipal() {\n        User user = User.builder()\n                .username(\"alice\")\n                .password(\"hashed\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n        AppUserDetails principal = new AppUserDetails(user);\n\n        List<Authentication> requests = new ArrayList<>();\n        AuthenticationManager manager = authentication -> {\n            requests.add(authentication);\n            return new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());\n        };\n\n        StubJwtService jwt = new ObjenesisStd().newInstance(StubJwtService.class);\n        // Objenesis skips constructors, so initialize the list field manually via a fresh holder\n        List<AppUserDetails> received = new ArrayList<>();\n        JwtService recordingJwt = new RecordingJwt(received);\n\n        AuthService service = new AuthService(manager, recordingJwt, null, null, null);\n\n        AuthResponse response = service.login(new LoginRequest(\"alice\", \"secret-pw\"));\n\n        assertEquals(1, requests.size());\n        assertEquals(\"alice\", requests.get(0).getPrincipal());\n        assertEquals(\"secret-pw\", requests.get(0).getCredentials());\n\n        assertEquals(1, received.size());\n        assertSame(principal, received.get(0));\n\n        AuthResponse expected = AuthResponse.bearer(\"token-for-alice\", \"alice\", \"ADMIN\");\n        assertEquals(expected, response);\n        assertEquals(\"token-for-alice\", response.token());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"ADMIN\", response.role());\n        assertEquals(expected.tokenType(), response.tokenType());\n    }\n\n    static class RecordingJwt extends JwtService {\n        private final List<AppUserDetails> sink;\n\n        RecordingJwt(List<AppUserDetails> sink) {\n            super(null);\n            this.sink = sink;\n        }\n\n        @Override\n        public String generateToken(AppUserDetails user) {\n            sink.add(user);\n            return \"token-for-\" + user.getUsername();\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 805,
+        "cache_read_input_tokens": 2507,
+        "output_tokens": 2019,
+        "thinking_tokens": 803
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.harsh.hospital.service.AuthServiceMutaGate3Test\ncom.harsh.hospital.service.AuthServiceMutaGate3Test.loginPassesCredentialsToManagerAndBuildsResponseFromPrincipal -- Time elapsed: [time] <<< ERROR!\nErrors:\nAuthServiceMutaGate3Test.loginPassesCredentialsToManagerAndBuildsResponseFromPrincipal:55 \u00bb NullPointer Cannot invoke \"com.harsh.hospital.config.JwtProperties.secret()\" because \"properties\" is null\nTests run: 1, Failures: 0, Errors: 1, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project hospital-management:",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.service.AuthServiceMutaGate3Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.harsh.hospital.service;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport com.harsh.hospital.domain.Role;\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.dto.AuthDtos.AuthResponse;\nimport com.harsh.hospital.dto.AuthDtos.LoginRequest;\nimport com.harsh.hospital.security.AppUserDetails;\nimport com.harsh.hospital.security.JwtService;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.objenesis.ObjenesisStd;\nimport org.springframework.security.authentication.AuthenticationManager;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\n\nclass AuthServiceMutaGate3Test {\n\n    static class RecordingJwt extends JwtService {\n        static final List<AppUserDetails> RECEIVED = new ArrayList<>();\n\n        RecordingJwt() {\n            super(null);\n        }\n\n        @Override\n        public String generateToken(AppUserDetails user) {\n            RECEIVED.add(user);\n            return \"token-for-\" + user.getUsername();\n        }\n    }\n\n    @Test\n    void loginPassesCredentialsToManagerAndBuildsResponseFromPrincipal() {\n        RecordingJwt.RECEIVED.clear();\n\n        User user = User.builder()\n                .username(\"alice\")\n                .password(\"hashed\")\n                .role(Role.ADMIN)\n                .enabled(true)\n                .build();\n        AppUserDetails principal = new AppUserDetails(user);\n\n        List<Authentication> requests = new ArrayList<>();\n        AuthenticationManager manager = authentication -> {\n            requests.add(authentication);\n            return new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());\n        };\n\n        // Instantiate without running the constructor (it requires real JwtProperties).\n        JwtService jwt = new ObjenesisStd().newInstance(RecordingJwt.class);\n\n        AuthService service = new AuthService(manager, jwt, null, null, null);\n\n        AuthResponse response = service.login(new LoginRequest(\"alice\", \"secret-pw\"));\n\n        assertEquals(1, requests.size());\n        assertEquals(\"alice\", requests.get(0).getPrincipal());\n        assertEquals(\"secret-pw\", requests.get(0).getCredentials());\n\n        assertEquals(1, RecordingJwt.RECEIVED.size());\n        assertSame(principal, RecordingJwt.RECEIVED.get(0));\n\n        AuthResponse expected = AuthResponse.bearer(\"token-for-alice\", \"alice\", \"ADMIN\");\n        assertEquals(expected, response);\n        assertEquals(\"token-for-alice\", response.token());\n        assertEquals(\"alice\", response.username());\n        assertEquals(\"ADMIN\", response.role());\n        assertEquals(expected.tokenType(), response.tokenType());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2423,
+        "cache_read_input_tokens": 2507,
+        "output_tokens": 1590,
+        "thinking_tokens": 504
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

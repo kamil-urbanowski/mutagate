@@ -1,0 +1,153 @@
+{
+  "repo": "hospital-management",
+  "class": "com.harsh.hospital.security.CustomUserDetailsService",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "98de1b34023e0be880cb42f7d3e5f82aa57e638e",
+    "date": "2026-11-30",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "531d99fd55f885af8ab93300d04385d7e43023d9",
+    "provider": "claude-code",
+    "provider_version": "2.1.332",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 2,
+  "undetected_before": 2,
+  "newly_detected": 2,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3072,
+    "cache_read_input_tokens": 1107,
+    "output_tokens": 2105,
+    "thinking_tokens": 694
+  },
+  "ledger": [
+    {
+      "test_class": "com.harsh.hospital.security.CustomUserDetailsServiceMutaGate1Test",
+      "path": "src/test/java/com/harsh/hospital/security/CustomUserDetailsServiceMutaGate1Test.java",
+      "target": {
+        "source_file": "CustomUserDetailsService.java",
+        "mutated_class": "com.harsh.hospital.security.CustomUserDetailsService",
+        "mutated_method": "lambda$loadUserByUsername$0",
+        "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+        "line": 26,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/security/CustomUserDetailsService::lambda$loadUserByUsername$0",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "CustomUserDetailsService.java",
+          "mutated_class": "com.harsh.hospital.security.CustomUserDetailsService",
+          "mutated_method": "lambda$loadUserByUsername$0",
+          "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+          "line": 26,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/security/CustomUserDetailsService::lambda$loadUserByUsername$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.CustomUserDetailsServiceMutaGate1Test#loadUserByUsernameThrowsUsernameNotFoundExceptionWithMessageWhenUserMissing"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.repository.UserRepository;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\n\nclass CustomUserDetailsServiceMutaGate1Test {\n\n    @Test\n    void loadUserByUsernameThrowsUsernameNotFoundExceptionWithMessageWhenUserMissing() {\n        UserRepository repository = (UserRepository) Proxy.newProxyInstance(\n                UserRepository.class.getClassLoader(),\n                new Class<?>[] {UserRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"findByUsername\")) {\n                        return Optional.empty();\n                    }\n                    if (method.getName().equals(\"toString\")) {\n                        return \"UserRepositoryStub\";\n                    }\n                    if (method.getName().equals(\"hashCode\")) {\n                        return 1;\n                    }\n                    if (method.getName().equals(\"equals\")) {\n                        return proxy == args[0];\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        CustomUserDetailsService service = new CustomUserDetailsService(repository);\n\n        UsernameNotFoundException ex =\n                assertThrows(UsernameNotFoundException.class, () -> service.loadUserByUsername(\"ghost\"));\n        assertEquals(\"User not found: ghost\", ex.getMessage());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.CustomUserDetailsServiceMutaGate2Test",
+      "path": "src/test/java/com/harsh/hospital/security/CustomUserDetailsServiceMutaGate2Test.java",
+      "target": {
+        "source_file": "CustomUserDetailsService.java",
+        "mutated_class": "com.harsh.hospital.security.CustomUserDetailsService",
+        "mutated_method": "loadUserByUsername",
+        "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UserDetails;",
+        "line": 23,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          21
+        ],
+        "description": "replaced return value with null for com/harsh/hospital/security/CustomUserDetailsService::loadUserByUsername",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "CustomUserDetailsService.java",
+          "mutated_class": "com.harsh.hospital.security.CustomUserDetailsService",
+          "mutated_method": "loadUserByUsername",
+          "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UserDetails;",
+          "line": 23,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced return value with null for com/harsh/hospital/security/CustomUserDetailsService::loadUserByUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.harsh.hospital.security.CustomUserDetailsServiceMutaGate2Test#loadUserByUsernameReturnsNonNullUserDetailsForExistingUser"
+          ]
+        }
+      ],
+      "source": "package com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertInstanceOf;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.repository.UserRepository;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UserDetails;\n\nclass CustomUserDetailsServiceMutaGate2Test {\n\n    @Test\n    void loadUserByUsernameReturnsNonNullUserDetailsForExistingUser() throws Exception {\n        User user = new User();\n        user.setUsername(\"alice\");\n        try {\n            Field roleField = User.class.getDeclaredField(\"role\");\n            if (roleField.getType().isEnum()) {\n                roleField.setAccessible(true);\n                roleField.set(user, roleField.getType().getEnumConstants()[0]);\n            }\n        } catch (NoSuchFieldException ignored) {\n            // no role field; nothing to set\n        }\n\n        UserRepository repository = (UserRepository) Proxy.newProxyInstance(\n                UserRepository.class.getClassLoader(),\n                new Class<?>[] {UserRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"findByUsername\")) {\n                        return \"alice\".equals(args[0]) ? Optional.of(user) : Optional.empty();\n                    }\n                    if (method.getName().equals(\"hashCode\")) {\n                        return System.identityHashCode(proxy);\n                    }\n                    if (method.getName().equals(\"equals\")) {\n                        return proxy == args[0];\n                    }\n                    if (method.getName().equals(\"toString\")) {\n                        return \"UserRepositoryStub\";\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        CustomUserDetailsService service = new CustomUserDetailsService(repository);\n\n        UserDetails details = service.loadUserByUsername(\"alice\");\n\n        assertNotNull(details);\n        assertInstanceOf(AppUserDetails.class, details);\n        assertEquals(\"alice\", details.getUsername());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.harsh.hospital.security.CustomUserDetailsServiceMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.harsh.hospital.repository.UserRepository;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\n\nclass CustomUserDetailsServiceMutaGate1Test {\n\n    @Test\n    void loadUserByUsernameThrowsUsernameNotFoundExceptionWithMessageWhenUserMissing() {\n        UserRepository repository = (UserRepository) Proxy.newProxyInstance(\n                UserRepository.class.getClassLoader(),\n                new Class<?>[] {UserRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"findByUsername\")) {\n                        return Optional.empty();\n                    }\n                    if (method.getName().equals(\"toString\")) {\n                        return \"UserRepositoryStub\";\n                    }\n                    if (method.getName().equals(\"hashCode\")) {\n                        return 1;\n                    }\n                    if (method.getName().equals(\"equals\")) {\n                        return proxy == args[0];\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        CustomUserDetailsService service = new CustomUserDetailsService(repository);\n\n        UsernameNotFoundException ex =\n                assertThrows(UsernameNotFoundException.class, () -> service.loadUserByUsername(\"ghost\"));\n        assertEquals(\"User not found: ghost\", ex.getMessage());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2075,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 778,
+        "thinking_tokens": 185
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.harsh.hospital.security.CustomUserDetailsServiceMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.harsh.hospital.security;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertInstanceOf;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport com.harsh.hospital.domain.User;\nimport com.harsh.hospital.repository.UserRepository;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UserDetails;\n\nclass CustomUserDetailsServiceMutaGate2Test {\n\n    @Test\n    void loadUserByUsernameReturnsNonNullUserDetailsForExistingUser() throws Exception {\n        User user = new User();\n        user.setUsername(\"alice\");\n        try {\n            Field roleField = User.class.getDeclaredField(\"role\");\n            if (roleField.getType().isEnum()) {\n                roleField.setAccessible(true);\n                roleField.set(user, roleField.getType().getEnumConstants()[0]);\n            }\n        } catch (NoSuchFieldException ignored) {\n            // no role field; nothing to set\n        }\n\n        UserRepository repository = (UserRepository) Proxy.newProxyInstance(\n                UserRepository.class.getClassLoader(),\n                new Class<?>[] {UserRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"findByUsername\")) {\n                        return \"alice\".equals(args[0]) ? Optional.of(user) : Optional.empty();\n                    }\n                    if (method.getName().equals(\"hashCode\")) {\n                        return System.identityHashCode(proxy);\n                    }\n                    if (method.getName().equals(\"equals\")) {\n                        return proxy == args[0];\n                    }\n                    if (method.getName().equals(\"toString\")) {\n                        return \"UserRepositoryStub\";\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        CustomUserDetailsService service = new CustomUserDetailsService(repository);\n\n        UserDetails details = service.loadUserByUsername(\"alice\");\n\n        assertNotNull(details);\n        assertInstanceOf(AppUserDetails.class, details);\n        assertEquals(\"alice\", details.getUsername());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 997,
+        "cache_read_input_tokens": 1107,
+        "output_tokens": 1327,
+        "thinking_tokens": 509
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}
