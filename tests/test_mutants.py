@@ -4,6 +4,7 @@ from mutagate.mutants import (
     Mutant,
     Status,
     for_class,
+    in_scope,
     is_detected,
     killed_by,
     mutation_score,
@@ -74,6 +75,18 @@ def test_select_classes_and_targets():
     assert select_classes(ms, {"pkg.D"}) == ["pkg.B", "pkg.C"]
     assert select_targets(ms, "pkg.B") == [ms[1]]
     assert select_targets(ms, "pkg.A") == []
+
+
+def test_in_scope_leaves_out_excluded_classes():
+    ms = [
+        mutant("pkg.A"),
+        mutant("pkg.D", status=Status.NO_COVERAGE),
+        mutant("pkg.D$1", status=Status.NO_COVERAGE),  # nested: excluded with its outer class
+        mutant("pkg.DX", status=Status.NO_COVERAGE),  # only starts the same
+    ]
+    assert in_scope(ms, {"pkg.D"}) == [ms[0], ms[3]]
+    assert mutation_score(in_scope(ms, {"pkg.D"})) == 0.5
+    assert in_scope(ms, {}) == ms
 
 
 def killed(line, *tests, status=Status.KILLED):

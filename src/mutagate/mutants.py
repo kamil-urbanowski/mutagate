@@ -101,6 +101,13 @@ def select_classes(baseline: list[Mutant], excluded: Collection[str]) -> list[st
     return sorted({outer_class(m) for m in baseline if not is_detected(m)} - excluded)
 
 
+def in_scope(baseline: list[Mutant], excluded: Collection[str]) -> list[Mutant]:
+    """The baseline less the excluded classes' mutants: what headline scores
+    count, as PIT leaves out a class it is told to skip."""
+    excluded = set(excluded)
+    return [m for m in baseline if outer_class(m) not in excluded]
+
+
 def select_targets(mutants: list[Mutant], class_name: str) -> list[Mutant]:
     """Every undetected mutant in one class. No further filtering."""
     return [m for m in for_class(mutants, class_name) if not is_detected(m)]
