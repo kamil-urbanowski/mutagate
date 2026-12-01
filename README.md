@@ -127,6 +127,43 @@ instead. On tarballfs, every request after a class's first read that system
 prompt from the cache; the targeted run read 2,404,864 input tokens from it
 and wrote 600,813.
 
+### Do the gaps stay closed?
+
+This check is not part of MutaGate's workflow. It was run once per repository
+to test the targeted results above. The gate checks each class's kept tests in
+a PIT run of that class alone. Here PIT was rerun on each whole repository
+with every kept test of its targeted run added at once. As above,
+hospital-management counts only the classes in scope.
+
+| | codegen | tarballfs | hospital-management |
+|---|---|---|---|
+| Kept tests that still kill their own mutant | 80 of 80 | 407 of 407 | 86 of 86 |
+| Mutants caught before, missed with the kept tests | 0 | 0 | 0 |
+| Mutation score with the kept tests | 97.4% | 97.5% | 100.0% |
+
+The scores are a little above the Results table's. PIT counts a mutant that
+times out or runs out of memory as caught, but the gate credits only a kill by
+a named test (see [Limits](#limits)): 2 such mutants on codegen and 5 on
+tarballfs. On tarballfs, a kept test also killed one mutant in another class,
+which a run of one class cannot see.
+
+The same tests were also run against other versions of each defect. MutaGate
+uses PIT's default mutators. PIT's larger STRONGER set forces a condition
+always true or always false, where the default set reverses it, and its ALL
+set uses every mutator PIT has. Of the mutants these sets add that the
+original tests missed, the share the kept tests caught:
+
+| Mutator set | Lines | codegen | tarballfs | hospital-management |
+|---|---|---|---|---|
+| STRONGER | Lines a kept test was aimed at | 88% (74 of 84) | 92% (302 of 330) | 91% (20 of 22) |
+| STRONGER | All lines | 69% (81 of 118) | 72% (333 of 461) | 81% (26 of 32) |
+| ALL | Lines a kept test was aimed at | 84% (149 of 177) | 93% (613 of 657) | 95% (123 of 130) |
+| ALL | All lines | 49% (360 of 729) | 67% (904 of 1,356) | 82% (298 of 365) |
+
+A test written for one mutant also catches most other versions of that defect
+on its line. Some of the mutants still missed may change nothing a test can
+observe; that was not checked.
+
 ### The local model and the cascade
 
 MutaGate can also run gpt-oss-20b, OpenAI's open-weight model, on your own
