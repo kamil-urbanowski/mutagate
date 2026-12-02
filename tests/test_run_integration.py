@@ -1,12 +1,6 @@
-"""Whole runs of a real repo's class, targeted and control, with canned replies.
-
-No model: a canned provider answers requests about GameZoneUnicesar's
-`CategoryDiscount` with the gate check's hand-written tests, renamed, and
-every other request with no test. So this checks `mutagate run` and `mutagate
-run --control` end to end with real builds and real PIT runs. The targeted run
-is made again to check that every reply is reused and nothing is sent twice.
-Needs git, Maven, and JDK 21; a few minutes. Opt in with MUTAGATE_INTEGRATION=1.
-"""
+"""Whole runs of a real repo's class, targeted, control, and cascade, with real
+builds and PIT runs; a few minutes. No model: a canned provider answers with the
+gate check's hand-written tests, renamed, and with no test otherwise."""
 
 import re
 
@@ -159,8 +153,8 @@ def test_cascade_run(tmp_path, gamezone_repo, corpus, gate_fixtures, monkeypatch
     )
     second.name = "second"
 
-    # Record which candidates each PIT run sees, and after the first one leave a
-    # file that breaks the copy's next build, as some of codegen's mutants do.
+    # Record which candidates each PIT run sees. After the first, leave a file that
+    # breaks the copy's next build: the second pass must build a fresh copy.
     seen = []
     real_run_pit = pit.run_pit
 
