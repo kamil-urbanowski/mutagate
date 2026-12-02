@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.kamil-urbanowski</groupId>
+  <!-- The xxx-maven-plugin name gives the goal prefix: mvn mutagate:run -->
+  <artifactId>mutagate-maven-plugin</artifactId>
+  <version>0.1.0</version>
+  <packaging>maven-plugin</packaging>
+
+  <name>MutaGate Maven plugin</name>
+  <description>Runs MutaGate from a Maven build, with no separate Python install.</description>
+  <url>https://github.com/kamil-urbanowski/mutagate</url>
+  <licenses>
+    <license>
+      <name>MIT</name>
+    </license>
+  </licenses>
+
+  <prerequisites>
+    <maven>3.9.0</maven>
+  </prerequisites>
+
+  <properties>
+    <!-- Not 21: on an older JDK the plugin must still load, so MutaGate itself
+         can say it needs Java 21. -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <python.bundle>${project.build.outputDirectory}/mutagate-python</python.bundle>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-plugin-api</artifactId>
+      <version>3.9.9</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven.plugin-tools</groupId>
+      <artifactId>maven-plugin-annotations</artifactId>
+      <version>3.15.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.12.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <resources>
+      <!-- The Python tool the plugin installs: the repo's own package, copied
+           at build time so the plugin and the tool never drift apart. -->
+      <resource>
+        <directory>${project.basedir}/../src/mutagate</directory>
+        <targetPath>mutagate-python/src/mutagate</targetPath>
+        <includes>
+          <include>**/*.py</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/..</directory>
+        <targetPath>mutagate-python</targetPath>
+        <includes>
+          <include>pyproject.toml</include>
+          <include>README.md</include>
+          <include>LICENSE</include>
+        </includes>
+      </resource>
+    </resources>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-plugin-plugin</artifactId>
+        <version>3.15.1</version>
+        <configuration>
+          <goalPrefix>mutagate</goalPrefix>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+      </plugin>
+      <plugin>
+        <!-- Records the commit the bundled tool comes from, as a git checkout
+             would show it, so a run made through the plugin can be traced. -->
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <id>record-commit</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>sh</executable>
+              <workingDirectory>${project.basedir}/..</workingDirectory>
+              <arguments>
+                <argument>-c</argument>
+                <argument>mkdir -p "$(dirname "$0")" || exit 1; c=$(git rev-parse HEAD) || c=unknown; if [ "$c" != unknown ] &amp;&amp; [ -n "$(git status --porcelain -- src pyproject.toml)" ]; then c="$c-dirty"; fi; printf 'COMMIT = "%s"\n' "$c" &gt; "$0"</argument>
+                <argument>${python.bundle}/src/mutagate/_commit.py</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

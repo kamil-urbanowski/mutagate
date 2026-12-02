@@ -258,6 +258,14 @@ def describe_tool() -> dict[str, str]:
     """The MutaGate commit a run is made with, ending in `-dirty` when the tool's
     code has uncommitted changes, so the run cannot be traced to a commit."""
     root = Path(__file__).resolve().parents[2]
+    if not (root / "pyproject.toml").is_file():
+        # Installed, not a checkout (the Maven plugin's install): git here would
+        # read whatever repo encloses the install. The plugin's build records the commit.
+        try:
+            from ._commit import COMMIT
+        except ImportError:
+            return {"mutagate_commit": "unknown"}
+        return {"mutagate_commit": COMMIT}
     ok, commit = _run(["git", "rev-parse", "HEAD"], root)
     if not ok:
         return {"mutagate_commit": "unknown"}

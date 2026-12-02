@@ -1,4 +1,6 @@
+import sys
 import tempfile
+import types
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -306,3 +308,18 @@ def test_build_output_reads_the_same_in_every_run(monkeypatch, tmp_path):
         "[INFO] Total time: [time]",
         "[INFO] Finished at: [date]",
     ]
+
+
+# As the Maven plugin installs it: no pyproject.toml above the package.
+INSTALLED = "lib/python3.12/site-packages/mutagate/pit.py"
+
+
+def test_installed_tool_reports_the_commit_its_build_recorded(tmp_path, monkeypatch):
+    monkeypatch.setattr(pit, "__file__", str(tmp_path / INSTALLED))
+    monkeypatch.setitem(sys.modules, "mutagate._commit", types.SimpleNamespace(COMMIT="abc-dirty"))
+    assert pit.describe_tool() == {"mutagate_commit": "abc-dirty"}
+
+
+def test_installed_tool_without_a_recorded_commit_reports_unknown(tmp_path, monkeypatch):
+    monkeypatch.setattr(pit, "__file__", str(tmp_path / INSTALLED))
+    assert pit.describe_tool() == {"mutagate_commit": "unknown"}
