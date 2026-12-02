@@ -1,0 +1,868 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 11,
+  "undetected_before": 11,
+  "newly_detected": 11,
+  "candidates": 11,
+  "kept": 11,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 24314,
+    "cache_read_input_tokens": 139780,
+    "output_tokens": 6921,
+    "thinking_tokens": 1065
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate1Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getAnalysisPeriodDays",
+        "method_description": "()J",
+        "line": 89,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getAnalysisPeriodDays",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getAnalysisPeriodDays",
+          "method_description": "()J",
+          "line": 89,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getAnalysisPeriodDays",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate1Test#getAnalysisPeriodDays_returnsNumberOfDaysBetweenStartAndEnd"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate1Test {\n\n    @Test\n    void getAnalysisPeriodDays_returnsNumberOfDaysBetweenStartAndEnd() {\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 11, 12, 0);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                start,\n                end,\n                List.of(),\n                LocalDateTime.of(2024, 1, 12, 0, 0)\n        );\n\n        assertEquals(10L, timeline.getAnalysisPeriodDays());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate2Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getChronologicalDataPoints",
+        "method_description": "()Ljava/util/List;",
+        "line": 107,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          17
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getChronologicalDataPoints",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getChronologicalDataPoints",
+          "method_description": "()Ljava/util/List;",
+          "line": 107,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getChronologicalDataPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate11Test#chronologicalDataPointsAreSortedByTimestamp",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate2Test#getChronologicalDataPoints_returnsPointsSortedByTimestamp"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "lambda$getChronologicalDataPoints$0",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)I",
+          "line": 108,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced int return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::lambda$getChronologicalDataPoints$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate11Test#chronologicalDataPointsAreSortedByTimestamp",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate2Test#getChronologicalDataPoints_returnsPointsSortedByTimestamp"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate2Test {\n\n    @Test\n    void getChronologicalDataPoints_returnsPointsSortedByTimestamp() {\n        LocalDateTime base = LocalDateTime.of(2024, 1, 10, 12, 0);\n\n        TimelineDataPoint latest = new TimelineDataPoint(\n                base.plusHours(5), \"EVENT\", \"Latest\", null, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint earliest = new TimelineDataPoint(\n                base.minusHours(5), \"DOSAGE\", \"Earliest\", new BigDecimal(\"500\"), \"mg\", null, null);\n        TimelineDataPoint middle = new TimelineDataPoint(\n                base, \"DOSAGE\", \"Middle\", new BigDecimal(\"250\"), \"mg\", null, null);\n\n        TimelineAnalysis analysis = new TimelineAnalysis(\n                UUID.randomUUID(),\n                base.minusDays(1),\n                base.plusDays(1),\n                List.of(latest, earliest, middle),\n                base);\n\n        List<TimelineDataPoint> result = analysis.getChronologicalDataPoints();\n\n        assertEquals(List.of(earliest, middle, latest), result);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate3Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getDosagePoints",
+        "method_description": "()Ljava/util/List;",
+        "line": 38,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          17
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getDosagePoints",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getDosagePoints",
+          "method_description": "()Ljava/util/List;",
+          "line": 38,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getDosagePoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate3Test#getDosagePoints_returnsOnlyDosageDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate6Test#getTotalDosages_countsOnlyDosagePoints"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getTotalDosages",
+          "method_description": "()J",
+          "line": 71,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getTotalDosages",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate3Test#getDosagePoints_returnsOnlyDosageDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate6Test#getTotalDosages_countsOnlyDosagePoints"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineAnalysisMutaGate3Test {\n\n    @Test\n    void getDosagePoints_returnsOnlyDosageDataPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint dose1 = new TimelineDataPoint(\n                now.minusHours(5), \"DOSAGE\", \"Morning dose\",\n                new BigDecimal(\"500\"), \"mg\", null, null);\n        TimelineDataPoint event = new TimelineDataPoint(\n                now.minusHours(3), \"EVENT\", \"Headache\",\n                null, null, MedicalEventSeverity.MILD, new BigDecimal(\"23.0\"));\n        TimelineDataPoint dose2 = new TimelineDataPoint(\n                now.minusHours(1), \"DOSAGE\", \"Evening dose\",\n                new BigDecimal(\"250\"), \"mg\", null, null);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(dose1, event, dose2),\n                now);\n\n        List<TimelineDataPoint> result = timeline.getDosagePoints();\n\n        assertEquals(2, result.size());\n        assertSame(dose1, result.get(0));\n        assertSame(dose2, result.get(1));\n        assertEquals(2L, timeline.getTotalDosages());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate4Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getEventPoints",
+        "method_description": "()Ljava/util/List;",
+        "line": 49,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          17
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getEventPoints",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getEventPoints",
+          "method_description": "()Ljava/util/List;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getEventPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate4Test#getEventPoints_returnsOnlyMedicalEventPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate7Test#getTotalEvents_countsOnlyMedicalEventPoints"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getTotalEvents",
+          "method_description": "()J",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getTotalEvents",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate4Test#getEventPoints_returnsOnlyMedicalEventPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate7Test#getTotalEvents_countsOnlyMedicalEventPoints"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineAnalysisMutaGate4Test {\n\n    @Test\n    void getEventPoints_returnsOnlyMedicalEventPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint event = new TimelineDataPoint(\n                now.minusHours(1),\n                \"EVENT\",\n                \"Mild headache\",\n                null,\n                null,\n                MedicalEventSeverity.MILD,\n                new BigDecimal(\"23.0\")\n        );\n        TimelineDataPoint dosage = new TimelineDataPoint(\n                now.minusHours(2),\n                \"DOSAGE\",\n                \"Morning dose\",\n                new BigDecimal(\"500.0\"),\n                \"mg\",\n                null,\n                null\n        );\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(event, dosage),\n                now\n        );\n\n        List<TimelineDataPoint> result = timeline.getEventPoints();\n\n        assertEquals(1, result.size());\n        assertSame(event, result.get(0));\n        assertEquals(1L, timeline.getTotalEvents());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate5Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getHighSeverityEvents",
+        "method_description": "()Ljava/util/List;",
+        "line": 60,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          17
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getHighSeverityEvents",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getHighSeverityEvents",
+          "method_description": "()Ljava/util/List;",
+          "line": 60,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getHighSeverityEvents",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate5Test#getHighSeverityEvents_returnsOnlyHighSeverityPoints"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineAnalysisMutaGate5Test {\n\n    @Test\n    void getHighSeverityEvents_returnsOnlyHighSeverityPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint mild = new TimelineDataPoint(\n                now.minusHours(2), \"EVENT\", \"Mild headache\", null, null,\n                MedicalEventSeverity.MILD, new BigDecimal(\"23.0\"));\n        TimelineDataPoint severe = new TimelineDataPoint(\n                now.minusHours(1), \"EVENT\", \"Severe seizure\", null, null,\n                MedicalEventSeverity.SEVERE, new BigDecimal(\"23.0\"));\n        TimelineDataPoint dosage = new TimelineDataPoint(\n                now.minusHours(3), \"DOSAGE\", \"500mg medication\", new BigDecimal(\"500\"), \"mg\",\n                null, null);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(mild, severe, dosage),\n                now);\n\n        List<TimelineDataPoint> result = timeline.getHighSeverityEvents();\n\n        assertFalse(result.isEmpty());\n        assertEquals(1, result.size());\n        assertSame(severe, result.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate6Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getTotalDosages",
+        "method_description": "()J",
+        "line": 71,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getTotalDosages",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getDosagePoints",
+          "method_description": "()Ljava/util/List;",
+          "line": 38,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getDosagePoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate3Test#getDosagePoints_returnsOnlyDosageDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate6Test#getTotalDosages_countsOnlyDosagePoints"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getTotalDosages",
+          "method_description": "()J",
+          "line": 71,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getTotalDosages",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate3Test#getDosagePoints_returnsOnlyDosageDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate6Test#getTotalDosages_countsOnlyDosagePoints"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate6Test {\n\n    @Test\n    void getTotalDosages_countsOnlyDosagePoints() {\n        LocalDateTime now = LocalDateTime.now();\n        List<TimelineDataPoint> points = List.of(\n                new TimelineDataPoint(now.minusHours(3), \"DOSAGE\", \"dose 1\",\n                        new BigDecimal(\"500\"), \"mg\", null, null),\n                new TimelineDataPoint(now.minusHours(2), \"DOSAGE\", \"dose 2\",\n                        new BigDecimal(\"500\"), \"mg\", null, null),\n                new TimelineDataPoint(now.minusHours(1), \"EVENT\", \"headache\",\n                        null, null, MedicalEventSeverity.MILD, null)\n        );\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                points,\n                now\n        );\n\n        assertEquals(2L, timeline.getTotalDosages());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate7Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "getTotalEvents",
+        "method_description": "()J",
+        "line": 80,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+        "indexes": [
+          7
+        ],
+        "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getTotalEvents",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getEventPoints",
+          "method_description": "()Ljava/util/List;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getEventPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate4Test#getEventPoints_returnsOnlyMedicalEventPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate7Test#getTotalEvents_countsOnlyMedicalEventPoints"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getTotalEvents",
+          "method_description": "()J",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getTotalEvents",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate4Test#getEventPoints_returnsOnlyMedicalEventPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate7Test#getTotalEvents_countsOnlyMedicalEventPoints"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate7Test {\n\n    @Test\n    void getTotalEvents_countsOnlyMedicalEventPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        List<TimelineDataPoint> dataPoints = List.of(\n                new TimelineDataPoint(now.minusHours(4), \"EVENT\", \"Mild headache\",\n                        new BigDecimal(\"0\"), null, MedicalEventSeverity.MILD, new BigDecimal(\"23.0\")),\n                new TimelineDataPoint(now.minusHours(8), \"EVENT\", \"Nausea\",\n                        new BigDecimal(\"0\"), null, MedicalEventSeverity.MODERATE, new BigDecimal(\"23.5\")),\n                new TimelineDataPoint(now.minusHours(6), \"DOSAGE\", \"500mg medication\",\n                        new BigDecimal(\"500\"), \"mg\", null, null)\n        );\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(7),\n                now,\n                dataPoints,\n                now\n        );\n\n        assertEquals(2L, timeline.getTotalEvents());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate8Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "hasData",
+        "method_description": "()Z",
+        "line": 98,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          5
+        ],
+        "description": "negated conditional",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test#hasData_returnsFalseWhenDataPointsEmpty",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::hasData",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test#hasData_returnsFalseWhenDataPointsEmpty",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineAnalysisMutaGate8Test {\n\n    @Test\n    void hasData_reflectsNullEmptyAndNonEmptyDataPoints() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint point = new TimelineDataPoint(\n                now, \"DOSAGE\", \"500mg medication\", null, \"mg\", null, null);\n\n        TimelineAnalysis withData = new TimelineAnalysis(\n                patientId, now.minusDays(1), now, List.of(point), now);\n        TimelineAnalysis empty = new TimelineAnalysis(\n                patientId, now.minusDays(1), now, List.of(), now);\n        TimelineAnalysis nullList = new TimelineAnalysis(\n                patientId, now.minusDays(1), now, null, now);\n\n        assertTrue(withData.hasData());\n        assertFalse(empty.hasData());\n        assertFalse(nullList.hasData());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate9Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "hasData",
+        "method_description": "()Z",
+        "line": 98,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          9
+        ],
+        "description": "negated conditional",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test#hasData_returnsFalseWhenDataPointsEmpty",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::hasData",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test#hasData_returnsFalseWhenDataPointsEmpty",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineAnalysisMutaGate9Test {\n\n    @Test\n    void hasData_reflectsNullEmptyAndPopulatedLists() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.now().minusDays(7);\n        LocalDateTime end = LocalDateTime.now();\n        LocalDateTime generatedAt = LocalDateTime.now();\n\n        TimelineDataPoint point = new TimelineDataPoint(\n                end.minusHours(1),\n                \"DOSAGE\",\n                \"Morning dose\",\n                new BigDecimal(\"500\"),\n                \"mg\",\n                MedicalEventSeverity.MILD,\n                null\n        );\n\n        TimelineAnalysis populated = new TimelineAnalysis(patientId, start, end, List.of(point), generatedAt);\n        TimelineAnalysis empty = new TimelineAnalysis(patientId, start, end, List.of(), generatedAt);\n        TimelineAnalysis nullList = new TimelineAnalysis(patientId, start, end, null, generatedAt);\n\n        assertTrue(populated.hasData());\n        assertFalse(empty.hasData());\n        assertFalse(nullList.hasData());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate10Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "hasData",
+        "method_description": "()Z",
+        "line": 98,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+        "indexes": [
+          17
+        ],
+        "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::hasData",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test#hasData_returnsFalseWhenDataPointsEmpty",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "hasData",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::hasData",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test#hasData_returnsFalseWhenDataPointsEmpty",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test#hasData_reflectsNullEmptyAndNonEmptyDataPoints",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test#hasData_reflectsNullEmptyAndPopulatedLists"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass TimelineAnalysisMutaGate10Test {\n\n    @Test\n    void hasData_returnsFalseWhenDataPointsEmpty() {\n        LocalDateTime now = LocalDateTime.now();\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(),\n                now\n        );\n\n        assertFalse(timeline.hasData());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate11Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysisMutaGate11Test.java",
+      "target": {
+        "source_file": "TimelineAnalysis.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+        "mutated_method": "lambda$getChronologicalDataPoints$0",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)I",
+        "line": 108,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced int return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::lambda$getChronologicalDataPoints$0",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "getChronologicalDataPoints",
+          "method_description": "()Ljava/util/List;",
+          "line": 107,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::getChronologicalDataPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate11Test#chronologicalDataPointsAreSortedByTimestamp",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate2Test#getChronologicalDataPoints_returnsPointsSortedByTimestamp"
+          ]
+        },
+        {
+          "source_file": "TimelineAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis",
+          "mutated_method": "lambda$getChronologicalDataPoints$0",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)I",
+          "line": 108,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced int return with 0 for com/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis::lambda$getChronologicalDataPoints$0",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate11Test#chronologicalDataPointsAreSortedByTimestamp",
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate2Test#getChronologicalDataPoints_returnsPointsSortedByTimestamp"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate11Test {\n\n    @Test\n    void chronologicalDataPointsAreSortedByTimestamp() {\n        LocalDateTime base = LocalDateTime.of(2024, 1, 10, 12, 0);\n        TimelineDataPoint late = new TimelineDataPoint(base.plusHours(5), \"EVENT\", \"late\", null, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint early = new TimelineDataPoint(base.minusHours(5), \"DOSAGE\", \"early\", null, null, null, null);\n        TimelineDataPoint middle = new TimelineDataPoint(base, \"EVENT\", \"middle\", null, null, MedicalEventSeverity.MILD, null);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                base.minusDays(1),\n                base.plusDays(1),\n                List.of(late, early, middle),\n                base\n        );\n\n        List<TimelineDataPoint> result = timeline.getChronologicalDataPoints();\n\n        assertEquals(List.of(early, middle, late), result);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate1Test {\n\n    @Test\n    void getAnalysisPeriodDays_returnsNumberOfDaysBetweenStartAndEnd() {\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 11, 12, 0);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                start,\n                end,\n                List.of(),\n                LocalDateTime.of(2024, 1, 12, 0, 0)\n        );\n\n        assertEquals(10L, timeline.getAnalysisPeriodDays());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 14912,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 360,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate2Test {\n\n    @Test\n    void getChronologicalDataPoints_returnsPointsSortedByTimestamp() {\n        LocalDateTime base = LocalDateTime.of(2024, 1, 10, 12, 0);\n\n        TimelineDataPoint latest = new TimelineDataPoint(\n                base.plusHours(5), \"EVENT\", \"Latest\", null, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint earliest = new TimelineDataPoint(\n                base.minusHours(5), \"DOSAGE\", \"Earliest\", new BigDecimal(\"500\"), \"mg\", null, null);\n        TimelineDataPoint middle = new TimelineDataPoint(\n                base, \"DOSAGE\", \"Middle\", new BigDecimal(\"250\"), \"mg\", null, null);\n\n        TimelineAnalysis analysis = new TimelineAnalysis(\n                UUID.randomUUID(),\n                base.minusDays(1),\n                base.plusDays(1),\n                List.of(latest, earliest, middle),\n                base);\n\n        List<TimelineDataPoint> result = analysis.getChronologicalDataPoints();\n\n        assertEquals(List.of(earliest, middle, latest), result);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1035,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 589,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineAnalysisMutaGate3Test {\n\n    @Test\n    void getDosagePoints_returnsOnlyDosageDataPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint dose1 = new TimelineDataPoint(\n                now.minusHours(5), \"DOSAGE\", \"Morning dose\",\n                new BigDecimal(\"500\"), \"mg\", null, null);\n        TimelineDataPoint event = new TimelineDataPoint(\n                now.minusHours(3), \"EVENT\", \"Headache\",\n                null, null, MedicalEventSeverity.MILD, new BigDecimal(\"23.0\"));\n        TimelineDataPoint dose2 = new TimelineDataPoint(\n                now.minusHours(1), \"DOSAGE\", \"Evening dose\",\n                new BigDecimal(\"250\"), \"mg\", null, null);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(dose1, event, dose2),\n                now);\n\n        List<TimelineDataPoint> result = timeline.getDosagePoints();\n\n        assertEquals(2, result.size());\n        assertSame(dose1, result.get(0));\n        assertSame(dose2, result.get(1));\n        assertEquals(2L, timeline.getTotalDosages());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 980,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 806,
+        "thinking_tokens": 146
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineAnalysisMutaGate4Test {\n\n    @Test\n    void getEventPoints_returnsOnlyMedicalEventPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint event = new TimelineDataPoint(\n                now.minusHours(1),\n                \"EVENT\",\n                \"Mild headache\",\n                null,\n                null,\n                MedicalEventSeverity.MILD,\n                new BigDecimal(\"23.0\")\n        );\n        TimelineDataPoint dosage = new TimelineDataPoint(\n                now.minusHours(2),\n                \"DOSAGE\",\n                \"Morning dose\",\n                new BigDecimal(\"500.0\"),\n                \"mg\",\n                null,\n                null\n        );\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(event, dosage),\n                now\n        );\n\n        List<TimelineDataPoint> result = timeline.getEventPoints();\n\n        assertEquals(1, result.size());\n        assertSame(event, result.get(0));\n        assertEquals(1L, timeline.getTotalEvents());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 983,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 732,
+        "thinking_tokens": 141
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineAnalysisMutaGate5Test {\n\n    @Test\n    void getHighSeverityEvents_returnsOnlyHighSeverityPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint mild = new TimelineDataPoint(\n                now.minusHours(2), \"EVENT\", \"Mild headache\", null, null,\n                MedicalEventSeverity.MILD, new BigDecimal(\"23.0\"));\n        TimelineDataPoint severe = new TimelineDataPoint(\n                now.minusHours(1), \"EVENT\", \"Severe seizure\", null, null,\n                MedicalEventSeverity.SEVERE, new BigDecimal(\"23.0\"));\n        TimelineDataPoint dosage = new TimelineDataPoint(\n                now.minusHours(3), \"DOSAGE\", \"500mg medication\", new BigDecimal(\"500\"), \"mg\",\n                null, null);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(mild, severe, dosage),\n                now);\n\n        List<TimelineDataPoint> result = timeline.getHighSeverityEvents();\n\n        assertFalse(result.isEmpty());\n        assertEquals(1, result.size());\n        assertSame(severe, result.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 996,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 1030,
+        "thinking_tokens": 348
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate6Test {\n\n    @Test\n    void getTotalDosages_countsOnlyDosagePoints() {\n        LocalDateTime now = LocalDateTime.now();\n        List<TimelineDataPoint> points = List.of(\n                new TimelineDataPoint(now.minusHours(3), \"DOSAGE\", \"dose 1\",\n                        new BigDecimal(\"500\"), \"mg\", null, null),\n                new TimelineDataPoint(now.minusHours(2), \"DOSAGE\", \"dose 2\",\n                        new BigDecimal(\"500\"), \"mg\", null, null),\n                new TimelineDataPoint(now.minusHours(1), \"EVENT\", \"headache\",\n                        null, null, MedicalEventSeverity.MILD, null)\n        );\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                points,\n                now\n        );\n\n        assertEquals(2L, timeline.getTotalDosages());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 888,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 513,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate7Test {\n\n    @Test\n    void getTotalEvents_countsOnlyMedicalEventPoints() {\n        LocalDateTime now = LocalDateTime.now();\n\n        List<TimelineDataPoint> dataPoints = List.of(\n                new TimelineDataPoint(now.minusHours(4), \"EVENT\", \"Mild headache\",\n                        new BigDecimal(\"0\"), null, MedicalEventSeverity.MILD, new BigDecimal(\"23.0\")),\n                new TimelineDataPoint(now.minusHours(8), \"EVENT\", \"Nausea\",\n                        new BigDecimal(\"0\"), null, MedicalEventSeverity.MODERATE, new BigDecimal(\"23.5\")),\n                new TimelineDataPoint(now.minusHours(6), \"DOSAGE\", \"500mg medication\",\n                        new BigDecimal(\"500\"), \"mg\", null, null)\n        );\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(7),\n                now,\n                dataPoints,\n                now\n        );\n\n        assertEquals(2L, timeline.getTotalEvents());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 886,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 710,
+        "thinking_tokens": 140
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineAnalysisMutaGate8Test {\n\n    @Test\n    void hasData_reflectsNullEmptyAndNonEmptyDataPoints() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime now = LocalDateTime.now();\n\n        TimelineDataPoint point = new TimelineDataPoint(\n                now, \"DOSAGE\", \"500mg medication\", null, \"mg\", null, null);\n\n        TimelineAnalysis withData = new TimelineAnalysis(\n                patientId, now.minusDays(1), now, List.of(point), now);\n        TimelineAnalysis empty = new TimelineAnalysis(\n                patientId, now.minusDays(1), now, List.of(), now);\n        TimelineAnalysis nullList = new TimelineAnalysis(\n                patientId, now.minusDays(1), now, null, now);\n\n        assertTrue(withData.hasData());\n        assertFalse(empty.hasData());\n        assertFalse(nullList.hasData());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 855,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 625,
+        "thinking_tokens": 146
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineAnalysisMutaGate9Test {\n\n    @Test\n    void hasData_reflectsNullEmptyAndPopulatedLists() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.now().minusDays(7);\n        LocalDateTime end = LocalDateTime.now();\n        LocalDateTime generatedAt = LocalDateTime.now();\n\n        TimelineDataPoint point = new TimelineDataPoint(\n                end.minusHours(1),\n                \"DOSAGE\",\n                \"Morning dose\",\n                new BigDecimal(\"500\"),\n                \"mg\",\n                MedicalEventSeverity.MILD,\n                null\n        );\n\n        TimelineAnalysis populated = new TimelineAnalysis(patientId, start, end, List.of(point), generatedAt);\n        TimelineAnalysis empty = new TimelineAnalysis(patientId, start, end, List.of(), generatedAt);\n        TimelineAnalysis nullList = new TimelineAnalysis(patientId, start, end, null, generatedAt);\n\n        assertTrue(populated.hasData());\n        assertFalse(empty.hasData());\n        assertFalse(nullList.hasData());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 857,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 749,
+        "thinking_tokens": 144
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass TimelineAnalysisMutaGate10Test {\n\n    @Test\n    void hasData_returnsFalseWhenDataPointsEmpty() {\n        LocalDateTime now = LocalDateTime.now();\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                now.minusDays(1),\n                now,\n                List.of(),\n                now\n        );\n\n        assertFalse(timeline.hasData());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 897,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 267,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysisMutaGate11Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineAnalysisMutaGate11Test {\n\n    @Test\n    void chronologicalDataPointsAreSortedByTimestamp() {\n        LocalDateTime base = LocalDateTime.of(2024, 1, 10, 12, 0);\n        TimelineDataPoint late = new TimelineDataPoint(base.plusHours(5), \"EVENT\", \"late\", null, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint early = new TimelineDataPoint(base.minusHours(5), \"DOSAGE\", \"early\", null, null, null, null);\n        TimelineDataPoint middle = new TimelineDataPoint(base, \"EVENT\", \"middle\", null, null, MedicalEventSeverity.MILD, null);\n\n        TimelineAnalysis timeline = new TimelineAnalysis(\n                UUID.randomUUID(),\n                base.minusDays(1),\n                base.plusDays(1),\n                List.of(late, early, middle),\n                base\n        );\n\n        List<TimelineDataPoint> result = timeline.getChronologicalDataPoints();\n\n        assertEquals(List.of(early, middle, late), result);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1025,
+        "cache_read_input_tokens": 13978,
+        "output_tokens": 540,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

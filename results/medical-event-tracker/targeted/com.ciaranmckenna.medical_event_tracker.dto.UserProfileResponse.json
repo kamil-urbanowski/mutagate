@@ -1,0 +1,96 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 1,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2153,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 616,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponseMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/UserProfileResponseMutaGate1Test.java",
+      "target": {
+        "source_file": "UserProfileResponse.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse",
+        "mutated_method": "of",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+        "line": 20,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          44
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse::of",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "UserProfileResponse.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse",
+          "mutated_method": "of",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            44
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse::of",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponseMutaGate1Test#ofCopiesAllFieldsFromUser"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass UserProfileResponseMutaGate1Test {\n\n    @Test\n    void ofCopiesAllFieldsFromUser() {\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        UUID id = UUID.randomUUID();\n        LocalDateTime created = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updated = LocalDateTime.of(2024, 6, 7, 8, 9, 10);\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(Boolean.TRUE);\n        user.setCreatedAt(created);\n        user.setUpdatedAt(updated);\n\n        UserProfileResponse response = UserProfileResponse.of(user);\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"jdoe\", response.username());\n        assertEquals(\"jdoe@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(Boolean.TRUE, response.enabled());\n        assertEquals(created, response.createdAt());\n        assertEquals(updated, response.updatedAt());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponseMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass UserProfileResponseMutaGate1Test {\n\n    @Test\n    void ofCopiesAllFieldsFromUser() {\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        UUID id = UUID.randomUUID();\n        LocalDateTime created = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updated = LocalDateTime.of(2024, 6, 7, 8, 9, 10);\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(Boolean.TRUE);\n        user.setCreatedAt(created);\n        user.setUpdatedAt(updated);\n\n        UserProfileResponse response = UserProfileResponse.of(user);\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"jdoe\", response.username());\n        assertEquals(\"jdoe@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(Boolean.TRUE, response.enabled());\n        assertEquals(created, response.createdAt());\n        assertEquals(updated, response.updatedAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2153,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 616,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

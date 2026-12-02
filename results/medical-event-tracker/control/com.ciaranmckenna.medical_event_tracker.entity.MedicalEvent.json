@@ -1,0 +1,741 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.8181818181818182,
+  "score_after": 0.9090909090909091,
+  "mutants_total": 22,
+  "undetected_before": 4,
+  "newly_detected": 2,
+  "candidates": 4,
+  "kept": 3,
+  "acceptance_rate": 0.75,
+  "attempts_per_kept_test": 1.3333333333333333,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 43718,
+    "cache_read_input_tokens": 121155,
+    "output_tokens": 3653,
+    "thinking_tokens": 244
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicalEventMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 187,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getCategory",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getDescription",
+          "method_description": "()Ljava/lang/String;",
+          "line": 179,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getDescription",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getDosageGiven",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 207,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getDosageGiven",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getEventTime",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getEventTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getHeightCm",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 203,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getMedicationId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 167,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getPatientId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 163,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 183,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getSeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getTitle",
+          "method_description": "()Ljava/lang/String;",
+          "line": 175,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Found_ReturnsEvent",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndCategory_ReturnsEventsWithSpecificCategory",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndEventTimeBetween_ReturnsEventsInDateRange",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndMedicationId_ReturnsEventsLinkedToMedication",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndSeverity_ReturnsEventsWithSpecificSeverity",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdOrderByEventTimeDesc_ReturnsEventsInDescendingOrder",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientId_ReturnsEventsForPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getWeightKg",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 199,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getWeightKg",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicalEventMutaGate1Test {\n\n    @Test\n    void tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 3, 15, 10, 30);\n        String title = \"Rash after dose\";\n        String description = \"Red rash on forearms\";\n        BigDecimal weight = new BigDecimal(\"70.50\");\n        BigDecimal height = new BigDecimal(\"175.25\");\n        BigDecimal dosage = new BigDecimal(\"12.75\");\n\n        MedicalEvent event = new MedicalEvent(patientId, medicationId, eventTime, title,\n                description, MedicalEventSeverity.SEVERE, MedicalEventCategory.ADVERSE_REACTION,\n                weight, height, dosage);\n\n        assertEquals(patientId, event.getPatientId());\n        assertEquals(medicationId, event.getMedicationId());\n        assertEquals(eventTime, event.getEventTime());\n        assertEquals(title, event.getTitle());\n        assertEquals(description, event.getDescription());\n        assertEquals(MedicalEventSeverity.SEVERE, event.getSeverity());\n        assertEquals(MedicalEventCategory.ADVERSE_REACTION, event.getCategory());\n        assertSame(weight, event.getWeightKg());\n        assertSame(height, event.getHeightCm());\n        assertSame(dosage, event.getDosageGiven());\n        assertNull(event.getId());\n        assertNull(event.getCreatedAt());\n        assertNull(event.getUpdatedAt());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicalEventMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 187,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getCategory",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getDescription",
+          "method_description": "()Ljava/lang/String;",
+          "line": 179,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getDescription",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getDosageGiven",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 207,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getDosageGiven",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getEventTime",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getEventTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getHeightCm",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 203,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getPatientId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 163,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 183,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getSeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getTitle",
+          "method_description": "()Ljava/lang/String;",
+          "line": 175,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Found_ReturnsEvent",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndCategory_ReturnsEventsWithSpecificCategory",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndEventTimeBetween_ReturnsEventsInDateRange",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndMedicationId_ReturnsEventsLinkedToMedication",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdAndSeverity_ReturnsEventsWithSpecificSeverity",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientIdOrderByEventTimeDesc_ReturnsEventsInDescendingOrder",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepositoryTest#findByPatientId_ReturnsEventsForPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "getWeightKg",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 199,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::getWeightKg",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test#tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test#nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicalEventMutaGate2Test {\n\n    @Test\n    void nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.now().minusHours(3);\n        String title = \"Fever\";\n        String description = \"High temperature\";\n        BigDecimal weight = new BigDecimal(\"70.50\");\n        BigDecimal height = new BigDecimal(\"175.00\");\n        BigDecimal dosage = new BigDecimal(\"5.25\");\n\n        MedicalEvent event = new MedicalEvent(patientId, eventTime, title, description,\n                MedicalEventSeverity.SEVERE, MedicalEventCategory.ADVERSE_REACTION,\n                weight, height, dosage);\n\n        assertSame(patientId, event.getPatientId());\n        assertSame(eventTime, event.getEventTime());\n        assertSame(title, event.getTitle());\n        assertSame(description, event.getDescription());\n        assertEquals(MedicalEventSeverity.SEVERE, event.getSeverity());\n        assertEquals(MedicalEventCategory.ADVERSE_REACTION, event.getCategory());\n        assertSame(weight, event.getWeightKg());\n        assertSame(height, event.getHeightCm());\n        assertSame(dosage, event.getDosageGiven());\n\n        assertNull(event.getMedicationId());\n        assertNull(event.getId());\n        assertNull(event.getCreatedAt());\n        assertNull(event.getUpdatedAt());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicalEventMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "toString",
+          "method_description": "()Ljava/lang/String;",
+          "line": 278,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            27
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::toString",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate3Test#toString_hasExactFormatAndOmitsOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_ToString_ContainsKeyFields"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass MedicalEventMutaGate3Test {\n\n    @Test\n    void toString_hasExactFormatAndOmitsOtherFields() {\n        UUID id = UUID.fromString(\"11111111-1111-1111-1111-111111111111\");\n        UUID patientId = UUID.fromString(\"22222222-2222-2222-2222-222222222222\");\n        UUID medicationId = UUID.fromString(\"33333333-3333-3333-3333-333333333333\");\n        LocalDateTime eventTime = LocalDateTime.of(2024, 3, 15, 10, 30, 0);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 15, 11, 45, 0);\n\n        MedicalEvent event = new MedicalEvent(patientId, medicationId, eventTime,\n                \"Fever\", \"SecretDescriptionText\", MedicalEventSeverity.SEVERE,\n                MedicalEventCategory.EMERGENCY, new BigDecimal(\"71.25\"),\n                new BigDecimal(\"181.50\"), new BigDecimal(\"9.75\"));\n        event.setId(id);\n        event.setCreatedAt(createdAt);\n        event.setUpdatedAt(LocalDateTime.of(2030, 1, 1, 0, 0, 0));\n\n        String expected = \"MedicalEvent{\"\n                + \"id=11111111-1111-1111-1111-111111111111\"\n                + \", patientId=22222222-2222-2222-2222-222222222222\"\n                + \", medicationId=33333333-3333-3333-3333-333333333333\"\n                + \", eventTime=\" + eventTime\n                + \", title='Fever'\"\n                + \", severity=SEVERE\"\n                + \", category=EMERGENCY\"\n                + \", createdAt=\" + createdAt\n                + \"}\";\n\n        String actual = event.toString();\n        assertEquals(expected, actual);\n        assertFalse(actual.contains(\"SecretDescriptionText\"));\n        assertFalse(actual.contains(\"71.25\"));\n        assertFalse(actual.contains(\"181.50\"));\n        assertFalse(actual.contains(\"9.75\"));\n        assertFalse(actual.contains(\"2030\"));\n\n        assertEquals(\"MedicalEvent{id=null, patientId=null, medicationId=null, eventTime=null, \"\n                + \"title='null', severity=null, category=null, createdAt=null}\",\n                new MedicalEvent().toString());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicalEventMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 265,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Inequality_DifferentIds"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 266,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Equality_BasedOnId"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 266,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Equality_BasedOnId"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 265,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplTest#getMedicalEventById_Found_ReturnsEvent",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplTest#getMedicalEventsByPatientId_ReturnsEvents"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 268,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Equality_BasedOnId"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 266,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicalEvent.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 268,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test#equals_edgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventTest#medicalEvent_Inequality_DifferentIds"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicalEventMutaGate4Test {\n\n    @Test\n    void equals_edgeCases() {\n        // Reflexive\n        MedicalEvent a = new MedicalEvent();\n        assertTrue(a.equals(a));\n\n        // Two events with null ids are equal\n        MedicalEvent b = new MedicalEvent();\n        assertTrue(a.equals(b));\n        assertTrue(b.equals(a));\n        assertEquals(a.hashCode(), b.hashCode());\n\n        // Null id vs non-null id: not equal, in both directions\n        MedicalEvent withId = new MedicalEvent();\n        withId.setId(UUID.randomUUID());\n        assertFalse(a.equals(withId));\n        assertFalse(withId.equals(a));\n\n        // Null and different types\n        assertFalse(withId.equals(null));\n        assertFalse(withId.equals(\"not an event\"));\n        assertFalse(withId.equals(withId.getId()));\n\n        // Same id but a subclass: getClass() differs, so not equal\n        UUID id = UUID.randomUUID();\n        MedicalEvent base = new MedicalEvent();\n        base.setId(id);\n        MedicalEvent sub = new MedicalEvent() { };\n        sub.setId(id);\n        assertNotEquals(base, sub);\n        assertNotEquals(sub, base);\n\n        // Same id, all other fields different: still equal\n        MedicalEvent x = new MedicalEvent();\n        x.setId(id);\n        x.setTitle(\"First\");\n        x.setPatientId(UUID.randomUUID());\n        x.setSeverity(MedicalEventSeverity.MILD);\n        x.setCategory(MedicalEventCategory.SYMPTOM);\n        x.setWeightKg(new BigDecimal(\"70.00\"));\n        MedicalEvent y = new MedicalEvent();\n        y.setId(id);\n        y.setTitle(\"Second\");\n        y.setPatientId(UUID.randomUUID());\n        y.setSeverity(MedicalEventSeverity.CRITICAL);\n        y.setCategory(MedicalEventCategory.EMERGENCY);\n        y.setWeightKg(new BigDecimal(\"90.00\"));\n        assertTrue(x.equals(y));\n        assertTrue(y.equals(x));\n        assertEquals(x.hashCode(), y.hashCode());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicalEventMutaGate1Test {\n\n    @Test\n    void tenArgConstructor_assignsEveryFieldAndLeavesGeneratedFieldsUnset() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 3, 15, 10, 30);\n        String title = \"Rash after dose\";\n        String description = \"Red rash on forearms\";\n        BigDecimal weight = new BigDecimal(\"70.50\");\n        BigDecimal height = new BigDecimal(\"175.25\");\n        BigDecimal dosage = new BigDecimal(\"12.75\");\n\n        MedicalEvent event = new MedicalEvent(patientId, medicationId, eventTime, title,\n                description, MedicalEventSeverity.SEVERE, MedicalEventCategory.ADVERSE_REACTION,\n                weight, height, dosage);\n\n        assertEquals(patientId, event.getPatientId());\n        assertEquals(medicationId, event.getMedicationId());\n        assertEquals(eventTime, event.getEventTime());\n        assertEquals(title, event.getTitle());\n        assertEquals(description, event.getDescription());\n        assertEquals(MedicalEventSeverity.SEVERE, event.getSeverity());\n        assertEquals(MedicalEventCategory.ADVERSE_REACTION, event.getCategory());\n        assertSame(weight, event.getWeightKg());\n        assertSame(height, event.getHeightCm());\n        assertSame(dosage, event.getDosageGiven());\n        assertNull(event.getId());\n        assertNull(event.getCreatedAt());\n        assertNull(event.getUpdatedAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 41283,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 766,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicalEventMutaGate2Test {\n\n    @Test\n    void nineArgConstructor_assignsAllFieldsAndLeavesOthersUnset() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.now().minusHours(3);\n        String title = \"Fever\";\n        String description = \"High temperature\";\n        BigDecimal weight = new BigDecimal(\"70.50\");\n        BigDecimal height = new BigDecimal(\"175.00\");\n        BigDecimal dosage = new BigDecimal(\"5.25\");\n\n        MedicalEvent event = new MedicalEvent(patientId, eventTime, title, description,\n                MedicalEventSeverity.SEVERE, MedicalEventCategory.ADVERSE_REACTION,\n                weight, height, dosage);\n\n        assertSame(patientId, event.getPatientId());\n        assertSame(eventTime, event.getEventTime());\n        assertSame(title, event.getTitle());\n        assertSame(description, event.getDescription());\n        assertEquals(MedicalEventSeverity.SEVERE, event.getSeverity());\n        assertEquals(MedicalEventCategory.ADVERSE_REACTION, event.getCategory());\n        assertSame(weight, event.getWeightKg());\n        assertSame(height, event.getHeightCm());\n        assertSame(dosage, event.getDosageGiven());\n\n        assertNull(event.getMedicationId());\n        assertNull(event.getId());\n        assertNull(event.getCreatedAt());\n        assertNull(event.getUpdatedAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 876,
+        "cache_read_input_tokens": 40385,
+        "output_tokens": 710,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass MedicalEventMutaGate3Test {\n\n    @Test\n    void toString_hasExactFormatAndOmitsOtherFields() {\n        UUID id = UUID.fromString(\"11111111-1111-1111-1111-111111111111\");\n        UUID patientId = UUID.fromString(\"22222222-2222-2222-2222-222222222222\");\n        UUID medicationId = UUID.fromString(\"33333333-3333-3333-3333-333333333333\");\n        LocalDateTime eventTime = LocalDateTime.of(2024, 3, 15, 10, 30, 0);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 15, 11, 45, 0);\n\n        MedicalEvent event = new MedicalEvent(patientId, medicationId, eventTime,\n                \"Fever\", \"SecretDescriptionText\", MedicalEventSeverity.SEVERE,\n                MedicalEventCategory.EMERGENCY, new BigDecimal(\"71.25\"),\n                new BigDecimal(\"181.50\"), new BigDecimal(\"9.75\"));\n        event.setId(id);\n        event.setCreatedAt(createdAt);\n        event.setUpdatedAt(LocalDateTime.of(2030, 1, 1, 0, 0, 0));\n\n        String expected = \"MedicalEvent{\"\n                + \"id=11111111-1111-1111-1111-111111111111\"\n                + \", patientId=22222222-2222-2222-2222-222222222222\"\n                + \", medicationId=33333333-3333-3333-3333-333333333333\"\n                + \", eventTime=\" + eventTime\n                + \", title='Fever'\"\n                + \", severity=SEVERE\"\n                + \", category=EMERGENCY\"\n                + \", createdAt=\" + createdAt\n                + \"}\";\n\n        String actual = event.toString();\n        assertEquals(expected, actual);\n        assertFalse(actual.contains(\"SecretDescriptionText\"));\n        assertFalse(actual.contains(\"71.25\"));\n        assertFalse(actual.contains(\"181.50\"));\n        assertFalse(actual.contains(\"9.75\"));\n        assertFalse(actual.contains(\"2030\"));\n\n        assertEquals(\"MedicalEvent{id=null, patientId=null, medicationId=null, eventTime=null, \"\n                + \"title='null', severity=null, category=null, createdAt=null}\",\n                new MedicalEvent().toString());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 804,
+        "cache_read_input_tokens": 40385,
+        "output_tokens": 1055,
+        "thinking_tokens": 101
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicalEventMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicalEventMutaGate4Test {\n\n    @Test\n    void equals_edgeCases() {\n        // Reflexive\n        MedicalEvent a = new MedicalEvent();\n        assertTrue(a.equals(a));\n\n        // Two events with null ids are equal\n        MedicalEvent b = new MedicalEvent();\n        assertTrue(a.equals(b));\n        assertTrue(b.equals(a));\n        assertEquals(a.hashCode(), b.hashCode());\n\n        // Null id vs non-null id: not equal, in both directions\n        MedicalEvent withId = new MedicalEvent();\n        withId.setId(UUID.randomUUID());\n        assertFalse(a.equals(withId));\n        assertFalse(withId.equals(a));\n\n        // Null and different types\n        assertFalse(withId.equals(null));\n        assertFalse(withId.equals(\"not an event\"));\n        assertFalse(withId.equals(withId.getId()));\n\n        // Same id but a subclass: getClass() differs, so not equal\n        UUID id = UUID.randomUUID();\n        MedicalEvent base = new MedicalEvent();\n        base.setId(id);\n        MedicalEvent sub = new MedicalEvent() { };\n        sub.setId(id);\n        assertNotEquals(base, sub);\n        assertNotEquals(sub, base);\n\n        // Same id, all other fields different: still equal\n        MedicalEvent x = new MedicalEvent();\n        x.setId(id);\n        x.setTitle(\"First\");\n        x.setPatientId(UUID.randomUUID());\n        x.setSeverity(MedicalEventSeverity.MILD);\n        x.setCategory(MedicalEventCategory.SYMPTOM);\n        x.setWeightKg(new BigDecimal(\"70.00\"));\n        MedicalEvent y = new MedicalEvent();\n        y.setId(id);\n        y.setTitle(\"Second\");\n        y.setPatientId(UUID.randomUUID());\n        y.setSeverity(MedicalEventSeverity.CRITICAL);\n        y.setCategory(MedicalEventCategory.EMERGENCY);\n        y.setWeightKg(new BigDecimal(\"90.00\"));\n        assertTrue(x.equals(y));\n        assertTrue(y.equals(x));\n        assertEquals(x.hashCode(), y.hashCode());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 755,
+        "cache_read_input_tokens": 40385,
+        "output_tokens": 1122,
+        "thinking_tokens": 143
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

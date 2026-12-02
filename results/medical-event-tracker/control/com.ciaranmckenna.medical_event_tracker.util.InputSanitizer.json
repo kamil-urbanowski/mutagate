@@ -1,0 +1,804 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.3448275862068966,
+  "score_after": 1.0,
+  "mutants_total": 29,
+  "undetected_before": 19,
+  "newly_detected": 19,
+  "candidates": 4,
+  "kept": 4,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5881,
+    "cache_read_input_tokens": 6696,
+    "output_tokens": 5062,
+    "thinking_tokens": 1818
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/util/InputSanitizerMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeText",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            86
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeText",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.util;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass InputSanitizerMutaGate1Test {\n\n    @Test\n    void sanitizeTextRemovesDangerousContentAndNormalizesWhitespace() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null / blank inputs are returned unchanged\n        assertNull(sanitizer.sanitizeText(null));\n        assertEquals(\"\", sanitizer.sanitizeText(\"\"));\n        assertEquals(\"   \", sanitizer.sanitizeText(\"   \"));\n\n        // script tags and their content are removed\n        assertEquals(\"Hello World\", sanitizer.sanitizeText(\"Hello <script>alert(1)</script>World\"));\n        assertEquals(\"xy\", sanitizer.sanitizeText(\"x<SCRIPT type='a'>\\nfoo\\n</SCRIPT>y\"));\n\n        // unclosed script tag: only the tag itself is stripped\n        assertEquals(\"alert(1)\", sanitizer.sanitizeText(\"<script>alert(1)\"));\n\n        // protocols, case-insensitive\n        assertEquals(\"alert(1)\", sanitizer.sanitizeText(\"javascript:alert(1)\"));\n        assertEquals(\"foo\", sanitizer.sanitizeText(\"JaVaScRiPt:foo\"));\n        assertEquals(\"msgbox\", sanitizer.sanitizeText(\"vbscript:msgbox\"));\n        assertEquals(\"msgbox\", sanitizer.sanitizeText(\"VBScript:msgbox\"));\n\n        // event handlers\n        assertEquals(\"a x\", sanitizer.sanitizeText(\"a onload=x\"));\n        assertEquals(\"img bad\", sanitizer.sanitizeText(\"img onerror=bad\"));\n        assertEquals(\"btn go\", sanitizer.sanitizeText(\"btn onclick = go\"));\n        assertEquals(\"a x\", sanitizer.sanitizeText(\"a ONLOAD=x\"));\n\n        // html tags are stripped, text content kept\n        assertEquals(\"bold text\", sanitizer.sanitizeText(\"<b>bold</b> text\"));\n        assertEquals(\"link\", sanitizer.sanitizeText(\"<a href=\\\"x\\\">link</a>\"));\n        assertEquals(\"\", sanitizer.sanitizeText(\"<img src=x onerror=alert(1)>\"));\n\n        // whitespace collapsed and trimmed\n        assertEquals(\"a b\", sanitizer.sanitizeText(\"  a \\t\\n  b  \"));\n\n        // plain text, quotes, ampersands and comparison operators are preserved\n        assertEquals(\"Patient has 5 > 3 & fine\", sanitizer.sanitizeText(\"Patient has 5 > 3 & fine\"));\n        assertEquals(\"It's \\\"ok\\\"\", sanitizer.sanitizeText(\"It's \\\"ok\\\"\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/util/InputSanitizerMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 9 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 110,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 110,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 115,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            31
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            41
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            51
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            61
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 120,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            71
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 122,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            78
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 115,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            43
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            53
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            63
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "isSafeInput",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 120,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::isSafeInput",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test#isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.util;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass InputSanitizerMutaGate2Test {\n\n    @Test\n    void isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null / empty / blank are safe\n        assertTrue(sanitizer.isSafeInput(null));\n        assertTrue(sanitizer.isSafeInput(\"\"));\n        assertTrue(sanitizer.isSafeInput(\"   \\t\\n \"));\n\n        // benign text, including plain HTML tag that is not matched by any checked pattern\n        assertTrue(sanitizer.isSafeInput(\"Patient reports mild headache\"));\n        assertTrue(sanitizer.isSafeInput(\"<b>bold</b>\"));\n        assertTrue(sanitizer.isSafeInput(\"onload without equals\"));\n\n        // script tag, case-insensitive, multi-line\n        assertFalse(sanitizer.isSafeInput(\"<script>alert(1)</script>\"));\n        assertFalse(sanitizer.isSafeInput(\"<SCRIPT type=\\\"x\\\">alert(1)</SCRIPT>\"));\n        assertFalse(sanitizer.isSafeInput(\"hi <script>\\nalert(1)\\n</script> there\"));\n        // unclosed script tag is not matched by script pattern\n        assertTrue(sanitizer.isSafeInput(\"<script>alert(1)\"));\n\n        // protocols\n        assertFalse(sanitizer.isSafeInput(\"javascript:alert(1)\"));\n        assertFalse(sanitizer.isSafeInput(\"JaVaScRiPt:alert(1)\"));\n        assertFalse(sanitizer.isSafeInput(\"vbscript:msgbox(1)\"));\n        assertFalse(sanitizer.isSafeInput(\"VBScript:msgbox(1)\"));\n\n        // event handlers\n        assertFalse(sanitizer.isSafeInput(\"<body onload=foo()>\"));\n        assertFalse(sanitizer.isSafeInput(\"ONLOAD = x\"));\n        assertFalse(sanitizer.isSafeInput(\"<img src=x onerror=alert(1)>\"));\n        assertFalse(sanitizer.isSafeInput(\"OnError=1\"));\n        assertFalse(sanitizer.isSafeInput(\"<div onclick=doIt()>\"));\n        assertFalse(sanitizer.isSafeInput(\"OnClick = 1\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/util/InputSanitizerMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeMedicalData",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 66,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeMedicalData",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeMedicalData",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeMedicalData",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeMedicalData",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeText",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            86
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeText",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.util;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nimport org.junit.jupiter.api.Test;\n\nclass InputSanitizerMutaGate3Test {\n\n    @Test\n    void sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null passes through\n        assertNull(sanitizer.sanitizeMedicalData(null));\n\n        // whitespace-only input is returned untouched (sanitizeText returns it as-is)\n        assertEquals(\"   \", sanitizer.sanitizeMedicalData(\"   \"));\n        assertEquals(\"\", sanitizer.sanitizeMedicalData(\"\"));\n\n        // quotes removed, entity removed, leaving a double space that is not collapsed again\n        assertEquals(\"Patient said Im fine  ok\",\n                sanitizer.sanitizeMedicalData(\"Patient said \\\"I'm fine\\\" &amp; ok\"));\n\n        // numeric entity removed\n        assertEquals(\"doses\", sanitizer.sanitizeMedicalData(\"dose&#39;s\"));\n\n        // lone '>' (no matching '<') survives sanitizeText but is stripped here\n        assertEquals(\"5  3\", sanitizer.sanitizeMedicalData(\"5 > 3\"));\n\n        // ampersand without terminating semicolon is not an entity and is kept\n        assertEquals(\"A & B\", sanitizer.sanitizeMedicalData(\"A & B\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/util/InputSanitizerMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeMedicalData",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 66,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeMedicalData",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeMedicalData",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizePatientNotes",
+          "method_description": "(Ljava/lang/String;I)Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            21
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizePatientNotes",
+          "method_description": "(Ljava/lang/String;I)Ljava/lang/String;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            28
+          ],
+          "description": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizePatientNotes",
+          "method_description": "(Ljava/lang/String;I)Ljava/lang/String;",
+          "line": 88,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizePatientNotes",
+          "method_description": "(Ljava/lang/String;I)Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizePatientNotes",
+          "method_description": "(Ljava/lang/String;I)Ljava/lang/String;",
+          "line": 89,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizePatientNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizePatientNotes",
+          "method_description": "(Ljava/lang/String;I)Ljava/lang/String;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            36
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizePatientNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        },
+        {
+          "source_file": "InputSanitizer.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizer",
+          "mutated_method": "sanitizeText",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            86
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/util/InputSanitizer::sanitizeText",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test#sanitizeTextRemovesDangerousContentAndNormalizesWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test#sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace",
+            "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test#sanitizePatientNotesSanitizesThenTruncates"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.util;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass InputSanitizerMutaGate4Test {\n\n    @Test\n    void sanitizePatientNotesSanitizesThenTruncates() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null passes through\n        assertNull(sanitizer.sanitizePatientNotes(null, 10));\n\n        // empty string passes through\n        assertEquals(\"\", sanitizer.sanitizePatientNotes(\"\", 10));\n\n        // length exactly equal to maxLength is not truncated\n        assertEquals(\"Hello world\", sanitizer.sanitizePatientNotes(\"Hello world\", 11));\n\n        // length one over maxLength is truncated to maxLength with ellipsis\n        String truncated = sanitizer.sanitizePatientNotes(\"abcdefghijkl\", 11);\n        assertEquals(\"abcdefgh...\", truncated);\n        assertEquals(11, truncated.length());\n\n        // medical-data sanitization: tags, quotes, and entities are removed\n        assertEquals(\"Pain severe its  bad\",\n                sanitizer.sanitizePatientNotes(\"<b>Pain</b> \\\"severe\\\" it's &amp; bad\", 100));\n\n        // script content is removed\n        assertEquals(\"Take rest\",\n                sanitizer.sanitizePatientNotes(\"Take <script>alert(1)</script>rest\", 100));\n\n        // truncation applies to the sanitized text, not the raw input\n        assertEquals(\"abcde...\",\n                sanitizer.sanitizePatientNotes(\"<b>abcdefghij</b>\", 8));\n\n        // sanitized text that fits is not truncated even if raw input is longer than max\n        assertEquals(\"abcde\",\n                sanitizer.sanitizePatientNotes(\"<b>abcde</b>\", 5));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.util;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass InputSanitizerMutaGate1Test {\n\n    @Test\n    void sanitizeTextRemovesDangerousContentAndNormalizesWhitespace() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null / blank inputs are returned unchanged\n        assertNull(sanitizer.sanitizeText(null));\n        assertEquals(\"\", sanitizer.sanitizeText(\"\"));\n        assertEquals(\"   \", sanitizer.sanitizeText(\"   \"));\n\n        // script tags and their content are removed\n        assertEquals(\"Hello World\", sanitizer.sanitizeText(\"Hello <script>alert(1)</script>World\"));\n        assertEquals(\"xy\", sanitizer.sanitizeText(\"x<SCRIPT type='a'>\\nfoo\\n</SCRIPT>y\"));\n\n        // unclosed script tag: only the tag itself is stripped\n        assertEquals(\"alert(1)\", sanitizer.sanitizeText(\"<script>alert(1)\"));\n\n        // protocols, case-insensitive\n        assertEquals(\"alert(1)\", sanitizer.sanitizeText(\"javascript:alert(1)\"));\n        assertEquals(\"foo\", sanitizer.sanitizeText(\"JaVaScRiPt:foo\"));\n        assertEquals(\"msgbox\", sanitizer.sanitizeText(\"vbscript:msgbox\"));\n        assertEquals(\"msgbox\", sanitizer.sanitizeText(\"VBScript:msgbox\"));\n\n        // event handlers\n        assertEquals(\"a x\", sanitizer.sanitizeText(\"a onload=x\"));\n        assertEquals(\"img bad\", sanitizer.sanitizeText(\"img onerror=bad\"));\n        assertEquals(\"btn go\", sanitizer.sanitizeText(\"btn onclick = go\"));\n        assertEquals(\"a x\", sanitizer.sanitizeText(\"a ONLOAD=x\"));\n\n        // html tags are stripped, text content kept\n        assertEquals(\"bold text\", sanitizer.sanitizeText(\"<b>bold</b> text\"));\n        assertEquals(\"link\", sanitizer.sanitizeText(\"<a href=\\\"x\\\">link</a>\"));\n        assertEquals(\"\", sanitizer.sanitizeText(\"<img src=x onerror=alert(1)>\"));\n\n        // whitespace collapsed and trimmed\n        assertEquals(\"a b\", sanitizer.sanitizeText(\"  a \\t\\n  b  \"));\n\n        // plain text, quotes, ampersands and comparison operators are preserved\n        assertEquals(\"Patient has 5 > 3 & fine\", sanitizer.sanitizeText(\"Patient has 5 > 3 & fine\"));\n        assertEquals(\"It's \\\"ok\\\"\", sanitizer.sanitizeText(\"It's \\\"ok\\\"\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3321,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1762,
+        "thinking_tokens": 721
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.util;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass InputSanitizerMutaGate2Test {\n\n    @Test\n    void isSafeInputDetectsEachDangerousPatternAndAcceptsBenignInput() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null / empty / blank are safe\n        assertTrue(sanitizer.isSafeInput(null));\n        assertTrue(sanitizer.isSafeInput(\"\"));\n        assertTrue(sanitizer.isSafeInput(\"   \\t\\n \"));\n\n        // benign text, including plain HTML tag that is not matched by any checked pattern\n        assertTrue(sanitizer.isSafeInput(\"Patient reports mild headache\"));\n        assertTrue(sanitizer.isSafeInput(\"<b>bold</b>\"));\n        assertTrue(sanitizer.isSafeInput(\"onload without equals\"));\n\n        // script tag, case-insensitive, multi-line\n        assertFalse(sanitizer.isSafeInput(\"<script>alert(1)</script>\"));\n        assertFalse(sanitizer.isSafeInput(\"<SCRIPT type=\\\"x\\\">alert(1)</SCRIPT>\"));\n        assertFalse(sanitizer.isSafeInput(\"hi <script>\\nalert(1)\\n</script> there\"));\n        // unclosed script tag is not matched by script pattern\n        assertTrue(sanitizer.isSafeInput(\"<script>alert(1)\"));\n\n        // protocols\n        assertFalse(sanitizer.isSafeInput(\"javascript:alert(1)\"));\n        assertFalse(sanitizer.isSafeInput(\"JaVaScRiPt:alert(1)\"));\n        assertFalse(sanitizer.isSafeInput(\"vbscript:msgbox(1)\"));\n        assertFalse(sanitizer.isSafeInput(\"VBScript:msgbox(1)\"));\n\n        // event handlers\n        assertFalse(sanitizer.isSafeInput(\"<body onload=foo()>\"));\n        assertFalse(sanitizer.isSafeInput(\"ONLOAD = x\"));\n        assertFalse(sanitizer.isSafeInput(\"<img src=x onerror=alert(1)>\"));\n        assertFalse(sanitizer.isSafeInput(\"OnError=1\"));\n        assertFalse(sanitizer.isSafeInput(\"<div onclick=doIt()>\"));\n        assertFalse(sanitizer.isSafeInput(\"OnClick = 1\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 906,
+        "cache_read_input_tokens": 2232,
+        "output_tokens": 931,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.util;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nimport org.junit.jupiter.api.Test;\n\nclass InputSanitizerMutaGate3Test {\n\n    @Test\n    void sanitizeMedicalDataRemovesQuotesBracketsAndEntitiesWithoutRecollapsingWhitespace() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null passes through\n        assertNull(sanitizer.sanitizeMedicalData(null));\n\n        // whitespace-only input is returned untouched (sanitizeText returns it as-is)\n        assertEquals(\"   \", sanitizer.sanitizeMedicalData(\"   \"));\n        assertEquals(\"\", sanitizer.sanitizeMedicalData(\"\"));\n\n        // quotes removed, entity removed, leaving a double space that is not collapsed again\n        assertEquals(\"Patient said Im fine  ok\",\n                sanitizer.sanitizeMedicalData(\"Patient said \\\"I'm fine\\\" &amp; ok\"));\n\n        // numeric entity removed\n        assertEquals(\"doses\", sanitizer.sanitizeMedicalData(\"dose&#39;s\"));\n\n        // lone '>' (no matching '<') survives sanitizeText but is stripped here\n        assertEquals(\"5  3\", sanitizer.sanitizeMedicalData(\"5 > 3\"));\n\n        // ampersand without terminating semicolon is not an entity and is kept\n        assertEquals(\"A & B\", sanitizer.sanitizeMedicalData(\"A & B\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 854,
+        "cache_read_input_tokens": 2232,
+        "output_tokens": 1080,
+        "thinking_tokens": 500
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.util.InputSanitizerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.util;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass InputSanitizerMutaGate4Test {\n\n    @Test\n    void sanitizePatientNotesSanitizesThenTruncates() {\n        InputSanitizer sanitizer = new InputSanitizer();\n\n        // null passes through\n        assertNull(sanitizer.sanitizePatientNotes(null, 10));\n\n        // empty string passes through\n        assertEquals(\"\", sanitizer.sanitizePatientNotes(\"\", 10));\n\n        // length exactly equal to maxLength is not truncated\n        assertEquals(\"Hello world\", sanitizer.sanitizePatientNotes(\"Hello world\", 11));\n\n        // length one over maxLength is truncated to maxLength with ellipsis\n        String truncated = sanitizer.sanitizePatientNotes(\"abcdefghijkl\", 11);\n        assertEquals(\"abcdefgh...\", truncated);\n        assertEquals(11, truncated.length());\n\n        // medical-data sanitization: tags, quotes, and entities are removed\n        assertEquals(\"Pain severe its  bad\",\n                sanitizer.sanitizePatientNotes(\"<b>Pain</b> \\\"severe\\\" it's &amp; bad\", 100));\n\n        // script content is removed\n        assertEquals(\"Take rest\",\n                sanitizer.sanitizePatientNotes(\"Take <script>alert(1)</script>rest\", 100));\n\n        // truncation applies to the sanitized text, not the raw input\n        assertEquals(\"abcde...\",\n                sanitizer.sanitizePatientNotes(\"<b>abcdefghij</b>\", 8));\n\n        // sanitized text that fits is not truncated even if raw input is longer than max\n        assertEquals(\"abcde\",\n                sanitizer.sanitizePatientNotes(\"<b>abcde</b>\", 5));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 800,
+        "cache_read_input_tokens": 2232,
+        "output_tokens": 1289,
+        "thinking_tokens": 597
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

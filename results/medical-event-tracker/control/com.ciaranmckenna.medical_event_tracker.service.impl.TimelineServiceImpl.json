@@ -1,0 +1,1142 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.3617021276595745,
+  "score_after": 0.9148936170212766,
+  "mutants_total": 47,
+  "undetected_before": 30,
+  "newly_detected": 26,
+  "candidates": 6,
+  "kept": 6,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 27707,
+    "cache_read_input_tokens": 106290,
+    "output_tokens": 12759,
+    "thinking_tokens": 1963
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImplMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createTimelineDataPoints",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            128
+          ],
+          "description": "removed call to java/util/List::sort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test#createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test#constructor_wiresEachRepositoryToItsOwnRole"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createTimelineDataPoints",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            132
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::createTimelineDataPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test#createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test#constructor_wiresEachRepositoryToItsOwnRole",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooHigh_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooLow_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNegativeWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullHeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithZeroWeight_ReturnsBMINull"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass TimelineServiceImplMutaGate1Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 2, 0, 0);\n\n        MedicalEvent lateEvent = new MedicalEvent();\n        lateEvent.setEventTime(start.plusHours(3));\n        lateEvent.setTitle(\"Late Event\");\n        lateEvent.setSeverity(MedicalEventSeverity.SEVERE);\n\n        MedicalEvent earlyEvent = new MedicalEvent();\n        earlyEvent.setEventTime(start.plusHours(1));\n        earlyEvent.setTitle(\"Early Event\");\n        earlyEvent.setSeverity(MedicalEventSeverity.MILD);\n\n        MedicationDosage middleDosage = new MedicationDosage();\n        middleDosage.setAdministrationTime(start.plusHours(2));\n        middleDosage.setDosageAmount(new BigDecimal(\"250.0\"));\n\n        MedicationDosage lastDosage = new MedicationDosage();\n        lastDosage.setAdministrationTime(start.plusHours(4));\n        lastDosage.setDosageAmount(new BigDecimal(\"100.0\"));\n\n        when(medicalEventRepository.findByPatientIdAndEventTimeBetween(patientId, start, end))\n                .thenReturn(Arrays.asList(lateEvent, earlyEvent));\n        when(medicationDosageRepository.findByPatientIdAndAdministrationTimeBetween(patientId, start, end))\n                .thenReturn(Arrays.asList(lastDosage, middleDosage));\n\n        TimelineServiceImpl service = new TimelineServiceImpl(medicalEventRepository, medicationDosageRepository);\n\n        List<TimelineDataPoint> result = service.createTimelineDataPoints(patientId, start, end);\n\n        assertThat(result).hasSize(4);\n\n        assertThat(result.get(0).timestamp()).isEqualTo(start.plusHours(1));\n        assertThat(result.get(0).eventType()).isEqualTo(\"EVENT\");\n        assertThat(result.get(0).description()).isEqualTo(\"Early Event\");\n        assertThat(result.get(0).severity()).isEqualTo(MedicalEventSeverity.MILD);\n        assertThat(result.get(0).value()).isNull();\n        assertThat(result.get(0).unit()).isNull();\n\n        assertThat(result.get(1).timestamp()).isEqualTo(start.plusHours(2));\n        assertThat(result.get(1).eventType()).isEqualTo(\"DOSAGE\");\n        assertThat(result.get(1).value()).isEqualByComparingTo(new BigDecimal(\"250.0\"));\n        assertThat(result.get(1).unit()).isEqualTo(\"mg\");\n        assertThat(result.get(1).severity()).isNull();\n\n        assertThat(result.get(2).timestamp()).isEqualTo(start.plusHours(3));\n        assertThat(result.get(2).eventType()).isEqualTo(\"EVENT\");\n        assertThat(result.get(2).description()).isEqualTo(\"Late Event\");\n        assertThat(result.get(2).severity()).isEqualTo(MedicalEventSeverity.SEVERE);\n\n        assertThat(result.get(3).timestamp()).isEqualTo(start.plusHours(4));\n        assertThat(result.get(3).eventType()).isEqualTo(\"DOSAGE\");\n        assertThat(result.get(3).value()).isEqualByComparingTo(new BigDecimal(\"100.0\"));\n\n        verify(medicalEventRepository).findByPatientIdAndEventTimeBetween(patientId, start, end);\n        verify(medicationDosageRepository).findByPatientIdAndAdministrationTimeBetween(patientId, start, end);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImplMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 285,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 285,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullHeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 290,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNegativeWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithZeroWeight_ReturnsBMINull"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 296,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            29
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 297,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooLow_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 298,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            47
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooHigh_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateBMI",
+          "method_description": "(Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;",
+          "line": 313,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            82
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::calculateBMI",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateTimelineStatistics",
+          "method_description": "(Ljava/util/List;)Ljava/util/Map;",
+          "line": 152,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            71
+          ],
+          "description": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createDosageDataPoint",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;",
+          "line": 248,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::createDosageDataPoint",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createEventDataPoint",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;",
+          "line": 229,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::createEventDataPoint",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateMedicationTimeline",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 105,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateMedicationTimeline",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            7
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::validateInputs",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateMedicationTimeline",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            52
+          ],
+          "description": "removed call to java/util/List::forEach",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateMedicationTimeline",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 120,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            59
+          ],
+          "description": "removed call to java/util/List::forEach",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateMedicationTimeline",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 123,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            65
+          ],
+          "description": "removed call to java/util/List::sort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateMedicationTimeline",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 128,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::generateMedicationTimeline",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 189,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 192,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 192,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 195,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis;\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass TimelineServiceImplMutaGate2Test {\n\n    @Test\n    void generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries() {\n        MedicalEventRepository eventRepo = mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo = mock(MedicationDosageRepository.class);\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2026, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2026, 1, 10, 0, 0);\n\n        // Validation failures: nothing should touch the repositories\n        assertThrows(IllegalArgumentException.class,\n                () -> service.generateMedicationTimeline(patientId, null, start, end));\n        assertThrows(IllegalArgumentException.class,\n                () -> service.generateMedicationTimeline(null, medicationId, start, end));\n        assertThrows(IllegalArgumentException.class,\n                () -> service.generateMedicationTimeline(patientId, medicationId, end, start));\n        verifyNoInteractions(eventRepo, dosageRepo);\n\n        LocalDateTime t1 = LocalDateTime.of(2026, 1, 2, 8, 0);\n        LocalDateTime t2 = LocalDateTime.of(2026, 1, 3, 9, 0);\n        LocalDateTime t3 = LocalDateTime.of(2026, 1, 5, 10, 0);\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setMedicationId(medicationId);\n        event.setEventTime(t2);\n        event.setTitle(\"Nausea\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n        event.setCategory(MedicalEventCategory.SYMPTOM);\n        event.setWeightKg(new BigDecimal(\"70.5\"));\n        event.setHeightCm(new BigDecimal(\"175.0\"));\n\n        MedicationDosage earlyDosage = new MedicationDosage();\n        earlyDosage.setId(UUID.randomUUID());\n        earlyDosage.setPatientId(patientId);\n        earlyDosage.setMedicationId(medicationId);\n        earlyDosage.setAdministrationTime(t1);\n        earlyDosage.setDosageAmount(new BigDecimal(\"250\"));\n\n        MedicationDosage lateDosage = new MedicationDosage();\n        lateDosage.setId(UUID.randomUUID());\n        lateDosage.setPatientId(patientId);\n        lateDosage.setMedicationId(medicationId);\n        lateDosage.setAdministrationTime(t3);\n        lateDosage.setDosageAmount(new BigDecimal(\"500\"));\n\n        when(eventRepo.findByPatientIdAndMedicationIdAndEventTimeBetween(patientId, medicationId, start, end))\n                .thenReturn(List.of(event));\n        // Returned out of chronological order to verify sorting\n        when(dosageRepo.findByPatientIdAndMedicationIdAndAdministrationTimeBetween(patientId, medicationId, start, end))\n                .thenReturn(List.of(lateDosage, earlyDosage));\n\n        LocalDateTime before = LocalDateTime.now();\n        TimelineAnalysis analysis = service.generateMedicationTimeline(patientId, medicationId, start, end);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(patientId, analysis.patientId());\n        assertEquals(start, analysis.periodStart());\n        assertEquals(end, analysis.periodEnd());\n        assertFalse(analysis.generatedAt().isBefore(before));\n        assertFalse(analysis.generatedAt().isAfter(after));\n\n        List<TimelineDataPoint> points = analysis.dataPoints();\n        assertEquals(3, points.size());\n\n        assertEquals(\"DOSAGE\", points.get(0).eventType());\n        assertEquals(t1, points.get(0).timestamp());\n        assertEquals(0, new BigDecimal(\"250\").compareTo(points.get(0).value()));\n        assertEquals(\"mg\", points.get(0).unit());\n        assertEquals(\"Medication Administration\", points.get(0).description());\n        assertNull(points.get(0).bmi());\n        assertNull(points.get(0).severity());\n\n        assertEquals(\"EVENT\", points.get(1).eventType());\n        assertEquals(t2, points.get(1).timestamp());\n        assertEquals(\"Nausea\", points.get(1).description());\n        assertEquals(MedicalEventSeverity.SEVERE, points.get(1).severity());\n        assertNull(points.get(1).value());\n        assertNull(points.get(1).unit());\n        assertEquals(0, new BigDecimal(\"23.0\").compareTo(points.get(1).bmi()));\n\n        assertEquals(\"DOSAGE\", points.get(2).eventType());\n        assertEquals(t3, points.get(2).timestamp());\n        assertEquals(0, new BigDecimal(\"500\").compareTo(points.get(2).value()));\n\n        assertEquals(2, analysis.getTotalDosages());\n        assertEquals(1, analysis.getTotalEvents());\n        assertTrue(analysis.hasData());\n\n        verify(eventRepo).findByPatientIdAndMedicationIdAndEventTimeBetween(patientId, medicationId, start, end);\n        verify(dosageRepo).findByPatientIdAndMedicationIdAndAdministrationTimeBetween(patientId, medicationId, start, end);\n        verifyNoMoreInteractions(eventRepo, dosageRepo);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImplMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 12 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 172,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            42
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 174,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            58
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 179,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            71
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 172,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            40
+          ],
+          "description": "Replaced double multiplication with division",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 174,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            56
+          ],
+          "description": "Replaced long multiplication with division",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 164,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 172,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            42
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 174,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            58
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 179,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            71
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "identifyTimelinePatterns",
+          "method_description": "(Ljava/util/List;)Ljava/util/List;",
+          "line": 183,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            82
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::identifyTimelinePatterns",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "lambda$identifyTimelinePatterns$4",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)J",
+          "line": 169,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "lambda$identifyTimelinePatterns$5",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)J",
+          "line": 170,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test#identifyTimelinePatterns_boundaryConditions"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineServiceImplMutaGate3Test {\n\n    private static final String HIGH_EVENTS = \"High event frequency relative to medication dosages\";\n    private static final String CONSISTENT_DOSAGES = \"Consistent medication administration with low event frequency\";\n    private static final String DENSE = \"Dense activity period with multiple data points\";\n\n    private final TimelineServiceImpl service = new TimelineServiceImpl(null, null);\n\n    private List<TimelineDataPoint> points(int events, int dosages) {\n        List<TimelineDataPoint> list = new ArrayList<>();\n        LocalDateTime base = LocalDateTime.of(2024, 1, 1, 0, 0);\n        int i = 0;\n        for (int e = 0; e < events; e++) {\n            list.add(new TimelineDataPoint(base.plusHours(i++), \"EVENT\", \"e\", null, null, null, null));\n        }\n        for (int d = 0; d < dosages; d++) {\n            list.add(new TimelineDataPoint(base.plusHours(i++), \"DOSAGE\", \"d\", null, null, null, null));\n        }\n        return list;\n    }\n\n    @Test\n    void identifyTimelinePatterns_boundaryConditions() {\n        // empty input\n        assertTrue(service.identifyTimelinePatterns(new ArrayList<>()).isEmpty());\n\n        // events == 1.5 * dosages: not strictly greater, no pattern\n        assertTrue(service.identifyTimelinePatterns(points(3, 2)).isEmpty());\n\n        // events just above 1.5 * dosages\n        assertEquals(List.of(HIGH_EVENTS), service.identifyTimelinePatterns(points(4, 2)));\n\n        // events only\n        assertEquals(List.of(HIGH_EVENTS), service.identifyTimelinePatterns(points(1, 0)));\n\n        // dosages == 2 * events: not strictly greater, no pattern\n        assertTrue(service.identifyTimelinePatterns(points(2, 4)).isEmpty());\n\n        // dosages just above 2 * events\n        assertEquals(List.of(CONSISTENT_DOSAGES), service.identifyTimelinePatterns(points(2, 5)));\n\n        // dosages only\n        assertEquals(List.of(CONSISTENT_DOSAGES), service.identifyTimelinePatterns(points(0, 1)));\n\n        // exactly 10 points: no dense pattern (and balanced counts)\n        assertTrue(service.identifyTimelinePatterns(points(5, 5)).isEmpty());\n\n        // 11 points balanced-ish: dense pattern only\n        assertEquals(List.of(DENSE), service.identifyTimelinePatterns(points(6, 5)));\n\n        // 11 events: both patterns, in order\n        assertEquals(List.of(HIGH_EVENTS, DENSE), service.identifyTimelinePatterns(points(11, 0)));\n\n        // 11 dosages: both patterns, in order\n        assertEquals(List.of(CONSISTENT_DOSAGES, DENSE), service.identifyTimelinePatterns(points(0, 11)));\n\n        // unknown event types count toward size but not toward either count\n        List<TimelineDataPoint> other = new ArrayList<>();\n        LocalDateTime base = LocalDateTime.of(2024, 1, 1, 0, 0);\n        for (int i = 0; i < 11; i++) {\n            other.add(new TimelineDataPoint(base.plusHours(i), \"OTHER\", \"x\", null, null, null, null));\n        }\n        assertEquals(List.of(DENSE), service.identifyTimelinePatterns(other));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImplMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateTimelineStatistics",
+          "method_description": "(Ljava/util/List;)Ljava/util/Map;",
+          "line": 152,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            71
+          ],
+          "description": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateTimelineStatistics",
+          "method_description": "(Ljava/util/List;)Ljava/util/Map;",
+          "line": 150,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateTimelineStatistics",
+          "method_description": "(Ljava/util/List;)Ljava/util/Map;",
+          "line": 157,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            95
+          ],
+          "description": "replaced return value with Collections.emptyMap for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::calculateTimelineStatistics",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "lambda$calculateTimelineStatistics$2",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)J",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "lambda$calculateTimelineStatistics$3",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint;)J",
+          "line": 146,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineServiceImplMutaGate4Test {\n\n    @Test\n    void calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast() {\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> null);\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> null);\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        LocalDateTime base = LocalDateTime.of(2024, 1, 1, 12, 0);\n\n        // Empty list: no timeSpanDays key, zero counts\n        Map<String, Object> empty = service.calculateTimelineStatistics(new ArrayList<>());\n        assertEquals(0, empty.get(\"totalDataPoints\"));\n        assertEquals(0L, empty.get(\"medicalEvents\"));\n        assertEquals(0L, empty.get(\"medicationDosages\"));\n        assertFalse(empty.containsKey(\"timeSpanDays\"));\n\n        // Mixed list with an unknown type that is counted only in total\n        List<TimelineDataPoint> points = new ArrayList<>();\n        points.add(new TimelineDataPoint(base, \"EVENT\", \"e1\", null, null, null, null));\n        points.add(new TimelineDataPoint(base.plusDays(2), \"DOSAGE\", \"d1\", new BigDecimal(\"5\"), \"mg\", null, null));\n        points.add(new TimelineDataPoint(base.plusDays(3), \"DOSAGE\", \"d2\", new BigDecimal(\"5\"), \"mg\", null, null));\n        points.add(new TimelineDataPoint(base.plusDays(4), \"OTHER\", \"o1\", null, null, null, null));\n        points.add(new TimelineDataPoint(base.plusDays(10).plusHours(23), \"EVENT\", \"e2\", null, null, null, null));\n\n        Map<String, Object> stats = service.calculateTimelineStatistics(points);\n\n        assertEquals(5, stats.get(\"totalDataPoints\"));\n        assertEquals(2L, stats.get(\"medicalEvents\"));\n        assertEquals(2L, stats.get(\"medicationDosages\"));\n        // 10 days 23 hours between first and last -> truncated to 10 whole days\n        assertEquals(10L, stats.get(\"timeSpanDays\"));\n        assertTrue(stats.containsKey(\"timeSpanDays\"));\n        assertEquals(4, stats.size());\n\n        // Single data point: span is zero days but key is present\n        List<TimelineDataPoint> single = new ArrayList<>();\n        single.add(new TimelineDataPoint(base, \"EVENT\", \"only\", null, null, null, null));\n        Map<String, Object> singleStats = service.calculateTimelineStatistics(single);\n        assertEquals(1, singleStats.get(\"totalDataPoints\"));\n        assertEquals(1L, singleStats.get(\"medicalEvents\"));\n        assertEquals(0L, singleStats.get(\"medicationDosages\"));\n        assertEquals(0L, singleStats.get(\"timeSpanDays\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImplMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "calculateTimelineStatistics",
+          "method_description": "(Ljava/util/List;)Ljava/util/Map;",
+          "line": 152,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            71
+          ],
+          "description": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test#calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createTimelineDataPoints",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            128
+          ],
+          "description": "removed call to java/util/List::sort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test#createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test#constructor_wiresEachRepositoryToItsOwnRole"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createTimelineDataPoints",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            132
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::createTimelineDataPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test#createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test#constructor_wiresEachRepositoryToItsOwnRole",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooHigh_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooLow_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNegativeWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullHeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithZeroWeight_ReturnsBMINull"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateTimelineAnalysis",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            7
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::validateInputs",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "generateTimelineAnalysis",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/TimelineAnalysis;",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            42
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::generateTimelineAnalysis",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 189,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 192,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 192,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "validateInputs",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)V",
+          "line": 195,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test#generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis;\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.when;\n\nclass TimelineServiceImplMutaGate5Test {\n\n    @Test\n    void generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs() {\n        MedicalEventRepository eventRepo = mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo = mock(MedicationDosageRepository.class);\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2025, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2025, 1, 31, 0, 0);\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setEventTime(LocalDateTime.of(2025, 1, 20, 12, 0));\n        event.setTitle(\"Late event\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n\n        MedicationDosage dosage = new MedicationDosage();\n        dosage.setId(UUID.randomUUID());\n        dosage.setPatientId(patientId);\n        dosage.setAdministrationTime(LocalDateTime.of(2025, 1, 5, 8, 0));\n        dosage.setDosageAmount(new BigDecimal(\"250\"));\n\n        when(eventRepo.findByPatientIdAndEventTimeBetween(patientId, start, end)).thenReturn(List.of(event));\n        when(dosageRepo.findByPatientIdAndAdministrationTimeBetween(patientId, start, end)).thenReturn(List.of(dosage));\n\n        LocalDateTime before = LocalDateTime.now();\n        TimelineAnalysis analysis = service.generateTimelineAnalysis(patientId, start, end);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertThat(analysis.patientId()).isEqualTo(patientId);\n        assertThat(analysis.periodStart()).isEqualTo(start);\n        assertThat(analysis.periodEnd()).isEqualTo(end);\n        assertThat(analysis.generatedAt()).isNotNull();\n        assertThat(analysis.generatedAt()).isAfterOrEqualTo(before);\n        assertThat(analysis.generatedAt()).isBeforeOrEqualTo(after);\n\n        List<TimelineDataPoint> points = analysis.dataPoints();\n        assertThat(points).hasSize(2);\n        assertThat(points.get(0).eventType()).isEqualTo(\"DOSAGE\");\n        assertThat(points.get(0).timestamp()).isEqualTo(dosage.getAdministrationTime());\n        assertThat(points.get(1).eventType()).isEqualTo(\"EVENT\");\n        assertThat(points.get(1).description()).isEqualTo(\"Late event\");\n        assertThat(points.get(1).severity()).isEqualTo(MedicalEventSeverity.SEVERE);\n\n        // Validation failures happen before any repository access\n        MedicalEventRepository eventRepo2 = mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo2 = mock(MedicationDosageRepository.class);\n        TimelineServiceImpl strict = new TimelineServiceImpl(eventRepo2, dosageRepo2);\n\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(null, start, end))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Patient ID cannot be null\");\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(patientId, null, end))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Start and end dates cannot be null\");\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(patientId, start, null))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Start and end dates cannot be null\");\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(patientId, end, start))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Start date must be before end date\");\n\n        verifyNoInteractions(eventRepo2, dosageRepo2);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImplMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createTimelineDataPoints",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            128
+          ],
+          "description": "removed call to java/util/List::sort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test#createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test#constructor_wiresEachRepositoryToItsOwnRole"
+          ]
+        },
+        {
+          "source_file": "TimelineServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImpl",
+          "mutated_method": "createTimelineDataPoints",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            132
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/TimelineServiceImpl::createTimelineDataPoints",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test#createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test#generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test#constructor_wiresEachRepositoryToItsOwnRole",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MultipleEventsWithDifferentBMI_CalculatesEachCorrectly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithDifferentWeightAndHeight_CalculatesCorrectBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooHigh_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithHeightTooLow_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMaximumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithMinimumValidHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNegativeWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullHeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithZeroWeight_ReturnsBMINull"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineServiceImplMutaGate6Test {\n\n    @Test\n    void constructor_wiresEachRepositoryToItsOwnRole() {\n        MedicalEventRepository eventRepo = Mockito.mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo = Mockito.mock(MedicationDosageRepository.class);\n\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2026, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2026, 1, 31, 0, 0);\n\n        MedicalEvent event = new MedicalEvent();\n        event.setEventTime(LocalDateTime.of(2026, 1, 10, 8, 0));\n        event.setTitle(\"Seizure\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n\n        MedicationDosage dosage = new MedicationDosage();\n        dosage.setAdministrationTime(LocalDateTime.of(2026, 1, 5, 9, 0));\n        dosage.setDosageAmount(new BigDecimal(\"250\"));\n\n        Mockito.when(eventRepo.findByPatientIdAndEventTimeBetween(patientId, start, end))\n                .thenReturn(List.of(event));\n        Mockito.when(dosageRepo.findByPatientIdAndAdministrationTimeBetween(patientId, start, end))\n                .thenReturn(List.of(dosage));\n\n        List<TimelineDataPoint> points = service.createTimelineDataPoints(patientId, start, end);\n\n        assertEquals(2, points.size());\n        // Dosage is earlier, so it comes first after sorting\n        assertEquals(\"DOSAGE\", points.get(0).eventType());\n        assertEquals(dosage.getAdministrationTime(), points.get(0).timestamp());\n        assertEquals(\"EVENT\", points.get(1).eventType());\n        assertEquals(\"Seizure\", points.get(1).description());\n        assertSame(MedicalEventSeverity.SEVERE, points.get(1).severity());\n        assertNull(points.get(1).bmi());\n\n        Mockito.verify(eventRepo).findByPatientIdAndEventTimeBetween(patientId, start, end);\n        Mockito.verify(dosageRepo).findByPatientIdAndAdministrationTimeBetween(patientId, start, end);\n        Mockito.verifyNoMoreInteractions(eventRepo, dosageRepo);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass TimelineServiceImplMutaGate1Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void createTimelineDataPoints_InterleavedEventsAndDosages_AreSortedChronologically() {\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 2, 0, 0);\n\n        MedicalEvent lateEvent = new MedicalEvent();\n        lateEvent.setEventTime(start.plusHours(3));\n        lateEvent.setTitle(\"Late Event\");\n        lateEvent.setSeverity(MedicalEventSeverity.SEVERE);\n\n        MedicalEvent earlyEvent = new MedicalEvent();\n        earlyEvent.setEventTime(start.plusHours(1));\n        earlyEvent.setTitle(\"Early Event\");\n        earlyEvent.setSeverity(MedicalEventSeverity.MILD);\n\n        MedicationDosage middleDosage = new MedicationDosage();\n        middleDosage.setAdministrationTime(start.plusHours(2));\n        middleDosage.setDosageAmount(new BigDecimal(\"250.0\"));\n\n        MedicationDosage lastDosage = new MedicationDosage();\n        lastDosage.setAdministrationTime(start.plusHours(4));\n        lastDosage.setDosageAmount(new BigDecimal(\"100.0\"));\n\n        when(medicalEventRepository.findByPatientIdAndEventTimeBetween(patientId, start, end))\n                .thenReturn(Arrays.asList(lateEvent, earlyEvent));\n        when(medicationDosageRepository.findByPatientIdAndAdministrationTimeBetween(patientId, start, end))\n                .thenReturn(Arrays.asList(lastDosage, middleDosage));\n\n        TimelineServiceImpl service = new TimelineServiceImpl(medicalEventRepository, medicationDosageRepository);\n\n        List<TimelineDataPoint> result = service.createTimelineDataPoints(patientId, start, end);\n\n        assertThat(result).hasSize(4);\n\n        assertThat(result.get(0).timestamp()).isEqualTo(start.plusHours(1));\n        assertThat(result.get(0).eventType()).isEqualTo(\"EVENT\");\n        assertThat(result.get(0).description()).isEqualTo(\"Early Event\");\n        assertThat(result.get(0).severity()).isEqualTo(MedicalEventSeverity.MILD);\n        assertThat(result.get(0).value()).isNull();\n        assertThat(result.get(0).unit()).isNull();\n\n        assertThat(result.get(1).timestamp()).isEqualTo(start.plusHours(2));\n        assertThat(result.get(1).eventType()).isEqualTo(\"DOSAGE\");\n        assertThat(result.get(1).value()).isEqualByComparingTo(new BigDecimal(\"250.0\"));\n        assertThat(result.get(1).unit()).isEqualTo(\"mg\");\n        assertThat(result.get(1).severity()).isNull();\n\n        assertThat(result.get(2).timestamp()).isEqualTo(start.plusHours(3));\n        assertThat(result.get(2).eventType()).isEqualTo(\"EVENT\");\n        assertThat(result.get(2).description()).isEqualTo(\"Late Event\");\n        assertThat(result.get(2).severity()).isEqualTo(MedicalEventSeverity.SEVERE);\n\n        assertThat(result.get(3).timestamp()).isEqualTo(start.plusHours(4));\n        assertThat(result.get(3).eventType()).isEqualTo(\"DOSAGE\");\n        assertThat(result.get(3).value()).isEqualByComparingTo(new BigDecimal(\"100.0\"));\n\n        verify(medicalEventRepository).findByPatientIdAndEventTimeBetween(patientId, start, end);\n        verify(medicationDosageRepository).findByPatientIdAndAdministrationTimeBetween(patientId, start, end);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 22671,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2234,
+        "thinking_tokens": 325
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis;\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass TimelineServiceImplMutaGate2Test {\n\n    @Test\n    void generateMedicationTimeline_mergesSortsAndUsesMedicationSpecificQueries() {\n        MedicalEventRepository eventRepo = mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo = mock(MedicationDosageRepository.class);\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2026, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2026, 1, 10, 0, 0);\n\n        // Validation failures: nothing should touch the repositories\n        assertThrows(IllegalArgumentException.class,\n                () -> service.generateMedicationTimeline(patientId, null, start, end));\n        assertThrows(IllegalArgumentException.class,\n                () -> service.generateMedicationTimeline(null, medicationId, start, end));\n        assertThrows(IllegalArgumentException.class,\n                () -> service.generateMedicationTimeline(patientId, medicationId, end, start));\n        verifyNoInteractions(eventRepo, dosageRepo);\n\n        LocalDateTime t1 = LocalDateTime.of(2026, 1, 2, 8, 0);\n        LocalDateTime t2 = LocalDateTime.of(2026, 1, 3, 9, 0);\n        LocalDateTime t3 = LocalDateTime.of(2026, 1, 5, 10, 0);\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setMedicationId(medicationId);\n        event.setEventTime(t2);\n        event.setTitle(\"Nausea\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n        event.setCategory(MedicalEventCategory.SYMPTOM);\n        event.setWeightKg(new BigDecimal(\"70.5\"));\n        event.setHeightCm(new BigDecimal(\"175.0\"));\n\n        MedicationDosage earlyDosage = new MedicationDosage();\n        earlyDosage.setId(UUID.randomUUID());\n        earlyDosage.setPatientId(patientId);\n        earlyDosage.setMedicationId(medicationId);\n        earlyDosage.setAdministrationTime(t1);\n        earlyDosage.setDosageAmount(new BigDecimal(\"250\"));\n\n        MedicationDosage lateDosage = new MedicationDosage();\n        lateDosage.setId(UUID.randomUUID());\n        lateDosage.setPatientId(patientId);\n        lateDosage.setMedicationId(medicationId);\n        lateDosage.setAdministrationTime(t3);\n        lateDosage.setDosageAmount(new BigDecimal(\"500\"));\n\n        when(eventRepo.findByPatientIdAndMedicationIdAndEventTimeBetween(patientId, medicationId, start, end))\n                .thenReturn(List.of(event));\n        // Returned out of chronological order to verify sorting\n        when(dosageRepo.findByPatientIdAndMedicationIdAndAdministrationTimeBetween(patientId, medicationId, start, end))\n                .thenReturn(List.of(lateDosage, earlyDosage));\n\n        LocalDateTime before = LocalDateTime.now();\n        TimelineAnalysis analysis = service.generateMedicationTimeline(patientId, medicationId, start, end);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(patientId, analysis.patientId());\n        assertEquals(start, analysis.periodStart());\n        assertEquals(end, analysis.periodEnd());\n        assertFalse(analysis.generatedAt().isBefore(before));\n        assertFalse(analysis.generatedAt().isAfter(after));\n\n        List<TimelineDataPoint> points = analysis.dataPoints();\n        assertEquals(3, points.size());\n\n        assertEquals(\"DOSAGE\", points.get(0).eventType());\n        assertEquals(t1, points.get(0).timestamp());\n        assertEquals(0, new BigDecimal(\"250\").compareTo(points.get(0).value()));\n        assertEquals(\"mg\", points.get(0).unit());\n        assertEquals(\"Medication Administration\", points.get(0).description());\n        assertNull(points.get(0).bmi());\n        assertNull(points.get(0).severity());\n\n        assertEquals(\"EVENT\", points.get(1).eventType());\n        assertEquals(t2, points.get(1).timestamp());\n        assertEquals(\"Nausea\", points.get(1).description());\n        assertEquals(MedicalEventSeverity.SEVERE, points.get(1).severity());\n        assertNull(points.get(1).value());\n        assertNull(points.get(1).unit());\n        assertEquals(0, new BigDecimal(\"23.0\").compareTo(points.get(1).bmi()));\n\n        assertEquals(\"DOSAGE\", points.get(2).eventType());\n        assertEquals(t3, points.get(2).timestamp());\n        assertEquals(0, new BigDecimal(\"500\").compareTo(points.get(2).value()));\n\n        assertEquals(2, analysis.getTotalDosages());\n        assertEquals(1, analysis.getTotalEvents());\n        assertTrue(analysis.hasData());\n\n        verify(eventRepo).findByPatientIdAndMedicationIdAndEventTimeBetween(patientId, medicationId, start, end);\n        verify(dosageRepo).findByPatientIdAndMedicationIdAndAdministrationTimeBetween(patientId, medicationId, start, end);\n        verifyNoMoreInteractions(eventRepo, dosageRepo);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1234,
+        "cache_read_input_tokens": 21258,
+        "output_tokens": 3107,
+        "thinking_tokens": 434
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineServiceImplMutaGate3Test {\n\n    private static final String HIGH_EVENTS = \"High event frequency relative to medication dosages\";\n    private static final String CONSISTENT_DOSAGES = \"Consistent medication administration with low event frequency\";\n    private static final String DENSE = \"Dense activity period with multiple data points\";\n\n    private final TimelineServiceImpl service = new TimelineServiceImpl(null, null);\n\n    private List<TimelineDataPoint> points(int events, int dosages) {\n        List<TimelineDataPoint> list = new ArrayList<>();\n        LocalDateTime base = LocalDateTime.of(2024, 1, 1, 0, 0);\n        int i = 0;\n        for (int e = 0; e < events; e++) {\n            list.add(new TimelineDataPoint(base.plusHours(i++), \"EVENT\", \"e\", null, null, null, null));\n        }\n        for (int d = 0; d < dosages; d++) {\n            list.add(new TimelineDataPoint(base.plusHours(i++), \"DOSAGE\", \"d\", null, null, null, null));\n        }\n        return list;\n    }\n\n    @Test\n    void identifyTimelinePatterns_boundaryConditions() {\n        // empty input\n        assertTrue(service.identifyTimelinePatterns(new ArrayList<>()).isEmpty());\n\n        // events == 1.5 * dosages: not strictly greater, no pattern\n        assertTrue(service.identifyTimelinePatterns(points(3, 2)).isEmpty());\n\n        // events just above 1.5 * dosages\n        assertEquals(List.of(HIGH_EVENTS), service.identifyTimelinePatterns(points(4, 2)));\n\n        // events only\n        assertEquals(List.of(HIGH_EVENTS), service.identifyTimelinePatterns(points(1, 0)));\n\n        // dosages == 2 * events: not strictly greater, no pattern\n        assertTrue(service.identifyTimelinePatterns(points(2, 4)).isEmpty());\n\n        // dosages just above 2 * events\n        assertEquals(List.of(CONSISTENT_DOSAGES), service.identifyTimelinePatterns(points(2, 5)));\n\n        // dosages only\n        assertEquals(List.of(CONSISTENT_DOSAGES), service.identifyTimelinePatterns(points(0, 1)));\n\n        // exactly 10 points: no dense pattern (and balanced counts)\n        assertTrue(service.identifyTimelinePatterns(points(5, 5)).isEmpty());\n\n        // 11 points balanced-ish: dense pattern only\n        assertEquals(List.of(DENSE), service.identifyTimelinePatterns(points(6, 5)));\n\n        // 11 events: both patterns, in order\n        assertEquals(List.of(HIGH_EVENTS, DENSE), service.identifyTimelinePatterns(points(11, 0)));\n\n        // 11 dosages: both patterns, in order\n        assertEquals(List.of(CONSISTENT_DOSAGES, DENSE), service.identifyTimelinePatterns(points(0, 11)));\n\n        // unknown event types count toward size but not toward either count\n        List<TimelineDataPoint> other = new ArrayList<>();\n        LocalDateTime base = LocalDateTime.of(2024, 1, 1, 0, 0);\n        for (int i = 0; i < 11; i++) {\n            other.add(new TimelineDataPoint(base.plusHours(i), \"OTHER\", \"x\", null, null, null, null));\n        }\n        assertEquals(List.of(DENSE), service.identifyTimelinePatterns(other));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1036,
+        "cache_read_input_tokens": 21258,
+        "output_tokens": 1846,
+        "thinking_tokens": 431
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineServiceImplMutaGate4Test {\n\n    @Test\n    void calculateTimelineStatistics_countsTypesAndComputesTimeSpanFromFirstAndLast() {\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> null);\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> null);\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        LocalDateTime base = LocalDateTime.of(2024, 1, 1, 12, 0);\n\n        // Empty list: no timeSpanDays key, zero counts\n        Map<String, Object> empty = service.calculateTimelineStatistics(new ArrayList<>());\n        assertEquals(0, empty.get(\"totalDataPoints\"));\n        assertEquals(0L, empty.get(\"medicalEvents\"));\n        assertEquals(0L, empty.get(\"medicationDosages\"));\n        assertFalse(empty.containsKey(\"timeSpanDays\"));\n\n        // Mixed list with an unknown type that is counted only in total\n        List<TimelineDataPoint> points = new ArrayList<>();\n        points.add(new TimelineDataPoint(base, \"EVENT\", \"e1\", null, null, null, null));\n        points.add(new TimelineDataPoint(base.plusDays(2), \"DOSAGE\", \"d1\", new BigDecimal(\"5\"), \"mg\", null, null));\n        points.add(new TimelineDataPoint(base.plusDays(3), \"DOSAGE\", \"d2\", new BigDecimal(\"5\"), \"mg\", null, null));\n        points.add(new TimelineDataPoint(base.plusDays(4), \"OTHER\", \"o1\", null, null, null, null));\n        points.add(new TimelineDataPoint(base.plusDays(10).plusHours(23), \"EVENT\", \"e2\", null, null, null, null));\n\n        Map<String, Object> stats = service.calculateTimelineStatistics(points);\n\n        assertEquals(5, stats.get(\"totalDataPoints\"));\n        assertEquals(2L, stats.get(\"medicalEvents\"));\n        assertEquals(2L, stats.get(\"medicationDosages\"));\n        // 10 days 23 hours between first and last -> truncated to 10 whole days\n        assertEquals(10L, stats.get(\"timeSpanDays\"));\n        assertTrue(stats.containsKey(\"timeSpanDays\"));\n        assertEquals(4, stats.size());\n\n        // Single data point: span is zero days but key is present\n        List<TimelineDataPoint> single = new ArrayList<>();\n        single.add(new TimelineDataPoint(base, \"EVENT\", \"only\", null, null, null, null));\n        Map<String, Object> singleStats = service.calculateTimelineStatistics(single);\n        assertEquals(1, singleStats.get(\"totalDataPoints\"));\n        assertEquals(1L, singleStats.get(\"medicalEvents\"));\n        assertEquals(0L, singleStats.get(\"medicationDosages\"));\n        assertEquals(0L, singleStats.get(\"timeSpanDays\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1081,
+        "cache_read_input_tokens": 21258,
+        "output_tokens": 1498,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineAnalysis;\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.when;\n\nclass TimelineServiceImplMutaGate5Test {\n\n    @Test\n    void generateTimelineAnalysis_populatesRecordSortsPointsAndValidatesInputs() {\n        MedicalEventRepository eventRepo = mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo = mock(MedicationDosageRepository.class);\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2025, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2025, 1, 31, 0, 0);\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setEventTime(LocalDateTime.of(2025, 1, 20, 12, 0));\n        event.setTitle(\"Late event\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n\n        MedicationDosage dosage = new MedicationDosage();\n        dosage.setId(UUID.randomUUID());\n        dosage.setPatientId(patientId);\n        dosage.setAdministrationTime(LocalDateTime.of(2025, 1, 5, 8, 0));\n        dosage.setDosageAmount(new BigDecimal(\"250\"));\n\n        when(eventRepo.findByPatientIdAndEventTimeBetween(patientId, start, end)).thenReturn(List.of(event));\n        when(dosageRepo.findByPatientIdAndAdministrationTimeBetween(patientId, start, end)).thenReturn(List.of(dosage));\n\n        LocalDateTime before = LocalDateTime.now();\n        TimelineAnalysis analysis = service.generateTimelineAnalysis(patientId, start, end);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertThat(analysis.patientId()).isEqualTo(patientId);\n        assertThat(analysis.periodStart()).isEqualTo(start);\n        assertThat(analysis.periodEnd()).isEqualTo(end);\n        assertThat(analysis.generatedAt()).isNotNull();\n        assertThat(analysis.generatedAt()).isAfterOrEqualTo(before);\n        assertThat(analysis.generatedAt()).isBeforeOrEqualTo(after);\n\n        List<TimelineDataPoint> points = analysis.dataPoints();\n        assertThat(points).hasSize(2);\n        assertThat(points.get(0).eventType()).isEqualTo(\"DOSAGE\");\n        assertThat(points.get(0).timestamp()).isEqualTo(dosage.getAdministrationTime());\n        assertThat(points.get(1).eventType()).isEqualTo(\"EVENT\");\n        assertThat(points.get(1).description()).isEqualTo(\"Late event\");\n        assertThat(points.get(1).severity()).isEqualTo(MedicalEventSeverity.SEVERE);\n\n        // Validation failures happen before any repository access\n        MedicalEventRepository eventRepo2 = mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo2 = mock(MedicationDosageRepository.class);\n        TimelineServiceImpl strict = new TimelineServiceImpl(eventRepo2, dosageRepo2);\n\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(null, start, end))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Patient ID cannot be null\");\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(patientId, null, end))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Start and end dates cannot be null\");\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(patientId, start, null))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Start and end dates cannot be null\");\n        assertThatThrownBy(() -> strict.generateTimelineAnalysis(patientId, end, start))\n                .isInstanceOf(IllegalArgumentException.class)\n                .hasMessage(\"Start date must be before end date\");\n\n        verifyNoInteractions(eventRepo2, dosageRepo2);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 910,
+        "cache_read_input_tokens": 21258,
+        "output_tokens": 2302,
+        "thinking_tokens": 303
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass TimelineServiceImplMutaGate6Test {\n\n    @Test\n    void constructor_wiresEachRepositoryToItsOwnRole() {\n        MedicalEventRepository eventRepo = Mockito.mock(MedicalEventRepository.class);\n        MedicationDosageRepository dosageRepo = Mockito.mock(MedicationDosageRepository.class);\n\n        TimelineServiceImpl service = new TimelineServiceImpl(eventRepo, dosageRepo);\n\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2026, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2026, 1, 31, 0, 0);\n\n        MedicalEvent event = new MedicalEvent();\n        event.setEventTime(LocalDateTime.of(2026, 1, 10, 8, 0));\n        event.setTitle(\"Seizure\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n\n        MedicationDosage dosage = new MedicationDosage();\n        dosage.setAdministrationTime(LocalDateTime.of(2026, 1, 5, 9, 0));\n        dosage.setDosageAmount(new BigDecimal(\"250\"));\n\n        Mockito.when(eventRepo.findByPatientIdAndEventTimeBetween(patientId, start, end))\n                .thenReturn(List.of(event));\n        Mockito.when(dosageRepo.findByPatientIdAndAdministrationTimeBetween(patientId, start, end))\n                .thenReturn(List.of(dosage));\n\n        List<TimelineDataPoint> points = service.createTimelineDataPoints(patientId, start, end);\n\n        assertEquals(2, points.size());\n        // Dosage is earlier, so it comes first after sorting\n        assertEquals(\"DOSAGE\", points.get(0).eventType());\n        assertEquals(dosage.getAdministrationTime(), points.get(0).timestamp());\n        assertEquals(\"EVENT\", points.get(1).eventType());\n        assertEquals(\"Seizure\", points.get(1).description());\n        assertSame(MedicalEventSeverity.SEVERE, points.get(1).severity());\n        assertNull(points.get(1).bmi());\n\n        Mockito.verify(eventRepo).findByPatientIdAndEventTimeBetween(patientId, start, end);\n        Mockito.verify(dosageRepo).findByPatientIdAndAdministrationTimeBetween(patientId, start, end);\n        Mockito.verifyNoMoreInteractions(eventRepo, dosageRepo);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 775,
+        "cache_read_input_tokens": 21258,
+        "output_tokens": 1772,
+        "thinking_tokens": 470
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

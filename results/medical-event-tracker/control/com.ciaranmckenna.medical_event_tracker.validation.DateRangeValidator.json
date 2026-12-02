@@ -1,0 +1,271 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.7777777777777778,
+  "score_after": 0.8888888888888888,
+  "mutants_total": 9,
+  "undetected_before": 2,
+  "newly_detected": 1,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2879,
+    "cache_read_input_tokens": 1304,
+    "output_tokens": 1683,
+    "thinking_tokens": 488
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidatorMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test#initializeAcceptsAnnotationAndNullWithoutThrowingAndLeavesValidatorUsable"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 24,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 24,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 28,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            31
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            39
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 21,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test#initializeAcceptsAnnotationAndNullWithoutThrowingAndLeavesValidatorUsable"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 25,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 28,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            50
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicalEventSearchRequest;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DateRangeValidatorMutaGate1Test {\n\n    private static MedicalEventSearchRequest request(LocalDateTime start, LocalDateTime end) {\n        return new MedicalEventSearchRequest(\n                null, null, null, null, null, start, end, null, null, null, null);\n    }\n\n    @Test\n    void isValidHandlesNullsAndDateOrdering() {\n        DateRangeValidator validator = new DateRangeValidator();\n        LocalDateTime earlier = LocalDateTime.of(2024, 1, 1, 10, 0, 0);\n        LocalDateTime later = LocalDateTime.of(2024, 1, 1, 10, 0, 1);\n\n        assertTrue(validator.isValid(null, null), \"null request is valid\");\n        assertTrue(validator.isValid(request(null, null), null), \"both dates null is valid\");\n        assertTrue(validator.isValid(request(earlier, null), null), \"null end date is valid\");\n        assertTrue(validator.isValid(request(null, earlier), null), \"null start date is valid\");\n        assertTrue(validator.isValid(request(null, later), null), \"null start date with later end is valid\");\n\n        assertTrue(validator.isValid(request(earlier, later), null), \"start before end is valid\");\n        assertTrue(validator.isValid(request(earlier, earlier), null), \"start equal to end is valid\");\n        assertTrue(validator.isValid(request(earlier, LocalDateTime.of(2024, 1, 1, 10, 0, 0)), null),\n                \"equal but distinct instances is valid\");\n\n        assertFalse(validator.isValid(request(later, earlier), null), \"start after end by one second is invalid\");\n        assertFalse(validator.isValid(request(LocalDateTime.of(2025, 1, 1, 0, 0), earlier), null),\n                \"start years after end is invalid\");\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidatorMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test#initializeAcceptsAnnotationAndNullWithoutThrowingAndLeavesValidatorUsable"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 21,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test#isValidHandlesNullsAndDateOrdering",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test#initializeAcceptsAnnotationAndNullWithoutThrowingAndLeavesValidatorUsable"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertDoesNotThrow;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicalEventSearchRequest;\nimport org.junit.jupiter.api.Test;\n\nclass DateRangeValidatorMutaGate2Test {\n\n    @Test\n    void initializeAcceptsAnnotationAndNullWithoutThrowingAndLeavesValidatorUsable() {\n        ValidDateRange annotation = MedicalEventSearchRequest.class.getAnnotation(ValidDateRange.class);\n        assertNotNull(annotation);\n\n        DateRangeValidator validator = new DateRangeValidator();\n\n        assertDoesNotThrow(() -> validator.initialize(annotation));\n        assertTrue(validator.isValid(null, null));\n\n        assertDoesNotThrow(() -> validator.initialize(null));\n        assertTrue(validator.isValid(null, null));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicalEventSearchRequest;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DateRangeValidatorMutaGate1Test {\n\n    private static MedicalEventSearchRequest request(LocalDateTime start, LocalDateTime end) {\n        return new MedicalEventSearchRequest(\n                null, null, null, null, null, start, end, null, null, null, null);\n    }\n\n    @Test\n    void isValidHandlesNullsAndDateOrdering() {\n        DateRangeValidator validator = new DateRangeValidator();\n        LocalDateTime earlier = LocalDateTime.of(2024, 1, 1, 10, 0, 0);\n        LocalDateTime later = LocalDateTime.of(2024, 1, 1, 10, 0, 1);\n\n        assertTrue(validator.isValid(null, null), \"null request is valid\");\n        assertTrue(validator.isValid(request(null, null), null), \"both dates null is valid\");\n        assertTrue(validator.isValid(request(earlier, null), null), \"null end date is valid\");\n        assertTrue(validator.isValid(request(null, earlier), null), \"null start date is valid\");\n        assertTrue(validator.isValid(request(null, later), null), \"null start date with later end is valid\");\n\n        assertTrue(validator.isValid(request(earlier, later), null), \"start before end is valid\");\n        assertTrue(validator.isValid(request(earlier, earlier), null), \"start equal to end is valid\");\n        assertTrue(validator.isValid(request(earlier, LocalDateTime.of(2024, 1, 1, 10, 0, 0)), null),\n                \"equal but distinct instances is valid\");\n\n        assertFalse(validator.isValid(request(later, earlier), null), \"start after end by one second is invalid\");\n        assertFalse(validator.isValid(request(LocalDateTime.of(2025, 1, 1, 0, 0), earlier), null),\n                \"start years after end is invalid\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2155,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 964,
+        "thinking_tokens": 183
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertDoesNotThrow;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicalEventSearchRequest;\nimport org.junit.jupiter.api.Test;\n\nclass DateRangeValidatorMutaGate2Test {\n\n    @Test\n    void initializeAcceptsAnnotationAndNullWithoutThrowingAndLeavesValidatorUsable() {\n        ValidDateRange annotation = MedicalEventSearchRequest.class.getAnnotation(ValidDateRange.class);\n        assertNotNull(annotation);\n\n        DateRangeValidator validator = new DateRangeValidator();\n\n        assertDoesNotThrow(() -> validator.initialize(annotation));\n        assertTrue(validator.isValid(null, null));\n\n        assertDoesNotThrow(() -> validator.initialize(null));\n        assertTrue(validator.isValid(null, null));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 724,
+        "cache_read_input_tokens": 1304,
+        "output_tokens": 719,
+        "thinking_tokens": 305
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

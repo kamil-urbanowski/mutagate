@@ -1,4 +1,4 @@
-"""context.py and generate.py on a real corpus class, with canned replies.
+"""context.py and generate.py on a real repo's class, with canned replies.
 
 No model: a fake provider returns a hand-written test (the gate check's
 `CategoryDiscountGate1Test`, renamed), so this checks everything around the

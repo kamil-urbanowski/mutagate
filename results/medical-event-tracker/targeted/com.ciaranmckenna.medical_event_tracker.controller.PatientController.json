@@ -1,0 +1,210 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.7692307692307693,
+  "score_after": 1.0,
+  "mutants_total": 13,
+  "undetected_before": 3,
+  "newly_detected": 3,
+  "candidates": 3,
+  "kept": 3,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7989,
+    "cache_read_input_tokens": 9750,
+    "output_tokens": 2902,
+    "thinking_tokens": 591
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/PatientControllerMutaGate1Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+        "mutated_method": "checkPatientExists",
+        "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+        "line": 122,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          31
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::checkPatientExists",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "checkPatientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+          "line": 122,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            31
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::checkPatientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test#invalidDateOfBirthReturnsBadRequestResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass PatientControllerMutaGate1Test {\n\n    @Test\n    void invalidDateOfBirthReturnsBadRequestResponse() {\n        InvocationHandler handler = (proxy, method, args) -> {\n            throw new AssertionError(\"Service should not be called for invalid date\");\n        };\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                PatientService.class.getClassLoader(),\n                new Class<?>[]{PatientService.class},\n                handler);\n\n        PatientController controller = new PatientController(service);\n\n        ResponseEntity<Boolean> response =\n                controller.checkPatientExists(\"John\", \"Doe\", \"not-a-date\", new User());\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/PatientControllerMutaGate2Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+        "mutated_method": "getAllPatients",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+        "line": 52,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          12
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::getAllPatients",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "getAllPatients",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+          "line": 52,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::getAllPatients",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate2Test#getAllPatientsReturnsOkResponseWithServiceResult"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass PatientControllerMutaGate2Test {\n\n    @Test\n    void getAllPatientsReturnsOkResponseWithServiceResult() {\n        PatientResponse patient = new PatientResponse(\n                UUID.randomUUID(),\n                \"Jane\",\n                \"Doe\",\n                \"Jane Doe\",\n                LocalDate.of(1990, 1, 1),\n                35,\n                null,\n                new BigDecimal(\"70.0\"),\n                new BigDecimal(\"170.0\"),\n                new BigDecimal(\"24.2\"),\n                \"notes\",\n                true,\n                0,\n                LocalDateTime.of(2020, 1, 1, 0, 0),\n                LocalDateTime.of(2020, 1, 2, 0, 0));\n        List<PatientResponse> expected = List.of(patient);\n        User user = new User();\n\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                PatientService.class.getClassLoader(),\n                new Class<?>[] {PatientService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"getAllPatients\") && args != null && args[0] == user) {\n                        return expected;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientController controller = new PatientController(service);\n\n        ResponseEntity<List<PatientResponse>> response = controller.getAllPatients(user);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/PatientControllerMutaGate3Test.java",
+      "target": {
+        "source_file": "PatientController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+        "mutated_method": "getPatientsWithMedications",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+        "line": 101,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          12
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::getPatientsWithMedications",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "getPatientsWithMedications",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::getPatientsWithMedications",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate3Test#getPatientsWithMedicationsReturnsOkResponseWithServiceResult"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass PatientControllerMutaGate3Test {\n\n    @Test\n    void getPatientsWithMedicationsReturnsOkResponseWithServiceResult() {\n        PatientResponse patient = new PatientResponse(\n                UUID.randomUUID(), \"Jane\", \"Doe\", \"Jane Doe\",\n                LocalDate.of(1990, 1, 1), 30, null,\n                new BigDecimal(\"60.0\"), new BigDecimal(\"170.0\"), new BigDecimal(\"20.8\"),\n                \"notes\", true, 2, LocalDateTime.now(), LocalDateTime.now());\n        List<PatientResponse> expected = List.of(patient);\n        User user = new User();\n\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{PatientService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"getPatientsWithActiveMedications\")\n                            && args != null && args[0] == user) {\n                        return expected;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientController controller = new PatientController(service);\n\n        ResponseEntity<List<PatientResponse>> response = controller.getPatientsWithMedications(user);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass PatientControllerMutaGate1Test {\n\n    @Test\n    void invalidDateOfBirthReturnsBadRequestResponse() {\n        InvocationHandler handler = (proxy, method, args) -> {\n            throw new AssertionError(\"Service should not be called for invalid date\");\n        };\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                PatientService.class.getClassLoader(),\n                new Class<?>[]{PatientService.class},\n                handler);\n\n        PatientController controller = new PatientController(service);\n\n        ResponseEntity<Boolean> response =\n                controller.checkPatientExists(\"John\", \"Doe\", \"not-a-date\", new User());\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5967,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 640,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass PatientControllerMutaGate2Test {\n\n    @Test\n    void getAllPatientsReturnsOkResponseWithServiceResult() {\n        PatientResponse patient = new PatientResponse(\n                UUID.randomUUID(),\n                \"Jane\",\n                \"Doe\",\n                \"Jane Doe\",\n                LocalDate.of(1990, 1, 1),\n                35,\n                null,\n                new BigDecimal(\"70.0\"),\n                new BigDecimal(\"170.0\"),\n                new BigDecimal(\"24.2\"),\n                \"notes\",\n                true,\n                0,\n                LocalDateTime.of(2020, 1, 1, 0, 0),\n                LocalDateTime.of(2020, 1, 2, 0, 0));\n        List<PatientResponse> expected = List.of(patient);\n        User user = new User();\n\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                PatientService.class.getClassLoader(),\n                new Class<?>[] {PatientService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"getAllPatients\") && args != null && args[0] == user) {\n                        return expected;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientController controller = new PatientController(service);\n\n        ResponseEntity<List<PatientResponse>> response = controller.getAllPatients(user);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 999,
+        "cache_read_input_tokens": 4875,
+        "output_tokens": 1133,
+        "thinking_tokens": 281
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass PatientControllerMutaGate3Test {\n\n    @Test\n    void getPatientsWithMedicationsReturnsOkResponseWithServiceResult() {\n        PatientResponse patient = new PatientResponse(\n                UUID.randomUUID(), \"Jane\", \"Doe\", \"Jane Doe\",\n                LocalDate.of(1990, 1, 1), 30, null,\n                new BigDecimal(\"60.0\"), new BigDecimal(\"170.0\"), new BigDecimal(\"20.8\"),\n                \"notes\", true, 2, LocalDateTime.now(), LocalDateTime.now());\n        List<PatientResponse> expected = List.of(patient);\n        User user = new User();\n\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{PatientService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"getPatientsWithActiveMedications\")\n                            && args != null && args[0] == user) {\n                        return expected;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        PatientController controller = new PatientController(service);\n\n        ResponseEntity<List<PatientResponse>> response = controller.getPatientsWithMedications(user);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1023,
+        "cache_read_input_tokens": 4875,
+        "output_tokens": 1129,
+        "thinking_tokens": 310
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

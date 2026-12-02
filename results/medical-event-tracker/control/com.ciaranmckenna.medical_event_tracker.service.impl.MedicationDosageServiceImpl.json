@@ -1,0 +1,457 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.65,
+  "score_after": 0.75,
+  "mutants_total": 20,
+  "undetected_before": 7,
+  "newly_detected": 2,
+  "candidates": 7,
+  "kept": 2,
+  "acceptance_rate": 0.2857142857142857,
+  "attempts_per_kept_test": 4.0,
+  "tokens": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18239,
+    "cache_read_input_tokens": 72716,
+    "output_tokens": 9569,
+    "thinking_tokens": 1369
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "markDosageAsAdministered",
+          "method_description": "(Ljava/util/UUID;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate1Test#markDosageAsAdministered_returnsSavedEntityAndOnlyChangesAdministeredFlag",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#markDosageAsAdministered_NotFound_ThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#markDosageAsAdministered_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "markDosageAsAdministered",
+          "method_description": "(Ljava/util/UUID;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 79,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            31
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setAdministered",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate1Test#markDosageAsAdministered_returnsSavedEntityAndOnlyChangesAdministeredFlag",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#markDosageAsAdministered_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "markDosageAsAdministered",
+          "method_description": "(Ljava/util/UUID;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            39
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImpl::markDosageAsAdministered",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate1Test#markDosageAsAdministered_returnsSavedEntityAndOnlyChangesAdministeredFlag",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#markDosageAsAdministered_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.exception.MedicationDosageNotFoundException;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.ArgumentCaptor;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicationDosageServiceImplMutaGate1Test {\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void markDosageAsAdministered_returnsSavedEntityAndOnlyChangesAdministeredFlag() {\n        UUID dosageId = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2026, 1, 2, 3, 4, 5);\n\n        MedicationDosage dosage = new MedicationDosage();\n        dosage.setId(dosageId);\n        dosage.setPatientId(patientId);\n        dosage.setMedicationId(medicationId);\n        dosage.setAdministrationTime(time);\n        dosage.setDosageAmount(new BigDecimal(\"2.5\"));\n        dosage.setDosageUnit(\"ml\");\n        dosage.setSchedule(DosageSchedule.PM);\n        dosage.setAdministered(false);\n        dosage.setNotes(\"original notes\");\n\n        MedicationDosage savedResult = new MedicationDosage();\n        savedResult.setId(dosageId);\n\n        when(medicationDosageRepository.findById(dosageId)).thenReturn(Optional.of(dosage));\n        when(medicationDosageRepository.save(any(MedicationDosage.class))).thenReturn(savedResult);\n\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(medicationDosageRepository);\n\n        MedicationDosage result = service.markDosageAsAdministered(dosageId);\n\n        // The value returned by the repository's save is what the caller receives\n        assertThat(result).isSameAs(savedResult);\n\n        // The entity passed to save is the one loaded, with only the flag changed\n        ArgumentCaptor<MedicationDosage> captor = ArgumentCaptor.forClass(MedicationDosage.class);\n        verify(medicationDosageRepository).save(captor.capture());\n        MedicationDosage passed = captor.getValue();\n        assertThat(passed).isSameAs(dosage);\n        assertThat(passed.isAdministered()).isTrue();\n        assertThat(passed.getId()).isEqualTo(dosageId);\n        assertThat(passed.getPatientId()).isEqualTo(patientId);\n        assertThat(passed.getMedicationId()).isEqualTo(medicationId);\n        assertThat(passed.getAdministrationTime()).isEqualTo(time);\n        assertThat(passed.getDosageAmount()).isEqualTo(new BigDecimal(\"2.5\"));\n        assertThat(passed.getDosageUnit()).isEqualTo(\"ml\");\n        assertThat(passed.getSchedule()).isEqualTo(DosageSchedule.PM);\n        assertThat(passed.getNotes()).isEqualTo(\"original notes\");\n\n        // Missing dosage produces the specific not-found exception type\n        UUID missingId = UUID.randomUUID();\n        when(medicationDosageRepository.findById(missingId)).thenReturn(Optional.empty());\n        assertThatThrownBy(() -> service.markDosageAsAdministered(missingId))\n                .isInstanceOf(MedicationDosageNotFoundException.class);\n        verify(medicationDosageRepository, never()).save(org.mockito.ArgumentMatchers.argThat(\n                d -> d != dosage && d != savedResult));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "createMedicationDosage",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate2Test#createMedicationDosage_returnsInstanceReturnedByRepository_andSavesExactlyOnce",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#createMedicationDosage_NullDosage_ThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#createMedicationDosage_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "createMedicationDosage",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 38,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImpl::createMedicationDosage",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate2Test#createMedicationDosage_returnsInstanceReturnedByRepository_andSavesExactlyOnce",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#createMedicationDosage_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicationDosageServiceImplMutaGate2Test {\n\n    @Test\n    void createMedicationDosage_returnsInstanceReturnedByRepository_andSavesExactlyOnce() {\n        MedicationDosageRepository repository = mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2026, 1, 15, 8, 30);\n\n        MedicationDosage input = new MedicationDosage(\n                patientId, medicationId, time, new BigDecimal(\"5.0\"), \"mg\", DosageSchedule.PM);\n\n        MedicationDosage persisted = new MedicationDosage(\n                patientId, medicationId, time, new BigDecimal(\"5.0\"), \"mg\", DosageSchedule.PM);\n        persisted.setId(UUID.randomUUID());\n\n        when(repository.save(input)).thenReturn(persisted);\n\n        MedicationDosage result = service.createMedicationDosage(input);\n\n        assertThat(result).isSameAs(persisted);\n        assertThat(result).isNotSameAs(input);\n        assertThat(result.getId()).isEqualTo(persisted.getId());\n        verify(repository, times(1)).save(input);\n        verifyNoMoreInteractions(repository);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "updateMedicationDosage",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate3Test#updateMedicationDosage_returnsInstanceReturnedBySaveAndPassesInputToSave",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#updateMedicationDosage_NotFound_ThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#updateMedicationDosage_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "updateMedicationDosage",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 59,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImpl::updateMedicationDosage",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate3Test#updateMedicationDosage_returnsInstanceReturnedBySaveAndPassesInputToSave",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#updateMedicationDosage_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertNotSame;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicationDosageServiceImplMutaGate3Test {\n\n    @Test\n    void updateMedicationDosage_returnsInstanceReturnedBySaveAndPassesInputToSave() {\n        MedicationDosageRepository repository = mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        UUID id = UUID.randomUUID();\n        MedicationDosage input = new MedicationDosage();\n        input.setId(id);\n        input.setNotes(\"input\");\n\n        MedicationDosage saved = new MedicationDosage();\n        saved.setId(id);\n        saved.setNotes(\"saved\");\n\n        when(repository.existsById(id)).thenReturn(true);\n        when(repository.save(input)).thenReturn(saved);\n\n        MedicationDosage result = service.updateMedicationDosage(input);\n\n        assertSame(saved, result);\n        assertNotSame(input, result);\n        verify(repository).existsById(id);\n        verify(repository).save(input);\n        verifyNoMoreInteractions(repository);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "deleteMedicationDosage",
+          "method_description": "(Ljava/util/UUID;)V",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate4Test#deleteMedicationDosage_usesOnlyExistsAndDeleteById_inOrder_andThrowsSpecificExceptionWhenMissing",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#deleteMedicationDosage_NotFound_ThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#deleteMedicationDosage_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "deleteMedicationDosage",
+          "method_description": "(Ljava/util/UUID;)V",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            21
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/repository/MedicationDosageRepository::deleteById",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate4Test#deleteMedicationDosage_usesOnlyExistsAndDeleteById_inOrder_andThrowsSpecificExceptionWhenMissing",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#deleteMedicationDosage_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.exception.MedicationDosageNotFoundException;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.InOrder;\nimport org.mockito.Mockito;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass MedicationDosageServiceImplMutaGate4Test {\n\n    @Test\n    void deleteMedicationDosage_usesOnlyExistsAndDeleteById_inOrder_andThrowsSpecificExceptionWhenMissing() {\n        MedicationDosageRepository repository = Mockito.mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        // Missing case: specific exception type, and nothing but existsById touched\n        UUID missingId = UUID.randomUUID();\n        Mockito.when(repository.existsById(missingId)).thenReturn(false);\n\n        MedicationDosageNotFoundException ex = assertThrows(\n                MedicationDosageNotFoundException.class,\n                () -> service.deleteMedicationDosage(missingId));\n        assertEquals(MedicationDosageNotFoundException.class, ex.getClass());\n\n        Mockito.verify(repository).existsById(missingId);\n        Mockito.verifyNoMoreInteractions(repository);\n\n        // Existing case: existsById then deleteById with same id, nothing else\n        UUID existingId = UUID.randomUUID();\n        Mockito.when(repository.existsById(existingId)).thenReturn(true);\n\n        service.deleteMedicationDosage(existingId);\n\n        InOrder inOrder = Mockito.inOrder(repository);\n        inOrder.verify(repository).existsById(existingId);\n        inOrder.verify(repository).deleteById(existingId);\n        Mockito.verifyNoMoreInteractions(repository);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "getMedicationDosagesByPatientIdAndDateRange",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImpl::getMedicationDosagesByPatientIdAndDateRange",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate5Test#getMedicationDosagesByPatientIdAndDateRange_delegatesWithExactArgumentsAndReturnsSameList"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageServiceImplMutaGate5Test {\n\n    private static class Recorder implements InvocationHandler {\n        final List<String> calledMethods = new ArrayList<>();\n        Object[] lastArgs;\n        final List<MedicationDosage> toReturn = new ArrayList<>();\n\n        @Override\n        public Object invoke(Object proxy, java.lang.reflect.Method method, Object[] args) {\n            calledMethods.add(method.getName());\n            lastArgs = args;\n            if (method.getName().equals(\"findByPatientIdAndAdministrationTimeBetween\")) {\n                return toReturn;\n            }\n            if (method.getName().equals(\"toString\")) {\n                return \"recorder\";\n            }\n            if (method.getName().equals(\"hashCode\")) {\n                return 1;\n            }\n            if (method.getName().equals(\"equals\")) {\n                return proxy == args[0];\n            }\n            return null;\n        }\n    }\n\n    @Test\n    void getMedicationDosagesByPatientIdAndDateRange_delegatesWithExactArgumentsAndReturnsSameList() {\n        Recorder recorder = new Recorder();\n        MedicationDosageRepository repo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                recorder);\n\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2024, 1, 10, 8, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 20, 18, 30);\n\n        MedicationDosage d = new MedicationDosage(patientId, UUID.randomUUID(),\n                LocalDateTime.of(2024, 1, 15, 9, 0), new BigDecimal(\"5\"), \"mg\", DosageSchedule.PM);\n        recorder.toReturn.add(d);\n\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repo);\n\n        List<MedicationDosage> result = service.getMedicationDosagesByPatientIdAndDateRange(patientId, start, end);\n\n        assertSame(recorder.toReturn, result);\n        assertEquals(1, recorder.calledMethods.size());\n        assertEquals(\"findByPatientIdAndAdministrationTimeBetween\", recorder.calledMethods.get(0));\n        assertEquals(3, recorder.lastArgs.length);\n        assertSame(patientId, recorder.lastArgs[0]);\n        assertSame(start, recorder.lastArgs[1]);\n        assertSame(end, recorder.lastArgs[2]);\n        assertTrue(result.contains(d));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "getUpcomingDosages",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Ljava/util/List;",
+          "line": 124,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImpl::getUpcomingDosages",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate6Test#getUpcomingDosages_passesArgumentsInOrderAndReturnsRepositoryListUnchanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#getUpcomingDosages_ReturnsUpcomingDosages"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicationDosageServiceImplMutaGate6Test {\n\n    @Test\n    void getUpcomingDosages_passesArgumentsInOrderAndReturnsRepositoryListUnchanged() {\n        MedicationDosageRepository repository = mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID otherPatientId = UUID.randomUUID();\n        LocalDateTime currentTime = LocalDateTime.of(2026, 3, 10, 8, 0);\n        LocalDateTime futureTime = LocalDateTime.of(2026, 3, 11, 8, 0);\n\n        MedicationDosage first = new MedicationDosage(patientId, UUID.randomUUID(),\n                currentTime.plusHours(1), new BigDecimal(\"5\"), \"mg\", DosageSchedule.AM);\n        MedicationDosage second = new MedicationDosage(patientId, UUID.randomUUID(),\n                currentTime.plusHours(5), new BigDecimal(\"10\"), \"mg\", DosageSchedule.PM);\n        List<MedicationDosage> expected = List.of(first, second);\n\n        when(repository.findUpcomingDosagesByPatientId(patientId, currentTime, futureTime))\n                .thenReturn(expected);\n        when(repository.findUpcomingDosagesByPatientId(patientId, futureTime, currentTime))\n                .thenReturn(Collections.emptyList());\n        when(repository.findUpcomingDosagesByPatientId(otherPatientId, currentTime, futureTime))\n                .thenReturn(Collections.emptyList());\n\n        List<MedicationDosage> result = service.getUpcomingDosages(patientId, currentTime, futureTime);\n\n        assertSame(expected, result);\n        assertEquals(2, result.size());\n        assertSame(first, result.get(0));\n        assertSame(second, result.get(1));\n\n        List<MedicationDosage> otherResult =\n                service.getUpcomingDosages(otherPatientId, currentTime, futureTime);\n        assertTrue(otherResult.isEmpty());\n\n        verify(repository).findUpcomingDosagesByPatientId(patientId, currentTime, futureTime);\n        verify(repository).findUpcomingDosagesByPatientId(otherPatientId, currentTime, futureTime);\n        verifyNoMoreInteractions(repository);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImplMutaGate7Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosageServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImpl",
+          "mutated_method": "getMedicationDosagesByPatientIdAndMedicationId",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;)Ljava/util/List;",
+          "line": 87,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicationDosageServiceImpl::getMedicationDosagesByPatientIdAndMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate7Test#getMedicationDosagesByPatientIdAndMedicationId_delegatesWithArgumentOrderAndReturnsRepositoryList"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.lenient;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicationDosageServiceImplMutaGate7Test {\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void getMedicationDosagesByPatientIdAndMedicationId_delegatesWithArgumentOrderAndReturnsRepositoryList() {\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(medicationDosageRepository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n\n        MedicationDosage first = new MedicationDosage();\n        first.setId(UUID.randomUUID());\n        MedicationDosage second = new MedicationDosage();\n        second.setId(UUID.randomUUID());\n        List<MedicationDosage> expected = Arrays.asList(first, second);\n\n        when(medicationDosageRepository.findByPatientIdAndMedicationId(patientId, medicationId))\n                .thenReturn(expected);\n        lenient().when(medicationDosageRepository.findByPatientIdAndMedicationId(medicationId, patientId))\n                .thenReturn(Collections.emptyList());\n\n        List<MedicationDosage> result = service.getMedicationDosagesByPatientIdAndMedicationId(patientId, medicationId);\n\n        assertSame(expected, result);\n        assertEquals(2, result.size());\n        assertSame(first, result.get(0));\n        assertSame(second, result.get(1));\n        verify(medicationDosageRepository).findByPatientIdAndMedicationId(patientId, medicationId);\n        verifyNoMoreInteractions(medicationDosageRepository);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.exception.MedicationDosageNotFoundException;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.ArgumentCaptor;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicationDosageServiceImplMutaGate1Test {\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void markDosageAsAdministered_returnsSavedEntityAndOnlyChangesAdministeredFlag() {\n        UUID dosageId = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2026, 1, 2, 3, 4, 5);\n\n        MedicationDosage dosage = new MedicationDosage();\n        dosage.setId(dosageId);\n        dosage.setPatientId(patientId);\n        dosage.setMedicationId(medicationId);\n        dosage.setAdministrationTime(time);\n        dosage.setDosageAmount(new BigDecimal(\"2.5\"));\n        dosage.setDosageUnit(\"ml\");\n        dosage.setSchedule(DosageSchedule.PM);\n        dosage.setAdministered(false);\n        dosage.setNotes(\"original notes\");\n\n        MedicationDosage savedResult = new MedicationDosage();\n        savedResult.setId(dosageId);\n\n        when(medicationDosageRepository.findById(dosageId)).thenReturn(Optional.of(dosage));\n        when(medicationDosageRepository.save(any(MedicationDosage.class))).thenReturn(savedResult);\n\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(medicationDosageRepository);\n\n        MedicationDosage result = service.markDosageAsAdministered(dosageId);\n\n        // The value returned by the repository's save is what the caller receives\n        assertThat(result).isSameAs(savedResult);\n\n        // The entity passed to save is the one loaded, with only the flag changed\n        ArgumentCaptor<MedicationDosage> captor = ArgumentCaptor.forClass(MedicationDosage.class);\n        verify(medicationDosageRepository).save(captor.capture());\n        MedicationDosage passed = captor.getValue();\n        assertThat(passed).isSameAs(dosage);\n        assertThat(passed.isAdministered()).isTrue();\n        assertThat(passed.getId()).isEqualTo(dosageId);\n        assertThat(passed.getPatientId()).isEqualTo(patientId);\n        assertThat(passed.getMedicationId()).isEqualTo(medicationId);\n        assertThat(passed.getAdministrationTime()).isEqualTo(time);\n        assertThat(passed.getDosageAmount()).isEqualTo(new BigDecimal(\"2.5\"));\n        assertThat(passed.getDosageUnit()).isEqualTo(\"ml\");\n        assertThat(passed.getSchedule()).isEqualTo(DosageSchedule.PM);\n        assertThat(passed.getNotes()).isEqualTo(\"original notes\");\n\n        // Missing dosage produces the specific not-found exception type\n        UUID missingId = UUID.randomUUID();\n        when(medicationDosageRepository.findById(missingId)).thenReturn(Optional.empty());\n        assertThatThrownBy(() -> service.markDosageAsAdministered(missingId))\n                .isInstanceOf(MedicationDosageNotFoundException.class);\n        verify(medicationDosageRepository, never()).save(org.mockito.ArgumentMatchers.argThat(\n                d -> d != dosage && d != savedResult));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11233,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2043,
+        "thinking_tokens": 385
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicationDosageServiceImplMutaGate2Test {\n\n    @Test\n    void createMedicationDosage_returnsInstanceReturnedByRepository_andSavesExactlyOnce() {\n        MedicationDosageRepository repository = mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2026, 1, 15, 8, 30);\n\n        MedicationDosage input = new MedicationDosage(\n                patientId, medicationId, time, new BigDecimal(\"5.0\"), \"mg\", DosageSchedule.PM);\n\n        MedicationDosage persisted = new MedicationDosage(\n                patientId, medicationId, time, new BigDecimal(\"5.0\"), \"mg\", DosageSchedule.PM);\n        persisted.setId(UUID.randomUUID());\n\n        when(repository.save(input)).thenReturn(persisted);\n\n        MedicationDosage result = service.createMedicationDosage(input);\n\n        assertThat(result).isSameAs(persisted);\n        assertThat(result).isNotSameAs(input);\n        assertThat(result.getId()).isEqualTo(persisted.getId());\n        verify(repository, times(1)).save(input);\n        verifyNoMoreInteractions(repository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 787,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 1025,
+        "thinking_tokens": 216
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertNotSame;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicationDosageServiceImplMutaGate3Test {\n\n    @Test\n    void updateMedicationDosage_returnsInstanceReturnedBySaveAndPassesInputToSave() {\n        MedicationDosageRepository repository = mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        UUID id = UUID.randomUUID();\n        MedicationDosage input = new MedicationDosage();\n        input.setId(id);\n        input.setNotes(\"input\");\n\n        MedicationDosage saved = new MedicationDosage();\n        saved.setId(id);\n        saved.setNotes(\"saved\");\n\n        when(repository.existsById(id)).thenReturn(true);\n        when(repository.save(input)).thenReturn(saved);\n\n        MedicationDosage result = service.updateMedicationDosage(input);\n\n        assertSame(saved, result);\n        assertNotSame(input, result);\n        verify(repository).existsById(id);\n        verify(repository).save(input);\n        verifyNoMoreInteractions(repository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 804,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 877,
+        "thinking_tokens": 242
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.exception.MedicationDosageNotFoundException;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.InOrder;\nimport org.mockito.Mockito;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass MedicationDosageServiceImplMutaGate4Test {\n\n    @Test\n    void deleteMedicationDosage_usesOnlyExistsAndDeleteById_inOrder_andThrowsSpecificExceptionWhenMissing() {\n        MedicationDosageRepository repository = Mockito.mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        // Missing case: specific exception type, and nothing but existsById touched\n        UUID missingId = UUID.randomUUID();\n        Mockito.when(repository.existsById(missingId)).thenReturn(false);\n\n        MedicationDosageNotFoundException ex = assertThrows(\n                MedicationDosageNotFoundException.class,\n                () -> service.deleteMedicationDosage(missingId));\n        assertEquals(MedicationDosageNotFoundException.class, ex.getClass());\n\n        Mockito.verify(repository).existsById(missingId);\n        Mockito.verifyNoMoreInteractions(repository);\n\n        // Existing case: existsById then deleteById with same id, nothing else\n        UUID existingId = UUID.randomUUID();\n        Mockito.when(repository.existsById(existingId)).thenReturn(true);\n\n        service.deleteMedicationDosage(existingId);\n\n        InOrder inOrder = Mockito.inOrder(repository);\n        inOrder.verify(repository).existsById(existingId);\n        inOrder.verify(repository).deleteById(existingId);\n        Mockito.verifyNoMoreInteractions(repository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 771,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 1095,
+        "thinking_tokens": 329
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageServiceImplMutaGate5Test {\n\n    private static class Recorder implements InvocationHandler {\n        final List<String> calledMethods = new ArrayList<>();\n        Object[] lastArgs;\n        final List<MedicationDosage> toReturn = new ArrayList<>();\n\n        @Override\n        public Object invoke(Object proxy, java.lang.reflect.Method method, Object[] args) {\n            calledMethods.add(method.getName());\n            lastArgs = args;\n            if (method.getName().equals(\"findByPatientIdAndAdministrationTimeBetween\")) {\n                return toReturn;\n            }\n            if (method.getName().equals(\"toString\")) {\n                return \"recorder\";\n            }\n            if (method.getName().equals(\"hashCode\")) {\n                return 1;\n            }\n            if (method.getName().equals(\"equals\")) {\n                return proxy == args[0];\n            }\n            return null;\n        }\n    }\n\n    @Test\n    void getMedicationDosagesByPatientIdAndDateRange_delegatesWithExactArgumentsAndReturnsSameList() {\n        Recorder recorder = new Recorder();\n        MedicationDosageRepository repo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                recorder);\n\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime start = LocalDateTime.of(2024, 1, 10, 8, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 20, 18, 30);\n\n        MedicationDosage d = new MedicationDosage(patientId, UUID.randomUUID(),\n                LocalDateTime.of(2024, 1, 15, 9, 0), new BigDecimal(\"5\"), \"mg\", DosageSchedule.PM);\n        recorder.toReturn.add(d);\n\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repo);\n\n        List<MedicationDosage> result = service.getMedicationDosagesByPatientIdAndDateRange(patientId, start, end);\n\n        assertSame(recorder.toReturn, result);\n        assertEquals(1, recorder.calledMethods.size());\n        assertEquals(\"findByPatientIdAndAdministrationTimeBetween\", recorder.calledMethods.get(0));\n        assertEquals(3, recorder.lastArgs.length);\n        assertSame(patientId, recorder.lastArgs[0]);\n        assertSame(start, recorder.lastArgs[1]);\n        assertSame(end, recorder.lastArgs[2]);\n        assertTrue(result.contains(d));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 825,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 1255,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.DosageSchedule;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicationDosageServiceImplMutaGate6Test {\n\n    @Test\n    void getUpcomingDosages_passesArgumentsInOrderAndReturnsRepositoryListUnchanged() {\n        MedicationDosageRepository repository = mock(MedicationDosageRepository.class);\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(repository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID otherPatientId = UUID.randomUUID();\n        LocalDateTime currentTime = LocalDateTime.of(2026, 3, 10, 8, 0);\n        LocalDateTime futureTime = LocalDateTime.of(2026, 3, 11, 8, 0);\n\n        MedicationDosage first = new MedicationDosage(patientId, UUID.randomUUID(),\n                currentTime.plusHours(1), new BigDecimal(\"5\"), \"mg\", DosageSchedule.AM);\n        MedicationDosage second = new MedicationDosage(patientId, UUID.randomUUID(),\n                currentTime.plusHours(5), new BigDecimal(\"10\"), \"mg\", DosageSchedule.PM);\n        List<MedicationDosage> expected = List.of(first, second);\n\n        when(repository.findUpcomingDosagesByPatientId(patientId, currentTime, futureTime))\n                .thenReturn(expected);\n        when(repository.findUpcomingDosagesByPatientId(patientId, futureTime, currentTime))\n                .thenReturn(Collections.emptyList());\n        when(repository.findUpcomingDosagesByPatientId(otherPatientId, currentTime, futureTime))\n                .thenReturn(Collections.emptyList());\n\n        List<MedicationDosage> result = service.getUpcomingDosages(patientId, currentTime, futureTime);\n\n        assertSame(expected, result);\n        assertEquals(2, result.size());\n        assertSame(first, result.get(0));\n        assertSame(second, result.get(1));\n\n        List<MedicationDosage> otherResult =\n                service.getUpcomingDosages(otherPatientId, currentTime, futureTime);\n        assertTrue(otherResult.isEmpty());\n\n        verify(repository).findUpcomingDosagesByPatientId(patientId, currentTime, futureTime);\n        verify(repository).findUpcomingDosagesByPatientId(otherPatientId, currentTime, futureTime);\n        verifyNoMoreInteractions(repository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 806,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 1414,
+        "thinking_tokens": 197
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicationDosageServiceImplMutaGate7Test {\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void getMedicationDosagesByPatientIdAndMedicationId_delegatesWithArgumentOrderAndReturnsRepositoryList() {\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(medicationDosageRepository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n\n        MedicationDosage first = new MedicationDosage();\n        first.setId(UUID.randomUUID());\n        MedicationDosage second = new MedicationDosage();\n        second.setId(UUID.randomUUID());\n        List<MedicationDosage> expected = Arrays.asList(first, second);\n\n        when(medicationDosageRepository.findByPatientIdAndMedicationId(patientId, medicationId))\n                .thenReturn(expected);\n        when(medicationDosageRepository.findByPatientIdAndMedicationId(medicationId, patientId))\n                .thenReturn(Collections.emptyList());\n\n        List<MedicationDosage> result = service.getMedicationDosagesByPatientIdAndMedicationId(patientId, medicationId);\n\n        assertSame(expected, result);\n        assertEquals(2, result.size());\n        assertSame(first, result.get(0));\n        assertSame(second, result.get(1));\n        verify(medicationDosageRepository).findByPatientIdAndMedicationId(patientId, medicationId);\n        verifyNoMoreInteractions(medicationDosageRepository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 794,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 919,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate7Test\ncom.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate7Test.getMedicationDosagesByPatientIdAndMedicationId_delegatesWithArgumentOrderAndReturnsRepositoryList -- Time elapsed: [time] <<< ERROR!\nErrors:\nMedicationDosageServiceImplMutaGate7Test.getMedicationDosagesByPatientIdAndMedicationId_delegatesWithArgumentOrderAndReturnsRepositoryList \u00bb UnnecessaryStubbing\nTests run: 1, Failures: 0, Errors: 1, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project medical-event-tracker:\nSee target/surefire-reports for the individual test results.\nSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplMutaGate7Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.lenient;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicationDosageServiceImplMutaGate7Test {\n\n    @Mock\n    private MedicationDosageRepository medicationDosageRepository;\n\n    @Test\n    void getMedicationDosagesByPatientIdAndMedicationId_delegatesWithArgumentOrderAndReturnsRepositoryList() {\n        MedicationDosageServiceImpl service = new MedicationDosageServiceImpl(medicationDosageRepository);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n\n        MedicationDosage first = new MedicationDosage();\n        first.setId(UUID.randomUUID());\n        MedicationDosage second = new MedicationDosage();\n        second.setId(UUID.randomUUID());\n        List<MedicationDosage> expected = Arrays.asList(first, second);\n\n        when(medicationDosageRepository.findByPatientIdAndMedicationId(patientId, medicationId))\n                .thenReturn(expected);\n        lenient().when(medicationDosageRepository.findByPatientIdAndMedicationId(medicationId, patientId))\n                .thenReturn(Collections.emptyList());\n\n        List<MedicationDosage> result = service.getMedicationDosagesByPatientIdAndMedicationId(patientId, medicationId);\n\n        assertSame(expected, result);\n        assertEquals(2, result.size());\n        assertSame(first, result.get(0));\n        assertSame(second, result.get(1));\n        verify(medicationDosageRepository).findByPatientIdAndMedicationId(patientId, medicationId);\n        verifyNoMoreInteractions(medicationDosageRepository);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2219,
+        "cache_read_input_tokens": 10388,
+        "output_tokens": 941,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

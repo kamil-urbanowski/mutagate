@@ -6,10 +6,11 @@ Mutation testing finds places where code could be broken without any test
 failing. A language model writes a test aimed at that specific gap. The test
 is kept only if it provably catches the break.
 
-On three AI-generated Java repositories, the kept tests raised the mutation
-score, the share of small planted defects that the tests catch, from 60.4% to
-96.5%, from 39.9% to 96.7%, and, on a Spring Boot API, from 16.3% to 100% of
-the classes in scope ([Results](#results)).
+On four Java repositories built with AI tools, the kept tests raised the
+mutation score, the share of small planted defects that the tests catch, from
+60.4% to 96.5% and from 39.9% to 96.7%, and, on two Spring Boot APIs, from
+16.3% to 100% and from 30.0% to 99.2% of the classes in scope
+([Results](#results)).
 
 ## Why
 
@@ -68,18 +69,20 @@ method and no mutant named, measures what targeting adds.
 
 ## Results
 
-Every selected class of three repositories,
+Every selected class of four repositories,
 [codegen](https://github.com/describeadmin/codegen) at `7697931`,
-[tarballfs](https://github.com/iachimoe/tarballfs) at `9d0d8eb`, and
+[tarballfs](https://github.com/iachimoe/tarballfs) at `9d0d8eb`,
 [hospital-management](https://github.com/infinteco/hospital-management) at
-`98de1b3`, with Claude Sonnet 5.5 at medium effort through Claude Code. The
-rest of the corpus follows.
+`98de1b3`, and
+[medical-event-tracker](https://github.com/ciaranmckenna/medical-event-tracker)
+at `16a04e0`, with Claude Sonnet 5.5 at medium effort through Claude Code.
 
-All three were written mostly by AI and have thin test suites, the case
+All four were built with AI tools and have thin test suites, the case
 MutaGate focuses on: tarballfs's README says it was entirely generated with
 Cursor, 23 of codegen's 28 commits and all 13 of hospital-management's have an
-AI co-author, and most classes in each have no test class of their own. How
-they were chosen is in [`corpus/`](corpus/).
+AI co-author, medical-event-tracker has kept a CLAUDE.md, Claude Code's
+instructions file, since its 11th of 81 commits, and most classes in each have
+no test class of their own. How they were chosen is in [`corpus/`](corpus/).
 
 | Repository | Run | Mutation score, whole module | Tests kept | Kept tests that added a new kill | Attempts per kept test |
 |---|---|---|---|---|---|
@@ -89,6 +92,8 @@ they were chosen is in [`corpus/`](corpus/).
 | tarballfs | Control | 39.9% → 92.7% (288 → 669) | 190 of 243 (78%) | 117 | 1.35 |
 | hospital-management | Targeted | 16.3% → 100.0% (17 → 104 of 104 mutants in scope) | 86 of 87 generated (99%) | 73 | 1.03 |
 | hospital-management | Control | 16.3% → 88.5% (17 → 92) | 62 of 64 (97%) | 46 | 1.08 |
+| medical-event-tracker | Targeted | 30.0% → 99.2% (307 → 1,016 of 1,024 mutants in scope) | 709 of 717 generated (99%) | 373 | 1.02 |
+| medical-event-tracker | Control | 30.0% → 93.9% (307 → 962) | 264 of 315 (84%) | 184 | 1.21 |
 
 The control asks for a test of one of the class's methods in place of a
 mutant: one request per method, longest first, and never more requests than
@@ -118,6 +123,17 @@ repositories. As on codegen, the control killed nothing targeting missed;
 targeting killed 12 more, 8 of them in two services with far more mutants
 than methods.
 
+medical-event-tracker is a second, larger Spring Boot API: 717 targets in 43
+classes. Two classes that need a running Spring application are left out, and
+their 10 mutants with them; counting those, the targeted run reaches 98.3%.
+Again no kept test needed Spring or a database, and the control killed nothing
+targeting missed; targeting killed 54 more, 38 of them in the service classes.
+Of the 8 targets the targeted run missed, 6 are mutants no test can catch,
+such as a removed call that set a field to the value it already had, and 2
+shift a timestamp by microseconds. The two runs sent 1,044 requests, more than
+one 5-hour window of a Pro plan allows; each stopped once at the limit and was
+resumed.
+
 Each request sends what every request about the class shares (the rules, the
 class, its collaborators, its tests) as the system prompt, so later requests
 read it from Claude's prompt cache. On codegen, against a first run without
@@ -132,20 +148,21 @@ and wrote 600,813.
 This check is not part of MutaGate's workflow. It was run once per repository
 to test the targeted results above. The gate checks each class's kept tests in
 a PIT run of that class alone. Here PIT was rerun on each whole repository
-with every kept test of its targeted run added at once. As above,
-hospital-management counts only the classes in scope.
+with every kept test of its targeted run added at once. As above, the two
+Spring Boot repositories count only the classes in scope.
 
-| | codegen | tarballfs | hospital-management |
-|---|---|---|---|
-| Kept tests that still kill their own mutant | 80 of 80 | 407 of 407 | 86 of 86 |
-| Mutants caught before, missed with the kept tests | 0 | 0 | 0 |
-| Mutation score with the kept tests | 97.4% | 97.5% | 100.0% |
+| | codegen | tarballfs | hospital-management | medical-event-tracker |
+|---|---|---|---|---|
+| Kept tests that still kill their own mutant | 80 of 80 | 407 of 407 | 86 of 86 | 709 of 709 |
+| Mutants caught before, missed with the kept tests | 0 | 0 | 0 | 0 |
+| Mutation score with the kept tests | 97.4% | 97.5% | 100.0% | 99.2% |
 
-The scores are a little above the Results table's. PIT counts a mutant that
-times out or runs out of memory as caught, but the gate credits only a kill by
-a named test (see [Limits](#limits)): 2 such mutants on codegen and 5 on
-tarballfs. On tarballfs, a kept test also killed one mutant in another class,
-which a run of one class cannot see.
+On codegen and tarballfs the scores are a little above the Results table's.
+PIT counts a mutant that times out or runs out of memory as caught, but the
+gate credits only a kill by a named test (see [Limits](#limits)): 2 such
+mutants on codegen and 5 on tarballfs. On tarballfs, a kept test also killed
+one mutant in another class, which a run of one class cannot see. On the two
+Spring Boot repositories, the scores match the Results table's exactly.
 
 The same tests were also run against other versions of each defect. MutaGate
 uses PIT's default mutators. PIT's larger STRONGER set forces a condition
@@ -153,12 +170,12 @@ always true or always false, where the default set reverses it, and its ALL
 set uses every mutator PIT has. Of the mutants these sets add that the
 original tests missed, the share the kept tests caught:
 
-| Mutator set | Lines | codegen | tarballfs | hospital-management |
-|---|---|---|---|---|
-| STRONGER | Lines a kept test was aimed at | 88% (74 of 84) | 92% (302 of 330) | 91% (20 of 22) |
-| STRONGER | All lines | 69% (81 of 118) | 72% (333 of 461) | 81% (26 of 32) |
-| ALL | Lines a kept test was aimed at | 84% (149 of 177) | 93% (613 of 657) | 95% (123 of 130) |
-| ALL | All lines | 49% (360 of 729) | 67% (904 of 1,356) | 82% (298 of 365) |
+| Mutator set | Lines | codegen | tarballfs | hospital-management | medical-event-tracker |
+|---|---|---|---|---|---|
+| STRONGER | Lines a kept test was aimed at | 88% (74 of 84) | 92% (302 of 330) | 91% (20 of 22) | 93% (396 of 425) |
+| STRONGER | All lines | 69% (81 of 118) | 72% (333 of 461) | 81% (26 of 32) | 90% (418 of 465) |
+| ALL | Lines a kept test was aimed at | 84% (149 of 177) | 93% (613 of 657) | 95% (123 of 130) | 95% (1,050 of 1,110) |
+| ALL | All lines | 49% (360 of 729) | 67% (904 of 1,356) | 82% (298 of 365) | 85% (1,683 of 1,989) |
 
 A test written for one mutant also catches most other versions of that defect
 on its line. Some of the mutants still missed may change nothing a test can
@@ -247,6 +264,7 @@ Run every command from this folder: MutaGate reads and writes `corpus/`,
 mutagate summarize codegen
 mutagate summarize tarballfs
 mutagate summarize hospital-management
+mutagate summarize medical-event-tracker
 mutagate summarize codegen --provider cascade
 ```
 

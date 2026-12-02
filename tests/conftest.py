@@ -28,7 +28,9 @@ def pytest_collection_modifyitems(config, items):
 
 @pytest.fixture(scope="session")
 def corpus() -> Path:
-    return ROOT / "corpus"
+    # GameZoneUnicesar left the corpus, but these tests still run on it, so its
+    # corpus files are kept here, laid out as in `corpus/`.
+    return Path(__file__).parent / "fixtures" / "corpus"
 
 
 @pytest.fixture(scope="session")

@@ -1,0 +1,1510 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.35,
+  "score_after": 0.95,
+  "mutants_total": 20,
+  "undetected_before": 13,
+  "newly_detected": 12,
+  "candidates": 13,
+  "kept": 9,
+  "acceptance_rate": 0.6923076923076923,
+  "attempts_per_kept_test": 1.4444444444444444,
+  "tokens": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 35206,
+    "cache_read_input_tokens": 313620,
+    "output_tokens": 6914,
+    "thinking_tokens": 166
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "toString",
+          "method_description": "()Ljava/lang/String;",
+          "line": 181,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            26
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::toString",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate1Test#toStringContainsAllFieldsInExpectedFormatAndExcludesPassword",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate1Test {\n\n    @Test\n    void toStringContainsAllFieldsInExpectedFormatAndExcludesPassword() {\n        UUID id = UUID.fromString(\"123e4567-e89b-12d3-a456-426614174000\");\n        LocalDateTime created = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updated = LocalDateTime.of(2025, 6, 7, 8, 9, 10);\n\n        User user = new User(\"johnny\", \"john@example.com\", \"SecretPass123\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(false);\n        user.setCreatedAt(created);\n        user.setUpdatedAt(updated);\n\n        String expected = \"User{\"\n                + \"id=\" + id\n                + \", username='johnny'\"\n                + \", email='john@example.com'\"\n                + \", firstName='John'\"\n                + \", lastName='Doe'\"\n                + \", role=ADMIN\"\n                + \", enabled=false\"\n                + \", createdAt=\" + created\n                + \", updatedAt=\" + updated\n                + \"}\";\n\n        assertEquals(expected, user.toString());\n        assertFalse(user.toString().contains(\"SecretPass123\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getCreatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getCreatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test#onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEmail",
+          "method_description": "()Ljava/lang/String;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEnabled",
+          "method_description": "()Ljava/lang/Boolean;",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced Boolean return with False for com/ciaranmckenna/medical_event_tracker/entity/User::getEnabled",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_InvalidPassword",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getFirstName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getLastName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 127,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getLastName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getPassword",
+          "method_description": "()Ljava/lang/String;",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getPassword",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test#getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getRole",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/User$Role;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getRole",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventStatistics_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#deletePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatientCount_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getAllEndpoints_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#searchPatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUpdatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getUpdatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test#onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test#getUsername_reflectsDefaultAndLatestAssignedValue",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass UserMutaGate2Test {\n\n    @Test\n    void constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor() {\n        LocalDateTime before = LocalDateTime.now();\n\n        User user = new User(\"alice\", \"alice@example.com\", \"secret123\", \"Alice\", \"Smith\");\n\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(\"alice\", user.getUsername());\n        assertEquals(\"alice@example.com\", user.getEmail());\n        assertEquals(\"secret123\", user.getPassword());\n        assertEquals(\"Alice\", user.getFirstName());\n        assertEquals(\"Smith\", user.getLastName());\n\n        assertNull(user.getId());\n        assertEquals(User.Role.PRIMARY_USER, user.getRole());\n        assertEquals(Boolean.TRUE, user.getEnabled());\n\n        assertNotNull(user.getCreatedAt());\n        assertNotNull(user.getUpdatedAt());\n        assertFalse(user.getCreatedAt().isBefore(before));\n        assertFalse(user.getCreatedAt().isAfter(after));\n        assertFalse(user.getUpdatedAt().isBefore(before));\n        assertFalse(user.getUpdatedAt().isAfter(after));\n        assertTrue(!user.getUpdatedAt().isBefore(user.getCreatedAt()));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 6 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 168,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 169,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 169,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/User::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 169,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/User::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/User::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate3Test {\n\n    private static class SubUser extends User {\n    }\n\n    @Test\n    void equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses() {\n        UUID id = UUID.randomUUID();\n\n        User a = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"One\");\n        User b = new User(\"bob\", \"bob@example.com\", \"password2\", \"Bob\", \"Two\");\n        a.setId(id);\n        b.setId(id);\n\n        // same id, all other fields differ -> equal, and hash codes match\n        assertTrue(a.equals(b));\n        assertTrue(b.equals(a));\n        assertEquals(a.hashCode(), b.hashCode());\n\n        // different ids -> not equal even if other fields are identical\n        User c = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"One\");\n        c.setId(UUID.randomUUID());\n        assertFalse(a.equals(c));\n\n        // null id on one side only -> not equal, both directions\n        User noId = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"One\");\n        assertFalse(a.equals(noId));\n        assertFalse(noId.equals(a));\n\n        // two users with null ids are equal (Objects.equals(null, null))\n        User noId2 = new User(\"other\", \"other@example.com\", \"password3\", \"Other\", \"Person\");\n        assertTrue(noId.equals(noId2));\n\n        // null and different type\n        assertFalse(a.equals(null));\n        assertFalse(a.equals(\"not a user\"));\n\n        // subclass with same id is not equal because getClass() differs\n        SubUser sub = new SubUser();\n        sub.setId(id);\n        assertFalse(a.equals(sub));\n        assertFalse(sub.equals(a));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getCreatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getCreatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test#onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEmail",
+          "method_description": "()Ljava/lang/String;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEnabled",
+          "method_description": "()Ljava/lang/Boolean;",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced Boolean return with False for com/ciaranmckenna/medical_event_tracker/entity/User::getEnabled",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_InvalidPassword",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getFirstName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getLastName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 127,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getLastName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getPassword",
+          "method_description": "()Ljava/lang/String;",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getPassword",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test#getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getRole",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/User$Role;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getRole",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventStatistics_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#deletePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatientCount_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getAllEndpoints_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#searchPatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUpdatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getUpdatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test#onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test#getUsername_reflectsDefaultAndLatestAssignedValue",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.Duration;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass UserMutaGate4Test {\n\n    @Test\n    void defaultConstructorInitialisesTimestampsAndDefaults() {\n        LocalDateTime before = LocalDateTime.now();\n        User user = new User();\n        LocalDateTime after = LocalDateTime.now();\n\n        assertNotNull(user.getCreatedAt());\n        assertNotNull(user.getUpdatedAt());\n\n        assertFalse(user.getCreatedAt().isBefore(before));\n        assertFalse(user.getCreatedAt().isAfter(after));\n        assertFalse(user.getUpdatedAt().isBefore(before));\n        assertFalse(user.getUpdatedAt().isAfter(after));\n\n        // The two timestamps are taken back to back, so they must be very close\n        // and updatedAt must not precede createdAt.\n        assertFalse(user.getUpdatedAt().isBefore(user.getCreatedAt()));\n        assertTrue(Duration.between(user.getCreatedAt(), user.getUpdatedAt()).toMillis() < 1000);\n\n        assertNull(user.getId());\n        assertNull(user.getUsername());\n        assertNull(user.getEmail());\n        assertNull(user.getPassword());\n        assertNull(user.getFirstName());\n        assertNull(user.getLastName());\n        assertEquals(User.Role.PRIMARY_USER, user.getRole());\n        assertEquals(Boolean.TRUE, user.getEnabled());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getCreatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getCreatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test#onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUpdatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getUpdatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test#onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass UserMutaGate5Test {\n\n    @Test\n    void onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged() {\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"Password123!\", \"John\", \"Doe\");\n\n        LocalDateTime oldCreatedAt = LocalDateTime.of(2000, 1, 1, 0, 0);\n        LocalDateTime oldUpdatedAt = LocalDateTime.of(2001, 2, 3, 4, 5);\n        user.setCreatedAt(oldCreatedAt);\n        user.setUpdatedAt(oldUpdatedAt);\n\n        LocalDateTime before = LocalDateTime.now();\n        user.onUpdate();\n        LocalDateTime after = LocalDateTime.now();\n\n        LocalDateTime updatedAt = user.getUpdatedAt();\n        assertFalse(updatedAt.isEqual(oldUpdatedAt), \"updatedAt should have changed\");\n        assertFalse(updatedAt.isBefore(before), \"updatedAt should not be before the call started\");\n        assertFalse(updatedAt.isAfter(after), \"updatedAt should not be after the call finished\");\n        assertEquals(oldCreatedAt, user.getCreatedAt(), \"createdAt must not be modified by onUpdate\");\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "hashCode",
+          "method_description": "()I",
+          "line": 176,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced int return with 0 for com/ciaranmckenna/medical_event_tracker/entity/User::hashCode",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate6Test#hashCodeDependsOnlyOnId"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\n\nimport java.util.Objects;\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate6Test {\n\n    @Test\n    void hashCodeDependsOnlyOnId() {\n        UUID id = UUID.randomUUID();\n\n        User first = new User(\"alpha\", \"alpha@example.com\", \"password1\", \"Alice\", \"Smith\");\n        first.setId(id);\n        User second = new User(\"beta\", \"beta@example.com\", \"password2\", \"Bob\", \"Jones\");\n        second.setId(id);\n        second.setRole(User.Role.ADMIN);\n        second.setEnabled(false);\n\n        // Same id, different other fields: same hash code\n        assertEquals(first.hashCode(), second.hashCode());\n        assertEquals(Objects.hash(id), first.hashCode());\n\n        // Stable across repeated calls\n        assertEquals(first.hashCode(), first.hashCode());\n\n        // Null id hashes like Objects.hash((Object) null) == 31\n        User noId = new User();\n        assertEquals(Objects.hash((Object) null), noId.hashCode());\n        assertEquals(31, noId.hashCode());\n\n        // Changing the id changes the hash code\n        UUID otherId = UUID.randomUUID();\n        second.setId(otherId);\n        assertEquals(Objects.hash(otherId), second.hashCode());\n        assertNotEquals(first.hashCode(), second.hashCode());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 87,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate7Test#getIdReturnsNullInitiallyAndReflectsLatestSetId",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#deletePatient_NotFoundThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#getPatientById_NotFoundThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_NotFoundThrowsException"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate7Test {\n\n    @Test\n    void getIdReturnsNullInitiallyAndReflectsLatestSetId() {\n        User user = new User(\"someuser\", \"some@example.com\", \"password123\", \"First\", \"Last\");\n        assertNull(user.getId());\n\n        UUID first = UUID.randomUUID();\n        user.setId(first);\n        assertSame(first, user.getId());\n\n        UUID second = UUID.randomUUID();\n        user.setId(second);\n        assertEquals(second, user.getId());\n\n        User other = new User();\n        assertNull(other.getId());\n        assertEquals(second, user.getId());\n\n        user.setId(null);\n        assertNull(user.getId());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate8Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 6 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 168,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 169,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 169,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/User::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/User::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test#equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 87,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate7Test#getIdReturnsNullInitiallyAndReflectsLatestSetId",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#deletePatient_NotFoundThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#getPatientById_NotFoundThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_NotFoundThrowsException"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "toString",
+          "method_description": "()Ljava/lang/String;",
+          "line": 181,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            26
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::toString",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate1Test#toStringContainsAllFieldsInExpectedFormatAndExcludesPassword",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test#setId_updatesIdAndAffectsEqualityHashCodeAndToString"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass UserMutaGate8Test {\n\n    @Test\n    void setId_updatesIdAndAffectsEqualityHashCodeAndToString() {\n        User user = new User(\"someuser\", \"some@example.com\", \"password123\", \"First\", \"Last\");\n        assertNull(user.getId());\n\n        UUID id = UUID.randomUUID();\n        user.setId(id);\n        assertSame(id, user.getId());\n\n        User other = new User(\"otheruser\", \"other@example.com\", \"password456\", \"Other\", \"Person\");\n        other.setId(UUID.fromString(id.toString()));\n\n        // Equality and hashCode are based solely on id\n        assertEquals(user, other);\n        assertEquals(user.hashCode(), other.hashCode());\n        assertTrue(user.toString().contains(\"id=\" + id));\n\n        // Changing the id breaks equality\n        UUID newId = UUID.randomUUID();\n        other.setId(newId);\n        assertEquals(newId, other.getId());\n        assertNotEquals(user, other);\n        assertTrue(other.toString().contains(\"id=\" + newId));\n\n        // Setting null clears the id\n        user.setId(null);\n        assertNull(user.getId());\n        assertTrue(user.toString().contains(\"id=null\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate9Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test#getUsername_reflectsDefaultAndLatestAssignedValue",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass UserMutaGate9Test {\n\n    @Test\n    void getUsername_reflectsDefaultAndLatestAssignedValue() {\n        User user = new User();\n        assertNull(user.getUsername());\n\n        user.setUsername(\"firstName\");\n        assertEquals(\"firstName\", user.getUsername());\n\n        user.setUsername(\"secondName\");\n        assertEquals(\"secondName\", user.getUsername());\n\n        user.setUsername(null);\n        assertNull(user.getUsername());\n\n        User other = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"Smith\");\n        other.setEmail(\"changed@example.com\");\n        other.setFirstName(\"Changed\");\n        assertEquals(\"alice\", other.getUsername());\n        assertEquals(\"alice\", other.getUsername());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate10Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEmail",
+          "method_description": "()Ljava/lang/String;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getFirstName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getLastName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 127,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getLastName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getPassword",
+          "method_description": "()Ljava/lang/String;",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getPassword",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test#getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getRole",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/User$Role;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/User::getRole",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventStatistics_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#deletePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatientCount_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getAllEndpoints_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#searchPatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test#getUsername_reflectsDefaultAndLatestAssignedValue",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate10Test {\n\n    @Test\n    void setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields() {\n        User user = new User(\"original\", \"orig@example.com\", \"password123\", \"John\", \"Doe\");\n\n        user.setUsername(\"newname\");\n        assertEquals(\"newname\", user.getUsername());\n\n        String replacement = \"another\";\n        user.setUsername(replacement);\n        assertSame(replacement, user.getUsername());\n\n        user.setUsername(null);\n        assertNull(user.getUsername());\n\n        assertEquals(\"orig@example.com\", user.getEmail());\n        assertEquals(\"password123\", user.getPassword());\n        assertEquals(\"John\", user.getFirstName());\n        assertEquals(\"Doe\", user.getLastName());\n        assertEquals(User.Role.PRIMARY_USER, user.getRole());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate11Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEmail",
+          "method_description": "()Ljava/lang/String;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test#getUsername_reflectsDefaultAndLatestAssignedValue",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate11Test {\n\n    @Test\n    void getEmail_reflectsConstructorSetterAndNullStates() {\n        User defaultUser = new User();\n        assertNull(defaultUser.getEmail());\n\n        User user = new User(\"someuser\", \"first@example.com\", \"password123\", \"John\", \"Doe\");\n        assertEquals(\"first@example.com\", user.getEmail());\n\n        String updated = \"second@example.com\";\n        user.setEmail(updated);\n        assertSame(updated, user.getEmail());\n        assertEquals(\"second@example.com\", user.getEmail());\n\n        // other fields must not be affected or confused with email\n        assertEquals(\"someuser\", user.getUsername());\n\n        user.setEmail(null);\n        assertNull(user.getEmail());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate12Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getEmail",
+          "method_description": "()Ljava/lang/String;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getFirstName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 119,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getLastName",
+          "method_description": "()Ljava/lang/String;",
+          "line": 127,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getLastName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getPassword",
+          "method_description": "()Ljava/lang/String;",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getPassword",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test#getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        },
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getUsername",
+          "method_description": "()Ljava/lang/String;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test#getEmail_reflectsConstructorSetterAndNullStates",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test#getUsername_reflectsDefaultAndLatestAssignedValue",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass UserMutaGate12Test {\n\n    @Test\n    void setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields() {\n        User user = new User(\"medicaluser\", \"old@example.com\", \"password123\", \"John\", \"Doe\");\n\n        user.setEmail(\"new@example.com\");\n        assertEquals(\"new@example.com\", user.getEmail());\n        assertEquals(\"medicaluser\", user.getUsername());\n        assertEquals(\"password123\", user.getPassword());\n        assertEquals(\"John\", user.getFirstName());\n        assertEquals(\"Doe\", user.getLastName());\n\n        user.setEmail(null);\n        assertNull(user.getEmail());\n        assertEquals(\"medicaluser\", user.getUsername());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/UserMutaGate13Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "User.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.User",
+          "mutated_method": "getPassword",
+          "method_description": "()Ljava/lang/String;",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/User::getPassword",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test#setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test#setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test#getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test#constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor",
+            "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test#defaultConstructorInitialisesTimestampsAndDefaults",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass UserMutaGate13Test {\n\n    @Test\n    void getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt() {\n        User defaultUser = new User();\n        assertNull(defaultUser.getPassword());\n\n        String raw = \"  Pa ss\\tword123!  \";\n        User user = new User(\"someuser\", \"some@example.com\", raw, \"John\", \"Doe\");\n        assertSame(raw, user.getPassword());\n        assertEquals(\"  Pa ss\\tword123!  \", user.getPassword());\n\n        user.setPassword(\"anotherPassword456\");\n        assertEquals(\"anotherPassword456\", user.getPassword());\n\n        user.setPassword(null);\n        assertNull(user.getPassword());\n\n        // other fields do not affect the password\n        user.setUsername(\"changed\");\n        user.setEmail(\"changed@example.com\");\n        assertNull(user.getPassword());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate1Test {\n\n    @Test\n    void toStringContainsAllFieldsInExpectedFormatAndExcludesPassword() {\n        UUID id = UUID.fromString(\"123e4567-e89b-12d3-a456-426614174000\");\n        LocalDateTime created = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updated = LocalDateTime.of(2025, 6, 7, 8, 9, 10);\n\n        User user = new User(\"johnny\", \"john@example.com\", \"SecretPass123\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(false);\n        user.setCreatedAt(created);\n        user.setUpdatedAt(updated);\n\n        String expected = \"User{\"\n                + \"id=\" + id\n                + \", username='johnny'\"\n                + \", email='john@example.com'\"\n                + \", firstName='John'\"\n                + \", lastName='Doe'\"\n                + \", role=ADMIN\"\n                + \", enabled=false\"\n                + \", createdAt=\" + created\n                + \", updatedAt=\" + updated\n                + \"}\";\n\n        assertEquals(expected, user.toString());\n        assertFalse(user.toString().contains(\"SecretPass123\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 26949,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 570,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass UserMutaGate2Test {\n\n    @Test\n    void constructorSetsFieldsAndKeepsDefaultsFromNoArgConstructor() {\n        LocalDateTime before = LocalDateTime.now();\n\n        User user = new User(\"alice\", \"alice@example.com\", \"secret123\", \"Alice\", \"Smith\");\n\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(\"alice\", user.getUsername());\n        assertEquals(\"alice@example.com\", user.getEmail());\n        assertEquals(\"secret123\", user.getPassword());\n        assertEquals(\"Alice\", user.getFirstName());\n        assertEquals(\"Smith\", user.getLastName());\n\n        assertNull(user.getId());\n        assertEquals(User.Role.PRIMARY_USER, user.getRole());\n        assertEquals(Boolean.TRUE, user.getEnabled());\n\n        assertNotNull(user.getCreatedAt());\n        assertNotNull(user.getUpdatedAt());\n        assertFalse(user.getCreatedAt().isBefore(before));\n        assertFalse(user.getCreatedAt().isAfter(after));\n        assertFalse(user.getUpdatedAt().isBefore(before));\n        assertFalse(user.getUpdatedAt().isAfter(after));\n        assertTrue(!user.getUpdatedAt().isBefore(user.getCreatedAt()));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 733,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 669,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate3Test {\n\n    private static class SubUser extends User {\n    }\n\n    @Test\n    void equals_isBasedOnIdOnlyAndHandlesNullsAndSubclasses() {\n        UUID id = UUID.randomUUID();\n\n        User a = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"One\");\n        User b = new User(\"bob\", \"bob@example.com\", \"password2\", \"Bob\", \"Two\");\n        a.setId(id);\n        b.setId(id);\n\n        // same id, all other fields differ -> equal, and hash codes match\n        assertTrue(a.equals(b));\n        assertTrue(b.equals(a));\n        assertEquals(a.hashCode(), b.hashCode());\n\n        // different ids -> not equal even if other fields are identical\n        User c = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"One\");\n        c.setId(UUID.randomUUID());\n        assertFalse(a.equals(c));\n\n        // null id on one side only -> not equal, both directions\n        User noId = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"One\");\n        assertFalse(a.equals(noId));\n        assertFalse(noId.equals(a));\n\n        // two users with null ids are equal (Objects.equals(null, null))\n        User noId2 = new User(\"other\", \"other@example.com\", \"password3\", \"Other\", \"Person\");\n        assertTrue(noId.equals(noId2));\n\n        // null and different type\n        assertFalse(a.equals(null));\n        assertFalse(a.equals(\"not a user\"));\n\n        // subclass with same id is not equal because getClass() differs\n        SubUser sub = new SubUser();\n        sub.setId(id);\n        assertFalse(a.equals(sub));\n        assertFalse(sub.equals(a));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 735,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 740,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.Duration;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass UserMutaGate4Test {\n\n    @Test\n    void defaultConstructorInitialisesTimestampsAndDefaults() {\n        LocalDateTime before = LocalDateTime.now();\n        User user = new User();\n        LocalDateTime after = LocalDateTime.now();\n\n        assertNotNull(user.getCreatedAt());\n        assertNotNull(user.getUpdatedAt());\n\n        assertFalse(user.getCreatedAt().isBefore(before));\n        assertFalse(user.getCreatedAt().isAfter(after));\n        assertFalse(user.getUpdatedAt().isBefore(before));\n        assertFalse(user.getUpdatedAt().isAfter(after));\n\n        // The two timestamps are taken back to back, so they must be very close\n        // and updatedAt must not precede createdAt.\n        assertFalse(user.getUpdatedAt().isBefore(user.getCreatedAt()));\n        assertTrue(Duration.between(user.getCreatedAt(), user.getUpdatedAt()).toMillis() < 1000);\n\n        assertNull(user.getId());\n        assertNull(user.getUsername());\n        assertNull(user.getEmail());\n        assertNull(user.getPassword());\n        assertNull(user.getFirstName());\n        assertNull(user.getLastName());\n        assertEquals(User.Role.PRIMARY_USER, user.getRole());\n        assertEquals(Boolean.TRUE, user.getEnabled());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 699,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 704,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass UserMutaGate5Test {\n\n    @Test\n    void onUpdate_refreshesUpdatedAtToCurrentTimeAndLeavesCreatedAtUnchanged() {\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"Password123!\", \"John\", \"Doe\");\n\n        LocalDateTime oldCreatedAt = LocalDateTime.of(2000, 1, 1, 0, 0);\n        LocalDateTime oldUpdatedAt = LocalDateTime.of(2001, 2, 3, 4, 5);\n        user.setCreatedAt(oldCreatedAt);\n        user.setUpdatedAt(oldUpdatedAt);\n\n        LocalDateTime before = LocalDateTime.now();\n        user.onUpdate();\n        LocalDateTime after = LocalDateTime.now();\n\n        LocalDateTime updatedAt = user.getUpdatedAt();\n        assertFalse(updatedAt.isEqual(oldUpdatedAt), \"updatedAt should have changed\");\n        assertFalse(updatedAt.isBefore(before), \"updatedAt should not be before the call started\");\n        assertFalse(updatedAt.isAfter(after), \"updatedAt should not be after the call finished\");\n        assertEquals(oldCreatedAt, user.getCreatedAt(), \"createdAt must not be modified by onUpdate\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 696,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 754,
+        "thinking_tokens": 166
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\n\nimport java.util.Objects;\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate6Test {\n\n    @Test\n    void hashCodeDependsOnlyOnId() {\n        UUID id = UUID.randomUUID();\n\n        User first = new User(\"alpha\", \"alpha@example.com\", \"password1\", \"Alice\", \"Smith\");\n        first.setId(id);\n        User second = new User(\"beta\", \"beta@example.com\", \"password2\", \"Bob\", \"Jones\");\n        second.setId(id);\n        second.setRole(User.Role.ADMIN);\n        second.setEnabled(false);\n\n        // Same id, different other fields: same hash code\n        assertEquals(first.hashCode(), second.hashCode());\n        assertEquals(Objects.hash(id), first.hashCode());\n\n        // Stable across repeated calls\n        assertEquals(first.hashCode(), first.hashCode());\n\n        // Null id hashes like Objects.hash((Object) null) == 31\n        User noId = new User();\n        assertEquals(Objects.hash((Object) null), noId.hashCode());\n        assertEquals(31, noId.hashCode());\n\n        // Changing the id changes the hash code\n        UUID otherId = UUID.randomUUID();\n        second.setId(otherId);\n        assertEquals(Objects.hash(otherId), second.hashCode());\n        assertNotEquals(first.hashCode(), second.hashCode());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 682,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 572,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport java.util.UUID;\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate7Test {\n\n    @Test\n    void getIdReturnsNullInitiallyAndReflectsLatestSetId() {\n        User user = new User(\"someuser\", \"some@example.com\", \"password123\", \"First\", \"Last\");\n        assertNull(user.getId());\n\n        UUID first = UUID.randomUUID();\n        user.setId(first);\n        assertSame(first, user.getId());\n\n        UUID second = UUID.randomUUID();\n        user.setId(second);\n        assertEquals(second, user.getId());\n\n        User other = new User();\n        assertNull(other.getId());\n        assertEquals(second, user.getId());\n\n        user.setId(null);\n        assertNull(user.getId());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 672,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 367,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass UserMutaGate8Test {\n\n    @Test\n    void setId_updatesIdAndAffectsEqualityHashCodeAndToString() {\n        User user = new User(\"someuser\", \"some@example.com\", \"password123\", \"First\", \"Last\");\n        assertNull(user.getId());\n\n        UUID id = UUID.randomUUID();\n        user.setId(id);\n        assertSame(id, user.getId());\n\n        User other = new User(\"otheruser\", \"other@example.com\", \"password456\", \"Other\", \"Person\");\n        other.setId(UUID.fromString(id.toString()));\n\n        // Equality and hashCode are based solely on id\n        assertEquals(user, other);\n        assertEquals(user.hashCode(), other.hashCode());\n        assertTrue(user.toString().contains(\"id=\" + id));\n\n        // Changing the id breaks equality\n        UUID newId = UUID.randomUUID();\n        other.setId(newId);\n        assertEquals(newId, other.getId());\n        assertNotEquals(user, other);\n        assertTrue(other.toString().contains(\"id=\" + newId));\n\n        // Setting null clears the id\n        user.setId(null);\n        assertNull(user.getId());\n        assertTrue(user.toString().contains(\"id=null\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 677,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 599,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass UserMutaGate9Test {\n\n    @Test\n    void getUsername_reflectsDefaultAndLatestAssignedValue() {\n        User user = new User();\n        assertNull(user.getUsername());\n\n        user.setUsername(\"firstName\");\n        assertEquals(\"firstName\", user.getUsername());\n\n        user.setUsername(\"secondName\");\n        assertEquals(\"secondName\", user.getUsername());\n\n        user.setUsername(null);\n        assertNull(user.getUsername());\n\n        User other = new User(\"alice\", \"alice@example.com\", \"password1\", \"Alice\", \"Smith\");\n        other.setEmail(\"changed@example.com\");\n        other.setFirstName(\"Changed\");\n        assertEquals(\"alice\", other.getUsername());\n        assertEquals(\"alice\", other.getUsername());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 671,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 361,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate10Test {\n\n    @Test\n    void setUsername_overwritesValueAndAllowsNullWithoutAffectingOtherFields() {\n        User user = new User(\"original\", \"orig@example.com\", \"password123\", \"John\", \"Doe\");\n\n        user.setUsername(\"newname\");\n        assertEquals(\"newname\", user.getUsername());\n\n        String replacement = \"another\";\n        user.setUsername(replacement);\n        assertSame(replacement, user.getUsername());\n\n        user.setUsername(null);\n        assertNull(user.getUsername());\n\n        assertEquals(\"orig@example.com\", user.getEmail());\n        assertEquals(\"password123\", user.getPassword());\n        assertEquals(\"John\", user.getFirstName());\n        assertEquals(\"Doe\", user.getLastName());\n        assertEquals(User.Role.PRIMARY_USER, user.getRole());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 675,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 416,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate11Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nimport org.junit.jupiter.api.Test;\n\nclass UserMutaGate11Test {\n\n    @Test\n    void getEmail_reflectsConstructorSetterAndNullStates() {\n        User defaultUser = new User();\n        assertNull(defaultUser.getEmail());\n\n        User user = new User(\"someuser\", \"first@example.com\", \"password123\", \"John\", \"Doe\");\n        assertEquals(\"first@example.com\", user.getEmail());\n\n        String updated = \"second@example.com\";\n        user.setEmail(updated);\n        assertSame(updated, user.getEmail());\n        assertEquals(\"second@example.com\", user.getEmail());\n\n        // other fields must not be affected or confused with email\n        assertEquals(\"someuser\", user.getUsername());\n\n        user.setEmail(null);\n        assertNull(user.getEmail());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 669,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 379,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate12Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass UserMutaGate12Test {\n\n    @Test\n    void setEmail_overwritesPreviousValueAndAcceptsNull_withoutAffectingOtherFields() {\n        User user = new User(\"medicaluser\", \"old@example.com\", \"password123\", \"John\", \"Doe\");\n\n        user.setEmail(\"new@example.com\");\n        assertEquals(\"new@example.com\", user.getEmail());\n        assertEquals(\"medicaluser\", user.getUsername());\n        assertEquals(\"password123\", user.getPassword());\n        assertEquals(\"John\", user.getFirstName());\n        assertEquals(\"Doe\", user.getLastName());\n\n        user.setEmail(null);\n        assertNull(user.getEmail());\n        assertEquals(\"medicaluser\", user.getUsername());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 677,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 355,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.UserMutaGate13Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass UserMutaGate13Test {\n\n    @Test\n    void getPassword_reflectsDefaultAndLatestValueWithoutAlteringIt() {\n        User defaultUser = new User();\n        assertNull(defaultUser.getPassword());\n\n        String raw = \"  Pa ss\\tword123!  \";\n        User user = new User(\"someuser\", \"some@example.com\", raw, \"John\", \"Doe\");\n        assertSame(raw, user.getPassword());\n        assertEquals(\"  Pa ss\\tword123!  \", user.getPassword());\n\n        user.setPassword(\"anotherPassword456\");\n        assertEquals(\"anotherPassword456\", user.getPassword());\n\n        user.setPassword(null);\n        assertNull(user.getPassword());\n\n        // other fields do not affect the password\n        user.setUsername(\"changed\");\n        user.setEmail(\"changed@example.com\");\n        assertNull(user.getPassword());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 671,
+        "cache_read_input_tokens": 26135,
+        "output_tokens": 428,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

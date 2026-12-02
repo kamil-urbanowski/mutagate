@@ -1,0 +1,1897 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.6666666666666666,
+  "score_after": 1.0,
+  "mutants_total": 45,
+  "undetected_before": 15,
+  "newly_detected": 15,
+  "candidates": 15,
+  "kept": 15,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.1333333333333333,
+  "tokens": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 37009,
+    "cache_read_input_tokens": 202384,
+    "output_tokens": 20241,
+    "thinking_tokens": 4641
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate1Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "createPatient",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 50,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          67
+        ],
+        "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setNotes",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "createPatient",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 36,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test#createPatient_setsNotesOnSavedPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_DuplicateThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "createPatient",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            67
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test#createPatient_setsNotesOnSavedPatient"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "patientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Z",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::patientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test#createPatient_setsNotesOnSavedPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#patientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate1Test {\n\n    @Test\n    void createPatient_setsNotesOnSavedPatient() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        when(patientRepository.save(any(Patient.class)))\n            .thenAnswer(invocation -> invocation.getArgument(0));\n\n        PatientCreateRequest request = new PatientCreateRequest(\n            \"Jane\",\n            \"Smith\",\n            LocalDate.of(1985, 6, 15),\n            Patient.Gender.FEMALE,\n            new BigDecimal(\"65.0\"),\n            new BigDecimal(\"165.0\"),\n            \"Some important notes\"\n        );\n\n        service.createPatient(request, user);\n\n        ArgumentCaptor<Patient> captor = ArgumentCaptor.forClass(Patient.class);\n        verify(patientRepository).save(captor.capture());\n        assertEquals(\"Some important notes\", captor.getValue().getNotes());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate2Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "findPatientsByAgeRange",
+        "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+        "line": 148,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          4
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            4
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            6
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            9
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_InvalidRangeThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\n\nclass PatientServiceImplMutaGate2Test {\n\n    @Test\n    void findPatientsByAgeRange_zeroBoundsAreValid() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        // minAge == 0, maxAge == 0 and minAge == maxAge are all valid boundary values\n        List<PatientResponse> responses = service.findPatientsByAgeRange(0, 0, user);\n\n        assertThat(responses).isEmpty();\n        verify(patientRepository).findByUserAndDateOfBirthBetween(\n            eq(user), any(LocalDate.class), any(LocalDate.class));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate3Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "findPatientsByAgeRange",
+        "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+        "line": 148,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          6
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            4
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            6
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            9
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_InvalidRangeThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\n\nclass PatientServiceImplMutaGate3Test {\n\n    @Test\n    void findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        // minAge == 0 and maxAge == 0 are valid (kills \"<\" -> \"<=\" on both negatives checks)\n        List<PatientResponse> zeroZero = service.findPatientsByAgeRange(0, 0, user);\n        assertTrue(zeroZero.isEmpty());\n\n        // minAge == maxAge is valid (kills \">\" -> \">=\")\n        List<PatientResponse> equal = service.findPatientsByAgeRange(30, 30, user);\n        assertEquals(0, equal.size());\n\n        // Genuinely invalid ranges are still rejected\n        assertThrows(IllegalArgumentException.class, () -> service.findPatientsByAgeRange(-1, 5, user));\n        assertThrows(IllegalArgumentException.class, () -> service.findPatientsByAgeRange(0, -1, user));\n        assertThrows(IllegalArgumentException.class, () -> service.findPatientsByAgeRange(31, 30, user));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate4Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "findPatientsByAgeRange",
+        "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+        "line": 148,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          9
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            4
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            6
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            9
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_InvalidRangeThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertDoesNotThrow;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\n\nclass PatientServiceImplMutaGate4Test {\n\n    @Test\n    void findPatientsByAgeRange_acceptsBoundaryValues() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        // minAge == 0, maxAge == 0, minAge == maxAge: all are valid boundaries\n        List<PatientResponse> zeroRange = assertDoesNotThrow(\n            () -> service.findPatientsByAgeRange(0, 0, user));\n        assertTrue(zeroRange.isEmpty());\n\n        // minAge == maxAge with a positive value is also valid\n        List<PatientResponse> equalRange = assertDoesNotThrow(\n            () -> service.findPatientsByAgeRange(5, 5, user));\n        assertTrue(equalRange.isEmpty());\n\n        verify(patientRepository, times(2))\n            .findByUserAndDateOfBirthBetween(eq(user), any(LocalDate.class), any(LocalDate.class));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate5Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "findPatientsByAgeRange",
+        "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+        "line": 153,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+        "indexes": [
+          31
+        ],
+        "description": "Replaced integer addition with subtraction",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 153,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            31
+          ],
+          "description": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_InvalidRangeThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nimport java.time.LocalDate;\nimport java.util.Collections;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate5Test {\n\n    @Test\n    void findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        when(patientRepository.findByUserAndDateOfBirthBetween(any(User.class), any(LocalDate.class), any(LocalDate.class)))\n            .thenReturn(Collections.emptyList());\n\n        LocalDate beforeMin = LocalDate.now().minusYears(31);\n        LocalDate beforeMax = LocalDate.now().minusYears(20);\n\n        service.findPatientsByAgeRange(20, 30, user);\n\n        LocalDate afterMin = LocalDate.now().minusYears(31);\n        LocalDate afterMax = LocalDate.now().minusYears(20);\n\n        ArgumentCaptor<LocalDate> startCaptor = ArgumentCaptor.forClass(LocalDate.class);\n        ArgumentCaptor<LocalDate> endCaptor = ArgumentCaptor.forClass(LocalDate.class);\n        verify(patientRepository).findByUserAndDateOfBirthBetween(eq(user), startCaptor.capture(), endCaptor.capture());\n\n        assertThat(startCaptor.getValue()).isIn(beforeMin, afterMin);\n        assertThat(endCaptor.getValue()).isIn(beforeMax, afterMax);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate6Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "getAllPatients",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+        "line": 73,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          22
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::getAllPatients",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "getAllPatients",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 73,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::getAllPatients",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test#getAllPatients_returnsMappedPatientWithMedicationCount",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test#getAllPatients_returnsMappedResponseWithMedicationCount"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "lambda$getAllPatients$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 76,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::lambda$getAllPatients$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test#getAllPatients_returnsMappedPatientWithMedicationCount",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test#getAllPatients_returnsMappedResponseWithMedicationCount"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate6Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @InjectMocks\n    private PatientServiceImpl patientService;\n\n    @Test\n    void getAllPatients_returnsMappedPatientWithMedicationCount() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n\n        when(patientRepository.findByUser(user)).thenReturn(List.of(patient));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(3L);\n\n        List<PatientResponse> responses = patientService.getAllPatients(user);\n\n        assertThat(responses).hasSize(1);\n        assertThat(responses.get(0).firstName()).isEqualTo(\"John\");\n        assertThat(responses.get(0).lastName()).isEqualTo(\"Doe\");\n        assertThat(responses.get(0).activeMedicationCount()).isEqualTo(3);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate7Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "lambda$findPatientsByAgeRange$6",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 159,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          14
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::lambda$findPatientsByAgeRange$6",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test#findPatientsByAgeRange_zeroBoundsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test#findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test#findPatientsByAgeRange_acceptsBoundaryValues",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test#findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_InvalidRangeThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "findPatientsByAgeRange",
+          "method_description": "(IILcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 156,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            58
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::findPatientsByAgeRange",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#findPatientsByAgeRange_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "lambda$findPatientsByAgeRange$6",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::lambda$findPatientsByAgeRange$6",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test#findPatientsByAgeRange_returnsNonNullMappedResponses"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate7Test {\n\n    @Test\n    void findPatientsByAgeRange_returnsNonNullMappedResponses() {\n        PatientRepository patientRepository = Mockito.mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = Mockito.mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n\n        when(patientRepository.findByUserAndDateOfBirthBetween(eq(user), any(LocalDate.class), any(LocalDate.class)))\n            .thenReturn(List.of(patient));\n        when(medicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(4L);\n\n        List<PatientResponse> responses = service.findPatientsByAgeRange(20, 40, user);\n\n        assertEquals(1, responses.size());\n        PatientResponse response = responses.get(0);\n        assertNotNull(response);\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(4, response.activeMedicationCount());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate8Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "lambda$getAllPatients$1",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 76,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          14
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::lambda$getAllPatients$1",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "getAllPatients",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/util/List;",
+          "line": 73,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::getAllPatients",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test#getAllPatients_returnsMappedPatientWithMedicationCount",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test#getAllPatients_returnsMappedResponseWithMedicationCount"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "lambda$getAllPatients$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 76,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::lambda$getAllPatients$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test#getAllPatients_returnsMappedPatientWithMedicationCount",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test#getAllPatients_returnsMappedResponseWithMedicationCount"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate8Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @InjectMocks\n    private PatientServiceImpl patientService;\n\n    @Test\n    void getAllPatients_returnsMappedResponseWithMedicationCount() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n\n        when(patientRepository.findByUser(user)).thenReturn(List.of(patient));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(7L);\n\n        List<PatientResponse> responses = patientService.getAllPatients(user);\n\n        assertThat(responses).hasSize(1);\n        assertThat(responses).doesNotContainNull();\n        assertThat(responses.get(0).firstName()).isEqualTo(\"John\");\n        assertThat(responses.get(0).lastName()).isEqualTo(\"Doe\");\n        assertThat(responses.get(0).activeMedicationCount()).isEqualTo(7);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate9Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 97,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          23
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "patientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Z",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::patientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_DuplicateThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#patientExists_True"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 97,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            31
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            39
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            108
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            130
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::updatePatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test#updatePatient_changesGender",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test#updatePatient_appliesNewHeight",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.DuplicatePatientException;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\n\nclass PatientServiceImplMutaGate9Test {\n\n    @Test\n    void updatePatient_duplicateCheckOnlyWhenNameOrDobChanged() {\n        PatientRepository patientRepository = Mockito.mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = Mockito.mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n        UUID patientId = UUID.randomUUID();\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n\n        Mockito.when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any())).thenReturn(true);\n        Mockito.when(patientRepository.save(Mockito.any(Patient.class)))\n            .thenAnswer(inv -> inv.getArgument(0));\n\n        // Scenario A: nothing identifying changed, so no duplicate check should block the update\n        Patient unchanged = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        Mockito.when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(unchanged));\n\n        PatientUpdateRequest sameIdentity = new PatientUpdateRequest(\n            \"John\", \"Doe\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"80.0\"), new BigDecimal(\"180.0\"), \"new notes\");\n\n        PatientResponse response = service.updatePatient(patientId, sameIdentity, user);\n        assertThat(response.firstName()).isEqualTo(\"John\");\n        assertThat(response.notes()).isEqualTo(\"new notes\");\n\n        // Scenario B: first name changed and a duplicate exists, so it must throw\n        Patient toChange = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        Mockito.when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(toChange));\n\n        PatientUpdateRequest changedName = new PatientUpdateRequest(\n            \"Johnny\", \"Doe\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"80.0\"), new BigDecimal(\"180.0\"), \"notes\");\n\n        assertThatThrownBy(() -> service.updatePatient(patientId, changedName, user))\n            .isInstanceOf(DuplicatePatientException.class);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate10Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 98,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          31
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "patientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Z",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::patientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_DuplicateThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#patientExists_True"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            31
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.DuplicatePatientException;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\nimport static org.mockito.ArgumentMatchers.any;\n\nclass PatientServiceImplMutaGate10Test {\n\n    @Test\n    void updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n        Patient patient = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n\n        UUID patientId = UUID.randomUUID();\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            user, \"John\", \"Smith\", dob)).thenReturn(true);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Smith\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        assertThrows(DuplicatePatientException.class,\n            () -> service.updatePatient(patientId, request, user));\n\n        verify(patientRepository, never()).save(any(Patient.class));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate11Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 99,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          39
+        ],
+        "description": "negated conditional",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "patientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Z",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::patientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_DuplicateThrowsException",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#patientExists_True"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            39
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.DuplicatePatientException;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate11Test {\n\n    @Test\n    void updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        UUID patientId = UUID.randomUUID();\n        LocalDate newDob = LocalDate.of(1991, 2, 2);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", newDob, Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            user, \"John\", \"Doe\", newDob)).thenReturn(true);\n\n        assertThatThrownBy(() -> service.updatePatient(patientId, request, user))\n            .isInstanceOf(DuplicatePatientException.class);\n\n        verify(patientRepository, never()).save(any(Patient.class));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate12Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 106,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          72
+        ],
+        "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setFirstName",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "patientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Z",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::patientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test#createPatient_setsNotesOnSavedPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#patientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 97,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 106,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            72
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            130
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::updatePatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test#updatePatient_changesGender",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test#updatePatient_appliesNewHeight",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate12Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @Test\n    void updatePatient_changesFirstName() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        UUID patientId = UUID.randomUUID();\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            any(), any(), any(), any())).thenReturn(false);\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(0L);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"Jonathan\",\n            \"Doe\",\n            LocalDate.of(1990, 1, 1),\n            Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"),\n            new BigDecimal(\"175.0\"),\n            \"notes\"\n        );\n\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n        PatientResponse response = service.updatePatient(patientId, request, user);\n\n        assertThat(patient.getFirstName()).isEqualTo(\"Jonathan\");\n        assertThat(response.firstName()).isEqualTo(\"Jonathan\");\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate13Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 108,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          84
+        ],
+        "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setDateOfBirth",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "patientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDate;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Z",
+          "line": 185,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::patientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test#createPatient_setsNotesOnSavedPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#patientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            39
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test#updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test#updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 108,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            84
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setDateOfBirth",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            130
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::updatePatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test#updatePatient_changesGender",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test#updatePatient_appliesNewHeight",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.anyString;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate13Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @Test\n    void updatePatient_changesDateOfBirth() {\n        User user = new User();\n        UUID userId = UUID.randomUUID();\n        user.setId(userId);\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        UUID patientId = UUID.randomUUID();\n\n        LocalDate newDob = LocalDate.of(1985, 5, 5);\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", newDob, Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            any(User.class), anyString(), anyString(), any(LocalDate.class))).thenReturn(false);\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(0L);\n\n        PatientResponse response = new PatientServiceImpl(patientRepository, patientMedicationRepository)\n            .updatePatient(patientId, request, user);\n\n        assertEquals(newDob, patient.getDateOfBirth());\n        assertEquals(newDob, response.dateOfBirth());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate14Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 109,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          90
+        ],
+        "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setGender",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            90
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setGender",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test#updatePatient_changesGender"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            130
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::updatePatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test#updatePatient_changesGender",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test#updatePatient_appliesNewHeight",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate14Test {\n\n    @Test\n    void updatePatient_changesGender() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository medRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n        Patient patient = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        UUID id = UUID.randomUUID();\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(id, user)).thenReturn(Optional.of(patient));\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(medRepository.countByPatientAndActiveTrue(any(Patient.class))).thenReturn(0L);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", dob, Patient.Gender.FEMALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        PatientResponse response = service.updatePatient(id, request, user);\n\n        assertEquals(Patient.Gender.FEMALE, response.gender());\n        assertEquals(Patient.Gender.FEMALE, patient.getGender());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImplMutaGate15Test.java",
+      "target": {
+        "source_file": "PatientServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+        "mutated_method": "updatePatient",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 111,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          102
+        ],
+        "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setHeightCm",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 111,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            102
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test#updatePatient_appliesNewHeight"
+          ]
+        },
+        {
+          "source_file": "PatientServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImpl",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            130
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/PatientServiceImpl::updatePatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test#updatePatient_changesFirstName",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test#updatePatient_changesDateOfBirth",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test#updatePatient_changesGender",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test#updatePatient_appliesNewHeight",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test#updatePatient_duplicateCheckOnlyWhenNameOrDobChanged",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate15Test {\n\n    @Test\n    void updatePatient_appliesNewHeight() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n        Patient patient = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        patient.setWeightKg(new BigDecimal(\"75.5\"));\n        patient.setHeightCm(new BigDecimal(\"180.0\"));\n\n        UUID patientId = UUID.randomUUID();\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"75.5\"), new BigDecimal(\"190.0\"), \"notes\");\n\n        PatientResponse response = service.updatePatient(patientId, request, user);\n\n        assertEquals(new BigDecimal(\"190.0\"), patient.getHeightCm());\n        assertEquals(new BigDecimal(\"190.0\"), response.heightCm());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate1Test {\n\n    @Test\n    void createPatient_setsNotesOnSavedPatient() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        when(patientRepository.save(any(Patient.class)))\n            .thenAnswer(invocation -> invocation.getArgument(0));\n\n        PatientCreateRequest request = new PatientCreateRequest(\n            \"Jane\",\n            \"Smith\",\n            LocalDate.of(1985, 6, 15),\n            Patient.Gender.FEMALE,\n            new BigDecimal(\"65.0\"),\n            new BigDecimal(\"165.0\"),\n            \"Some important notes\"\n        );\n\n        service.createPatient(request, user);\n\n        ArgumentCaptor<Patient> captor = ArgumentCaptor.forClass(Patient.class);\n        verify(patientRepository).save(captor.capture());\n        assertEquals(\"Some important notes\", captor.getValue().getNotes());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 13813,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1063,
+        "thinking_tokens": 264
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\n\nclass PatientServiceImplMutaGate2Test {\n\n    @Test\n    void findPatientsByAgeRange_zeroBoundsAreValid() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        // minAge == 0, maxAge == 0 and minAge == maxAge are all valid boundary values\n        List<PatientResponse> responses = service.findPatientsByAgeRange(0, 0, user);\n\n        assertThat(responses).isEmpty();\n        verify(patientRepository).findByUserAndDateOfBirthBetween(\n            eq(user), any(LocalDate.class), any(LocalDate.class));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1211,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1086,
+        "thinking_tokens": 452
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\n\nclass PatientServiceImplMutaGate3Test {\n\n    @Test\n    void findPatientsByAgeRange_boundaryValuesAreAcceptedAndInvalidOnesRejected() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        // minAge == 0 and maxAge == 0 are valid (kills \"<\" -> \"<=\" on both negatives checks)\n        List<PatientResponse> zeroZero = service.findPatientsByAgeRange(0, 0, user);\n        assertTrue(zeroZero.isEmpty());\n\n        // minAge == maxAge is valid (kills \">\" -> \">=\")\n        List<PatientResponse> equal = service.findPatientsByAgeRange(30, 30, user);\n        assertEquals(0, equal.size());\n\n        // Genuinely invalid ranges are still rejected\n        assertThrows(IllegalArgumentException.class, () -> service.findPatientsByAgeRange(-1, 5, user));\n        assertThrows(IllegalArgumentException.class, () -> service.findPatientsByAgeRange(0, -1, user));\n        assertThrows(IllegalArgumentException.class, () -> service.findPatientsByAgeRange(31, 30, user));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1210,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1211,
+        "thinking_tokens": 392
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertDoesNotThrow;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\n\nclass PatientServiceImplMutaGate4Test {\n\n    @Test\n    void findPatientsByAgeRange_acceptsBoundaryValues() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        // minAge == 0, maxAge == 0, minAge == maxAge: all are valid boundaries\n        List<PatientResponse> zeroRange = assertDoesNotThrow(\n            () -> service.findPatientsByAgeRange(0, 0, user));\n        assertTrue(zeroRange.isEmpty());\n\n        // minAge == maxAge with a positive value is also valid\n        List<PatientResponse> equalRange = assertDoesNotThrow(\n            () -> service.findPatientsByAgeRange(5, 5, user));\n        assertTrue(equalRange.isEmpty());\n\n        verify(patientRepository, times(2))\n            .findByUserAndDateOfBirthBetween(eq(user), any(LocalDate.class), any(LocalDate.class));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1209,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1229,
+        "thinking_tokens": 425
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\n\nimport java.time.LocalDate;\nimport java.util.Collections;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate5Test {\n\n    @Test\n    void findPatientsByAgeRange_usesMaxAgePlusOneYearsForEarliestBirthDate() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        when(patientRepository.findByUserAndDateOfBirthBetween(any(User.class), any(LocalDate.class), any(LocalDate.class)))\n            .thenReturn(Collections.emptyList());\n\n        LocalDate beforeMin = LocalDate.now().minusYears(31);\n        LocalDate beforeMax = LocalDate.now().minusYears(20);\n\n        service.findPatientsByAgeRange(20, 30, user);\n\n        LocalDate afterMin = LocalDate.now().minusYears(31);\n        LocalDate afterMax = LocalDate.now().minusYears(20);\n\n        ArgumentCaptor<LocalDate> startCaptor = ArgumentCaptor.forClass(LocalDate.class);\n        ArgumentCaptor<LocalDate> endCaptor = ArgumentCaptor.forClass(LocalDate.class);\n        verify(patientRepository).findByUserAndDateOfBirthBetween(eq(user), startCaptor.capture(), endCaptor.capture());\n\n        assertThat(startCaptor.getValue()).isIn(beforeMin, afterMin);\n        assertThat(endCaptor.getValue()).isIn(beforeMax, afterMax);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1231,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1152,
+        "thinking_tokens": 226
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate6Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @InjectMocks\n    private PatientServiceImpl patientService;\n\n    @Test\n    void getAllPatients_returnsMappedPatientsWithMedicationCounts() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient first = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        Patient second = new Patient(\"Jane\", \"Smith\", LocalDate.of(1985, 6, 15), Patient.Gender.FEMALE, user);\n\n        when(patientRepository.findByUser(user)).thenReturn(List.of(first, second));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(first)).thenReturn(2L);\n        when(patientMedicationRepository.countByPatientAndActiveTrue(second)).thenReturn(5L);\n\n        List<PatientResponse> responses = patientService.getAllPatients(user);\n\n        assertThat(responses).hasSize(2);\n        assertThat(responses.get(0).firstName()).isEqualTo(\"John\");\n        assertThat(responses.get(0).activeMedicationCount()).isEqualTo(2);\n        assertThat(responses.get(1).firstName()).isEqualTo(\"Jane\");\n        assertThat(responses.get(1).activeMedicationCount()).isEqualTo(5);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1112,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 913,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test\ncom.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test.getAllPatients_returnsMappedPatientsWithMedicationCounts -- Time elapsed: [time] <<< FAILURE!\nFailures:\nPatientServiceImplMutaGate6Test.getAllPatients_returnsMappedPatientsWithMedicationCounts:49\nTests run: 1, Failures: 1, Errors: 0, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project medical-event-tracker: There are test failures.\nSee target/surefire-reports for the individual test results.\nSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate6Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate6Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @InjectMocks\n    private PatientServiceImpl patientService;\n\n    @Test\n    void getAllPatients_returnsMappedPatientWithMedicationCount() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n\n        when(patientRepository.findByUser(user)).thenReturn(List.of(patient));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(3L);\n\n        List<PatientResponse> responses = patientService.getAllPatients(user);\n\n        assertThat(responses).hasSize(1);\n        assertThat(responses.get(0).firstName()).isEqualTo(\"John\");\n        assertThat(responses.get(0).lastName()).isEqualTo(\"Doe\");\n        assertThat(responses.get(0).activeMedicationCount()).isEqualTo(3);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2472,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1377,
+        "thinking_tokens": 592
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.eq;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate7Test {\n\n    @Test\n    void findPatientsByAgeRange_returnsNonNullMappedResponses() {\n        PatientRepository patientRepository = Mockito.mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = Mockito.mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n\n        when(patientRepository.findByUserAndDateOfBirthBetween(eq(user), any(LocalDate.class), any(LocalDate.class)))\n            .thenReturn(List.of(patient));\n        when(medicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(4L);\n\n        List<PatientResponse> responses = service.findPatientsByAgeRange(20, 40, user);\n\n        assertEquals(1, responses.size());\n        PatientResponse response = responses.get(0);\n        assertNotNull(response);\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(4, response.activeMedicationCount());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1241,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 869,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate8Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @InjectMocks\n    private PatientServiceImpl patientService;\n\n    @Test\n    void getAllPatients_returnsMappedResponsesWithMedicationCounts() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient first = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        Patient second = new Patient(\"Jane\", \"Smith\", LocalDate.of(1985, 6, 15), Patient.Gender.FEMALE, user);\n\n        when(patientRepository.findByUser(user)).thenReturn(List.of(first, second));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(first)).thenReturn(2L);\n        when(patientMedicationRepository.countByPatientAndActiveTrue(second)).thenReturn(5L);\n\n        List<PatientResponse> responses = patientService.getAllPatients(user);\n\n        assertThat(responses).hasSize(2);\n        assertThat(responses).doesNotContainNull();\n        assertThat(responses.get(0).firstName()).isEqualTo(\"John\");\n        assertThat(responses.get(0).lastName()).isEqualTo(\"Doe\");\n        assertThat(responses.get(0).activeMedicationCount()).isEqualTo(2);\n        assertThat(responses.get(1).firstName()).isEqualTo(\"Jane\");\n        assertThat(responses.get(1).lastName()).isEqualTo(\"Smith\");\n        assertThat(responses.get(1).activeMedicationCount()).isEqualTo(5);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1060,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 992,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test\ncom.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test.getAllPatients_returnsMappedResponsesWithMedicationCounts -- Time elapsed: [time] <<< FAILURE!\nFailures:\nPatientServiceImplMutaGate8Test.getAllPatients_returnsMappedResponsesWithMedicationCounts:51\nTests run: 1, Failures: 1, Errors: 0, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project medical-event-tracker: There are test failures.\nSee target/surefire-reports for the individual test results.\nSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate8Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.time.LocalDate;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate8Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @InjectMocks\n    private PatientServiceImpl patientService;\n\n    @Test\n    void getAllPatients_returnsMappedResponseWithMedicationCount() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n\n        when(patientRepository.findByUser(user)).thenReturn(List.of(patient));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(7L);\n\n        List<PatientResponse> responses = patientService.getAllPatients(user);\n\n        assertThat(responses).hasSize(1);\n        assertThat(responses).doesNotContainNull();\n        assertThat(responses.get(0).firstName()).isEqualTo(\"John\");\n        assertThat(responses.get(0).lastName()).isEqualTo(\"Doe\");\n        assertThat(responses.get(0).activeMedicationCount()).isEqualTo(7);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2502,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1457,
+        "thinking_tokens": 653
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.DuplicatePatientException;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\n\nclass PatientServiceImplMutaGate9Test {\n\n    @Test\n    void updatePatient_duplicateCheckOnlyWhenNameOrDobChanged() {\n        PatientRepository patientRepository = Mockito.mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = Mockito.mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n        UUID patientId = UUID.randomUUID();\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n\n        Mockito.when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any())).thenReturn(true);\n        Mockito.when(patientRepository.save(Mockito.any(Patient.class)))\n            .thenAnswer(inv -> inv.getArgument(0));\n\n        // Scenario A: nothing identifying changed, so no duplicate check should block the update\n        Patient unchanged = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        Mockito.when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(unchanged));\n\n        PatientUpdateRequest sameIdentity = new PatientUpdateRequest(\n            \"John\", \"Doe\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"80.0\"), new BigDecimal(\"180.0\"), \"new notes\");\n\n        PatientResponse response = service.updatePatient(patientId, sameIdentity, user);\n        assertThat(response.firstName()).isEqualTo(\"John\");\n        assertThat(response.notes()).isEqualTo(\"new notes\");\n\n        // Scenario B: first name changed and a duplicate exists, so it must throw\n        Patient toChange = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        Mockito.when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(toChange));\n\n        PatientUpdateRequest changedName = new PatientUpdateRequest(\n            \"Johnny\", \"Doe\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"80.0\"), new BigDecimal(\"180.0\"), \"notes\");\n\n        assertThatThrownBy(() -> service.updatePatient(patientId, changedName, user))\n            .isInstanceOf(DuplicatePatientException.class);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1419,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 2111,
+        "thinking_tokens": 776
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.DuplicatePatientException;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\nimport static org.mockito.ArgumentMatchers.any;\n\nclass PatientServiceImplMutaGate10Test {\n\n    @Test\n    void updatePatient_onlyLastNameChanged_checksForDuplicateAndThrows() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n        Patient patient = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n\n        UUID patientId = UUID.randomUUID();\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            user, \"John\", \"Smith\", dob)).thenReturn(true);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Smith\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        assertThrows(DuplicatePatientException.class,\n            () -> service.updatePatient(patientId, request, user));\n\n        verify(patientRepository, never()).save(any(Patient.class));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1419,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1236,
+        "thinking_tokens": 294
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate11Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.DuplicatePatientException;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThatThrownBy;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate11Test {\n\n    @Test\n    void updatePatient_onlyDateOfBirthChangedToExistingPatient_throwsDuplicate() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository patientMedicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        UUID patientId = UUID.randomUUID();\n        LocalDate newDob = LocalDate.of(1991, 2, 2);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", newDob, Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            user, \"John\", \"Doe\", newDob)).thenReturn(true);\n\n        assertThatThrownBy(() -> service.updatePatient(patientId, request, user))\n            .isInstanceOf(DuplicatePatientException.class);\n\n        verify(patientRepository, never()).save(any(Patient.class));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1449,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1345,
+        "thinking_tokens": 360
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate12Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate12Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @Test\n    void updatePatient_changesFirstName() {\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        UUID patientId = UUID.randomUUID();\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            any(), any(), any(), any())).thenReturn(false);\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(0L);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"Jonathan\",\n            \"Doe\",\n            LocalDate.of(1990, 1, 1),\n            Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"),\n            new BigDecimal(\"175.0\"),\n            \"notes\"\n        );\n\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, patientMedicationRepository);\n        PatientResponse response = service.updatePatient(patientId, request, user);\n\n        assertThat(patient.getFirstName()).isEqualTo(\"Jonathan\");\n        assertThat(response.firstName()).isEqualTo(\"Jonathan\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1388,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1056,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate13Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.ArgumentMatchers.anyString;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass PatientServiceImplMutaGate13Test {\n\n    @Mock\n    private PatientRepository patientRepository;\n\n    @Mock\n    private PatientMedicationRepository patientMedicationRepository;\n\n    @Test\n    void updatePatient_changesDateOfBirth() {\n        User user = new User();\n        UUID userId = UUID.randomUUID();\n        user.setId(userId);\n\n        Patient patient = new Patient(\"John\", \"Doe\", LocalDate.of(1990, 1, 1), Patient.Gender.MALE, user);\n        UUID patientId = UUID.randomUUID();\n\n        LocalDate newDob = LocalDate.of(1985, 5, 5);\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", newDob, Patient.Gender.MALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.existsByUserAndFirstNameAndLastNameAndDateOfBirthAndActiveTrue(\n            any(User.class), anyString(), anyString(), any(LocalDate.class))).thenReturn(false);\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(patientMedicationRepository.countByPatientAndActiveTrue(patient)).thenReturn(0L);\n\n        PatientResponse response = new PatientServiceImpl(patientRepository, patientMedicationRepository)\n            .updatePatient(patientId, request, user);\n\n        assertEquals(newDob, patient.getDateOfBirth());\n        assertEquals(newDob, response.dateOfBirth());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1421,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1086,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate14Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate14Test {\n\n    @Test\n    void updatePatient_changesGender() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository medRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n        Patient patient = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        UUID id = UUID.randomUUID();\n\n        when(patientRepository.findByIdAndUserAndActiveTrue(id, user)).thenReturn(Optional.of(patient));\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(medRepository.countByPatientAndActiveTrue(any(Patient.class))).thenReturn(0L);\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", dob, Patient.Gender.FEMALE,\n            new BigDecimal(\"70.0\"), new BigDecimal(\"175.0\"), \"notes\");\n\n        PatientResponse response = service.updatePatient(id, request, user);\n\n        assertEquals(Patient.Gender.FEMALE, response.gender());\n        assertEquals(Patient.Gender.FEMALE, patient.getGender());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1427,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 919,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplMutaGate15Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientMedicationRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.PatientRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\nclass PatientServiceImplMutaGate15Test {\n\n    @Test\n    void updatePatient_appliesNewHeight() {\n        PatientRepository patientRepository = mock(PatientRepository.class);\n        PatientMedicationRepository medicationRepository = mock(PatientMedicationRepository.class);\n        PatientServiceImpl service = new PatientServiceImpl(patientRepository, medicationRepository);\n\n        User user = new User();\n        user.setId(UUID.randomUUID());\n\n        LocalDate dob = LocalDate.of(1990, 1, 1);\n        Patient patient = new Patient(\"John\", \"Doe\", dob, Patient.Gender.MALE, user);\n        patient.setWeightKg(new BigDecimal(\"75.5\"));\n        patient.setHeightCm(new BigDecimal(\"180.0\"));\n\n        UUID patientId = UUID.randomUUID();\n        when(patientRepository.findByIdAndUserAndActiveTrue(patientId, user))\n            .thenReturn(Optional.of(patient));\n        when(patientRepository.save(any(Patient.class))).thenAnswer(inv -> inv.getArgument(0));\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n            \"John\", \"Doe\", dob, Patient.Gender.MALE,\n            new BigDecimal(\"75.5\"), new BigDecimal(\"190.0\"), \"notes\");\n\n        PatientResponse response = service.updatePatient(patientId, request, user);\n\n        assertEquals(new BigDecimal(\"190.0\"), patient.getHeightCm());\n        assertEquals(new BigDecimal(\"190.0\"), response.heightCm());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1425,
+        "cache_read_input_tokens": 12649,
+        "output_tokens": 1139,
+        "thinking_tokens": 207
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.6,
+  "score_after": 0.7,
+  "mutants_total": 10,
+  "undetected_before": 4,
+  "newly_detected": 1,
+  "candidates": 4,
+  "kept": 1,
+  "acceptance_rate": 0.25,
+  "attempts_per_kept_test": 4.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 7528,
+    "cache_read_input_tokens": 12327,
+    "output_tokens": 7833,
+    "thinking_tokens": 2337
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.AuthenticationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass AuthControllerMutaGate1Test {\n\n    private static class RecordingUserService implements UserService {\n        int updateCalls = 0;\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            return null;\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            updateCalls++;\n            return null;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            return null;\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            return null;\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            return false;\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            return false;\n        }\n    }\n\n    private static class FailingAuthenticationHelper extends AuthenticationHelper {\n        private final AuthenticationException toThrow;\n\n        FailingAuthenticationHelper(UserService userService, AuthenticationException toThrow) {\n            super(userService);\n            this.toThrow = toThrow;\n        }\n\n        @Override\n        public User getCurrentUser() {\n            throw toThrow;\n        }\n    }\n\n    @Test\n    void updateUserProfileRethrowsAuthenticationExceptionUnchangedAndDoesNotUpdate() {\n        RecordingUserService userService = new RecordingUserService();\n        AuthenticationException original = new AuthenticationException(\"Not authenticated\");\n        AuthController controller =\n                new AuthController(userService, new FailingAuthenticationHelper(userService, original));\n\n        RegisterRequest request = new RegisterRequest(\n                \"newname\", \"new@example.com\", \"Passw0rd!23\", \"First\", \"Last\");\n\n        AuthenticationException thrown =\n                assertThrows(AuthenticationException.class, () -> controller.updateUserProfile(request));\n\n        assertSame(original, thrown);\n        assertEquals(\"Not authenticated\", thrown.getMessage());\n        assertEquals(0, userService.updateCalls);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lorg/springframework/http/ResponseEntity;",
+          "line": 35,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::registerUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test#registerUserReturnsCreatedWithBodyAndWrapsIllegalArgumentException",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.exception.UserRegistrationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass AuthControllerMutaGate2Test {\n\n    @Test\n    void registerUserReturnsCreatedWithBodyAndWrapsIllegalArgumentException() {\n        AuthResponse expected = new AuthResponse(\n                UUID.randomUUID(), \"goodUser\", \"good@example.com\", \"Good\", \"User\",\n                null, \"token-123\", LocalDateTime.of(2030, 1, 1, 0, 0), \"Bearer\");\n\n        UserService userService = (UserService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{UserService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"registerUser\")) {\n                        RegisterRequest request = (RegisterRequest) args[0];\n                        if (\"badUser\".equals(request.username())) {\n                            throw new IllegalArgumentException(\"Username already exists\");\n                        }\n                        return expected;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        AuthController controller = new AuthController(userService, new AuthenticationHelper(userService));\n\n        RegisterRequest good = new RegisterRequest(\n                \"goodUser\", \"good@example.com\", \"Password1!\", \"Good\", \"User\");\n        ResponseEntity<AuthResponse> response = controller.registerUser(good);\n\n        assertEquals(HttpStatus.CREATED, response.getStatusCode());\n        assertSame(expected, response.getBody());\n\n        RegisterRequest bad = new RegisterRequest(\n                \"badUser\", \"bad@example.com\", \"Password1!\", \"Bad\", \"User\");\n        UserRegistrationException ex = assertThrows(UserRegistrationException.class,\n                () -> controller.registerUser(bad));\n\n        assertEquals(\"Registration failed: Username already exists\", ex.getMessage());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "authenticateUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/LoginRequest;)Lorg/springframework/http/ResponseEntity;",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::authenticateUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate3Test#authenticateUserReturnsOkOnSuccessAndTranslatesAuthFailures",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.exception.AuthenticationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.authentication.BadCredentialsException;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\nimport java.util.concurrent.atomic.AtomicReference;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass AuthControllerMutaGate3Test {\n\n    @Test\n    void authenticateUserReturnsOkOnSuccessAndTranslatesAuthFailures() {\n        AtomicReference<RuntimeException> toThrow = new AtomicReference<>();\n        AtomicReference<AuthResponse> toReturn = new AtomicReference<>();\n        AtomicReference<LoginRequest> received = new AtomicReference<>();\n\n        UserService userService = (UserService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {UserService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"authenticateUser\")) {\n                        received.set((LoginRequest) args[0]);\n                        RuntimeException ex = toThrow.get();\n                        if (ex != null) {\n                            throw ex;\n                        }\n                        return toReturn.get();\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        AuthController controller = new AuthController(userService, new AuthenticationHelper(userService));\n        LoginRequest request = new LoginRequest(\"someone\", \"secret-pass\");\n\n        // Success path\n        AuthResponse expected = new AuthResponse(UUID.randomUUID(), \"someone\", \"s@example.com\",\n                \"Some\", \"One\", null, \"jwt-token\", LocalDateTime.now().plusHours(1), \"Bearer\");\n        toReturn.set(expected);\n        ResponseEntity<AuthResponse> response = controller.authenticateUser(request);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertSame(request, received.get());\n\n        // UsernameNotFoundException is translated to a generic AuthenticationException\n        toThrow.set(new UsernameNotFoundException(\"no such user: someone\"));\n        AuthenticationException e1 = assertThrows(AuthenticationException.class,\n                () -> controller.authenticateUser(request));\n        assertEquals(\"Login failed\", e1.getMessage());\n        assertNull(e1.getCause());\n\n        // BadCredentialsException is translated likewise\n        toThrow.set(new BadCredentialsException(\"wrong password\"));\n        AuthenticationException e2 = assertThrows(AuthenticationException.class,\n                () -> controller.authenticateUser(request));\n        assertEquals(\"Login failed\", e2.getMessage());\n        assertNull(e2.getCause());\n\n        // Other exceptions are not translated\n        IllegalStateException other = new IllegalStateException(\"boom\");\n        toThrow.set(other);\n        IllegalStateException thrown = assertThrows(IllegalStateException.class,\n                () -> controller.authenticateUser(request));\n        assertSame(other, thrown);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "getUserProfile",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::getUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate4Test#getUserProfileUsesCurrentUserIdAndPropagatesAuthenticationFailure"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.AuthenticationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.objenesis.ObjenesisStd;\n\nimport java.lang.reflect.Field;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass AuthControllerMutaGate4Test {\n\n    private static class StubUserService implements UserService {\n        final List<UUID> requestedProfileIds = new ArrayList<>();\n        UserProfileResponse profileToReturn;\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            requestedProfileIds.add(userId);\n            return profileToReturn;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    private static User userWithId(UUID id) throws Exception {\n        User user = new ObjenesisStd().newInstance(User.class);\n        Class<?> c = User.class;\n        while (c != null && c != Object.class) {\n            for (Field f : c.getDeclaredFields()) {\n                if (f.getType() == UUID.class) {\n                    f.setAccessible(true);\n                    f.set(user, id);\n                    return user;\n                }\n            }\n            c = c.getSuperclass();\n        }\n        throw new IllegalStateException(\"No UUID field found on User\");\n    }\n\n    @Test\n    void getUserProfileUsesCurrentUserIdAndPropagatesAuthenticationFailure() throws Exception {\n        UUID id = UUID.randomUUID();\n        User user = userWithId(id);\n        assertEquals(id, user.getId());\n\n        UserProfileResponse expected = new UserProfileResponse(\n                id, \"jdoe\", \"jdoe@example.com\", \"John\", \"Doe\", null, true, null, null);\n\n        StubUserService userService = new StubUserService();\n        userService.profileToReturn = expected;\n\n        AuthenticationHelper helper = new AuthenticationHelper(null) {\n            @Override\n            public User getCurrentUser() {\n                return user;\n            }\n        };\n\n        AuthController controller = new AuthController(userService, helper);\n\n        ResponseEntity<UserProfileResponse> response = controller.getUserProfile();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertEquals(1, userService.requestedProfileIds.size());\n        assertEquals(id, userService.requestedProfileIds.get(0));\n\n        // Authentication failure must propagate unchanged and not reach the service\n        AuthenticationException failure = new AuthenticationException(\"not authenticated\");\n        StubUserService untouchedService = new StubUserService();\n        AuthenticationHelper failingHelper = new AuthenticationHelper(null) {\n            @Override\n            public User getCurrentUser() {\n                throw failure;\n            }\n        };\n        AuthController failingController = new AuthController(untouchedService, failingHelper);\n\n        AuthenticationException thrown =\n                assertThrows(AuthenticationException.class, failingController::getUserProfile);\n        assertSame(failure, thrown);\n        assertTrue(untouchedService.requestedProfileIds.isEmpty());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.AuthenticationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass AuthControllerMutaGate1Test {\n\n    private static class RecordingUserService implements UserService {\n        int updateCalls = 0;\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            return null;\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            updateCalls++;\n            return null;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            return null;\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            return null;\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            return false;\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            return false;\n        }\n    }\n\n    private static class FailingAuthenticationHelper extends AuthenticationHelper {\n        private final AuthenticationException toThrow;\n\n        FailingAuthenticationHelper(UserService userService, AuthenticationException toThrow) {\n            super(userService);\n            this.toThrow = toThrow;\n        }\n\n        @Override\n        public User getCurrentUser() {\n            throw toThrow;\n        }\n    }\n\n    @Test\n    void updateUserProfileRethrowsAuthenticationExceptionUnchangedAndDoesNotUpdate() {\n        RecordingUserService userService = new RecordingUserService();\n        AuthenticationException original = new AuthenticationException(\"Not authenticated\");\n        AuthController controller =\n                new AuthController(userService, new FailingAuthenticationHelper(userService, original));\n\n        RegisterRequest request = new RegisterRequest(\n                \"newname\", \"new@example.com\", \"Passw0rd!23\", \"First\", \"Last\");\n\n        AuthenticationException thrown =\n                assertThrows(AuthenticationException.class, () -> controller.updateUserProfile(request));\n\n        assertSame(original, thrown);\n        assertEquals(\"Not authenticated\", thrown.getMessage());\n        assertEquals(0, userService.updateCalls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5013,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1743,
+        "thinking_tokens": 542
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.exception.UserRegistrationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass AuthControllerMutaGate2Test {\n\n    @Test\n    void registerUserReturnsCreatedWithBodyAndWrapsIllegalArgumentException() {\n        AuthResponse expected = new AuthResponse(\n                UUID.randomUUID(), \"goodUser\", \"good@example.com\", \"Good\", \"User\",\n                null, \"token-123\", LocalDateTime.of(2030, 1, 1, 0, 0), \"Bearer\");\n\n        UserService userService = (UserService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{UserService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"registerUser\")) {\n                        RegisterRequest request = (RegisterRequest) args[0];\n                        if (\"badUser\".equals(request.username())) {\n                            throw new IllegalArgumentException(\"Username already exists\");\n                        }\n                        return expected;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        AuthController controller = new AuthController(userService, new AuthenticationHelper(userService));\n\n        RegisterRequest good = new RegisterRequest(\n                \"goodUser\", \"good@example.com\", \"Password1!\", \"Good\", \"User\");\n        ResponseEntity<AuthResponse> response = controller.registerUser(good);\n\n        assertEquals(HttpStatus.CREATED, response.getStatusCode());\n        assertSame(expected, response.getBody());\n\n        RegisterRequest bad = new RegisterRequest(\n                \"badUser\", \"bad@example.com\", \"Password1!\", \"Bad\", \"User\");\n        UserRegistrationException ex = assertThrows(UserRegistrationException.class,\n                () -> controller.registerUser(bad));\n\n        assertEquals(\"Registration failed: Username already exists\", ex.getMessage());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 856,
+        "cache_read_input_tokens": 4109,
+        "output_tokens": 1468,
+        "thinking_tokens": 476
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.exception.AuthenticationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.authentication.BadCredentialsException;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\nimport java.util.concurrent.atomic.AtomicReference;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass AuthControllerMutaGate3Test {\n\n    @Test\n    void authenticateUserReturnsOkOnSuccessAndTranslatesAuthFailures() {\n        AtomicReference<RuntimeException> toThrow = new AtomicReference<>();\n        AtomicReference<AuthResponse> toReturn = new AtomicReference<>();\n        AtomicReference<LoginRequest> received = new AtomicReference<>();\n\n        UserService userService = (UserService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {UserService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"authenticateUser\")) {\n                        received.set((LoginRequest) args[0]);\n                        RuntimeException ex = toThrow.get();\n                        if (ex != null) {\n                            throw ex;\n                        }\n                        return toReturn.get();\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        AuthController controller = new AuthController(userService, new AuthenticationHelper(userService));\n        LoginRequest request = new LoginRequest(\"someone\", \"secret-pass\");\n\n        // Success path\n        AuthResponse expected = new AuthResponse(UUID.randomUUID(), \"someone\", \"s@example.com\",\n                \"Some\", \"One\", null, \"jwt-token\", LocalDateTime.now().plusHours(1), \"Bearer\");\n        toReturn.set(expected);\n        ResponseEntity<AuthResponse> response = controller.authenticateUser(request);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertSame(request, received.get());\n\n        // UsernameNotFoundException is translated to a generic AuthenticationException\n        toThrow.set(new UsernameNotFoundException(\"no such user: someone\"));\n        AuthenticationException e1 = assertThrows(AuthenticationException.class,\n                () -> controller.authenticateUser(request));\n        assertEquals(\"Login failed\", e1.getMessage());\n        assertNull(e1.getCause());\n\n        // BadCredentialsException is translated likewise\n        toThrow.set(new BadCredentialsException(\"wrong password\"));\n        AuthenticationException e2 = assertThrows(AuthenticationException.class,\n                () -> controller.authenticateUser(request));\n        assertEquals(\"Login failed\", e2.getMessage());\n        assertNull(e2.getCause());\n\n        // Other exceptions are not translated\n        IllegalStateException other = new IllegalStateException(\"boom\");\n        toThrow.set(other);\n        IllegalStateException thrown = assertThrows(IllegalStateException.class,\n                () -> controller.authenticateUser(request));\n        assertSame(other, thrown);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 844,
+        "cache_read_input_tokens": 4109,
+        "output_tokens": 1946,
+        "thinking_tokens": 529
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.AuthenticationException;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.objenesis.ObjenesisStd;\n\nimport java.lang.reflect.Field;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass AuthControllerMutaGate4Test {\n\n    private static class StubUserService implements UserService {\n        final List<UUID> requestedProfileIds = new ArrayList<>();\n        UserProfileResponse profileToReturn;\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            requestedProfileIds.add(userId);\n            return profileToReturn;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    private static User userWithId(UUID id) throws Exception {\n        User user = new ObjenesisStd().newInstance(User.class);\n        Class<?> c = User.class;\n        while (c != null && c != Object.class) {\n            for (Field f : c.getDeclaredFields()) {\n                if (f.getType() == UUID.class) {\n                    f.setAccessible(true);\n                    f.set(user, id);\n                    return user;\n                }\n            }\n            c = c.getSuperclass();\n        }\n        throw new IllegalStateException(\"No UUID field found on User\");\n    }\n\n    @Test\n    void getUserProfileUsesCurrentUserIdAndPropagatesAuthenticationFailure() throws Exception {\n        UUID id = UUID.randomUUID();\n        User user = userWithId(id);\n        assertEquals(id, user.getId());\n\n        UserProfileResponse expected = new UserProfileResponse(\n                id, \"jdoe\", \"jdoe@example.com\", \"John\", \"Doe\", null, true, null, null);\n\n        StubUserService userService = new StubUserService();\n        userService.profileToReturn = expected;\n\n        AuthenticationHelper helper = new AuthenticationHelper(null) {\n            @Override\n            public User getCurrentUser() {\n                return user;\n            }\n        };\n\n        AuthController controller = new AuthController(userService, helper);\n\n        ResponseEntity<UserProfileResponse> response = controller.getUserProfile();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertEquals(1, userService.requestedProfileIds.size());\n        assertEquals(id, userService.requestedProfileIds.get(0));\n\n        // Authentication failure must propagate unchanged and not reach the service\n        AuthenticationException failure = new AuthenticationException(\"not authenticated\");\n        StubUserService untouchedService = new StubUserService();\n        AuthenticationHelper failingHelper = new AuthenticationHelper(null) {\n            @Override\n            public User getCurrentUser() {\n                throw failure;\n            }\n        };\n        AuthController failingController = new AuthController(untouchedService, failingHelper);\n\n        AuthenticationException thrown =\n                assertThrows(AuthenticationException.class, failingController::getUserProfile);\n        assertSame(failure, thrown);\n        assertTrue(untouchedService.requestedProfileIds.isEmpty());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 815,
+        "cache_read_input_tokens": 4109,
+        "output_tokens": 2676,
+        "thinking_tokens": 790
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

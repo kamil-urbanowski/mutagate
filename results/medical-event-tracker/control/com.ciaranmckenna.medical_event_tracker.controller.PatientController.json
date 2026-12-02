@@ -1,0 +1,191 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.7692307692307693,
+  "score_after": 0.8461538461538461,
+  "mutants_total": 13,
+  "undetected_before": 3,
+  "newly_detected": 1,
+  "candidates": 3,
+  "kept": 1,
+  "acceptance_rate": 0.3333333333333333,
+  "attempts_per_kept_test": 3.0,
+  "tokens": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7402,
+    "cache_read_input_tokens": 9750,
+    "output_tokens": 6007,
+    "thinking_tokens": 1249
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/PatientControllerMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "checkPatientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+          "line": 120,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::checkPatientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test#checkPatientExistsHandlesValidInvalidAndFailingServiceCalls",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True"
+          ]
+        },
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "checkPatientExists",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+          "line": 122,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            31
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::checkPatientExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test#checkPatientExistsHandlesValidInvalidAndFailingServiceCalls"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass PatientControllerMutaGate1Test {\n\n    private static class Recorder {\n        final List<Object[]> calls = new ArrayList<>();\n        boolean result = true;\n        boolean fail = false;\n    }\n\n    @Test\n    void checkPatientExistsHandlesValidInvalidAndFailingServiceCalls() {\n        Recorder recorder = new Recorder();\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"patientExists\")) {\n                        recorder.calls.add(args);\n                        if (recorder.fail) {\n                            throw new RuntimeException(\"boom\");\n                        }\n                        return recorder.result;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n        PatientController controller = new PatientController(service);\n        User user = new User();\n\n        // Valid date, service returns true\n        ResponseEntity<Boolean> response = controller.checkPatientExists(\"John\", \"Doe\", \"1990-05-17\", user);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertEquals(Boolean.TRUE, response.getBody());\n        assertEquals(1, recorder.calls.size());\n        Object[] args = recorder.calls.get(0);\n        assertEquals(\"John\", args[0]);\n        assertEquals(\"Doe\", args[1]);\n        assertEquals(LocalDate.of(1990, 5, 17), args[2]);\n        assertSame(user, args[3]);\n\n        // Valid date, service returns false\n        recorder.result = false;\n        response = controller.checkPatientExists(\"Jane\", \"Roe\", \"2000-01-02\", user);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertEquals(Boolean.FALSE, response.getBody());\n        assertEquals(2, recorder.calls.size());\n\n        // Unparseable date: bad request and service never invoked\n        response = controller.checkPatientExists(\"John\", \"Doe\", \"17/05/1990\", user);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(2, recorder.calls.size());\n\n        // Service throws: bad request\n        recorder.fail = true;\n        response = controller.checkPatientExists(\"John\", \"Doe\", \"1990-05-17\", user);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        assertNull(response.getBody());\n        assertTrue(response.getStatusCode().is4xxClientError());\n        assertEquals(3, recorder.calls.size());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/PatientControllerMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "getActivePatients",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;II)Lorg/springframework/http/ResponseEntity;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::getActivePatients",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate2Test#getActivePatientsPassesUserToServiceAndPaginatesWithGivenPageAndSize",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PaginatedResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass PatientControllerMutaGate2Test {\n\n    static class StubPatientService implements PatientService {\n        final List<PatientResponse> toReturn;\n        final List<User> usersSeen = new ArrayList<>();\n\n        StubPatientService(List<PatientResponse> toReturn) {\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public List<PatientResponse> getActivePatients(User user) {\n            usersSeen.add(user);\n            return toReturn;\n        }\n\n        @Override\n        public PatientResponse createPatient(PatientCreateRequest request, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getAllPatients(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public PatientResponse getPatientById(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public PatientResponse updatePatient(UUID patientId, PatientUpdateRequest request, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deletePatient(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> searchPatientsByName(String searchTerm, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> findPatientsByAgeRange(int minAge, int maxAge, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getPatientsWithActiveMedications(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public long getActivePatientCount(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean patientExists(String firstName, String lastName, LocalDate dateOfBirth, User user) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    private static PatientResponse patient(String first, String last) {\n        return new PatientResponse(\n                UUID.randomUUID(),\n                first,\n                last,\n                first + \" \" + last,\n                LocalDate.of(1990, 1, 1),\n                35,\n                null,\n                new BigDecimal(\"70.0\"),\n                new BigDecimal(\"175.0\"),\n                null,\n                null,\n                true,\n                0,\n                LocalDateTime.of(2024, 1, 1, 0, 0),\n                LocalDateTime.of(2024, 1, 1, 0, 0));\n    }\n\n    @Test\n    void getActivePatientsPassesUserToServiceAndPaginatesWithGivenPageAndSize() {\n        List<PatientResponse> patients = List.of(\n                patient(\"Ann\", \"One\"),\n                patient(\"Bob\", \"Two\"),\n                patient(\"Cat\", \"Three\"));\n        StubPatientService service = new StubPatientService(patients);\n        PatientController controller = new PatientController(service);\n        User user = new User();\n\n        ResponseEntity<PaginatedResponse<PatientResponse>> response =\n                controller.getActivePatients(user, 1, 2);\n\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertNotNull(response.getBody());\n        assertEquals(PaginatedResponse.of(patients, 1, 2), response.getBody());\n        assertEquals(1, service.usersSeen.size());\n        assertSame(user, service.usersSeen.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/PatientControllerMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "PatientController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientController",
+          "mutated_method": "updatePatient",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lorg/springframework/http/ResponseEntity;",
+          "line": 69,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/PatientController::updatePatient",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate3Test#updatePatientDelegatesToServiceAndReturnsOkWithServiceResponse",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.PatientNotFoundException;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass PatientControllerMutaGate3Test {\n\n    private static class StubPatientService implements PatientService {\n        int updateCalls = 0;\n        UUID receivedId;\n        PatientUpdateRequest receivedRequest;\n        User receivedUser;\n        PatientResponse toReturn;\n        RuntimeException toThrow;\n\n        @Override\n        public PatientResponse updatePatient(UUID patientId, PatientUpdateRequest request, User user) {\n            updateCalls++;\n            receivedId = patientId;\n            receivedRequest = request;\n            receivedUser = user;\n            if (toThrow != null) {\n                throw toThrow;\n            }\n            return toReturn;\n        }\n\n        @Override\n        public PatientResponse createPatient(PatientCreateRequest request, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getActivePatients(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getAllPatients(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public PatientResponse getPatientById(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deletePatient(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> searchPatientsByName(String searchTerm, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> findPatientsByAgeRange(int minAge, int maxAge, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getPatientsWithActiveMedications(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public long getActivePatientCount(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean patientExists(String firstName, String lastName, LocalDate dateOfBirth, User user) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void updatePatientDelegatesToServiceAndReturnsOkWithServiceResponse() {\n        StubPatientService service = new StubPatientService();\n        PatientController controller = new PatientController(service);\n\n        UUID patientId = UUID.randomUUID();\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        PatientUpdateRequest request = new PatientUpdateRequest(\n                \"Jane\", \"Smith\", LocalDate.of(1990, 5, 17), null,\n                new BigDecimal(\"65.5\"), new BigDecimal(\"170.0\"), \"updated notes\");\n        PatientResponse expected = new PatientResponse(\n                patientId, \"Jane\", \"Smith\", \"Jane Smith\", LocalDate.of(1990, 5, 17), 30, null,\n                new BigDecimal(\"65.5\"), new BigDecimal(\"170.0\"), new BigDecimal(\"22.7\"),\n                \"updated notes\", true, 2, LocalDateTime.of(2020, 1, 1, 0, 0),\n                LocalDateTime.of(2020, 2, 2, 0, 0));\n        service.toReturn = expected;\n\n        ResponseEntity<PatientResponse> result = controller.updatePatient(patientId, request, user);\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertEquals(1, service.updateCalls);\n        assertSame(patientId, service.receivedId);\n        assertSame(request, service.receivedRequest);\n        assertSame(user, service.receivedUser);\n\n        PatientNotFoundException notFound = new PatientNotFoundException(patientId);\n        service.toThrow = notFound;\n        PatientNotFoundException thrown = assertThrows(PatientNotFoundException.class,\n                () -> controller.updatePatient(patientId, request, user));\n        assertSame(notFound, thrown);\n        assertEquals(2, service.updateCalls);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass PatientControllerMutaGate1Test {\n\n    private static class Recorder {\n        final List<Object[]> calls = new ArrayList<>();\n        boolean result = true;\n        boolean fail = false;\n    }\n\n    @Test\n    void checkPatientExistsHandlesValidInvalidAndFailingServiceCalls() {\n        Recorder recorder = new Recorder();\n        PatientService service = (PatientService) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {PatientService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"patientExists\")) {\n                        recorder.calls.add(args);\n                        if (recorder.fail) {\n                            throw new RuntimeException(\"boom\");\n                        }\n                        return recorder.result;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n        PatientController controller = new PatientController(service);\n        User user = new User();\n\n        // Valid date, service returns true\n        ResponseEntity<Boolean> response = controller.checkPatientExists(\"John\", \"Doe\", \"1990-05-17\", user);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertEquals(Boolean.TRUE, response.getBody());\n        assertEquals(1, recorder.calls.size());\n        Object[] args = recorder.calls.get(0);\n        assertEquals(\"John\", args[0]);\n        assertEquals(\"Doe\", args[1]);\n        assertEquals(LocalDate.of(1990, 5, 17), args[2]);\n        assertSame(user, args[3]);\n\n        // Valid date, service returns false\n        recorder.result = false;\n        response = controller.checkPatientExists(\"Jane\", \"Roe\", \"2000-01-02\", user);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertEquals(Boolean.FALSE, response.getBody());\n        assertEquals(2, recorder.calls.size());\n\n        // Unparseable date: bad request and service never invoked\n        response = controller.checkPatientExists(\"John\", \"Doe\", \"17/05/1990\", user);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(2, recorder.calls.size());\n\n        // Service throws: bad request\n        recorder.fail = true;\n        response = controller.checkPatientExists(\"John\", \"Doe\", \"1990-05-17\", user);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        assertNull(response.getBody());\n        assertTrue(response.getStatusCode().is4xxClientError());\n        assertEquals(3, recorder.calls.size());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5753,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1652,
+        "thinking_tokens": 418
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PaginatedResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass PatientControllerMutaGate2Test {\n\n    static class StubPatientService implements PatientService {\n        final List<PatientResponse> toReturn;\n        final List<User> usersSeen = new ArrayList<>();\n\n        StubPatientService(List<PatientResponse> toReturn) {\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public List<PatientResponse> getActivePatients(User user) {\n            usersSeen.add(user);\n            return toReturn;\n        }\n\n        @Override\n        public PatientResponse createPatient(PatientCreateRequest request, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getAllPatients(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public PatientResponse getPatientById(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public PatientResponse updatePatient(UUID patientId, PatientUpdateRequest request, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deletePatient(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> searchPatientsByName(String searchTerm, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> findPatientsByAgeRange(int minAge, int maxAge, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getPatientsWithActiveMedications(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public long getActivePatientCount(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean patientExists(String firstName, String lastName, LocalDate dateOfBirth, User user) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    private static PatientResponse patient(String first, String last) {\n        return new PatientResponse(\n                UUID.randomUUID(),\n                first,\n                last,\n                first + \" \" + last,\n                LocalDate.of(1990, 1, 1),\n                35,\n                null,\n                new BigDecimal(\"70.0\"),\n                new BigDecimal(\"175.0\"),\n                null,\n                null,\n                true,\n                0,\n                LocalDateTime.of(2024, 1, 1, 0, 0),\n                LocalDateTime.of(2024, 1, 1, 0, 0));\n    }\n\n    @Test\n    void getActivePatientsPassesUserToServiceAndPaginatesWithGivenPageAndSize() {\n        List<PatientResponse> patients = List.of(\n                patient(\"Ann\", \"One\"),\n                patient(\"Bob\", \"Two\"),\n                patient(\"Cat\", \"Three\"));\n        StubPatientService service = new StubPatientService(patients);\n        PatientController controller = new PatientController(service);\n        User user = new User();\n\n        ResponseEntity<PaginatedResponse<PatientResponse>> response =\n                controller.getActivePatients(user, 1, 2);\n\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertNotNull(response.getBody());\n        assertEquals(PaginatedResponse.of(patients, 1, 2), response.getBody());\n        assertEquals(1, service.usersSeen.size());\n        assertSame(user, service.usersSeen.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 846,
+        "cache_read_input_tokens": 4875,
+        "output_tokens": 2192,
+        "thinking_tokens": 557
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.PatientControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.exception.PatientNotFoundException;\nimport com.ciaranmckenna.medical_event_tracker.service.PatientService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass PatientControllerMutaGate3Test {\n\n    private static class StubPatientService implements PatientService {\n        int updateCalls = 0;\n        UUID receivedId;\n        PatientUpdateRequest receivedRequest;\n        User receivedUser;\n        PatientResponse toReturn;\n        RuntimeException toThrow;\n\n        @Override\n        public PatientResponse updatePatient(UUID patientId, PatientUpdateRequest request, User user) {\n            updateCalls++;\n            receivedId = patientId;\n            receivedRequest = request;\n            receivedUser = user;\n            if (toThrow != null) {\n                throw toThrow;\n            }\n            return toReturn;\n        }\n\n        @Override\n        public PatientResponse createPatient(PatientCreateRequest request, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getActivePatients(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getAllPatients(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public PatientResponse getPatientById(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deletePatient(UUID patientId, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> searchPatientsByName(String searchTerm, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> findPatientsByAgeRange(int minAge, int maxAge, User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<PatientResponse> getPatientsWithActiveMedications(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public long getActivePatientCount(User user) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean patientExists(String firstName, String lastName, LocalDate dateOfBirth, User user) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void updatePatientDelegatesToServiceAndReturnsOkWithServiceResponse() {\n        StubPatientService service = new StubPatientService();\n        PatientController controller = new PatientController(service);\n\n        UUID patientId = UUID.randomUUID();\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        PatientUpdateRequest request = new PatientUpdateRequest(\n                \"Jane\", \"Smith\", LocalDate.of(1990, 5, 17), null,\n                new BigDecimal(\"65.5\"), new BigDecimal(\"170.0\"), \"updated notes\");\n        PatientResponse expected = new PatientResponse(\n                patientId, \"Jane\", \"Smith\", \"Jane Smith\", LocalDate.of(1990, 5, 17), 30, null,\n                new BigDecimal(\"65.5\"), new BigDecimal(\"170.0\"), new BigDecimal(\"22.7\"),\n                \"updated notes\", true, 2, LocalDateTime.of(2020, 1, 1, 0, 0),\n                LocalDateTime.of(2020, 2, 2, 0, 0));\n        service.toReturn = expected;\n\n        ResponseEntity<PatientResponse> result = controller.updatePatient(patientId, request, user);\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertEquals(1, service.updateCalls);\n        assertSame(patientId, service.receivedId);\n        assertSame(request, service.receivedRequest);\n        assertSame(user, service.receivedUser);\n\n        PatientNotFoundException notFound = new PatientNotFoundException(patientId);\n        service.toThrow = notFound;\n        PatientNotFoundException thrown = assertThrows(PatientNotFoundException.class,\n                () -> controller.updatePatient(patientId, request, user));\n        assertSame(notFound, thrown);\n        assertEquals(2, service.updateCalls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 803,
+        "cache_read_input_tokens": 4875,
+        "output_tokens": 2163,
+        "thinking_tokens": 274
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}
