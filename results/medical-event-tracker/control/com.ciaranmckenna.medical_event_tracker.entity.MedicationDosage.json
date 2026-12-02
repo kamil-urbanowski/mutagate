@@ -1,0 +1,877 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.7619047619047619,
+  "score_after": 0.9047619047619048,
+  "mutants_total": 21,
+  "undetected_before": 5,
+  "newly_detected": 3,
+  "candidates": 5,
+  "kept": 2,
+  "acceptance_rate": 0.4,
+  "attempts_per_kept_test": 2.5,
+  "tokens": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 31257,
+    "cache_read_input_tokens": 108916,
+    "output_tokens": 5249,
+    "thinking_tokens": 609
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicationDosageMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "toString",
+          "method_description": "()Ljava/lang/String;",
+          "line": 234,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            29
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::toString",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate1Test#toString_hasExactFormatWithAllFieldsAndOmitsNotesAndUpdatedAt",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_ToString_ContainsKeyFields"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass MedicationDosageMutaGate1Test {\n\n    @Test\n    void toString_hasExactFormatWithAllFieldsAndOmitsNotesAndUpdatedAt() {\n        UUID id = UUID.fromString(\"11111111-1111-1111-1111-111111111111\");\n        UUID patientId = UUID.fromString(\"22222222-2222-2222-2222-222222222222\");\n        UUID medicationId = UUID.fromString(\"33333333-3333-3333-3333-333333333333\");\n        LocalDateTime administrationTime = LocalDateTime.of(2024, 3, 15, 8, 30, 0);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 15, 9, 0, 0);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 3, 16, 10, 15, 0);\n\n        MedicationDosage dosage = new MedicationDosage(\n                patientId, medicationId, administrationTime,\n                new BigDecimal(\"7.50\"), \"mg\", DosageSchedule.BEDTIME,\n                true, \"SECRET-NOTE-TEXT\");\n        dosage.setId(id);\n        dosage.setCreatedAt(createdAt);\n        dosage.setUpdatedAt(updatedAt);\n\n        String expected = \"MedicationDosage{\"\n                + \"id=11111111-1111-1111-1111-111111111111\"\n                + \", patientId=22222222-2222-2222-2222-222222222222\"\n                + \", medicationId=33333333-3333-3333-3333-333333333333\"\n                + \", administrationTime=2024-03-15T08:30\"\n                + \", dosageAmount=7.50\"\n                + \", dosageUnit='mg'\"\n                + \", schedule=BEDTIME\"\n                + \", administered=true\"\n                + \", createdAt=2024-03-15T09:00\"\n                + \"}\";\n\n        String actual = dosage.toString();\n\n        assertEquals(expected, actual);\n        assertFalse(actual.contains(\"SECRET-NOTE-TEXT\"));\n        assertFalse(actual.contains(\"2024-03-16\"));\n\n        MedicationDosage empty = new MedicationDosage();\n        assertEquals(\"MedicationDosage{id=null, patientId=null, medicationId=null, \"\n                + \"administrationTime=null, dosageAmount=null, dosageUnit='null', \"\n                + \"schedule=null, administered=false, createdAt=null}\", empty.toString());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicationDosageMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getAdministrationTime",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getAdministrationTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getDosageAmount",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 147,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getDosageAmount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndAdministrationTimeBetween_ReturnsDosagesInDateRange",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndMedicationId_ReturnsDosagesForPatientAndMedication",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdOrderByAdministrationTimeDesc_ReturnsDosagesInDescendingOrder",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientId_ReturnsDosagesForPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getDosageUnit",
+          "method_description": "()Ljava/lang/String;",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getDosageUnit",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getMedicationId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 139,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getNotes",
+          "method_description": "()Ljava/lang/String;",
+          "line": 163,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#updateMedicationDosage_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getPatientId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getSchedule",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/DosageSchedule;",
+          "line": 155,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getSchedule",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndSchedule_ReturnsDosagesForSchedule"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "isAdministered",
+          "method_description": "()Z",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::isAdministered",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndAdministered_ReturnsDosagesByAdministrationStatus",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#markDosageAsAdministered_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "isAdministered",
+          "method_description": "()Z",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::isAdministered",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageMutaGate2Test {\n\n    @Test\n    void eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.now().minusHours(3);\n        BigDecimal amount = new BigDecimal(\"12.345\");\n\n        MedicationDosage administered = new MedicationDosage(\n                patientId, medicationId, time, amount, \"mg\", DosageSchedule.BEDTIME, true, \"Given with water\");\n\n        assertSame(patientId, administered.getPatientId());\n        assertSame(medicationId, administered.getMedicationId());\n        assertSame(time, administered.getAdministrationTime());\n        assertSame(amount, administered.getDosageAmount());\n        assertEquals(\"mg\", administered.getDosageUnit());\n        assertEquals(DosageSchedule.BEDTIME, administered.getSchedule());\n        assertTrue(administered.isAdministered());\n        assertEquals(\"Given with water\", administered.getNotes());\n        assertNull(administered.getId());\n        assertNull(administered.getCreatedAt());\n        assertNull(administered.getUpdatedAt());\n\n        MedicationDosage pending = new MedicationDosage(\n                patientId, medicationId, time, amount, \"ml\", DosageSchedule.EVERY_8_HOURS, false, null);\n\n        assertFalse(pending.isAdministered());\n        assertNull(pending.getNotes());\n        assertEquals(\"ml\", pending.getDosageUnit());\n        assertEquals(DosageSchedule.EVERY_8_HOURS, pending.getSchedule());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicationDosageMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getAdministrationTime",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getAdministrationTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getDosageAmount",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 147,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getDosageAmount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndAdministrationTimeBetween_ReturnsDosagesInDateRange",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndMedicationId_ReturnsDosagesForPatientAndMedication",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdOrderByAdministrationTimeDesc_ReturnsDosagesInDescendingOrder",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientId_ReturnsDosagesForPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getDosageUnit",
+          "method_description": "()Ljava/lang/String;",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getDosageUnit",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getMedicationId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 139,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getNotes",
+          "method_description": "()Ljava/lang/String;",
+          "line": 163,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#updateMedicationDosage_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getPatientId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getSchedule",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/DosageSchedule;",
+          "line": 155,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getSchedule",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndSchedule_ReturnsDosagesForSchedule"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "isAdministered",
+          "method_description": "()Z",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::isAdministered",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationDosageMutaGate3Test {\n\n    @Test\n    void sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2024, 3, 15, 8, 30, 45);\n        BigDecimal amount = new BigDecimal(\"2.500\");\n        String unit = \"tablet\";\n\n        MedicationDosage dosage = new MedicationDosage(\n                patientId, medicationId, time, amount, unit, DosageSchedule.BEDTIME);\n\n        // Same instances stored, no copying or transformation\n        assertSame(patientId, dosage.getPatientId());\n        assertSame(medicationId, dosage.getMedicationId());\n        assertSame(time, dosage.getAdministrationTime());\n        assertSame(amount, dosage.getDosageAmount());\n        assertSame(unit, dosage.getDosageUnit());\n        assertEquals(DosageSchedule.BEDTIME, dosage.getSchedule());\n\n        // Scale is preserved\n        assertEquals(3, dosage.getDosageAmount().scale());\n        assertEquals(\"2.500\", dosage.getDosageAmount().toString());\n\n        // Fields not covered by this constructor stay unset\n        assertNull(dosage.getNotes());\n        assertNull(dosage.getId());\n        assertNull(dosage.getCreatedAt());\n        assertNull(dosage.getUpdatedAt());\n        assertFalse(dosage.isAdministered());\n\n        // Constructor does not validate: null arguments are accepted as-is\n        MedicationDosage empty = new MedicationDosage(null, null, null, null, null, null);\n        assertNull(empty.getPatientId());\n        assertNull(empty.getMedicationId());\n        assertNull(empty.getAdministrationTime());\n        assertNull(empty.getDosageAmount());\n        assertNull(empty.getDosageUnit());\n        assertNull(empty.getSchedule());\n        assertFalse(empty.isAdministered());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicationDosageMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 221,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Inequality_DifferentIds"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 222,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Equality_BasedOnId"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 222,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Equality_BasedOnId"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 221,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#createMedicationDosage_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#getMedicationDosageById_Found_ReturnsDosage",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#getMedicationDosagesByPatientId_ReturnsDosages"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 224,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Equality_BasedOnId"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 222,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "equals",
+          "method_description": "(Ljava/lang/Object;)Z",
+          "line": 224,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            35
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::equals",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test#equals_coversReflexiveNullTypeAndIdEdgeCases",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Inequality_DifferentIds"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageMutaGate4Test {\n\n    static class SubDosage extends MedicationDosage {\n    }\n\n    @SuppressWarnings({\"EqualsWithItself\", \"ConstantConditions\", \"SimplifiableAssertion\"})\n    @Test\n    void equals_coversReflexiveNullTypeAndIdEdgeCases() {\n        UUID id = UUID.randomUUID();\n\n        MedicationDosage a = new MedicationDosage();\n        a.setId(id);\n        a.setPatientId(UUID.randomUUID());\n        a.setDosageAmount(new BigDecimal(\"1.0\"));\n        a.setDosageUnit(\"mg\");\n        a.setSchedule(DosageSchedule.AM);\n        a.setAdministrationTime(LocalDateTime.now().minusHours(1));\n\n        // reflexive\n        assertTrue(a.equals(a));\n\n        // null and different type\n        assertFalse(a.equals(null));\n        assertFalse(a.equals(\"not a dosage\"));\n        assertFalse(a.equals(id));\n\n        // same id, entirely different other fields -> equal, symmetric, same hash\n        MedicationDosage b = new MedicationDosage(\n                UUID.randomUUID(), UUID.randomUUID(), LocalDateTime.now().minusDays(3),\n                new BigDecimal(\"99.5\"), \"ml\", DosageSchedule.PM, true, \"other notes\");\n        b.setId(id);\n        assertTrue(a.equals(b));\n        assertTrue(b.equals(a));\n        assertEquals(a.hashCode(), b.hashCode());\n\n        // same id but subclass instance -> not equal in either direction\n        SubDosage sub = new SubDosage();\n        sub.setId(id);\n        assertFalse(a.equals(sub));\n        assertFalse(sub.equals(a));\n\n        // one null id vs non-null id -> not equal in either direction\n        MedicationDosage noId = new MedicationDosage();\n        assertFalse(noId.equals(a));\n        assertFalse(a.equals(noId));\n\n        // both null ids -> equal (Objects.equals semantics), even with differing fields\n        MedicationDosage noId2 = new MedicationDosage();\n        noId2.setNotes(\"different\");\n        assertTrue(noId.equals(noId2));\n        assertTrue(noId2.equals(noId));\n        assertEquals(noId.hashCode(), noId2.hashCode());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/entity/MedicationDosageMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getAdministrationTime",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getAdministrationTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_MixedEventAndDosage_CorrectlyAssignsBMI"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getCreatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 167,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getCreatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getDosageAmount",
+          "method_description": "()Ljava/math/BigDecimal;",
+          "line": 147,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getDosageAmount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndAdministrationTimeBetween_ReturnsDosagesInDateRange",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndMedicationId_ReturnsDosagesForPatientAndMedication",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdOrderByAdministrationTimeDesc_ReturnsDosagesInDescendingOrder",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientId_ReturnsDosagesForPatient",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getDosageUnit",
+          "method_description": "()Ljava/lang/String;",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getDosageUnit",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getMedicationId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 139,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getNotes",
+          "method_description": "()Ljava/lang/String;",
+          "line": 163,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#updateMedicationDosage_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getPatientId",
+          "method_description": "()Ljava/util/UUID;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getSchedule",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/DosageSchedule;",
+          "line": 155,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getSchedule",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test#sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Constructor_Success",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndSchedule_ReturnsDosagesForSchedule"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "getUpdatedAt",
+          "method_description": "()Ljava/time/LocalDateTime;",
+          "line": 171,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::getUpdatedAt",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched"
+          ]
+        },
+        {
+          "source_file": "MedicationDosage.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage",
+          "mutated_method": "isAdministered",
+          "method_description": "()Z",
+          "line": 159,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::isAdministered",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test#eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test#onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched",
+            "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageTest#medicationDosage_Creation_Success",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepositoryTest#findByPatientIdAndAdministered_ReturnsDosagesByAdministrationStatus",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicationDosageServiceImplTest#markDosageAsAdministered_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageMutaGate5Test {\n\n    @Test\n    void onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime administrationTime = LocalDateTime.now().minusHours(1);\n        MedicationDosage dosage = new MedicationDosage(\n                patientId, medicationId, administrationTime,\n                new BigDecimal(\"10.5\"), \"mg\", DosageSchedule.AM, true, \"note\");\n\n        LocalDateTime before = LocalDateTime.now();\n        dosage.onCreate();\n        LocalDateTime after = LocalDateTime.now();\n\n        assertNotNull(dosage.getCreatedAt());\n        assertNotNull(dosage.getUpdatedAt());\n        assertFalse(dosage.getCreatedAt().isBefore(before));\n        assertFalse(dosage.getCreatedAt().isAfter(after));\n        assertFalse(dosage.getUpdatedAt().isBefore(before));\n        assertFalse(dosage.getUpdatedAt().isAfter(after));\n        assertFalse(dosage.getUpdatedAt().isBefore(dosage.getCreatedAt().minusSeconds(1)));\n        assertTrue(Math.abs(java.time.Duration.between(dosage.getCreatedAt(), dosage.getUpdatedAt()).toSeconds()) < 1);\n\n        assertEquals(patientId, dosage.getPatientId());\n        assertEquals(medicationId, dosage.getMedicationId());\n        assertEquals(administrationTime, dosage.getAdministrationTime());\n        assertEquals(0, new BigDecimal(\"10.5\").compareTo(dosage.getDosageAmount()));\n        assertEquals(\"mg\", dosage.getDosageUnit());\n        assertEquals(DosageSchedule.AM, dosage.getSchedule());\n        assertTrue(dosage.isAdministered());\n        assertEquals(\"note\", dosage.getNotes());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass MedicationDosageMutaGate1Test {\n\n    @Test\n    void toString_hasExactFormatWithAllFieldsAndOmitsNotesAndUpdatedAt() {\n        UUID id = UUID.fromString(\"11111111-1111-1111-1111-111111111111\");\n        UUID patientId = UUID.fromString(\"22222222-2222-2222-2222-222222222222\");\n        UUID medicationId = UUID.fromString(\"33333333-3333-3333-3333-333333333333\");\n        LocalDateTime administrationTime = LocalDateTime.of(2024, 3, 15, 8, 30, 0);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 15, 9, 0, 0);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 3, 16, 10, 15, 0);\n\n        MedicationDosage dosage = new MedicationDosage(\n                patientId, medicationId, administrationTime,\n                new BigDecimal(\"7.50\"), \"mg\", DosageSchedule.BEDTIME,\n                true, \"SECRET-NOTE-TEXT\");\n        dosage.setId(id);\n        dosage.setCreatedAt(createdAt);\n        dosage.setUpdatedAt(updatedAt);\n\n        String expected = \"MedicationDosage{\"\n                + \"id=11111111-1111-1111-1111-111111111111\"\n                + \", patientId=22222222-2222-2222-2222-222222222222\"\n                + \", medicationId=33333333-3333-3333-3333-333333333333\"\n                + \", administrationTime=2024-03-15T08:30\"\n                + \", dosageAmount=7.50\"\n                + \", dosageUnit='mg'\"\n                + \", schedule=BEDTIME\"\n                + \", administered=true\"\n                + \", createdAt=2024-03-15T09:00\"\n                + \"}\";\n\n        String actual = dosage.toString();\n\n        assertEquals(expected, actual);\n        assertFalse(actual.contains(\"SECRET-NOTE-TEXT\"));\n        assertFalse(actual.contains(\"2024-03-16\"));\n\n        MedicationDosage empty = new MedicationDosage();\n        assertEquals(\"MedicationDosage{id=null, patientId=null, medicationId=null, \"\n                + \"administrationTime=null, dosageAmount=null, dosageUnit='null', \"\n                + \"schedule=null, administered=false, createdAt=null}\", empty.toString());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 28072,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1171,
+        "thinking_tokens": 193
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageMutaGate2Test {\n\n    @Test\n    void eightArgConstructor_setsAllFieldsIncludingAdministeredAndNotes() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.now().minusHours(3);\n        BigDecimal amount = new BigDecimal(\"12.345\");\n\n        MedicationDosage administered = new MedicationDosage(\n                patientId, medicationId, time, amount, \"mg\", DosageSchedule.BEDTIME, true, \"Given with water\");\n\n        assertSame(patientId, administered.getPatientId());\n        assertSame(medicationId, administered.getMedicationId());\n        assertSame(time, administered.getAdministrationTime());\n        assertSame(amount, administered.getDosageAmount());\n        assertEquals(\"mg\", administered.getDosageUnit());\n        assertEquals(DosageSchedule.BEDTIME, administered.getSchedule());\n        assertTrue(administered.isAdministered());\n        assertEquals(\"Given with water\", administered.getNotes());\n        assertNull(administered.getId());\n        assertNull(administered.getCreatedAt());\n        assertNull(administered.getUpdatedAt());\n\n        MedicationDosage pending = new MedicationDosage(\n                patientId, medicationId, time, amount, \"ml\", DosageSchedule.EVERY_8_HOURS, false, null);\n\n        assertFalse(pending.isAdministered());\n        assertNull(pending.getNotes());\n        assertEquals(\"ml\", pending.getDosageUnit());\n        assertEquals(DosageSchedule.EVERY_8_HOURS, pending.getSchedule());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 865,
+        "cache_read_input_tokens": 27229,
+        "output_tokens": 813,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationDosageMutaGate3Test {\n\n    @Test\n    void sixArgConstructor_leavesUnsetFieldsNullAndStoresReferencesAsGiven() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2024, 3, 15, 8, 30, 45);\n        BigDecimal amount = new BigDecimal(\"2.500\");\n        String unit = \"tablet\";\n\n        MedicationDosage dosage = new MedicationDosage(\n                patientId, medicationId, time, amount, unit, DosageSchedule.BEDTIME);\n\n        // Same instances stored, no copying or transformation\n        assertSame(patientId, dosage.getPatientId());\n        assertSame(medicationId, dosage.getMedicationId());\n        assertSame(time, dosage.getAdministrationTime());\n        assertSame(amount, dosage.getDosageAmount());\n        assertSame(unit, dosage.getDosageUnit());\n        assertEquals(DosageSchedule.BEDTIME, dosage.getSchedule());\n\n        // Scale is preserved\n        assertEquals(3, dosage.getDosageAmount().scale());\n        assertEquals(\"2.500\", dosage.getDosageAmount().toString());\n\n        // Fields not covered by this constructor stay unset\n        assertNull(dosage.getNotes());\n        assertNull(dosage.getId());\n        assertNull(dosage.getCreatedAt());\n        assertNull(dosage.getUpdatedAt());\n        assertFalse(dosage.isAdministered());\n\n        // Constructor does not validate: null arguments are accepted as-is\n        MedicationDosage empty = new MedicationDosage(null, null, null, null, null, null);\n        assertNull(empty.getPatientId());\n        assertNull(empty.getMedicationId());\n        assertNull(empty.getAdministrationTime());\n        assertNull(empty.getDosageAmount());\n        assertNull(empty.getDosageUnit());\n        assertNull(empty.getSchedule());\n        assertFalse(empty.isAdministered());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 840,
+        "cache_read_input_tokens": 27229,
+        "output_tokens": 1138,
+        "thinking_tokens": 210
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageMutaGate4Test {\n\n    static class SubDosage extends MedicationDosage {\n    }\n\n    @SuppressWarnings({\"EqualsWithItself\", \"ConstantConditions\", \"SimplifiableAssertion\"})\n    @Test\n    void equals_coversReflexiveNullTypeAndIdEdgeCases() {\n        UUID id = UUID.randomUUID();\n\n        MedicationDosage a = new MedicationDosage();\n        a.setId(id);\n        a.setPatientId(UUID.randomUUID());\n        a.setDosageAmount(new BigDecimal(\"1.0\"));\n        a.setDosageUnit(\"mg\");\n        a.setSchedule(DosageSchedule.AM);\n        a.setAdministrationTime(LocalDateTime.now().minusHours(1));\n\n        // reflexive\n        assertTrue(a.equals(a));\n\n        // null and different type\n        assertFalse(a.equals(null));\n        assertFalse(a.equals(\"not a dosage\"));\n        assertFalse(a.equals(id));\n\n        // same id, entirely different other fields -> equal, symmetric, same hash\n        MedicationDosage b = new MedicationDosage(\n                UUID.randomUUID(), UUID.randomUUID(), LocalDateTime.now().minusDays(3),\n                new BigDecimal(\"99.5\"), \"ml\", DosageSchedule.PM, true, \"other notes\");\n        b.setId(id);\n        assertTrue(a.equals(b));\n        assertTrue(b.equals(a));\n        assertEquals(a.hashCode(), b.hashCode());\n\n        // same id but subclass instance -> not equal in either direction\n        SubDosage sub = new SubDosage();\n        sub.setId(id);\n        assertFalse(a.equals(sub));\n        assertFalse(sub.equals(a));\n\n        // one null id vs non-null id -> not equal in either direction\n        MedicationDosage noId = new MedicationDosage();\n        assertFalse(noId.equals(a));\n        assertFalse(a.equals(noId));\n\n        // both null ids -> equal (Objects.equals semantics), even with differing fields\n        MedicationDosage noId2 = new MedicationDosage();\n        noId2.setNotes(\"different\");\n        assertTrue(noId.equals(noId2));\n        assertTrue(noId2.equals(noId));\n        assertEquals(noId.hashCode(), noId2.hashCode());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 757,
+        "cache_read_input_tokens": 27229,
+        "output_tokens": 1194,
+        "thinking_tokens": 206
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.entity.MedicationDosageMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.entity;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationDosageMutaGate5Test {\n\n    @Test\n    void onCreate_setsCreatedAtAndUpdatedAtToCurrentTimeAndLeavesOtherFieldsUntouched() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime administrationTime = LocalDateTime.now().minusHours(1);\n        MedicationDosage dosage = new MedicationDosage(\n                patientId, medicationId, administrationTime,\n                new BigDecimal(\"10.5\"), \"mg\", DosageSchedule.AM, true, \"note\");\n\n        LocalDateTime before = LocalDateTime.now();\n        dosage.onCreate();\n        LocalDateTime after = LocalDateTime.now();\n\n        assertNotNull(dosage.getCreatedAt());\n        assertNotNull(dosage.getUpdatedAt());\n        assertFalse(dosage.getCreatedAt().isBefore(before));\n        assertFalse(dosage.getCreatedAt().isAfter(after));\n        assertFalse(dosage.getUpdatedAt().isBefore(before));\n        assertFalse(dosage.getUpdatedAt().isAfter(after));\n        assertFalse(dosage.getUpdatedAt().isBefore(dosage.getCreatedAt().minusSeconds(1)));\n        assertTrue(Math.abs(java.time.Duration.between(dosage.getCreatedAt(), dosage.getUpdatedAt()).toSeconds()) < 1);\n\n        assertEquals(patientId, dosage.getPatientId());\n        assertEquals(medicationId, dosage.getMedicationId());\n        assertEquals(administrationTime, dosage.getAdministrationTime());\n        assertEquals(0, new BigDecimal(\"10.5\").compareTo(dosage.getDosageAmount()));\n        assertEquals(\"mg\", dosage.getDosageUnit());\n        assertEquals(DosageSchedule.AM, dosage.getSchedule());\n        assertTrue(dosage.isAdministered());\n        assertEquals(\"note\", dosage.getNotes());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 723,
+        "cache_read_input_tokens": 27229,
+        "output_tokens": 933,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

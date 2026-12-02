@@ -1,0 +1,483 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.2,
+  "score_after": 1.0,
+  "mutants_total": 10,
+  "undetected_before": 8,
+  "newly_detected": 8,
+  "candidates": 2,
+  "kept": 2,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4376,
+    "cache_read_input_tokens": 2361,
+    "output_tokens": 5131,
+    "thinking_tokens": 1427
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/config/JwtAuthenticationFilterMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 42,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#checkEmailAvailability_Available",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#checkUsernameAvailability_Available",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_InvalidInput",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#deleteMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#deleteMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Found_ReturnsEvent",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testEmailAvailabilityCheck",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testUsernameAvailabilityCheck",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventStatistics_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#deletePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatientCount_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getAllEndpoints_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#searchPatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 42,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            43
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            61
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            65
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 66,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            98
+          ],
+          "description": "removed call to org/springframework/security/authentication/UsernamePasswordAuthenticationToken::setDetails",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            103
+          ],
+          "description": "removed call to org/springframework/security/core/context/SecurityContext::setAuthentication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            141
+          ],
+          "description": "removed call to jakarta/servlet/FilterChain::doFilter",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.config;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\n\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertInstanceOf;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass JwtAuthenticationFilterMutaGate1Test {\n\n    private static Object defaultValue(Class<?> type) {\n        if (!type.isPrimitive() || type == void.class) {\n            return null;\n        }\n        if (type == boolean.class) {\n            return false;\n        }\n        if (type == char.class) {\n            return (char) 0;\n        }\n        if (type == byte.class) {\n            return (byte) 0;\n        }\n        if (type == short.class) {\n            return (short) 0;\n        }\n        if (type == int.class) {\n            return 0;\n        }\n        if (type == long.class) {\n            return 0L;\n        }\n        if (type == float.class) {\n            return 0f;\n        }\n        return 0d;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type, java.lang.reflect.InvocationHandler handler) {\n        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler);\n    }\n\n    @Test\n    void validBearerTokenForEnabledUserAuthenticatesAndContinuesChain() throws Exception {\n        SecurityContextHolder.clearContext();\n        try {\n            User user = new User();\n            user.setUsername(\"alice\");\n            user.setEnabled(true);\n            user.setRole(User.Role.ADMIN);\n\n            List<String> extractedTokens = new ArrayList<>();\n            List<String> validatedArgs = new ArrayList<>();\n            List<String> lookedUp = new ArrayList<>();\n\n            JwtService jwtService = proxy(JwtService.class, (p, m, a) -> {\n                if (m.getName().equals(\"extractUsername\")) {\n                    extractedTokens.add((String) a[0]);\n                    return \"alice\";\n                }\n                if (m.getName().equals(\"isTokenValid\")) {\n                    validatedArgs.add(a[0] + \"|\" + a[1]);\n                    return true;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            UserService userService = proxy(UserService.class, (p, m, a) -> {\n                if (m.getName().equals(\"findByUsername\")) {\n                    lookedUp.add((String) a[0]);\n                    return user;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletRequest request = proxy(HttpServletRequest.class, (p, m, a) -> {\n                if (m.getName().equals(\"getHeader\") && \"Authorization\".equals(a[0])) {\n                    return \"Bearer token123\";\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletResponse response = proxy(HttpServletResponse.class,\n                    (p, m, a) -> defaultValue(m.getReturnType()));\n\n            List<Object[]> chainCalls = new ArrayList<>();\n            FilterChain chain = proxy(FilterChain.class, (p, m, a) -> {\n                if (m.getName().equals(\"doFilter\")) {\n                    chainCalls.add(a);\n                }\n                return null;\n            });\n\n            JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwtService, userService);\n            filter.doFilterInternal(request, response, chain);\n\n            assertEquals(List.of(\"token123\"), extractedTokens);\n            assertEquals(List.of(\"alice\"), lookedUp);\n            assertEquals(List.of(\"token123|alice\"), validatedArgs);\n\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertInstanceOf(UsernamePasswordAuthenticationToken.class, auth);\n            assertSame(user, auth.getPrincipal());\n            assertNull(auth.getCredentials());\n            assertEquals(List.of(\"ROLE_ADMIN\"),\n                    auth.getAuthorities().stream().map(g -> g.getAuthority()).collect(Collectors.toList()));\n            assertNotNull(auth.getDetails());\n            assertEquals(true, auth.isAuthenticated());\n\n            assertEquals(1, chainCalls.size());\n            assertSame(request, chainCalls.get(0)[0]);\n            assertSame(response, chainCalls.get(0)[1]);\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/config/JwtAuthenticationFilterMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 7 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 42,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#checkEmailAvailability_Available",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#checkUsernameAvailability_Available",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_InvalidInput",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#deleteMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#deleteMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Found_ReturnsEvent",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAllMedicationCorrelations_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationCorrelationAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getMedicationImpactAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testEmailAvailabilityCheck",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testUsernameAvailabilityCheck",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventStatistics_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_False",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#checkPatientExists_True",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Duplicate_ReturnsConflict",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#deletePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#findPatientsByAge_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatientCount_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getAllEndpoints_Unauthorized_ReturnsForbidden",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#searchPatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 42,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            43
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 51,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            61
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            65
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            103
+          ],
+          "description": "removed call to org/springframework/security/core/context/SecurityContext::setAuthentication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        },
+        {
+          "source_file": "JwtAuthenticationFilter.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilter",
+          "mutated_method": "doFilterInternal",
+          "method_description": "(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            141
+          ],
+          "description": "removed call to jakarta/servlet/FilterChain::doFilter",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test#validBearerTokenForEnabledUserAuthenticatesAndContinuesChain",
+            "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test#constructorStoresServicesAndFilterUsesThemToAuthenticate"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.config;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtAuthenticationFilterMutaGate2Test {\n\n    private static Object defaultValue(Class<?> type) {\n        if (type == boolean.class) {\n            return false;\n        }\n        if (type == int.class) {\n            return 0;\n        }\n        if (type == long.class) {\n            return 0L;\n        }\n        if (type == double.class) {\n            return 0d;\n        }\n        if (type == float.class) {\n            return 0f;\n        }\n        if (type == short.class) {\n            return (short) 0;\n        }\n        if (type == byte.class) {\n            return (byte) 0;\n        }\n        if (type == char.class) {\n            return (char) 0;\n        }\n        return null;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type, InvocationHandler handler) {\n        return (T) Proxy.newProxyInstance(\n                JwtAuthenticationFilterMutaGate2Test.class.getClassLoader(),\n                new Class<?>[] {type},\n                (p, method, args) -> {\n                    if (method.getDeclaringClass() == Object.class) {\n                        switch (method.getName()) {\n                            case \"toString\":\n                                return \"proxy\";\n                            case \"hashCode\":\n                                return System.identityHashCode(p);\n                            case \"equals\":\n                                return p == args[0];\n                            default:\n                                return null;\n                        }\n                    }\n                    return handler.invoke(p, method, args);\n                });\n    }\n\n    @Test\n    void constructorStoresServicesAndFilterUsesThemToAuthenticate() throws Exception {\n        SecurityContextHolder.clearContext();\n        try {\n            List<String> calls = new ArrayList<>();\n\n            User user = new User();\n            user.setUsername(\"alice\");\n            user.setRole(User.Role.ADMIN);\n            user.setEnabled(true);\n\n            JwtService jwtService = proxy(JwtService.class, (p, m, a) -> {\n                calls.add(\"jwt.\" + m.getName());\n                if (m.getName().equals(\"extractUsername\")) {\n                    return \"alice\";\n                }\n                if (m.getName().equals(\"isTokenValid\")) {\n                    return true;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            UserService userService = proxy(UserService.class, (p, m, a) -> {\n                calls.add(\"user.\" + m.getName() + \":\" + (a == null ? \"\" : a[0]));\n                if (m.getName().equals(\"findByUsername\")) {\n                    return user;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletRequest request = proxy(HttpServletRequest.class, (p, m, a) -> {\n                if (m.getName().equals(\"getHeader\") && \"Authorization\".equals(a[0])) {\n                    return \"Bearer token123\";\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletResponse response = proxy(HttpServletResponse.class,\n                    (p, m, a) -> defaultValue(m.getReturnType()));\n\n            int[] chainCalls = {0};\n            FilterChain chain = proxy(FilterChain.class, (p, m, a) -> {\n                chainCalls[0]++;\n                return null;\n            });\n\n            JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwtService, userService);\n            filter.doFilterInternal(request, response, chain);\n\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertSame(user, auth.getPrincipal());\n            assertEquals(1, auth.getAuthorities().size());\n            assertEquals(\"ROLE_ADMIN\", auth.getAuthorities().iterator().next().getAuthority());\n            assertTrue(calls.contains(\"jwt.extractUsername\"));\n            assertTrue(calls.contains(\"jwt.isTokenValid\"));\n            assertTrue(calls.contains(\"user.findByUsername:alice\"));\n            assertEquals(1, chainCalls[0]);\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.config;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.authentication.UsernamePasswordAuthenticationToken;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\n\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertInstanceOf;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass JwtAuthenticationFilterMutaGate1Test {\n\n    private static Object defaultValue(Class<?> type) {\n        if (!type.isPrimitive() || type == void.class) {\n            return null;\n        }\n        if (type == boolean.class) {\n            return false;\n        }\n        if (type == char.class) {\n            return (char) 0;\n        }\n        if (type == byte.class) {\n            return (byte) 0;\n        }\n        if (type == short.class) {\n            return (short) 0;\n        }\n        if (type == int.class) {\n            return 0;\n        }\n        if (type == long.class) {\n            return 0L;\n        }\n        if (type == float.class) {\n            return 0f;\n        }\n        return 0d;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type, java.lang.reflect.InvocationHandler handler) {\n        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler);\n    }\n\n    @Test\n    void validBearerTokenForEnabledUserAuthenticatesAndContinuesChain() throws Exception {\n        SecurityContextHolder.clearContext();\n        try {\n            User user = new User();\n            user.setUsername(\"alice\");\n            user.setEnabled(true);\n            user.setRole(User.Role.ADMIN);\n\n            List<String> extractedTokens = new ArrayList<>();\n            List<String> validatedArgs = new ArrayList<>();\n            List<String> lookedUp = new ArrayList<>();\n\n            JwtService jwtService = proxy(JwtService.class, (p, m, a) -> {\n                if (m.getName().equals(\"extractUsername\")) {\n                    extractedTokens.add((String) a[0]);\n                    return \"alice\";\n                }\n                if (m.getName().equals(\"isTokenValid\")) {\n                    validatedArgs.add(a[0] + \"|\" + a[1]);\n                    return true;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            UserService userService = proxy(UserService.class, (p, m, a) -> {\n                if (m.getName().equals(\"findByUsername\")) {\n                    lookedUp.add((String) a[0]);\n                    return user;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletRequest request = proxy(HttpServletRequest.class, (p, m, a) -> {\n                if (m.getName().equals(\"getHeader\") && \"Authorization\".equals(a[0])) {\n                    return \"Bearer token123\";\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletResponse response = proxy(HttpServletResponse.class,\n                    (p, m, a) -> defaultValue(m.getReturnType()));\n\n            List<Object[]> chainCalls = new ArrayList<>();\n            FilterChain chain = proxy(FilterChain.class, (p, m, a) -> {\n                if (m.getName().equals(\"doFilter\")) {\n                    chainCalls.add(a);\n                }\n                return null;\n            });\n\n            JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwtService, userService);\n            filter.doFilterInternal(request, response, chain);\n\n            assertEquals(List.of(\"token123\"), extractedTokens);\n            assertEquals(List.of(\"alice\"), lookedUp);\n            assertEquals(List.of(\"token123|alice\"), validatedArgs);\n\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertInstanceOf(UsernamePasswordAuthenticationToken.class, auth);\n            assertSame(user, auth.getPrincipal());\n            assertNull(auth.getCredentials());\n            assertEquals(List.of(\"ROLE_ADMIN\"),\n                    auth.getAuthorities().stream().map(g -> g.getAuthority()).collect(Collectors.toList()));\n            assertNotNull(auth.getDetails());\n            assertEquals(true, auth.isAuthenticated());\n\n            assertEquals(1, chainCalls.size());\n            assertSame(request, chainCalls.get(0)[0]);\n            assertSame(response, chainCalls.get(0)[1]);\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3643,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2554,
+        "thinking_tokens": 637
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.config.JwtAuthenticationFilterMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.config;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.Authentication;\nimport org.springframework.security.core.context.SecurityContextHolder;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtAuthenticationFilterMutaGate2Test {\n\n    private static Object defaultValue(Class<?> type) {\n        if (type == boolean.class) {\n            return false;\n        }\n        if (type == int.class) {\n            return 0;\n        }\n        if (type == long.class) {\n            return 0L;\n        }\n        if (type == double.class) {\n            return 0d;\n        }\n        if (type == float.class) {\n            return 0f;\n        }\n        if (type == short.class) {\n            return (short) 0;\n        }\n        if (type == byte.class) {\n            return (byte) 0;\n        }\n        if (type == char.class) {\n            return (char) 0;\n        }\n        return null;\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T proxy(Class<T> type, InvocationHandler handler) {\n        return (T) Proxy.newProxyInstance(\n                JwtAuthenticationFilterMutaGate2Test.class.getClassLoader(),\n                new Class<?>[] {type},\n                (p, method, args) -> {\n                    if (method.getDeclaringClass() == Object.class) {\n                        switch (method.getName()) {\n                            case \"toString\":\n                                return \"proxy\";\n                            case \"hashCode\":\n                                return System.identityHashCode(p);\n                            case \"equals\":\n                                return p == args[0];\n                            default:\n                                return null;\n                        }\n                    }\n                    return handler.invoke(p, method, args);\n                });\n    }\n\n    @Test\n    void constructorStoresServicesAndFilterUsesThemToAuthenticate() throws Exception {\n        SecurityContextHolder.clearContext();\n        try {\n            List<String> calls = new ArrayList<>();\n\n            User user = new User();\n            user.setUsername(\"alice\");\n            user.setRole(User.Role.ADMIN);\n            user.setEnabled(true);\n\n            JwtService jwtService = proxy(JwtService.class, (p, m, a) -> {\n                calls.add(\"jwt.\" + m.getName());\n                if (m.getName().equals(\"extractUsername\")) {\n                    return \"alice\";\n                }\n                if (m.getName().equals(\"isTokenValid\")) {\n                    return true;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            UserService userService = proxy(UserService.class, (p, m, a) -> {\n                calls.add(\"user.\" + m.getName() + \":\" + (a == null ? \"\" : a[0]));\n                if (m.getName().equals(\"findByUsername\")) {\n                    return user;\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletRequest request = proxy(HttpServletRequest.class, (p, m, a) -> {\n                if (m.getName().equals(\"getHeader\") && \"Authorization\".equals(a[0])) {\n                    return \"Bearer token123\";\n                }\n                return defaultValue(m.getReturnType());\n            });\n\n            HttpServletResponse response = proxy(HttpServletResponse.class,\n                    (p, m, a) -> defaultValue(m.getReturnType()));\n\n            int[] chainCalls = {0};\n            FilterChain chain = proxy(FilterChain.class, (p, m, a) -> {\n                chainCalls[0]++;\n                return null;\n            });\n\n            JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwtService, userService);\n            filter.doFilterInternal(request, response, chain);\n\n            Authentication auth = SecurityContextHolder.getContext().getAuthentication();\n            assertNotNull(auth);\n            assertSame(user, auth.getPrincipal());\n            assertEquals(1, auth.getAuthorities().size());\n            assertEquals(\"ROLE_ADMIN\", auth.getAuthorities().iterator().next().getAuthority());\n            assertTrue(calls.contains(\"jwt.extractUsername\"));\n            assertTrue(calls.contains(\"jwt.isTokenValid\"));\n            assertTrue(calls.contains(\"user.findByUsername:alice\"));\n            assertEquals(1, chainCalls[0]);\n        } finally {\n            SecurityContextHolder.clearContext();\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 733,
+        "cache_read_input_tokens": 2361,
+        "output_tokens": 2577,
+        "thinking_tokens": 790
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

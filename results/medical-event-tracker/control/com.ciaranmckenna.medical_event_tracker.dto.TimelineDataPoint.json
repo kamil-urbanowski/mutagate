@@ -1,0 +1,539 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.5,
+  "score_after": 1.0,
+  "mutants_total": 18,
+  "undetected_before": 9,
+  "newly_detected": 9,
+  "candidates": 7,
+  "kept": 3,
+  "acceptance_rate": 0.42857142857142855,
+  "attempts_per_kept_test": 2.3333333333333335,
+  "tokens": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 22551,
+    "cache_read_input_tokens": 105450,
+    "output_tokens": 4940,
+    "thinking_tokens": 429
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedValue",
+          "method_description": "()Ljava/lang/String;",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test#getFormattedValue_coversNullValueAndUnitVariants",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedValue",
+          "method_description": "()Ljava/lang/String;",
+          "line": 85,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test#getFormattedValue_coversNullValueAndUnitVariants"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedValue",
+          "method_description": "()Ljava/lang/String;",
+          "line": 85,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test#getFormattedValue_coversNullValueAndUnitVariants"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedValue",
+          "method_description": "()Ljava/lang/String;",
+          "line": 86,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            29
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::getFormattedValue",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test#getFormattedValue_coversNullValueAndUnitVariants"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedValue",
+          "method_description": "()Ljava/lang/String;",
+          "line": 89,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            36
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::getFormattedValue",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test#getFormattedValue_coversNullValueAndUnitVariants"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineDataPointMutaGate1Test {\n\n    private TimelineDataPoint point(BigDecimal value, String unit) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 12, 0),\n                \"DOSAGE\",\n                \"desc\",\n                value,\n                unit,\n                MedicalEventSeverity.MILD,\n                null);\n    }\n\n    @Test\n    void getFormattedValue_coversNullValueAndUnitVariants() {\n        // null value with a unit present -> empty string\n        assertEquals(\"\", point(null, \"mg\").getFormattedValue());\n        // null value with null unit -> empty string\n        assertEquals(\"\", point(null, null).getFormattedValue());\n\n        // value with unit -> \"value unit\"\n        assertEquals(\"500.0 mg\", point(new BigDecimal(\"500.0\"), \"mg\").getFormattedValue());\n\n        // null unit -> value only\n        assertEquals(\"12.50\", point(new BigDecimal(\"12.50\"), null).getFormattedValue());\n\n        // empty unit -> value only\n        assertEquals(\"7\", point(new BigDecimal(\"7\"), \"\").getFormattedValue());\n\n        // whitespace-only unit -> value only (no trailing space)\n        assertEquals(\"3.5\", point(new BigDecimal(\"3.5\"), \"   \").getFormattedValue());\n\n        // unit is not trimmed in output when it has content\n        assertEquals(\"2 ml \", point(new BigDecimal(\"2\"), \"ml \").getFormattedValue());\n\n        // zero value is still formatted (not treated as absent)\n        assertEquals(\"0 mg\", point(BigDecimal.ZERO, \"mg\").getFormattedValue());\n\n        // negative value keeps its sign\n        assertEquals(\"-1.5 mg\", point(new BigDecimal(\"-1.5\"), \"mg\").getFormattedValue());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedBMI",
+          "method_description": "()Ljava/lang/String;",
+          "line": 107,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate2Test#getFormattedBMI_usesBigDecimalToStringWithoutRounding",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getTimelineAnalysis_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "getFormattedBMI",
+          "method_description": "()Ljava/lang/String;",
+          "line": 110,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::getFormattedBMI",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate2Test#getFormattedBMI_usesBigDecimalToStringWithoutRounding",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineDataPointMutaGate2Test {\n\n    private TimelineDataPoint withBmi(BigDecimal bmi) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 12, 0),\n                \"EVENT\",\n                \"Test event\",\n                null,\n                null,\n                MedicalEventSeverity.MILD,\n                bmi\n        );\n    }\n\n    @Test\n    void getFormattedBMI_usesBigDecimalToStringWithoutRounding() {\n        // Zero BMI is a value, not \"missing\"\n        assertEquals(\"0\", withBmi(BigDecimal.ZERO).getFormattedBMI());\n\n        // Trailing zeros / scale are preserved\n        assertEquals(\"23.50\", withBmi(new BigDecimal(\"23.50\")).getFormattedBMI());\n\n        // No rounding of extra precision\n        assertEquals(\"23.456789\", withBmi(new BigDecimal(\"23.456789\")).getFormattedBMI());\n\n        // Negative scale yields scientific notation via toString (not toPlainString)\n        assertEquals(\"1E+3\", withBmi(new BigDecimal(\"1E+3\")).getFormattedBMI());\n\n        // Null still gives empty string\n        assertEquals(\"\", withBmi(null).getFormattedBMI());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isDosage",
+          "method_description": "()Z",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::isDosage",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate3Test#isDosage_isCaseSensitiveExactMatchAndNullSafe",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isDosage",
+          "method_description": "()Z",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::isDosage",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate3Test#isDosage_isCaseSensitiveExactMatchAndNullSafe",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate3Test {\n\n    private TimelineDataPoint withType(String eventType) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                eventType,\n                \"desc\",\n                new BigDecimal(\"1.0\"),\n                \"mg\",\n                MedicalEventSeverity.MILD,\n                null\n        );\n    }\n\n    @Test\n    void isDosage_isCaseSensitiveExactMatchAndNullSafe() {\n        assertTrue(withType(\"DOSAGE\").isDosage());\n\n        assertFalse(withType(\"dosage\").isDosage());\n        assertFalse(withType(\"Dosage\").isDosage());\n        assertFalse(withType(\" DOSAGE\").isDosage());\n        assertFalse(withType(\"DOSAGE \").isDosage());\n        assertFalse(withType(\"DOSAGES\").isDosage());\n        assertFalse(withType(\"\").isDosage());\n        assertFalse(withType(\"EVENT\").isDosage());\n        assertFalse(withType(null).isDosage());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isMedicalEvent",
+          "method_description": "()Z",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::isMedicalEvent",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate4Test#isMedicalEvent_matchesOnlyExactUppercaseEventType",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_EventDataPoint_HasEventTypeAndBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isMedicalEvent",
+          "method_description": "()Z",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::isMedicalEvent",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate4Test#isMedicalEvent_matchesOnlyExactUppercaseEventType",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate4Test {\n\n    private TimelineDataPoint withType(String type) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                type,\n                \"description\",\n                new BigDecimal(\"1.0\"),\n                \"mg\",\n                MedicalEventSeverity.MILD,\n                null\n        );\n    }\n\n    @Test\n    void isMedicalEvent_matchesOnlyExactUppercaseEventType() {\n        assertTrue(withType(\"EVENT\").isMedicalEvent());\n\n        assertFalse(withType(null).isMedicalEvent());\n        assertFalse(withType(\"event\").isMedicalEvent());\n        assertFalse(withType(\"Event\").isMedicalEvent());\n        assertFalse(withType(\" EVENT\").isMedicalEvent());\n        assertFalse(withType(\"EVENT \").isMedicalEvent());\n        assertFalse(withType(\"EVENTS\").isMedicalEvent());\n        assertFalse(withType(\"\").isMedicalEvent());\n        assertFalse(withType(\"OTHER\").isMedicalEvent());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "hasQuantitativeValue",
+          "method_description": "()Z",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate5Test#hasQuantitativeValue_reflectsWhetherValueIsNull"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "hasQuantitativeValue",
+          "method_description": "()Z",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::hasQuantitativeValue",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate5Test#hasQuantitativeValue_reflectsWhetherValueIsNull"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate5Test {\n\n    @Test\n    void hasQuantitativeValue_reflectsWhetherValueIsNull() {\n        LocalDateTime now = LocalDateTime.of(2026, 1, 1, 10, 0);\n\n        TimelineDataPoint withNullValue = new TimelineDataPoint(\n                now, \"EVENT\", \"Headache\", null, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint withZeroValue = new TimelineDataPoint(\n                now, \"EVENT\", \"Headache\", BigDecimal.ZERO, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint withPositiveValue = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dose\", new BigDecimal(\"500.0\"), \"mg\", null, null);\n        TimelineDataPoint withNegativeValue = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dose\", new BigDecimal(\"-1\"), null, null, null);\n        TimelineDataPoint withValueAndNoUnit = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dose\", new BigDecimal(\"2.5\"), null, null, null);\n\n        assertFalse(withNullValue.hasQuantitativeValue());\n        assertTrue(withZeroValue.hasQuantitativeValue());\n        assertTrue(withPositiveValue.hasQuantitativeValue());\n        assertTrue(withNegativeValue.hasQuantitativeValue());\n        assertTrue(withValueAndNoUnit.hasQuantitativeValue());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isHighSeverity",
+          "method_description": "()Z",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate6Test#isHighSeverity_coversAllSeverityValuesAndNull"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isHighSeverity",
+          "method_description": "()Z",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate6Test#isHighSeverity_coversAllSeverityValuesAndNull"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "isHighSeverity",
+          "method_description": "()Z",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::isHighSeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate6Test#isHighSeverity_coversAllSeverityValuesAndNull"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate6Test {\n\n    private TimelineDataPoint withSeverity(MedicalEventSeverity severity) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 12, 0),\n                \"EVENT\",\n                \"Test description\",\n                null,\n                null,\n                severity,\n                null\n        );\n    }\n\n    @Test\n    void isHighSeverity_coversAllSeverityValuesAndNull() {\n        assertFalse(withSeverity(MedicalEventSeverity.MILD).isHighSeverity());\n        assertFalse(withSeverity(MedicalEventSeverity.MODERATE).isHighSeverity());\n        assertTrue(withSeverity(MedicalEventSeverity.SEVERE).isHighSeverity());\n        assertTrue(withSeverity(MedicalEventSeverity.CRITICAL).isHighSeverity());\n        assertFalse(withSeverity(null).isHighSeverity());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPointMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "hasBMI",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate7Test#hasBMI_dependsOnlyOnBmiFieldNotOnValueOrEventType",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullHeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithValidWeightAndHeight_CalculatesBMI"
+          ]
+        },
+        {
+          "source_file": "TimelineDataPoint.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPoint",
+          "mutated_method": "hasBMI",
+          "method_description": "()Z",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/TimelineDataPoint::hasBMI",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate7Test#hasBMI_dependsOnlyOnBmiFieldNotOnValueOrEventType",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_DosageDataPoint_HasDosageTypeAndNullBMI",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullHeight_ReturnsBMINull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.TimelineServiceImplTest#createTimelineDataPoints_WithNullWeight_ReturnsBMINull"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate7Test {\n\n    @Test\n    void hasBMI_dependsOnlyOnBmiFieldNotOnValueOrEventType() {\n        LocalDateTime now = LocalDateTime.of(2026, 1, 15, 10, 30);\n\n        // Zero BMI is still \"present\" (non-null)\n        TimelineDataPoint zeroBmi = new TimelineDataPoint(\n                now, \"EVENT\", \"Zero bmi\", null, null, null, BigDecimal.ZERO);\n        assertTrue(zeroBmi.hasBMI());\n\n        // Negative BMI is still non-null\n        TimelineDataPoint negativeBmi = new TimelineDataPoint(\n                now, \"EVENT\", \"Negative bmi\", null, null, null, new BigDecimal(\"-1.5\"));\n        assertTrue(negativeBmi.hasBMI());\n\n        // DOSAGE type with a BMI set still reports true (not tied to event type)\n        TimelineDataPoint dosageWithBmi = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dosage with bmi\", new BigDecimal(\"500\"), \"mg\",\n                MedicalEventSeverity.MILD, new BigDecimal(\"22.4\"));\n        assertTrue(dosageWithBmi.hasBMI());\n\n        // EVENT type with a value and severity but no BMI reports false\n        TimelineDataPoint eventNoBmi = new TimelineDataPoint(\n                now, \"EVENT\", \"Event no bmi\", new BigDecimal(\"10\"), \"units\",\n                MedicalEventSeverity.CRITICAL, null);\n        assertFalse(eventNoBmi.hasBMI());\n\n        // Unknown event type without BMI reports false\n        TimelineDataPoint unknownNoBmi = new TimelineDataPoint(\n                now, \"OTHER\", \"Other\", null, null, null, null);\n        assertFalse(unknownNoBmi.hasBMI());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineDataPointMutaGate1Test {\n\n    private TimelineDataPoint point(BigDecimal value, String unit) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 12, 0),\n                \"DOSAGE\",\n                \"desc\",\n                value,\n                unit,\n                MedicalEventSeverity.MILD,\n                null);\n    }\n\n    @Test\n    void getFormattedValue_coversNullValueAndUnitVariants() {\n        // null value with a unit present -> empty string\n        assertEquals(\"\", point(null, \"mg\").getFormattedValue());\n        // null value with null unit -> empty string\n        assertEquals(\"\", point(null, null).getFormattedValue());\n\n        // value with unit -> \"value unit\"\n        assertEquals(\"500.0 mg\", point(new BigDecimal(\"500.0\"), \"mg\").getFormattedValue());\n\n        // null unit -> value only\n        assertEquals(\"12.50\", point(new BigDecimal(\"12.50\"), null).getFormattedValue());\n\n        // empty unit -> value only\n        assertEquals(\"7\", point(new BigDecimal(\"7\"), \"\").getFormattedValue());\n\n        // whitespace-only unit -> value only (no trailing space)\n        assertEquals(\"3.5\", point(new BigDecimal(\"3.5\"), \"   \").getFormattedValue());\n\n        // unit is not trimmed in output when it has content\n        assertEquals(\"2 ml \", point(new BigDecimal(\"2\"), \"ml \").getFormattedValue());\n\n        // zero value is still formatted (not treated as absent)\n        assertEquals(\"0 mg\", point(BigDecimal.ZERO, \"mg\").getFormattedValue());\n\n        // negative value keeps its sign\n        assertEquals(\"-1.5 mg\", point(new BigDecimal(\"-1.5\"), \"mg\").getFormattedValue());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18321,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 766,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass TimelineDataPointMutaGate2Test {\n\n    private TimelineDataPoint withBmi(BigDecimal bmi) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 12, 0),\n                \"EVENT\",\n                \"Test event\",\n                null,\n                null,\n                MedicalEventSeverity.MILD,\n                bmi\n        );\n    }\n\n    @Test\n    void getFormattedBMI_usesBigDecimalToStringWithoutRounding() {\n        // Zero BMI is a value, not \"missing\"\n        assertEquals(\"0\", withBmi(BigDecimal.ZERO).getFormattedBMI());\n\n        // Trailing zeros / scale are preserved\n        assertEquals(\"23.50\", withBmi(new BigDecimal(\"23.50\")).getFormattedBMI());\n\n        // No rounding of extra precision\n        assertEquals(\"23.456789\", withBmi(new BigDecimal(\"23.456789\")).getFormattedBMI());\n\n        // Negative scale yields scientific notation via toString (not toPlainString)\n        assertEquals(\"1E+3\", withBmi(new BigDecimal(\"1E+3\")).getFormattedBMI());\n\n        // Null still gives empty string\n        assertEquals(\"\", withBmi(null).getFormattedBMI());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 712,
+        "cache_read_input_tokens": 17575,
+        "output_tokens": 929,
+        "thinking_tokens": 345
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate3Test {\n\n    private TimelineDataPoint withType(String eventType) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                eventType,\n                \"desc\",\n                new BigDecimal(\"1.0\"),\n                \"mg\",\n                MedicalEventSeverity.MILD,\n                null\n        );\n    }\n\n    @Test\n    void isDosage_isCaseSensitiveExactMatchAndNullSafe() {\n        assertTrue(withType(\"DOSAGE\").isDosage());\n\n        assertFalse(withType(\"dosage\").isDosage());\n        assertFalse(withType(\"Dosage\").isDosage());\n        assertFalse(withType(\" DOSAGE\").isDosage());\n        assertFalse(withType(\"DOSAGE \").isDosage());\n        assertFalse(withType(\"DOSAGES\").isDosage());\n        assertFalse(withType(\"\").isDosage());\n        assertFalse(withType(\"EVENT\").isDosage());\n        assertFalse(withType(null).isDosage());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 699,
+        "cache_read_input_tokens": 17575,
+        "output_tokens": 535,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate4Test {\n\n    private TimelineDataPoint withType(String type) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                type,\n                \"description\",\n                new BigDecimal(\"1.0\"),\n                \"mg\",\n                MedicalEventSeverity.MILD,\n                null\n        );\n    }\n\n    @Test\n    void isMedicalEvent_matchesOnlyExactUppercaseEventType() {\n        assertTrue(withType(\"EVENT\").isMedicalEvent());\n\n        assertFalse(withType(null).isMedicalEvent());\n        assertFalse(withType(\"event\").isMedicalEvent());\n        assertFalse(withType(\"Event\").isMedicalEvent());\n        assertFalse(withType(\" EVENT\").isMedicalEvent());\n        assertFalse(withType(\"EVENT \").isMedicalEvent());\n        assertFalse(withType(\"EVENTS\").isMedicalEvent());\n        assertFalse(withType(\"\").isMedicalEvent());\n        assertFalse(withType(\"OTHER\").isMedicalEvent());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 702,
+        "cache_read_input_tokens": 17575,
+        "output_tokens": 555,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate5Test {\n\n    @Test\n    void hasQuantitativeValue_reflectsWhetherValueIsNull() {\n        LocalDateTime now = LocalDateTime.of(2026, 1, 1, 10, 0);\n\n        TimelineDataPoint withNullValue = new TimelineDataPoint(\n                now, \"EVENT\", \"Headache\", null, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint withZeroValue = new TimelineDataPoint(\n                now, \"EVENT\", \"Headache\", BigDecimal.ZERO, null, MedicalEventSeverity.MILD, null);\n        TimelineDataPoint withPositiveValue = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dose\", new BigDecimal(\"500.0\"), \"mg\", null, null);\n        TimelineDataPoint withNegativeValue = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dose\", new BigDecimal(\"-1\"), null, null, null);\n        TimelineDataPoint withValueAndNoUnit = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dose\", new BigDecimal(\"2.5\"), null, null, null);\n\n        assertFalse(withNullValue.hasQuantitativeValue());\n        assertTrue(withZeroValue.hasQuantitativeValue());\n        assertTrue(withPositiveValue.hasQuantitativeValue());\n        assertTrue(withNegativeValue.hasQuantitativeValue());\n        assertTrue(withValueAndNoUnit.hasQuantitativeValue());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 695,
+        "cache_read_input_tokens": 17575,
+        "output_tokens": 734,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate6Test {\n\n    private TimelineDataPoint withSeverity(MedicalEventSeverity severity) {\n        return new TimelineDataPoint(\n                LocalDateTime.of(2024, 1, 1, 12, 0),\n                \"EVENT\",\n                \"Test description\",\n                null,\n                null,\n                severity,\n                null\n        );\n    }\n\n    @Test\n    void isHighSeverity_coversAllSeverityValuesAndNull() {\n        assertFalse(withSeverity(MedicalEventSeverity.MILD).isHighSeverity());\n        assertFalse(withSeverity(MedicalEventSeverity.MODERATE).isHighSeverity());\n        assertTrue(withSeverity(MedicalEventSeverity.SEVERE).isHighSeverity());\n        assertTrue(withSeverity(MedicalEventSeverity.CRITICAL).isHighSeverity());\n        assertFalse(withSeverity(null).isHighSeverity());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 730,
+        "cache_read_input_tokens": 17575,
+        "output_tokens": 496,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.TimelineDataPointMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass TimelineDataPointMutaGate7Test {\n\n    @Test\n    void hasBMI_dependsOnlyOnBmiFieldNotOnValueOrEventType() {\n        LocalDateTime now = LocalDateTime.of(2026, 1, 15, 10, 30);\n\n        // Zero BMI is still \"present\" (non-null)\n        TimelineDataPoint zeroBmi = new TimelineDataPoint(\n                now, \"EVENT\", \"Zero bmi\", null, null, null, BigDecimal.ZERO);\n        assertTrue(zeroBmi.hasBMI());\n\n        // Negative BMI is still non-null\n        TimelineDataPoint negativeBmi = new TimelineDataPoint(\n                now, \"EVENT\", \"Negative bmi\", null, null, null, new BigDecimal(\"-1.5\"));\n        assertTrue(negativeBmi.hasBMI());\n\n        // DOSAGE type with a BMI set still reports true (not tied to event type)\n        TimelineDataPoint dosageWithBmi = new TimelineDataPoint(\n                now, \"DOSAGE\", \"Dosage with bmi\", new BigDecimal(\"500\"), \"mg\",\n                MedicalEventSeverity.MILD, new BigDecimal(\"22.4\"));\n        assertTrue(dosageWithBmi.hasBMI());\n\n        // EVENT type with a value and severity but no BMI reports false\n        TimelineDataPoint eventNoBmi = new TimelineDataPoint(\n                now, \"EVENT\", \"Event no bmi\", new BigDecimal(\"10\"), \"units\",\n                MedicalEventSeverity.CRITICAL, null);\n        assertFalse(eventNoBmi.hasBMI());\n\n        // Unknown event type without BMI reports false\n        TimelineDataPoint unknownNoBmi = new TimelineDataPoint(\n                now, \"OTHER\", \"Other\", null, null, null, null);\n        assertFalse(unknownNoBmi.hasBMI());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 692,
+        "cache_read_input_tokens": 17575,
+        "output_tokens": 925,
+        "thinking_tokens": 84
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.3548387096774194,
+  "score_after": 0.9032258064516129,
+  "mutants_total": 31,
+  "undetected_before": 20,
+  "newly_detected": 17,
+  "candidates": 10,
+  "kept": 7,
+  "acceptance_rate": 0.7,
+  "attempts_per_kept_test": 1.4285714285714286,
+  "tokens": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 15119,
+    "cache_read_input_tokens": 61794,
+    "output_tokens": 11691,
+    "thinking_tokens": 1696
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            83
+          ],
+          "description": "Replaced long division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test#constructor_assignsEachDependencyToItsFieldAndUsesThem",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_EmailAlreadyExists",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_UsernameAlreadyExists"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            24
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test#constructor_assignsEachDependencyToItsFieldAndUsesThem",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_EmailAlreadyExists",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 60,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::registerUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test#constructor_assignsEachDependencyToItsFieldAndUsesThem",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.ArgumentCaptor;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.*;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass UserServiceImplMutaGate1Test {\n\n    @Mock\n    private UserRepository userRepository;\n\n    @Mock\n    private PasswordEncoder passwordEncoder;\n\n    @Mock\n    private JwtService jwtService;\n\n    @InjectMocks\n    private UserServiceImpl userService;\n\n    @Test\n    void registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue() {\n        ReflectionTestUtils.setField(userService, \"jwtExpirationMs\", 3600000L);\n\n        RegisterRequest request = new RegisterRequest(\n            \"newuser\", \"newuser@example.com\", \"RawPassword123!\", \"Jane\", \"Smith\");\n\n        when(passwordEncoder.encode(\"RawPassword123!\")).thenReturn(\"ENCODED\");\n        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(jwtService.generateToken(any(User.class))).thenReturn(\"token-xyz\");\n\n        LocalDateTime before = LocalDateTime.now();\n        AuthResponse response = userService.registerUser(request);\n        LocalDateTime after = LocalDateTime.now();\n\n        ArgumentCaptor<User> savedCaptor = ArgumentCaptor.forClass(User.class);\n        verify(userRepository).save(savedCaptor.capture());\n        User saved = savedCaptor.getValue();\n\n        assertEquals(\"newuser\", saved.getUsername());\n        assertEquals(\"newuser@example.com\", saved.getEmail());\n        assertEquals(\"ENCODED\", saved.getPassword());\n        assertEquals(\"Jane\", saved.getFirstName());\n        assertEquals(\"Smith\", saved.getLastName());\n\n        verify(jwtService).generateToken(saved);\n\n        assertEquals(\"token-xyz\", response.token());\n        assertEquals(\"newuser\", response.username());\n        assertEquals(\"newuser@example.com\", response.email());\n        assertEquals(\"Jane\", response.firstName());\n        assertEquals(\"Smith\", response.lastName());\n\n        assertNotNull(response.expiresAt());\n        assertFalse(response.expiresAt().isBefore(before.plusSeconds(3600)));\n        assertFalse(response.expiresAt().isAfter(after.plusSeconds(3600)));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 7 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 104,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            64
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            37
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/User::setUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 100,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            43
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/User::setEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            49
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/User::setFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 102,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            55
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/User::setLastName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            87
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::updateUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test#updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate2Test {\n\n    @Test\n    void updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        UUID id = UUID.randomUUID();\n        User user = new User(\"olduser\", \"old@example.com\", \"oldEncoded\", \"Old\", \"Name\");\n\n        when(userRepository.findById(id)).thenReturn(Optional.of(user));\n        when(userRepository.existsByUsernameOrEmailAndNotId(\"newuser\", \"new@example.com\", id)).thenReturn(false);\n        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));\n\n        RegisterRequest request = new RegisterRequest(\"newuser\", \"new@example.com\", \"   \", \"Newfirst\", \"Newlast\");\n\n        UserProfileResponse response = service.updateUserProfile(id, request);\n\n        assertEquals(\"newuser\", response.username());\n        assertEquals(\"new@example.com\", response.email());\n        assertEquals(\"Newfirst\", response.firstName());\n        assertEquals(\"Newlast\", response.lastName());\n        assertEquals(\"newuser\", user.getUsername());\n        assertEquals(\"new@example.com\", user.getEmail());\n        assertEquals(\"Newfirst\", user.getFirstName());\n        assertEquals(\"Newlast\", user.getLastName());\n        assertEquals(\"oldEncoded\", user.getPassword());\n        verify(passwordEncoder, never()).encode(any());\n        verify(userRepository).save(user);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "authenticateUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/LoginRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            61
+          ],
+          "description": "Replaced long division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate3Test#authenticateUser_usesConfiguredExpirationAndPassesCredentialsThrough"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "authenticateUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/LoginRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate3Test#authenticateUser_usesConfiguredExpirationAndPassesCredentialsThrough",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_DisabledUser",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_InvalidPassword",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "authenticateUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/LoginRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            39
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate3Test#authenticateUser_usesConfiguredExpirationAndPassesCredentialsThrough",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_InvalidPassword",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "authenticateUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/LoginRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 79,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            70
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::authenticateUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate3Test#authenticateUser_usesConfiguredExpirationAndPassesCredentialsThrough",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#authenticateUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate3Test {\n\n    @Test\n    void authenticateUser_usesConfiguredExpirationAndPassesCredentialsThrough() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 3600000L);\n\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n        UUID id = UUID.randomUUID();\n        user.setId(id);\n\n        String login = \"medicaluser@example.com\";\n        when(userRepository.findByUsernameOrEmail(login, login)).thenReturn(Optional.of(user));\n        when(passwordEncoder.matches(\"RawPassword1!\", \"encodedPassword\")).thenReturn(true);\n        when(jwtService.generateToken(user)).thenReturn(\"the-token\");\n\n        LocalDateTime before = LocalDateTime.now();\n        AuthResponse response = service.authenticateUser(new LoginRequest(login, \"RawPassword1!\"));\n        LocalDateTime after = LocalDateTime.now();\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"medicaluser\", response.username());\n        assertEquals(\"medicaluser@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(user.getRole(), response.role());\n        assertEquals(\"the-token\", response.token());\n\n        LocalDateTime expiresAt = response.expiresAt();\n        assertNotNull(expiresAt);\n        assertFalse(expiresAt.isBefore(before.plusSeconds(3600)));\n        assertFalse(expiresAt.isAfter(after.plusSeconds(3600)));\n        assertTrue(expiresAt.isAfter(before.plusSeconds(3500)));\n\n        verify(userRepository).findByUsernameOrEmail(login, login);\n        verify(passwordEncoder).matches(\"RawPassword1!\", \"encodedPassword\");\n        verify(jwtService).generateToken(user);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "deleteUser",
+          "method_description": "(Ljava/util/UUID;)V",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            18
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/User::setEnabled",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate4Test#deleteUser_disablesExistingUserAndSavesIt_andThrowsWhenNotFound"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "lambda$deleteUser$3",
+          "method_description": "()Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+          "line": 115,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::lambda$deleteUser$3",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate4Test#deleteUser_disablesExistingUserAndSavesIt_andThrowsWhenNotFound"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate4Test {\n\n    @Test\n    void deleteUser_disablesExistingUserAndSavesIt_andThrowsWhenNotFound() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        UUID userId = UUID.randomUUID();\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n        user.setEnabled(true);\n        when(userRepository.findById(userId)).thenReturn(Optional.of(user));\n\n        service.deleteUser(userId);\n\n        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);\n        verify(userRepository).save(captor.capture());\n        assertSame(user, captor.getValue());\n        assertFalse(captor.getValue().getEnabled());\n\n        UUID missingId = UUID.randomUUID();\n        when(userRepository.findById(missingId)).thenReturn(Optional.empty());\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.deleteUser(missingId)\n        );\n        assertEquals(\"User not found\", ex.getMessage());\n        verify(userRepository, never()).save(org.mockito.ArgumentMatchers.argThat(u -> u != user));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "getUserProfile",
+          "method_description": "(Ljava/util/UUID;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 87,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::getUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate5Test#getUserProfile_mapsUserFieldsAndThrowsWhenMissing"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "lambda$getUserProfile$1",
+          "method_description": "()Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+          "line": 86,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::lambda$getUserProfile$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate5Test#getUserProfile_mapsUserFieldsAndThrowsWhenMissing"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate5Test {\n\n    @Test\n    void getUserProfile_mapsUserFieldsAndThrowsWhenMissing() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        UUID id = UUID.randomUUID();\n        LocalDateTime created = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updated = LocalDateTime.of(2024, 6, 7, 8, 9, 10);\n\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(true);\n        user.setCreatedAt(created);\n        user.setUpdatedAt(updated);\n\n        when(userRepository.findById(id)).thenReturn(Optional.of(user));\n\n        UserProfileResponse response = service.getUserProfile(id);\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"medicaluser\", response.username());\n        assertEquals(\"medicaluser@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(true, response.enabled());\n        assertEquals(created, response.createdAt());\n        assertEquals(updated, response.updatedAt());\n\n        verify(userRepository).findById(id);\n        verifyNoMoreInteractions(userRepository);\n\n        UUID missingId = UUID.randomUUID();\n        when(userRepository.findById(missingId)).thenReturn(Optional.empty());\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.getUserProfile(missingId)\n        );\n        assertEquals(\"User not found\", ex.getMessage());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "findByUsername",
+          "method_description": "(Ljava/lang/String;)Lcom/ciaranmckenna/medical_event_tracker/entity/User;",
+          "line": 124,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::findByUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate6Test#findByUsername_returnsUserWhenFoundAndThrowsWithUsernameInMessageWhenMissing"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "lambda$findByUsername$4",
+          "method_description": "(Ljava/lang/String;)Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+          "line": 125,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::lambda$findByUsername$4",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate6Test#findByUsername_returnsUserWhenFoundAndThrowsWithUsernameInMessageWhenMissing"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass UserServiceImplMutaGate6Test {\n\n    @Test\n    void findByUsername_returnsUserWhenFoundAndThrowsWithUsernameInMessageWhenMissing() {\n        User existing = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n\n        InvocationHandler handler = (proxy, method, args) -> {\n            if (method.getName().equals(\"findByUsername\")) {\n                if (\"medicaluser\".equals(args[0])) {\n                    return Optional.of(existing);\n                }\n                return Optional.empty();\n            }\n            throw new UnsupportedOperationException(method.getName());\n        };\n\n        UserRepository repository = (UserRepository) Proxy.newProxyInstance(\n            UserRepository.class.getClassLoader(),\n            new Class<?>[] {UserRepository.class},\n            handler);\n\n        UserServiceImpl service = new UserServiceImpl(repository, (PasswordEncoder) null, (JwtService) null);\n\n        assertSame(existing, service.findByUsername(\"medicaluser\"));\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.findByUsername(\"ghost\"));\n        assertEquals(\"User not found with username: ghost\", ex.getMessage());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "findByUsernameOrEmail",
+          "method_description": "(Ljava/lang/String;)Lcom/ciaranmckenna/medical_event_tracker/entity/User;",
+          "line": 131,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::findByUsernameOrEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate7Test#findByUsernameOrEmail_returnsUserAndPassesSameValueForBothArguments_thenThrowsWhenMissing"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "lambda$findByUsernameOrEmail$5",
+          "method_description": "()Lorg/springframework/security/core/userdetails/UsernameNotFoundException;",
+          "line": 132,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::lambda$findByUsernameOrEmail$5",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate7Test#findByUsernameOrEmail_returnsUserAndPassesSameValueForBothArguments_thenThrowsWhenMissing"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nimport java.util.Optional;\n\nclass UserServiceImplMutaGate7Test {\n\n    @Test\n    void findByUsernameOrEmail_returnsUserAndPassesSameValueForBothArguments_thenThrowsWhenMissing() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encoded\", \"John\", \"Doe\");\n        when(userRepository.findByUsernameOrEmail(\"medicaluser@example.com\", \"medicaluser@example.com\"))\n            .thenReturn(Optional.of(user));\n        when(userRepository.findByUsernameOrEmail(\"missing\", \"missing\"))\n            .thenReturn(Optional.empty());\n\n        User found = service.findByUsernameOrEmail(\"medicaluser@example.com\");\n        assertSame(user, found);\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.findByUsernameOrEmail(\"missing\")\n        );\n        assertEquals(\"User not found\", ex.getMessage());\n\n        verify(userRepository).findByUsernameOrEmail(\"medicaluser@example.com\", \"medicaluser@example.com\");\n        verify(userRepository).findByUsernameOrEmail(\"missing\", \"missing\");\n        verifyNoMoreInteractions(userRepository);\n        verifyNoMoreInteractions(passwordEncoder, jwtService);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate8Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test#constructor_assignsEachDependencyToItsFieldAndUsesThem",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_EmailAlreadyExists",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_UsernameAlreadyExists"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            24
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test#constructor_assignsEachDependencyToItsFieldAndUsesThem",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_EmailAlreadyExists",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "registerUser",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 60,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::registerUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test#registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test#constructor_assignsEachDependencyToItsFieldAndUsesThem",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#registerUser_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate8Test {\n\n    private static Object readField(Object target, String name) throws Exception {\n        Field f = UserServiceImpl.class.getDeclaredField(name);\n        f.setAccessible(true);\n        return f.get(target);\n    }\n\n    @Test\n    void constructor_assignsEachDependencyToItsFieldAndUsesThem() throws Exception {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        assertSame(userRepository, readField(service, \"userRepository\"));\n        assertSame(passwordEncoder, readField(service, \"passwordEncoder\"));\n        assertSame(jwtService, readField(service, \"jwtService\"));\n\n        RegisterRequest request = new RegisterRequest(\n            \"newuser\", \"newuser@example.com\", \"Password123!\", \"Jane\", \"Roe\");\n\n        when(userRepository.existsByUsername(\"newuser\")).thenReturn(false);\n        when(userRepository.existsByEmail(\"newuser@example.com\")).thenReturn(false);\n        when(passwordEncoder.encode(\"Password123!\")).thenReturn(\"encoded-secret\");\n        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(jwtService.generateToken(any(User.class))).thenReturn(\"token-from-jwt-service\");\n\n        AuthResponse response = service.registerUser(request);\n\n        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);\n        verify(userRepository).save(captor.capture());\n        assertEquals(\"encoded-secret\", captor.getValue().getPassword());\n        assertEquals(\"newuser\", captor.getValue().getUsername());\n\n        assertNotNull(response);\n        assertEquals(\"token-from-jwt-service\", response.token());\n        assertEquals(\"newuser@example.com\", response.email());\n        verify(passwordEncoder).encode(\"Password123!\");\n        verify(jwtService).generateToken(captor.getValue());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate9Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "existsByUsername",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 138,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::existsByUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate9Test#existsByUsername_delegatesExactArgumentAndReturnsRepositoryResultIncludingFalse",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#existsByUsername_ReturnsTrue"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "existsByUsername",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 138,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::existsByUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#checkUsernameAvailability_Available",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testUsernameAvailabilityCheck",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate9Test#existsByUsername_delegatesExactArgumentAndReturnsRepositoryResultIncludingFalse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate9Test {\n\n    @Test\n    void existsByUsername_delegatesExactArgumentAndReturnsRepositoryResultIncludingFalse() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        when(userRepository.existsByUsername(\"takenUser\")).thenReturn(true);\n        when(userRepository.existsByUsername(\"freeUser\")).thenReturn(false);\n\n        assertFalse(service.existsByUsername(\"freeUser\"));\n        assertTrue(service.existsByUsername(\"takenUser\"));\n        assertFalse(service.existsByUsername(\"unknownUser\"));\n\n        verify(userRepository, times(1)).existsByUsername(\"freeUser\");\n        verify(userRepository, times(1)).existsByUsername(\"takenUser\");\n        verify(userRepository, times(1)).existsByUsername(\"unknownUser\");\n        verifyNoMoreInteractions(userRepository);\n        verifyNoInteractions(passwordEncoder, jwtService);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImplMutaGate10Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "existsByEmail",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 144,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::existsByEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate10Test#existsByEmail_returnsRepositoryResultPerEmailAndOnlyQueriesRepository",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplTest#existsByEmail_ReturnsTrue"
+          ]
+        },
+        {
+          "source_file": "UserServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImpl",
+          "mutated_method": "existsByEmail",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 144,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/UserServiceImpl::existsByEmail",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#checkEmailAvailability_Available",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testEmailAvailabilityCheck",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate10Test#existsByEmail_returnsRepositoryResultPerEmailAndOnlyQueriesRepository"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate10Test {\n\n    @Test\n    void existsByEmail_returnsRepositoryResultPerEmailAndOnlyQueriesRepository() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        when(userRepository.existsByEmail(\"taken@example.com\")).thenReturn(true);\n        when(userRepository.existsByEmail(\"free@example.com\")).thenReturn(false);\n\n        assertFalse(service.existsByEmail(\"free@example.com\"));\n        assertTrue(service.existsByEmail(\"taken@example.com\"));\n        assertFalse(service.existsByEmail(\"unknown@example.com\"));\n\n        verify(userRepository).existsByEmail(\"free@example.com\");\n        verify(userRepository).existsByEmail(\"taken@example.com\");\n        verify(userRepository).existsByEmail(\"unknown@example.com\");\n        verifyNoMoreInteractions(userRepository);\n        verifyNoInteractions(passwordEncoder, jwtService);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.ArgumentCaptor;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.*;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass UserServiceImplMutaGate1Test {\n\n    @Mock\n    private UserRepository userRepository;\n\n    @Mock\n    private PasswordEncoder passwordEncoder;\n\n    @Mock\n    private JwtService jwtService;\n\n    @InjectMocks\n    private UserServiceImpl userService;\n\n    @Test\n    void registerUser_savesEncodedPasswordAndComputesExpiryFromConfiguredValue() {\n        ReflectionTestUtils.setField(userService, \"jwtExpirationMs\", 3600000L);\n\n        RegisterRequest request = new RegisterRequest(\n            \"newuser\", \"newuser@example.com\", \"RawPassword123!\", \"Jane\", \"Smith\");\n\n        when(passwordEncoder.encode(\"RawPassword123!\")).thenReturn(\"ENCODED\");\n        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(jwtService.generateToken(any(User.class))).thenReturn(\"token-xyz\");\n\n        LocalDateTime before = LocalDateTime.now();\n        AuthResponse response = userService.registerUser(request);\n        LocalDateTime after = LocalDateTime.now();\n\n        ArgumentCaptor<User> savedCaptor = ArgumentCaptor.forClass(User.class);\n        verify(userRepository).save(savedCaptor.capture());\n        User saved = savedCaptor.getValue();\n\n        assertEquals(\"newuser\", saved.getUsername());\n        assertEquals(\"newuser@example.com\", saved.getEmail());\n        assertEquals(\"ENCODED\", saved.getPassword());\n        assertEquals(\"Jane\", saved.getFirstName());\n        assertEquals(\"Smith\", saved.getLastName());\n\n        verify(jwtService).generateToken(saved);\n\n        assertEquals(\"token-xyz\", response.token());\n        assertEquals(\"newuser\", response.username());\n        assertEquals(\"newuser@example.com\", response.email());\n        assertEquals(\"Jane\", response.firstName());\n        assertEquals(\"Smith\", response.lastName());\n\n        assertNotNull(response.expiresAt());\n        assertFalse(response.expiresAt().isBefore(before.plusSeconds(3600)));\n        assertFalse(response.expiresAt().isAfter(after.plusSeconds(3600)));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7858,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1689,
+        "thinking_tokens": 447
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate2Test {\n\n    @Test\n    void updateUserProfile_updatesFieldsAndKeepsPasswordWhenBlank() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        UUID id = UUID.randomUUID();\n        User user = new User(\"olduser\", \"old@example.com\", \"oldEncoded\", \"Old\", \"Name\");\n\n        when(userRepository.findById(id)).thenReturn(Optional.of(user));\n        when(userRepository.existsByUsernameOrEmailAndNotId(\"newuser\", \"new@example.com\", id)).thenReturn(false);\n        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));\n\n        RegisterRequest request = new RegisterRequest(\"newuser\", \"new@example.com\", \"   \", \"Newfirst\", \"Newlast\");\n\n        UserProfileResponse response = service.updateUserProfile(id, request);\n\n        assertEquals(\"newuser\", response.username());\n        assertEquals(\"new@example.com\", response.email());\n        assertEquals(\"Newfirst\", response.firstName());\n        assertEquals(\"Newlast\", response.lastName());\n        assertEquals(\"newuser\", user.getUsername());\n        assertEquals(\"new@example.com\", user.getEmail());\n        assertEquals(\"Newfirst\", user.getFirstName());\n        assertEquals(\"Newlast\", user.getLastName());\n        assertEquals(\"oldEncoded\", user.getPassword());\n        verify(passwordEncoder, never()).encode(any());\n        verify(userRepository).save(user);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1011,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 997,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate3Test {\n\n    @Test\n    void authenticateUser_usesConfiguredExpirationAndPassesCredentialsThrough() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 3600000L);\n\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n        UUID id = UUID.randomUUID();\n        user.setId(id);\n\n        String login = \"medicaluser@example.com\";\n        when(userRepository.findByUsernameOrEmail(login, login)).thenReturn(Optional.of(user));\n        when(passwordEncoder.matches(\"RawPassword1!\", \"encodedPassword\")).thenReturn(true);\n        when(jwtService.generateToken(user)).thenReturn(\"the-token\");\n\n        LocalDateTime before = LocalDateTime.now();\n        AuthResponse response = service.authenticateUser(new LoginRequest(login, \"RawPassword1!\"));\n        LocalDateTime after = LocalDateTime.now();\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"medicaluser\", response.username());\n        assertEquals(\"medicaluser@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(user.getRole(), response.role());\n        assertEquals(\"the-token\", response.token());\n\n        LocalDateTime expiresAt = response.expiresAt();\n        assertNotNull(expiresAt);\n        assertFalse(expiresAt.isBefore(before.plusSeconds(3600)));\n        assertFalse(expiresAt.isAfter(after.plusSeconds(3600)));\n        assertTrue(expiresAt.isAfter(before.plusSeconds(3500)));\n\n        verify(userRepository).findByUsernameOrEmail(login, login);\n        verify(passwordEncoder).matches(\"RawPassword1!\", \"encodedPassword\");\n        verify(jwtService).generateToken(user);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 968,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 1757,
+        "thinking_tokens": 490
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate4Test {\n\n    @Test\n    void deleteUser_disablesExistingUserAndSavesIt_andThrowsWhenNotFound() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        UUID userId = UUID.randomUUID();\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n        user.setEnabled(true);\n        when(userRepository.findById(userId)).thenReturn(Optional.of(user));\n\n        service.deleteUser(userId);\n\n        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);\n        verify(userRepository).save(captor.capture());\n        assertSame(user, captor.getValue());\n        assertFalse(captor.getValue().getEnabled());\n\n        UUID missingId = UUID.randomUUID();\n        when(userRepository.findById(missingId)).thenReturn(Optional.empty());\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.deleteUser(missingId)\n        );\n        assertEquals(\"User not found\", ex.getMessage());\n        verify(userRepository, never()).save(org.mockito.ArgumentMatchers.argThat(u -> u != user));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 761,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 951,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.time.LocalDateTime;\nimport java.util.Optional;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate5Test {\n\n    @Test\n    void getUserProfile_mapsUserFieldsAndThrowsWhenMissing() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        UUID id = UUID.randomUUID();\n        LocalDateTime created = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updated = LocalDateTime.of(2024, 6, 7, 8, 9, 10);\n\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(true);\n        user.setCreatedAt(created);\n        user.setUpdatedAt(updated);\n\n        when(userRepository.findById(id)).thenReturn(Optional.of(user));\n\n        UserProfileResponse response = service.getUserProfile(id);\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"medicaluser\", response.username());\n        assertEquals(\"medicaluser@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(true, response.enabled());\n        assertEquals(created, response.createdAt());\n        assertEquals(updated, response.updatedAt());\n\n        verify(userRepository).findById(id);\n        verifyNoMoreInteractions(userRepository);\n\n        UUID missingId = UUID.randomUUID();\n        when(userRepository.findById(missingId)).thenReturn(Optional.empty());\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.getUserProfile(missingId)\n        );\n        assertEquals(\"User not found\", ex.getMessage());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 776,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 1185,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.Optional;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass UserServiceImplMutaGate6Test {\n\n    @Test\n    void findByUsername_returnsUserWhenFoundAndThrowsWithUsernameInMessageWhenMissing() {\n        User existing = new User(\"medicaluser\", \"medicaluser@example.com\", \"encodedPassword\", \"John\", \"Doe\");\n\n        InvocationHandler handler = (proxy, method, args) -> {\n            if (method.getName().equals(\"findByUsername\")) {\n                if (\"medicaluser\".equals(args[0])) {\n                    return Optional.of(existing);\n                }\n                return Optional.empty();\n            }\n            throw new UnsupportedOperationException(method.getName());\n        };\n\n        UserRepository repository = (UserRepository) Proxy.newProxyInstance(\n            UserRepository.class.getClassLoader(),\n            new Class<?>[] {UserRepository.class},\n            handler);\n\n        UserServiceImpl service = new UserServiceImpl(repository, (PasswordEncoder) null, (JwtService) null);\n\n        assertSame(existing, service.findByUsername(\"medicaluser\"));\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.findByUsername(\"ghost\"));\n        assertEquals(\"User not found with username: ghost\", ex.getMessage());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 752,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 765,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.core.userdetails.UsernameNotFoundException;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nimport java.util.Optional;\n\nclass UserServiceImplMutaGate7Test {\n\n    @Test\n    void findByUsernameOrEmail_returnsUserAndPassesSameValueForBothArguments_thenThrowsWhenMissing() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        User user = new User(\"medicaluser\", \"medicaluser@example.com\", \"encoded\", \"John\", \"Doe\");\n        when(userRepository.findByUsernameOrEmail(\"medicaluser@example.com\", \"medicaluser@example.com\"))\n            .thenReturn(Optional.of(user));\n        when(userRepository.findByUsernameOrEmail(\"missing\", \"missing\"))\n            .thenReturn(Optional.empty());\n\n        User found = service.findByUsernameOrEmail(\"medicaluser@example.com\");\n        assertSame(user, found);\n\n        UsernameNotFoundException ex = assertThrows(\n            UsernameNotFoundException.class,\n            () -> service.findByUsernameOrEmail(\"missing\")\n        );\n        assertEquals(\"User not found\", ex.getMessage());\n\n        verify(userRepository).findByUsernameOrEmail(\"medicaluser@example.com\", \"medicaluser@example.com\");\n        verify(userRepository).findByUsernameOrEmail(\"missing\", \"missing\");\n        verifyNoMoreInteractions(userRepository);\n        verifyNoMoreInteractions(passwordEncoder, jwtService);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 783,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 932,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate8Test {\n\n    private static Object readField(Object target, String name) throws Exception {\n        Field f = UserServiceImpl.class.getDeclaredField(name);\n        f.setAccessible(true);\n        return f.get(target);\n    }\n\n    @Test\n    void constructor_assignsEachDependencyToItsFieldAndUsesThem() throws Exception {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        assertSame(userRepository, readField(service, \"userRepository\"));\n        assertSame(passwordEncoder, readField(service, \"passwordEncoder\"));\n        assertSame(jwtService, readField(service, \"jwtService\"));\n\n        RegisterRequest request = new RegisterRequest(\n            \"newuser\", \"newuser@example.com\", \"Password123!\", \"Jane\", \"Roe\");\n\n        when(userRepository.existsByUsername(\"newuser\")).thenReturn(false);\n        when(userRepository.existsByEmail(\"newuser@example.com\")).thenReturn(false);\n        when(passwordEncoder.encode(\"Password123!\")).thenReturn(\"encoded-secret\");\n        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));\n        when(jwtService.generateToken(any(User.class))).thenReturn(\"token-from-jwt-service\");\n\n        AuthResponse response = service.registerUser(request);\n\n        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);\n        verify(userRepository).save(captor.capture());\n        assertEquals(\"encoded-secret\", captor.getValue().getPassword());\n        assertEquals(\"newuser\", captor.getValue().getUsername());\n\n        assertNotNull(response);\n        assertEquals(\"token-from-jwt-service\", response.token());\n        assertEquals(\"newuser@example.com\", response.email());\n        verify(passwordEncoder).encode(\"Password123!\");\n        verify(jwtService).generateToken(captor.getValue());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 765,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 1552,
+        "thinking_tokens": 370
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate9Test {\n\n    @Test\n    void existsByUsername_delegatesExactArgumentAndReturnsRepositoryResultIncludingFalse() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        when(userRepository.existsByUsername(\"takenUser\")).thenReturn(true);\n        when(userRepository.existsByUsername(\"freeUser\")).thenReturn(false);\n\n        assertFalse(service.existsByUsername(\"freeUser\"));\n        assertTrue(service.existsByUsername(\"takenUser\"));\n        assertFalse(service.existsByUsername(\"unknownUser\"));\n\n        verify(userRepository, times(1)).existsByUsername(\"freeUser\");\n        verify(userRepository, times(1)).existsByUsername(\"takenUser\");\n        verify(userRepository, times(1)).existsByUsername(\"unknownUser\");\n        verifyNoMoreInteractions(userRepository);\n        verifyNoInteractions(passwordEncoder, jwtService);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 722,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 948,
+        "thinking_tokens": 201
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.UserServiceImplMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.UserRepository;\nimport com.ciaranmckenna.medical_event_tracker.service.JwtService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass UserServiceImplMutaGate10Test {\n\n    @Test\n    void existsByEmail_returnsRepositoryResultPerEmailAndOnlyQueriesRepository() {\n        UserRepository userRepository = mock(UserRepository.class);\n        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);\n        JwtService jwtService = mock(JwtService.class);\n        UserServiceImpl service = new UserServiceImpl(userRepository, passwordEncoder, jwtService);\n\n        when(userRepository.existsByEmail(\"taken@example.com\")).thenReturn(true);\n        when(userRepository.existsByEmail(\"free@example.com\")).thenReturn(false);\n\n        assertFalse(service.existsByEmail(\"free@example.com\"));\n        assertTrue(service.existsByEmail(\"taken@example.com\"));\n        assertFalse(service.existsByEmail(\"unknown@example.com\"));\n\n        verify(userRepository).existsByEmail(\"free@example.com\");\n        verify(userRepository).existsByEmail(\"taken@example.com\");\n        verify(userRepository).existsByEmail(\"unknown@example.com\");\n        verifyNoMoreInteractions(userRepository);\n        verifyNoInteractions(passwordEncoder, jwtService);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 723,
+        "cache_read_input_tokens": 6866,
+        "output_tokens": 915,
+        "thinking_tokens": 188
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

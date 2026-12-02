@@ -1,0 +1,887 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.75,
+  "score_after": 1.0,
+  "mutants_total": 28,
+  "undetected_before": 7,
+  "newly_detected": 7,
+  "candidates": 7,
+  "kept": 7,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 24659,
+    "cache_read_input_tokens": 103236,
+    "output_tokens": 7949,
+    "thinking_tokens": 1950
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate1Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "createSort",
+        "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+        "line": 214,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          12
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "createSort",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+          "line": 214,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "createSort",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+          "line": 218,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::createSort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "getMedicalEventsByPatientIdPaginated",
+          "method_description": "(Ljava/util/UUID;IILjava/lang/String;Ljava/lang/String;)Lcom/ciaranmckenna/medical_event_tracker/dto/PagedMedicalEventResponse;",
+          "line": 177,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_ThrowsException_WhenPatientIdIsNull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 231,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            146
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.domain.Sort;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate1Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void sortDirectionIsAscOnlyForAscAndDescOtherwise() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n\n        Page<MedicalEvent> emptyPage = new PageImpl<>(List.of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(emptyPage);\n\n        UUID patientId = UUID.randomUUID();\n\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"asc\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"DESC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository, times(2)).findAll(any(Specification.class), captor.capture());\n\n        List<Pageable> pageables = captor.getAllValues();\n\n        Sort.Order ascOrder = pageables.get(0).getSort().getOrderFor(\"title\");\n        Sort.Order descOrder = pageables.get(1).getSort().getOrderFor(\"title\");\n\n        assertThat(ascOrder).isNotNull();\n        assertThat(descOrder).isNotNull();\n        assertThat(ascOrder.getDirection()).isEqualTo(Sort.Direction.ASC);\n        assertThat(descOrder.getDirection()).isEqualTo(Sort.Direction.DESC);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate2Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "getMedicalEventsByPatientIdAndMedicationId",
+        "method_description": "(Ljava/util/UUID;Ljava/util/UUID;)Ljava/util/List;",
+        "line": 106,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::getMedicalEventsByPatientIdAndMedicationId",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "getMedicalEventsByPatientIdAndMedicationId",
+          "method_description": "(Ljava/util/UUID;Ljava/util/UUID;)Ljava/util/List;",
+          "line": 106,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::getMedicalEventsByPatientIdAndMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate2Test#getMedicalEventsByPatientIdAndMedicationId_returnsRepositoryResult"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicalEventServiceImplMutaGate2Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @InjectMocks\n    private MedicalEventServiceImpl medicalEventService;\n\n    @Test\n    void getMedicalEventsByPatientIdAndMedicationId_returnsRepositoryResult() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setMedicationId(medicationId);\n        event.setTitle(\"Dose\");\n\n        List<MedicalEvent> events = List.of(event);\n        when(medicalEventRepository.findByPatientIdAndMedicationId(patientId, medicationId))\n                .thenReturn(events);\n\n        List<MedicalEvent> result =\n                medicalEventService.getMedicalEventsByPatientIdAndMedicationId(patientId, medicationId);\n\n        assertThat(result).hasSize(1);\n        assertThat(result.get(0)).isSameAs(event);\n        verify(medicalEventRepository).findByPatientIdAndMedicationId(patientId, medicationId);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate3Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "getMedicalEventsByPatientIdAndSeverity",
+        "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;)Ljava/util/List;",
+        "line": 99,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::getMedicalEventsByPatientIdAndSeverity",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "getMedicalEventsByPatientIdAndSeverity",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;)Ljava/util/List;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::getMedicalEventsByPatientIdAndSeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate3Test#getMedicalEventsByPatientIdAndSeverity_returnsRepositoryResult"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicalEventServiceImplMutaGate3Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @InjectMocks\n    private MedicalEventServiceImpl medicalEventService;\n\n    @Test\n    void getMedicalEventsByPatientIdAndSeverity_returnsRepositoryResult() {\n        UUID patientId = UUID.randomUUID();\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setTitle(\"Severe Event\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n        event.setCategory(MedicalEventCategory.SYMPTOM);\n\n        List<MedicalEvent> events = List.of(event);\n        when(medicalEventRepository.findByPatientIdAndSeverity(patientId, MedicalEventSeverity.SEVERE))\n                .thenReturn(events);\n\n        List<MedicalEvent> result =\n                medicalEventService.getMedicalEventsByPatientIdAndSeverity(patientId, MedicalEventSeverity.SEVERE);\n\n        assertThat(result).hasSize(1);\n        assertThat(result.get(0)).isSameAs(event);\n        verify(medicalEventRepository).findByPatientIdAndSeverity(patientId, MedicalEventSeverity.SEVERE);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate4Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "searchMedicalEventsByPatientId",
+        "method_description": "(Ljava/util/UUID;Ljava/lang/String;)Ljava/util/List;",
+        "line": 112,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::searchMedicalEventsByPatientId",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "searchMedicalEventsByPatientId",
+          "method_description": "(Ljava/util/UUID;Ljava/lang/String;)Ljava/util/List;",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced return value with Collections.emptyList for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::searchMedicalEventsByPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate4Test#searchMedicalEventsByPatientId_returnsRepositoryResult"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicalEventServiceImplMutaGate4Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @InjectMocks\n    private MedicalEventServiceImpl medicalEventService;\n\n    @Test\n    void searchMedicalEventsByPatientId_returnsRepositoryResult() {\n        UUID patientId = UUID.randomUUID();\n        String searchText = \"headache\";\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setTitle(\"Headache\");\n\n        List<MedicalEvent> expected = List.of(event);\n        when(medicalEventRepository.findByPatientIdAndTitleOrDescriptionContaining(patientId, searchText))\n                .thenReturn(expected);\n\n        List<MedicalEvent> result = medicalEventService.searchMedicalEventsByPatientId(patientId, searchText);\n\n        assertThat(result).isNotEmpty().containsExactly(event);\n        verify(medicalEventRepository).findByPatientIdAndTitleOrDescriptionContaining(patientId, searchText);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate5Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "validateSortField",
+        "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+        "line": 226,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          4
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "createSort",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+          "line": 218,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::createSort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "getMedicalEventsByPatientIdPaginated",
+          "method_description": "(Ljava/util/UUID;IILjava/lang/String;Ljava/lang/String;)Lcom/ciaranmckenna/medical_event_tracker/dto/PagedMedicalEventResponse;",
+          "line": 177,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_ThrowsException_WhenPatientIdIsNull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 227,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 231,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            146
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate5Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        Page<MedicalEvent> emptyPage = new PageImpl<>(List.<MedicalEvent>of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(emptyPage);\n\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n        UUID patientId = UUID.randomUUID();\n\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, null, \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"   \", \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"created_at\", \"ASC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository, times(4)).findAll(any(Specification.class), captor.capture());\n        List<Pageable> pageables = captor.getAllValues();\n\n        assertEquals(\"title\", pageables.get(0).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(1).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(2).getSort().iterator().next().getProperty());\n        assertEquals(\"createdAt\", pageables.get(3).getSort().iterator().next().getProperty());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate6Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "validateSortField",
+        "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+        "line": 226,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "createSort",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+          "line": 218,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::createSort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "getMedicalEventsByPatientIdPaginated",
+          "method_description": "(Ljava/util/UUID;IILjava/lang/String;Ljava/lang/String;)Lcom/ciaranmckenna/medical_event_tracker/dto/PagedMedicalEventResponse;",
+          "line": 177,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_ThrowsException_WhenPatientIdIsNull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 227,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 231,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            146
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate6Test {\n\n    @Test\n    void validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        Page<MedicalEvent> emptyPage = new PageImpl<>(List.of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(emptyPage);\n\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n        UUID patientId = UUID.randomUUID();\n\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, null, \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"   \", \"ASC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository, org.mockito.Mockito.times(3)).findAll(any(Specification.class), captor.capture());\n\n        List<Pageable> pageables = captor.getAllValues();\n        assertEquals(\"title\", pageables.get(0).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(1).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(2).getSort().iterator().next().getProperty());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImplMutaGate7Test.java",
+      "target": {
+        "source_file": "MedicalEventServiceImpl.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+        "mutated_method": "validateSortField",
+        "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+        "line": 227,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+        "indexes": [
+          13
+        ],
+        "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "createSort",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+          "line": 214,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "createSort",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Lorg/springframework/data/domain/Sort;",
+          "line": 218,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::createSort",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "getMedicalEventsByPatientIdPaginated",
+          "method_description": "(Ljava/util/UUID;IILjava/lang/String;Ljava/lang/String;)Lcom/ciaranmckenna/medical_event_tracker/dto/PagedMedicalEventResponse;",
+          "line": 177,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#getMedicalEventsPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_ThrowsException_WhenPatientIdIsNull",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 226,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test#sortDirectionIsAscOnlyForAscAndDescOtherwise",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImpl",
+          "mutated_method": "validateSortField",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 227,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/MedicalEventServiceImpl::validateSortField",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test#validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test#validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test#nullSortByDefaultsToEventTimeSortProperty"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.domain.Sort;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate7Test {\n\n    @Test\n    void nullSortByDefaultsToEventTimeSortProperty() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n\n        Page<MedicalEvent> page = new PageImpl<>(List.of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(page);\n\n        service.getMedicalEventsByPatientIdPaginated(UUID.randomUUID(), 0, 10, null, \"ASC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository).findAll(any(Specification.class), captor.capture());\n\n        Sort.Order order = captor.getValue().getSort().getOrderFor(\"eventTime\");\n        assertNotNull(order);\n        assertEquals(\"eventTime\", order.getProperty());\n        assertEquals(Sort.Direction.ASC, order.getDirection());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.domain.Sort;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate1Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void sortDirectionIsAscOnlyForAscAndDescOtherwise() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n\n        Page<MedicalEvent> emptyPage = new PageImpl<>(List.of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(emptyPage);\n\n        UUID patientId = UUID.randomUUID();\n\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"asc\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"DESC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository, times(2)).findAll(any(Specification.class), captor.capture());\n\n        List<Pageable> pageables = captor.getAllValues();\n\n        Sort.Order ascOrder = pageables.get(0).getSort().getOrderFor(\"title\");\n        Sort.Order descOrder = pageables.get(1).getSort().getOrderFor(\"title\");\n\n        assertThat(ascOrder).isNotNull();\n        assertThat(descOrder).isNotNull();\n        assertThat(ascOrder.getDirection()).isEqualTo(Sort.Direction.ASC);\n        assertThat(descOrder.getDirection()).isEqualTo(Sort.Direction.DESC);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18236,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1415,
+        "thinking_tokens": 425
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicalEventServiceImplMutaGate2Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @InjectMocks\n    private MedicalEventServiceImpl medicalEventService;\n\n    @Test\n    void getMedicalEventsByPatientIdAndMedicationId_returnsRepositoryResult() {\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setMedicationId(medicationId);\n        event.setTitle(\"Dose\");\n\n        List<MedicalEvent> events = List.of(event);\n        when(medicalEventRepository.findByPatientIdAndMedicationId(patientId, medicationId))\n                .thenReturn(events);\n\n        List<MedicalEvent> result =\n                medicalEventService.getMedicalEventsByPatientIdAndMedicationId(patientId, medicationId);\n\n        assertThat(result).hasSize(1);\n        assertThat(result.get(0)).isSameAs(event);\n        verify(medicalEventRepository).findByPatientIdAndMedicationId(patientId, medicationId);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1064,
+        "cache_read_input_tokens": 17206,
+        "output_tokens": 730,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicalEventServiceImplMutaGate3Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @InjectMocks\n    private MedicalEventServiceImpl medicalEventService;\n\n    @Test\n    void getMedicalEventsByPatientIdAndSeverity_returnsRepositoryResult() {\n        UUID patientId = UUID.randomUUID();\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setTitle(\"Severe Event\");\n        event.setSeverity(MedicalEventSeverity.SEVERE);\n        event.setCategory(MedicalEventCategory.SYMPTOM);\n\n        List<MedicalEvent> events = List.of(event);\n        when(medicalEventRepository.findByPatientIdAndSeverity(patientId, MedicalEventSeverity.SEVERE))\n                .thenReturn(events);\n\n        List<MedicalEvent> result =\n                medicalEventService.getMedicalEventsByPatientIdAndSeverity(patientId, MedicalEventSeverity.SEVERE);\n\n        assertThat(result).hasSize(1);\n        assertThat(result.get(0)).isSameAs(event);\n        verify(medicalEventRepository).findByPatientIdAndSeverity(patientId, MedicalEventSeverity.SEVERE);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1064,
+        "cache_read_input_tokens": 17206,
+        "output_tokens": 853,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.junit.jupiter.api.extension.ExtendWith;\nimport org.mockito.InjectMocks;\nimport org.mockito.Mock;\nimport org.mockito.junit.jupiter.MockitoExtension;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\n@ExtendWith(MockitoExtension.class)\nclass MedicalEventServiceImplMutaGate4Test {\n\n    @Mock\n    private MedicalEventRepository medicalEventRepository;\n\n    @InjectMocks\n    private MedicalEventServiceImpl medicalEventService;\n\n    @Test\n    void searchMedicalEventsByPatientId_returnsRepositoryResult() {\n        UUID patientId = UUID.randomUUID();\n        String searchText = \"headache\";\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(UUID.randomUUID());\n        event.setPatientId(patientId);\n        event.setTitle(\"Headache\");\n\n        List<MedicalEvent> expected = List.of(event);\n        when(medicalEventRepository.findByPatientIdAndTitleOrDescriptionContaining(patientId, searchText))\n                .thenReturn(expected);\n\n        List<MedicalEvent> result = medicalEventService.searchMedicalEventsByPatientId(patientId, searchText);\n\n        assertThat(result).isNotEmpty().containsExactly(event);\n        verify(medicalEventRepository).findByPatientIdAndTitleOrDescriptionContaining(patientId, searchText);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1040,
+        "cache_read_input_tokens": 17206,
+        "output_tokens": 691,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate5Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void validateSortField_mapsKnownFieldsAndDefaultsNullAndBlank() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        Page<MedicalEvent> emptyPage = new PageImpl<>(List.<MedicalEvent>of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(emptyPage);\n\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n        UUID patientId = UUID.randomUUID();\n\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, null, \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"   \", \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"created_at\", \"ASC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository, times(4)).findAll(any(Specification.class), captor.capture());\n        List<Pageable> pageables = captor.getAllValues();\n\n        assertEquals(\"title\", pageables.get(0).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(1).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(2).getSort().iterator().next().getProperty());\n        assertEquals(\"createdAt\", pageables.get(3).getSort().iterator().next().getProperty());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1075,
+        "cache_read_input_tokens": 17206,
+        "output_tokens": 1724,
+        "thinking_tokens": 699
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate6Test {\n\n    @Test\n    void validSortFieldIsMappedAndNullOrBlankDefaultsToEventTime() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        Page<MedicalEvent> emptyPage = new PageImpl<>(List.of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(emptyPage);\n\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n        UUID patientId = UUID.randomUUID();\n\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"title\", \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, null, \"ASC\");\n        service.getMedicalEventsByPatientIdPaginated(patientId, 0, 10, \"   \", \"ASC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository, org.mockito.Mockito.times(3)).findAll(any(Specification.class), captor.capture());\n\n        List<Pageable> pageables = captor.getAllValues();\n        assertEquals(\"title\", pageables.get(0).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(1).getSort().iterator().next().getProperty());\n        assertEquals(\"eventTime\", pageables.get(2).getSort().iterator().next().getProperty());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1076,
+        "cache_read_input_tokens": 17206,
+        "output_tokens": 1368,
+        "thinking_tokens": 453
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.ArgumentCaptor;\nimport org.springframework.data.domain.Page;\nimport org.springframework.data.domain.PageImpl;\nimport org.springframework.data.domain.PageRequest;\nimport org.springframework.data.domain.Pageable;\nimport org.springframework.data.domain.Sort;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventServiceImplMutaGate7Test {\n\n    @Test\n    void nullSortByDefaultsToEventTimeSortProperty() {\n        MedicalEventRepository repository = mock(MedicalEventRepository.class);\n        MedicalEventServiceImpl service = new MedicalEventServiceImpl(repository);\n\n        Page<MedicalEvent> page = new PageImpl<>(List.of(), PageRequest.of(0, 10), 0);\n        when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(page);\n\n        service.getMedicalEventsByPatientIdPaginated(UUID.randomUUID(), 0, 10, null, \"ASC\");\n\n        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);\n        verify(repository).findAll(any(Specification.class), captor.capture());\n\n        Sort.Order order = captor.getValue().getSort().getOrderFor(\"eventTime\");\n        assertNotNull(order);\n        assertEquals(\"eventTime\", order.getProperty());\n        assertEquals(Sort.Direction.ASC, order.getDirection());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1104,
+        "cache_read_input_tokens": 17206,
+        "output_tokens": 1168,
+        "thinking_tokens": 373
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

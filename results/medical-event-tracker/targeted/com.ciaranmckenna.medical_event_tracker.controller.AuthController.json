@@ -1,0 +1,303 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.6,
+  "score_after": 1.0,
+  "mutants_total": 10,
+  "undetected_before": 4,
+  "newly_detected": 4,
+  "candidates": 4,
+  "kept": 4,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 8402,
+    "cache_read_input_tokens": 12327,
+    "output_tokens": 7619,
+    "thinking_tokens": 2760
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate1Test.java",
+      "target": {
+        "source_file": "AuthController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+        "mutated_method": "deleteUserProfile",
+        "method_description": "()Lorg/springframework/http/ResponseEntity;",
+        "line": 81,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          13
+        ],
+        "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/UserService::deleteUser",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "deleteUserProfile",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            13
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/UserService::deleteUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test#deleteUserProfileDeletesCurrentUserAndReturnsNoContent",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test#deleteUserProfileReturnsNoContentResponse"
+          ]
+        },
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "deleteUserProfile",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::deleteUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test#deleteUserProfileDeletesCurrentUserAndReturnsNoContent",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test#deleteUserProfileReturnsNoContentResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Constructor;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass AuthControllerMutaGate1Test {\n\n    private static class StubHelper extends AuthenticationHelper {\n        private final User user;\n\n        StubHelper(UserService userService, User user) {\n            super(userService);\n            this.user = user;\n        }\n\n        @Override\n        public User getCurrentUser() {\n            return user;\n        }\n    }\n\n    @Test\n    void deleteUserProfileDeletesCurrentUserAndReturnsNoContent() throws Exception {\n        UUID id = UUID.randomUUID();\n\n        Constructor<User> ctor = User.class.getDeclaredConstructor();\n        ctor.setAccessible(true);\n        User user = ctor.newInstance();\n\n        Field idField = null;\n        Class<?> c = User.class;\n        while (c != null && idField == null) {\n            try {\n                idField = c.getDeclaredField(\"id\");\n            } catch (NoSuchFieldException e) {\n                c = c.getSuperclass();\n            }\n        }\n        idField.setAccessible(true);\n        idField.set(user, id);\n\n        List<Object> deletedIds = new ArrayList<>();\n        UserService userService = (UserService) Proxy.newProxyInstance(\n                UserService.class.getClassLoader(),\n                new Class<?>[]{UserService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"deleteUser\")) {\n                        deletedIds.add(args[0]);\n                    }\n                    return null;\n                });\n\n        AuthController controller = new AuthController(userService, new StubHelper(userService, user));\n\n        ResponseEntity<Void> response = controller.deleteUserProfile();\n\n        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(1, deletedIds.size());\n        assertEquals(id, deletedIds.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate2Test.java",
+      "target": {
+        "source_file": "AuthController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+        "mutated_method": "deleteUserProfile",
+        "method_description": "()Lorg/springframework/http/ResponseEntity;",
+        "line": 82,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          19
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::deleteUserProfile",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "deleteUserProfile",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            13
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/UserService::deleteUser",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test#deleteUserProfileDeletesCurrentUserAndReturnsNoContent",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test#deleteUserProfileReturnsNoContentResponse"
+          ]
+        },
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "deleteUserProfile",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::deleteUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test#deleteUserProfileDeletesCurrentUserAndReturnsNoContent",
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test#deleteUserProfileReturnsNoContentResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.objenesis.ObjenesisStd;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass AuthControllerMutaGate2Test {\n\n    private static class StubUserService implements UserService {\n        int deleteCalls = 0;\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            return null;\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            return null;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n            deleteCalls++;\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            return null;\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            return null;\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            return false;\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            return false;\n        }\n    }\n\n    private static class StubAuthenticationHelper extends AuthenticationHelper {\n        private final User user;\n\n        StubAuthenticationHelper(UserService userService, User user) {\n            super(userService);\n            this.user = user;\n        }\n\n        @Override\n        public User getCurrentUser() {\n            return user;\n        }\n    }\n\n    @Test\n    void deleteUserProfileReturnsNoContentResponse() {\n        StubUserService userService = new StubUserService();\n        User user = new ObjenesisStd().newInstance(User.class);\n        AuthenticationHelper helper = new StubAuthenticationHelper(userService, user);\n        AuthController controller = new AuthController(userService, helper);\n\n        ResponseEntity<Void> response = controller.deleteUserProfile();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(1, userService.deleteCalls);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate3Test.java",
+      "target": {
+        "source_file": "AuthController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+        "mutated_method": "getUserProfile",
+        "method_description": "()Lorg/springframework/http/ResponseEntity;",
+        "line": 58,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          20
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::getUserProfile",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "getUserProfile",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            20
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::getUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate3Test#getUserProfileReturnsOkResponseWithProfileFromService"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Field;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass AuthControllerMutaGate3Test {\n\n    private static class StubUserService implements UserService {\n        private final UserProfileResponse profile;\n        private UUID requestedId;\n\n        StubUserService(UserProfileResponse profile) {\n            this.profile = profile;\n        }\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            return null;\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            this.requestedId = userId;\n            return profile;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            return null;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            return null;\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            return null;\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            return false;\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            return false;\n        }\n    }\n\n    private static User createUserWithId(UUID id) throws Exception {\n        Field unsafeField = Class.forName(\"sun.misc.Unsafe\").getDeclaredField(\"theUnsafe\");\n        unsafeField.setAccessible(true);\n        sun.misc.Unsafe unsafe = (sun.misc.Unsafe) unsafeField.get(null);\n        User user = (User) unsafe.allocateInstance(User.class);\n        Field idField = User.class.getDeclaredField(\"id\");\n        idField.setAccessible(true);\n        idField.set(user, id);\n        return user;\n    }\n\n    @Test\n    void getUserProfileReturnsOkResponseWithProfileFromService() throws Exception {\n        UUID userId = UUID.randomUUID();\n        User user = createUserWithId(userId);\n        UserProfileResponse profile = new UserProfileResponse(\n                userId, \"jdoe\", \"jdoe@example.com\", \"John\", \"Doe\",\n                null, true, LocalDateTime.now(), LocalDateTime.now());\n\n        StubUserService userService = new StubUserService(profile);\n        AuthenticationHelper helper = new AuthenticationHelper(null) {\n            @Override\n            public User getCurrentUser() {\n                return user;\n            }\n        };\n\n        AuthController controller = new AuthController(userService, helper);\n\n        ResponseEntity<UserProfileResponse> response = controller.getUserProfile();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(profile, response.getBody());\n        assertEquals(userId, userService.requestedId);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/AuthControllerMutaGate4Test.java",
+      "target": {
+        "source_file": "AuthController.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+        "mutated_method": "updateUserProfile",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lorg/springframework/http/ResponseEntity;",
+        "line": 69,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          21
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::updateUserProfile",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "AuthController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthController",
+          "mutated_method": "updateUserProfile",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/RegisterRequest;)Lorg/springframework/http/ResponseEntity;",
+          "line": 69,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/AuthController::updateUserProfile",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate4Test#updateUserProfileReturnsOkResponseWithUpdatedProfileBody"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.objenesis.ObjenesisStd;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass AuthControllerMutaGate4Test {\n\n    private static class StubUserService implements UserService {\n        RegisterRequest receivedRequest;\n        final UserProfileResponse toReturn;\n\n        StubUserService(UserProfileResponse toReturn) {\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            this.receivedRequest = updateRequest;\n            return toReturn;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void updateUserProfileReturnsOkResponseWithUpdatedProfileBody() {\n        UserProfileResponse expected = new UserProfileResponse(\n                UUID.randomUUID(), \"newuser\", \"new@example.com\", \"First\", \"Last\",\n                null, true, LocalDateTime.now(), LocalDateTime.now());\n        StubUserService userService = new StubUserService(expected);\n\n        User currentUser = new ObjenesisStd().newInstance(User.class);\n        AuthenticationHelper helper = new AuthenticationHelper(userService) {\n            @Override\n            public User getCurrentUser() {\n                return currentUser;\n            }\n        };\n\n        AuthController controller = new AuthController(userService, helper);\n        RegisterRequest request = new RegisterRequest(\n                \"newuser\", \"new@example.com\", \"Password1!\", \"First\", \"Last\");\n\n        ResponseEntity<UserProfileResponse> response = controller.updateUserProfile(request);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertSame(request, userService.receivedRequest);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Constructor;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass AuthControllerMutaGate1Test {\n\n    private static class StubHelper extends AuthenticationHelper {\n        private final User user;\n\n        StubHelper(UserService userService, User user) {\n            super(userService);\n            this.user = user;\n        }\n\n        @Override\n        public User getCurrentUser() {\n            return user;\n        }\n    }\n\n    @Test\n    void deleteUserProfileDeletesCurrentUserAndReturnsNoContent() throws Exception {\n        UUID id = UUID.randomUUID();\n\n        Constructor<User> ctor = User.class.getDeclaredConstructor();\n        ctor.setAccessible(true);\n        User user = ctor.newInstance();\n\n        Field idField = null;\n        Class<?> c = User.class;\n        while (c != null && idField == null) {\n            try {\n                idField = c.getDeclaredField(\"id\");\n            } catch (NoSuchFieldException e) {\n                c = c.getSuperclass();\n            }\n        }\n        idField.setAccessible(true);\n        idField.set(user, id);\n\n        List<Object> deletedIds = new ArrayList<>();\n        UserService userService = (UserService) Proxy.newProxyInstance(\n                UserService.class.getClassLoader(),\n                new Class<?>[]{UserService.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"deleteUser\")) {\n                        deletedIds.add(args[0]);\n                    }\n                    return null;\n                });\n\n        AuthController controller = new AuthController(userService, new StubHelper(userService, user));\n\n        ResponseEntity<Void> response = controller.deleteUserProfile();\n\n        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(1, deletedIds.size());\n        assertEquals(id, deletedIds.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5148,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1616,
+        "thinking_tokens": 681
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.objenesis.ObjenesisStd;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass AuthControllerMutaGate2Test {\n\n    private static class StubUserService implements UserService {\n        int deleteCalls = 0;\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            return null;\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            return null;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n            deleteCalls++;\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            return null;\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            return null;\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            return false;\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            return false;\n        }\n    }\n\n    private static class StubAuthenticationHelper extends AuthenticationHelper {\n        private final User user;\n\n        StubAuthenticationHelper(UserService userService, User user) {\n            super(userService);\n            this.user = user;\n        }\n\n        @Override\n        public User getCurrentUser() {\n            return user;\n        }\n    }\n\n    @Test\n    void deleteUserProfileReturnsNoContentResponse() {\n        StubUserService userService = new StubUserService();\n        User user = new ObjenesisStd().newInstance(User.class);\n        AuthenticationHelper helper = new StubAuthenticationHelper(userService, user);\n        AuthController controller = new AuthController(userService, helper);\n\n        ResponseEntity<Void> response = controller.deleteUserProfile();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(1, userService.deleteCalls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1026,
+        "cache_read_input_tokens": 4109,
+        "output_tokens": 1820,
+        "thinking_tokens": 685
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.lang.reflect.Field;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass AuthControllerMutaGate3Test {\n\n    private static class StubUserService implements UserService {\n        private final UserProfileResponse profile;\n        private UUID requestedId;\n\n        StubUserService(UserProfileResponse profile) {\n            this.profile = profile;\n        }\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            return null;\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            return null;\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            this.requestedId = userId;\n            return profile;\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            return null;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            return null;\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            return null;\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            return false;\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            return false;\n        }\n    }\n\n    private static User createUserWithId(UUID id) throws Exception {\n        Field unsafeField = Class.forName(\"sun.misc.Unsafe\").getDeclaredField(\"theUnsafe\");\n        unsafeField.setAccessible(true);\n        sun.misc.Unsafe unsafe = (sun.misc.Unsafe) unsafeField.get(null);\n        User user = (User) unsafe.allocateInstance(User.class);\n        Field idField = User.class.getDeclaredField(\"id\");\n        idField.setAccessible(true);\n        idField.set(user, id);\n        return user;\n    }\n\n    @Test\n    void getUserProfileReturnsOkResponseWithProfileFromService() throws Exception {\n        UUID userId = UUID.randomUUID();\n        User user = createUserWithId(userId);\n        UserProfileResponse profile = new UserProfileResponse(\n                userId, \"jdoe\", \"jdoe@example.com\", \"John\", \"Doe\",\n                null, true, LocalDateTime.now(), LocalDateTime.now());\n\n        StubUserService userService = new StubUserService(profile);\n        AuthenticationHelper helper = new AuthenticationHelper(null) {\n            @Override\n            public User getCurrentUser() {\n                return user;\n            }\n        };\n\n        AuthController controller = new AuthController(userService, helper);\n\n        ResponseEntity<UserProfileResponse> response = controller.getUserProfile();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(profile, response.getBody());\n        assertEquals(userId, userService.requestedId);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1051,
+        "cache_read_input_tokens": 4109,
+        "output_tokens": 2025,
+        "thinking_tokens": 616
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.LoginRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.RegisterRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.service.UserService;\nimport com.ciaranmckenna.medical_event_tracker.util.AuthenticationHelper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.objenesis.ObjenesisStd;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass AuthControllerMutaGate4Test {\n\n    private static class StubUserService implements UserService {\n        RegisterRequest receivedRequest;\n        final UserProfileResponse toReturn;\n\n        StubUserService(UserProfileResponse toReturn) {\n            this.toReturn = toReturn;\n        }\n\n        @Override\n        public AuthResponse registerUser(RegisterRequest registerRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public AuthResponse authenticateUser(LoginRequest loginRequest) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public UserProfileResponse getUserProfile(UUID userId) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public UserProfileResponse updateUserProfile(UUID userId, RegisterRequest updateRequest) {\n            this.receivedRequest = updateRequest;\n            return toReturn;\n        }\n\n        @Override\n        public void deleteUser(UUID userId) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public User findByUsernameOrEmail(String usernameOrEmail) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByUsername(String username) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean existsByEmail(String email) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void updateUserProfileReturnsOkResponseWithUpdatedProfileBody() {\n        UserProfileResponse expected = new UserProfileResponse(\n                UUID.randomUUID(), \"newuser\", \"new@example.com\", \"First\", \"Last\",\n                null, true, LocalDateTime.now(), LocalDateTime.now());\n        StubUserService userService = new StubUserService(expected);\n\n        User currentUser = new ObjenesisStd().newInstance(User.class);\n        AuthenticationHelper helper = new AuthenticationHelper(userService) {\n            @Override\n            public User getCurrentUser() {\n                return currentUser;\n            }\n        };\n\n        AuthController controller = new AuthController(userService, helper);\n        RegisterRequest request = new RegisterRequest(\n                \"newuser\", \"new@example.com\", \"Password1!\", \"First\", \"Last\");\n\n        ResponseEntity<UserProfileResponse> response = controller.updateUserProfile(request);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertSame(request, userService.receivedRequest);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1177,
+        "cache_read_input_tokens": 4109,
+        "output_tokens": 2158,
+        "thinking_tokens": 778
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 1,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2315,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 630,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationResponseMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/MedicationResponseMutaGate1Test.java",
+      "target": {
+        "source_file": "MedicationResponse.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse",
+        "mutated_method": "of",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Medication;)Lcom/ciaranmckenna/medical_event_tracker/dto/MedicationResponse;",
+        "line": 23,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          52
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/MedicationResponse::of",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationResponse.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse",
+          "mutated_method": "of",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Medication;)Lcom/ciaranmckenna/medical_event_tracker/dto/MedicationResponse;",
+          "line": 23,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/MedicationResponse::of",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationResponseMutaGate1Test#ofMapsMedicationFieldsToResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationResponseMutaGate1Test {\n\n    @Test\n    void ofMapsMedicationFieldsToResponse() {\n        Medication medication = new Medication(\"Aspirin\", Medication.MedicationType.TABLET);\n        medication.setGenericName(\"Acetylsalicylic acid\");\n        medication.setStrength(new BigDecimal(\"100.50\"));\n        medication.setUnit(\"mg\");\n        medication.setManufacturer(\"Bayer\");\n        medication.setDescription(\"Pain relief\");\n        medication.setActive(true);\n\n        MedicationResponse response = MedicationResponse.of(medication);\n\n        assertNotNull(response);\n        assertEquals(medication.getId(), response.id());\n        assertEquals(\"Aspirin\", response.name());\n        assertEquals(\"Acetylsalicylic acid\", response.genericName());\n        assertEquals(Medication.MedicationType.TABLET, response.type());\n        assertEquals(new BigDecimal(\"100.50\"), response.strength());\n        assertEquals(\"mg\", response.unit());\n        assertEquals(\"Bayer\", response.manufacturer());\n        assertEquals(\"Pain relief\", response.description());\n        assertTrue(response.active());\n        assertEquals(medication.getCreatedAt(), response.createdAt());\n        assertEquals(medication.getUpdatedAt(), response.updatedAt());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationResponseMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationResponseMutaGate1Test {\n\n    @Test\n    void ofMapsMedicationFieldsToResponse() {\n        Medication medication = new Medication(\"Aspirin\", Medication.MedicationType.TABLET);\n        medication.setGenericName(\"Acetylsalicylic acid\");\n        medication.setStrength(new BigDecimal(\"100.50\"));\n        medication.setUnit(\"mg\");\n        medication.setManufacturer(\"Bayer\");\n        medication.setDescription(\"Pain relief\");\n        medication.setActive(true);\n\n        MedicationResponse response = MedicationResponse.of(medication);\n\n        assertNotNull(response);\n        assertEquals(medication.getId(), response.id());\n        assertEquals(\"Aspirin\", response.name());\n        assertEquals(\"Acetylsalicylic acid\", response.genericName());\n        assertEquals(Medication.MedicationType.TABLET, response.type());\n        assertEquals(new BigDecimal(\"100.50\"), response.strength());\n        assertEquals(\"mg\", response.unit());\n        assertEquals(\"Bayer\", response.manufacturer());\n        assertEquals(\"Pain relief\", response.description());\n        assertTrue(response.active());\n        assertEquals(medication.getCreatedAt(), response.createdAt());\n        assertEquals(medication.getUpdatedAt(), response.updatedAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2315,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 630,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

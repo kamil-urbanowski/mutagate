@@ -1,0 +1,123 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.PatientResponse",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.5,
+  "score_after": 1.0,
+  "mutants_total": 2,
+  "undetected_before": 1,
+  "newly_detected": 1,
+  "candidates": 1,
+  "kept": 1,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11162,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 606,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.PatientResponseMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/PatientResponseMutaGate1Test.java",
+      "target": {
+        "source_file": "PatientResponse.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.PatientResponse",
+        "mutated_method": "fromEntity",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+        "line": 49,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          6
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/PatientResponse::fromEntity",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "PatientResponse.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.PatientResponse",
+          "mutated_method": "fromEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/PatientResponse::fromEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.PatientResponseMutaGate1Test#fromEntityWithoutCountReturnsResponseWithZeroMedications"
+          ]
+        },
+        {
+          "source_file": "PatientResponse.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.PatientResponse",
+          "mutated_method": "fromEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;I)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            65
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/PatientResponse::fromEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.PatientResponseMutaGate1Test#fromEntityWithoutCountReturnsResponseWithZeroMedications",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#searchPatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#updatePatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#createPatient_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#getActivePatients_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#getPatientById_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#getPatientsWithActiveMedications_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#searchPatientsByName_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.PatientServiceImplTest#updatePatient_Success"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass PatientResponseMutaGate1Test {\n\n    @Test\n    void fromEntityWithoutCountReturnsResponseWithZeroMedications() {\n        Patient patient = new Patient(\n            \"John\",\n            \"Doe\",\n            LocalDate.of(1990, 1, 1),\n            Patient.Gender.MALE,\n            null\n        );\n        patient.setWeightKg(new BigDecimal(\"75.5\"));\n        patient.setHeightCm(new BigDecimal(\"180.0\"));\n        patient.setNotes(\"Some notes\");\n\n        PatientResponse response = PatientResponse.fromEntity(patient);\n\n        assertNotNull(response);\n        assertEquals(0, response.activeMedicationCount());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(LocalDate.of(1990, 1, 1), response.dateOfBirth());\n        assertEquals(Patient.Gender.MALE, response.gender());\n        assertEquals(new BigDecimal(\"75.5\"), response.weightKg());\n        assertEquals(new BigDecimal(\"180.0\"), response.heightCm());\n        assertEquals(\"Some notes\", response.notes());\n        assertTrue(response.active());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.PatientResponseMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass PatientResponseMutaGate1Test {\n\n    @Test\n    void fromEntityWithoutCountReturnsResponseWithZeroMedications() {\n        Patient patient = new Patient(\n            \"John\",\n            \"Doe\",\n            LocalDate.of(1990, 1, 1),\n            Patient.Gender.MALE,\n            null\n        );\n        patient.setWeightKg(new BigDecimal(\"75.5\"));\n        patient.setHeightCm(new BigDecimal(\"180.0\"));\n        patient.setNotes(\"Some notes\");\n\n        PatientResponse response = PatientResponse.fromEntity(patient);\n\n        assertNotNull(response);\n        assertEquals(0, response.activeMedicationCount());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(LocalDate.of(1990, 1, 1), response.dateOfBirth());\n        assertEquals(Patient.Gender.MALE, response.gender());\n        assertEquals(new BigDecimal(\"75.5\"), response.weightKg());\n        assertEquals(new BigDecimal(\"180.0\"), response.heightCm());\n        assertEquals(\"Some notes\", response.notes());\n        assertTrue(response.active());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11162,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 606,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

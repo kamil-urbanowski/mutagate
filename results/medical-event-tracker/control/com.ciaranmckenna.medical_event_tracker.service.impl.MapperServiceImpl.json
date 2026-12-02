@@ -1,0 +1,1236 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.18518518518518517,
+  "score_after": 0.9444444444444444,
+  "mutants_total": 54,
+  "undetected_before": 44,
+  "newly_detected": 41,
+  "candidates": 12,
+  "kept": 11,
+  "acceptance_rate": 0.9166666666666666,
+  "attempts_per_kept_test": 1.0909090909090908,
+  "tokens": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 20967,
+    "cache_read_input_tokens": 119790,
+    "output_tokens": 15870,
+    "thinking_tokens": 4044
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "NO_NEW_KILL",
+      "detail": "killed none of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToResponse",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;)Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventResponse;",
+          "line": 61,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            60
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToResponse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventById_Found_ReturnsEvent",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate1Test#mapToResponseCopiesEveryFieldIncludingAuditTimestampsAndNullMedication"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.*;\nimport com.ciaranmckenna.medical_event_tracker.entity.*;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MapperServiceImplMutaGate1Test {\n\n    @Test\n    void mapToResponseCopiesEveryFieldIncludingAuditTimestampsAndNullMedication() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 3, 5, 10, 15, 30);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 6, 11, 16, 31);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 3, 7, 12, 17, 32);\n        BigDecimal weight = new BigDecimal(\"72.55\");\n        BigDecimal height = new BigDecimal(\"180.25\");\n        BigDecimal dosage = new BigDecimal(\"12.50\");\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(id);\n        event.setPatientId(patientId);\n        event.setMedicationId(null);\n        event.setEventTime(eventTime);\n        event.setTitle(\"Some title\");\n        event.setDescription(\"Some description\");\n        event.setSeverity(event.getSeverity());\n        event.setCategory(event.getCategory());\n        event.setWeightKg(weight);\n        event.setHeightCm(height);\n        event.setDosageGiven(dosage);\n        event.setCreatedAt(createdAt);\n        event.setUpdatedAt(updatedAt);\n\n        MedicalEventResponse response = mapper.mapToResponse(event);\n\n        assertEquals(id, response.id());\n        assertEquals(patientId, response.patientId());\n        assertNull(response.medicationId());\n        assertEquals(eventTime, response.eventTime());\n        assertEquals(\"Some title\", response.title());\n        assertEquals(\"Some description\", response.description());\n        assertEquals(event.getSeverity(), response.severity());\n        assertEquals(event.getCategory(), response.category());\n        assertSame(weight, response.weightKg());\n        assertSame(height, response.heightCm());\n        assertSame(dosage, response.dosageGiven());\n        assertEquals(createdAt, response.createdAt());\n        assertEquals(updatedAt, response.updatedAt());\n\n        UUID medicationId = UUID.randomUUID();\n        event.setMedicationId(medicationId);\n        assertEquals(medicationId, mapper.mapToResponse(event).medicationId());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 9 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 45,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            12
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            18
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            24
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            30
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setEventTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            39
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 50,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            48
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setDescription",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            66
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setWeightKg",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            72
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            78
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setDosageGiven",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            82
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_NotFound_ReturnsNotFound",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#updateMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test#mapsUpdateRequestToEntityWithSanitizedTitleAndDescription"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicalEventRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MapperServiceImplMutaGate2Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> medicalInputs = new ArrayList<>();\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalInputs.add(medicalText);\n            return medicalText == null ? null : \"clean[\" + medicalText + \"]\";\n        }\n    }\n\n    @Test\n    void mapsUpdateRequestToEntityWithSanitizedTitleAndDescription() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl mapper = new MapperServiceImpl(sanitizer);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 5, 6, 7, 8, 9);\n        BigDecimal weight = new BigDecimal(\"70.50\");\n        BigDecimal height = new BigDecimal(\"175.25\");\n        BigDecimal dosage = new BigDecimal(\"12.75\");\n\n        UpdateMedicalEventRequest request = new UpdateMedicalEventRequest(\n                id, patientId, medicationId, eventTime,\n                \"my title\", \"my description\",\n                null, null,\n                weight, height, dosage);\n\n        MedicalEvent event = mapper.mapToEntity(request);\n\n        assertEquals(id, event.getId());\n        assertEquals(patientId, event.getPatientId());\n        assertEquals(medicationId, event.getMedicationId());\n        assertEquals(eventTime, event.getEventTime());\n        assertEquals(\"clean[my title]\", event.getTitle());\n        assertEquals(\"clean[my description]\", event.getDescription());\n        assertEquals(weight, event.getWeightKg());\n        assertEquals(height, event.getHeightCm());\n        assertEquals(dosage, event.getDosageGiven());\n        assertNull(event.getSeverity());\n        assertNull(event.getCategory());\n        assertNull(event.getCreatedAt());\n        assertNull(event.getUpdatedAt());\n        assertEquals(List.of(\"my title\", \"my description\"), sanitizer.medicalInputs);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToResponse",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;)Lcom/ciaranmckenna/medical_event_tracker/dto/MedicationDosageResponse;",
+          "line": 107,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            52
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToResponse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate3Test#mapToResponseCopiesEveryDosageFieldWithoutSanitizing"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.*;\nimport com.ciaranmckenna.medical_event_tracker.entity.*;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MapperServiceImplMutaGate3Test {\n\n    @Test\n    void mapToResponseCopiesEveryDosageFieldWithoutSanitizing() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime administrationTime = LocalDateTime.of(2024, 3, 5, 8, 30);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 5, 9, 0);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 3, 6, 10, 15);\n        BigDecimal amount = new BigDecimal(\"12.345\");\n        DosageSchedule schedule = DosageSchedule.values()[0];\n        String notes = \"<b>raw & unsanitized</b> notes\";\n\n        MedicationDosage entity = new MedicationDosage();\n        entity.setId(id);\n        entity.setPatientId(patientId);\n        entity.setMedicationId(medicationId);\n        entity.setAdministrationTime(administrationTime);\n        entity.setDosageAmount(amount);\n        entity.setDosageUnit(\"mg\");\n        entity.setSchedule(schedule);\n        entity.setAdministered(true);\n        entity.setNotes(notes);\n        entity.setCreatedAt(createdAt);\n        entity.setUpdatedAt(updatedAt);\n\n        MedicationDosageResponse response = mapper.mapToResponse(entity);\n\n        assertEquals(id, response.id());\n        assertEquals(patientId, response.patientId());\n        assertEquals(medicationId, response.medicationId());\n        assertEquals(administrationTime, response.administrationTime());\n        assertEquals(amount, response.dosageAmount());\n        assertEquals(\"mg\", response.dosageUnit());\n        assertSame(schedule, response.schedule());\n        assertTrue(response.administered());\n        assertEquals(notes, response.notes());\n        assertEquals(createdAt, response.createdAt());\n        assertEquals(updatedAt, response.updatedAt());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;",
+          "line": 134,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            35
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setWeightKg",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate4Test#mapToEntityPatientSanitizesFieldsAndCopiesOthers"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            41
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate4Test#mapToEntityPatientSanitizesFieldsAndCopiesOthers"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;",
+          "line": 136,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            51
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate4Test#mapToEntityPatientSanitizesFieldsAndCopiesOthers"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/PatientCreateRequest;Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;",
+          "line": 138,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            55
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate4Test#mapToEntityPatientSanitizesFieldsAndCopiesOthers"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MapperServiceImplMutaGate4Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> textInputs = new ArrayList<>();\n        final List<Integer> noteMaxLengths = new ArrayList<>();\n\n        @Override\n        public String sanitizeText(String input) {\n            textInputs.add(input);\n            return \"T(\" + input + \")\";\n        }\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            noteMaxLengths.add(maxLength);\n            return \"N(\" + notes + \")\";\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return \"M(\" + medicalText + \")\";\n        }\n    }\n\n    @Test\n    void mapToEntityPatientSanitizesFieldsAndCopiesOthers() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"J\", \"D\");\n        LocalDate dob = LocalDate.of(1990, 5, 17);\n        BigDecimal weight = new BigDecimal(\"72.50\");\n        BigDecimal height = new BigDecimal(\"180.25\");\n\n        PatientCreateRequest request = new PatientCreateRequest(\n                \"Alice\", \"Smith\", dob, Patient.Gender.FEMALE, weight, height, \"some notes\");\n\n        Patient patient = service.mapToEntity(request, user);\n\n        assertEquals(\"T(Alice)\", patient.getFirstName());\n        assertEquals(\"T(Smith)\", patient.getLastName());\n        assertEquals(List.of(\"Alice\", \"Smith\"), sanitizer.textInputs);\n        assertEquals(\"N(some notes)\", patient.getNotes());\n        assertEquals(List.of(500), sanitizer.noteMaxLengths);\n        assertEquals(dob, patient.getDateOfBirth());\n        assertEquals(Patient.Gender.FEMALE, patient.getGender());\n        assertEquals(weight, patient.getWeightKg());\n        assertEquals(height, patient.getHeightCm());\n        assertSame(user, patient.getUser());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            12
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            18
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 31,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            24
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setEventTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            33
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test#constructorStoresInjectedSanitizerAndMapperUsesIt",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 33,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            42
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setDescription",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test#constructorStoresInjectedSanitizerAndMapperUsesIt",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 36,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            60
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setWeightKg",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            66
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 38,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            72
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setDosageGiven",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            76
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test#constructorStoresInjectedSanitizerAndMapperUsesIt",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicalEventRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MapperServiceImplMutaGate5Test {\n\n    private static class RecordingSanitizer extends InputSanitizer {\n        final List<String> medicalInputs = new ArrayList<>();\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalInputs.add(medicalText);\n            return \"MED[\" + medicalText + \"]\";\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return \"TEXT[\" + input + \"]\";\n        }\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            return \"NOTES[\" + notes + \"]\";\n        }\n    }\n\n    @Test\n    void mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl mapper = new MapperServiceImpl(sanitizer);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 5, 17, 8, 30, 15);\n        BigDecimal weight = new BigDecimal(\"72.50\");\n        BigDecimal height = new BigDecimal(\"180.25\");\n        BigDecimal dosage = new BigDecimal(\"12.75\");\n\n        CreateMedicalEventRequest request = new CreateMedicalEventRequest(\n                patientId, medicationId, eventTime,\n                \"Headache\", \"Mild pain\",\n                null, null,\n                weight, height, dosage);\n\n        MedicalEvent event = mapper.mapToEntity(request);\n\n        assertNull(event.getId());\n        assertEquals(patientId, event.getPatientId());\n        assertEquals(medicationId, event.getMedicationId());\n        assertEquals(eventTime, event.getEventTime());\n        assertEquals(\"MED[Headache]\", event.getTitle());\n        assertEquals(\"MED[Mild pain]\", event.getDescription());\n        assertEquals(List.of(\"Headache\", \"Mild pain\"), sanitizer.medicalInputs);\n        assertNull(event.getSeverity());\n        assertNull(event.getCategory());\n        assertSame(weight, event.getWeightKg());\n        assertSame(height, event.getHeightCm());\n        assertSame(dosage, event.getDosageGiven());\n\n        CreateMedicalEventRequest sparse = new CreateMedicalEventRequest(\n                patientId, null, eventTime,\n                \"Title\", null,\n                null, null,\n                weight, null, BigDecimal.ZERO);\n\n        MedicalEvent sparseEvent = mapper.mapToEntity(sparse);\n\n        assertNull(sparseEvent.getMedicationId());\n        assertNull(sparseEvent.getHeightCm());\n        assertEquals(\"MED[null]\", sparseEvent.getDescription());\n        assertEquals(BigDecimal.ZERO, sparseEvent.getDosageGiven());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            12
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            18
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 97,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            24
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 98,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            30
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setDosageAmount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 99,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            36
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setAdministrationTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 100,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            42
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setSchedule",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            52
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 102,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test#mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.*;\nimport com.ciaranmckenna.medical_event_tracker.entity.*;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\n\nclass MapperServiceImplMutaGate6Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> notesInputs = new ArrayList<>();\n        final List<Integer> maxLengths = new ArrayList<>();\n        int textCalls = 0;\n        int medicalCalls = 0;\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            notesInputs.add(notes);\n            maxLengths.add(maxLength);\n            return \"SANITIZED:\" + notes;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            textCalls++;\n            return \"TEXT:\" + input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalCalls++;\n            return \"MED:\" + medicalText;\n        }\n    }\n\n    @Test\n    void mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2024, 3, 5, 14, 30, 15);\n        BigDecimal amount = new BigDecimal(\"12.345\");\n        DosageSchedule schedule = DosageSchedule.values()[0];\n\n        UpdateMedicationDosageRequest request = new UpdateMedicationDosageRequest(\n                id, patientId, medicationId, time, amount, \"mg\", schedule, true, \"raw notes\");\n\n        MedicationDosage result = service.mapToEntity(request);\n\n        assertEquals(id, result.getId());\n        assertEquals(patientId, result.getPatientId());\n        assertEquals(medicationId, result.getMedicationId());\n        assertEquals(time, result.getAdministrationTime());\n        assertEquals(amount, result.getDosageAmount());\n        assertEquals(schedule, result.getSchedule());\n        assertEquals(\"SANITIZED:raw notes\", result.getNotes());\n\n        assertEquals(List.of(\"raw notes\"), sanitizer.notesInputs);\n        assertEquals(List.of(1000), sanitizer.maxLengths);\n        assertEquals(0, sanitizer.textCalls);\n        assertEquals(0, sanitizer.medicalCalls);\n\n        // The method does not copy the unit or administered flag from the request\n        assertNotEquals(\"mg\", result.getDosageUnit());\n        assertFalse(result.isAdministered());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 6 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            12
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test#mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 84,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            18
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setMedicationId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test#mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 85,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            24
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setDosageAmount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test#mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 86,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            30
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setAdministrationTime",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test#mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 88,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            46
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicationDosage::setNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test#mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationDosageRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicationDosage;",
+          "line": 89,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            50
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test#mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationDosageRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MapperServiceImplMutaGate7Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        String receivedNotes;\n        int receivedMaxLength = -1;\n        int notesCalls = 0;\n        int textCalls = 0;\n        int medicalCalls = 0;\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            notesCalls++;\n            receivedNotes = notes;\n            receivedMaxLength = maxLength;\n            return \"SANITIZED:\" + notes;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            textCalls++;\n            return \"TEXT:\" + input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalCalls++;\n            return \"MED:\" + medicalText;\n        }\n    }\n\n    @Test\n    void mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2024, 3, 5, 10, 30);\n        BigDecimal amount = new BigDecimal(\"2.500\");\n\n        CreateMedicationDosageRequest request = new CreateMedicationDosageRequest(\n                patientId, medicationId, time, amount, \"mg\", null, true, \"raw notes\");\n\n        MedicationDosage result = service.mapToEntity(request);\n\n        assertEquals(patientId, result.getPatientId());\n        assertEquals(medicationId, result.getMedicationId());\n        assertEquals(time, result.getAdministrationTime());\n        assertEquals(amount, result.getDosageAmount());\n        assertNull(result.getSchedule());\n\n        assertEquals(\"SANITIZED:raw notes\", result.getNotes());\n        assertEquals(\"raw notes\", sanitizer.receivedNotes);\n        assertEquals(1000, sanitizer.receivedMaxLength);\n        assertEquals(1, sanitizer.notesCalls);\n        assertEquals(0, sanitizer.textCalls);\n        assertEquals(0, sanitizer.medicalCalls);\n\n        // Fields not copied by this mapping stay at defaults\n        assertNull(result.getId());\n        assertNull(result.getDosageUnit());\n        assertFalse(result.isAdministered());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate8Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 7 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 149,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            9
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setFirstName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 150,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            18
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setLastName",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 151,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            24
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setDateOfBirth",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 152,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            30
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setGender",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 153,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            36
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setWeightKg",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 154,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            42
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setHeightCm",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "updateEntityFromRequest",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;Lcom/ciaranmckenna/medical_event_tracker/dto/PatientUpdateRequest;)V",
+          "line": 155,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            52
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/Patient::setNotes",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test#updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MapperServiceImplMutaGate8Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> textInputs = new ArrayList<>();\n        final List<String> notesInputs = new ArrayList<>();\n        final List<Integer> notesMaxLengths = new ArrayList<>();\n\n        @Override\n        public String sanitizeText(String input) {\n            textInputs.add(input);\n            return \"T[\" + input + \"]\";\n        }\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            notesInputs.add(notes);\n            notesMaxLengths.add(maxLength);\n            return \"N[\" + notes + \"]\";\n        }\n    }\n\n    @Test\n    void updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"John\", \"Doe\");\n        Patient patient = new Patient(\"OldFirst\", \"OldLast\", LocalDate.of(2000, 1, 1),\n                Patient.Gender.MALE, user);\n        patient.setWeightKg(new BigDecimal(\"70.5\"));\n        patient.setHeightCm(new BigDecimal(\"180.0\"));\n        patient.setNotes(\"old notes\");\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n                \"NewFirst\", \"NewLast\", LocalDate.of(1990, 5, 20),\n                Patient.Gender.FEMALE, null, null, \"new notes\");\n\n        service.updateEntityFromRequest(patient, request);\n\n        assertEquals(\"T[NewFirst]\", patient.getFirstName());\n        assertEquals(\"T[NewLast]\", patient.getLastName());\n        assertEquals(LocalDate.of(1990, 5, 20), patient.getDateOfBirth());\n        assertEquals(Patient.Gender.FEMALE, patient.getGender());\n        assertNull(patient.getWeightKg());\n        assertNull(patient.getHeightCm());\n        assertEquals(\"N[new notes]\", patient.getNotes());\n\n        assertEquals(List.of(\"NewFirst\", \"NewLast\"), sanitizer.textInputs);\n        assertEquals(List.of(\"new notes\"), sanitizer.notesInputs);\n        assertEquals(List.of(500), sanitizer.notesMaxLengths);\n        assertEquals(user, patient.getUser());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate9Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToResponse",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Patient;)Lcom/ciaranmckenna/medical_event_tracker/dto/PatientResponse;",
+          "line": 144,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToResponse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate9Test#mapToResponseCopiesPatientFieldsIntoResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MapperServiceImplMutaGate9Test {\n\n    @Test\n    void mapToResponseCopiesPatientFieldsIntoResponse() {\n        MapperServiceImpl mapper = new MapperServiceImpl(new InputSanitizer());\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        LocalDate dob = LocalDate.now().minusYears(30);\n        Patient patient = new Patient(\"Jane\", \"Smith\", dob, Patient.Gender.FEMALE, user);\n        patient.setWeightKg(new BigDecimal(\"65.50\"));\n        patient.setHeightCm(new BigDecimal(\"170.00\"));\n        patient.setNotes(\"Some notes\");\n\n        PatientResponse response = mapper.mapToResponse(patient);\n\n        assertNotNull(response);\n        assertEquals(patient.getId(), response.id());\n        assertEquals(\"Jane\", response.firstName());\n        assertEquals(\"Smith\", response.lastName());\n        assertEquals(patient.getFullName(), response.fullName());\n        assertEquals(dob, response.dateOfBirth());\n        assertEquals(30, response.ageInYears());\n        assertEquals(Patient.Gender.FEMALE, response.gender());\n        assertEquals(new BigDecimal(\"65.50\"), response.weightKg());\n        assertEquals(new BigDecimal(\"170.00\"), response.heightCm());\n        assertEquals(\"Some notes\", response.notes());\n        assertEquals(patient.isActive(), response.active());\n        assertTrue(response.activeMedicationCount() >= 0);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate10Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToAuthResponse",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;Ljava/lang/String;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/AuthResponse;",
+          "line": 162,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToAuthResponse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate10Test#mapToAuthResponseCopiesUserFieldsTokenAndExpiry"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MapperServiceImplMutaGate10Test {\n\n    @Test\n    void mapToAuthResponseCopiesUserFieldsTokenAndExpiry() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n\n        LocalDateTime expiresAt = LocalDateTime.of(2030, 5, 17, 10, 30, 15);\n        String token = \"token-abc-123\";\n\n        AuthResponse response = mapper.mapToAuthResponse(user, token, expiresAt);\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"jdoe\", response.username());\n        assertEquals(\"jdoe@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(token, response.token());\n        assertEquals(expiresAt, response.expiresAt());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate11Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate11Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToUserProfileResponse",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Lcom/ciaranmckenna/medical_event_tracker/dto/UserProfileResponse;",
+          "line": 167,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToUserProfileResponse",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate11Test#mapToUserProfileResponseCopiesAllUserFields"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass MapperServiceImplMutaGate11Test {\n\n    @Test\n    void mapToUserProfileResponseCopiesAllUserFields() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        LocalDateTime createdAt = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 6, 7, 8, 9, 10);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(Boolean.FALSE);\n        user.setCreatedAt(createdAt);\n        user.setUpdatedAt(updatedAt);\n\n        UserProfileResponse response = mapper.mapToUserProfileResponse(user);\n\n        assertEquals(id, response.id());\n        assertEquals(\"jdoe\", response.username());\n        assertEquals(\"jdoe@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(Boolean.FALSE, response.enabled());\n        assertEquals(createdAt, response.createdAt());\n        assertEquals(updatedAt, response.updatedAt());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImplMutaGate12Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            33
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setTitle",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test#constructorStoresInjectedSanitizerAndMapperUsesIt",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 33,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            42
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/entity/MedicalEvent::setDescription",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test#constructorStoresInjectedSanitizerAndMapperUsesIt",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        },
+        {
+          "source_file": "MapperServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImpl",
+          "mutated_method": "mapToEntity",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicalEventRequest;)Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEvent;",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            76
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/MapperServiceImpl::mapToEntity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test#constructorStoresInjectedSanitizerAndMapperUsesIt",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test#mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicalEventRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MapperServiceImplMutaGate12Test {\n\n    static class MarkingSanitizer extends InputSanitizer {\n        int medicalCalls = 0;\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalCalls++;\n            return \"SANITIZED:\" + medicalText;\n        }\n    }\n\n    @Test\n    void constructorStoresInjectedSanitizerAndMapperUsesIt() {\n        MarkingSanitizer sanitizer = new MarkingSanitizer();\n        MapperServiceImpl mapper = new MapperServiceImpl(sanitizer);\n        assertNotNull(mapper);\n\n        CreateMedicalEventRequest request = new CreateMedicalEventRequest(\n                UUID.randomUUID(),\n                null,\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                \"headache\",\n                \"mild pain\",\n                null,\n                null,\n                new BigDecimal(\"70.5\"),\n                null,\n                BigDecimal.ZERO\n        );\n\n        MedicalEvent event = mapper.mapToEntity(request);\n\n        assertEquals(\"SANITIZED:headache\", event.getTitle());\n        assertEquals(\"SANITIZED:mild pain\", event.getDescription());\n        assertEquals(2, sanitizer.medicalCalls);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.*;\nimport com.ciaranmckenna.medical_event_tracker.entity.*;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MapperServiceImplMutaGate1Test {\n\n    @Test\n    void mapToResponseCopiesEveryFieldIncludingAuditTimestampsAndNullMedication() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 3, 5, 10, 15, 30);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 6, 11, 16, 31);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 3, 7, 12, 17, 32);\n        BigDecimal weight = new BigDecimal(\"72.55\");\n        BigDecimal height = new BigDecimal(\"180.25\");\n        BigDecimal dosage = new BigDecimal(\"12.50\");\n\n        MedicalEvent event = new MedicalEvent();\n        event.setId(id);\n        event.setPatientId(patientId);\n        event.setMedicationId(null);\n        event.setEventTime(eventTime);\n        event.setTitle(\"Some title\");\n        event.setDescription(\"Some description\");\n        event.setSeverity(event.getSeverity());\n        event.setCategory(event.getCategory());\n        event.setWeightKg(weight);\n        event.setHeightCm(height);\n        event.setDosageGiven(dosage);\n        event.setCreatedAt(createdAt);\n        event.setUpdatedAt(updatedAt);\n\n        MedicalEventResponse response = mapper.mapToResponse(event);\n\n        assertEquals(id, response.id());\n        assertEquals(patientId, response.patientId());\n        assertNull(response.medicationId());\n        assertEquals(eventTime, response.eventTime());\n        assertEquals(\"Some title\", response.title());\n        assertEquals(\"Some description\", response.description());\n        assertEquals(event.getSeverity(), response.severity());\n        assertEquals(event.getCategory(), response.category());\n        assertSame(weight, response.weightKg());\n        assertSame(height, response.heightCm());\n        assertSame(dosage, response.dosageGiven());\n        assertEquals(createdAt, response.createdAt());\n        assertEquals(updatedAt, response.updatedAt());\n\n        UUID medicationId = UUID.randomUUID();\n        event.setMedicationId(medicationId);\n        assertEquals(medicationId, mapper.mapToResponse(event).medicationId());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11771,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1380,
+        "thinking_tokens": 296
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicalEventRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MapperServiceImplMutaGate2Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> medicalInputs = new ArrayList<>();\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalInputs.add(medicalText);\n            return medicalText == null ? null : \"clean[\" + medicalText + \"]\";\n        }\n    }\n\n    @Test\n    void mapsUpdateRequestToEntityWithSanitizedTitleAndDescription() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl mapper = new MapperServiceImpl(sanitizer);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 5, 6, 7, 8, 9);\n        BigDecimal weight = new BigDecimal(\"70.50\");\n        BigDecimal height = new BigDecimal(\"175.25\");\n        BigDecimal dosage = new BigDecimal(\"12.75\");\n\n        UpdateMedicalEventRequest request = new UpdateMedicalEventRequest(\n                id, patientId, medicationId, eventTime,\n                \"my title\", \"my description\",\n                null, null,\n                weight, height, dosage);\n\n        MedicalEvent event = mapper.mapToEntity(request);\n\n        assertEquals(id, event.getId());\n        assertEquals(patientId, event.getPatientId());\n        assertEquals(medicationId, event.getMedicationId());\n        assertEquals(eventTime, event.getEventTime());\n        assertEquals(\"clean[my title]\", event.getTitle());\n        assertEquals(\"clean[my description]\", event.getDescription());\n        assertEquals(weight, event.getWeightKg());\n        assertEquals(height, event.getHeightCm());\n        assertEquals(dosage, event.getDosageGiven());\n        assertNull(event.getSeverity());\n        assertNull(event.getCategory());\n        assertNull(event.getCreatedAt());\n        assertNull(event.getUpdatedAt());\n        assertEquals(List.of(\"my title\", \"my description\"), sanitizer.medicalInputs);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 947,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1532,
+        "thinking_tokens": 477
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.*;\nimport com.ciaranmckenna.medical_event_tracker.entity.*;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MapperServiceImplMutaGate3Test {\n\n    @Test\n    void mapToResponseCopiesEveryDosageFieldWithoutSanitizing() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime administrationTime = LocalDateTime.of(2024, 3, 5, 8, 30);\n        LocalDateTime createdAt = LocalDateTime.of(2024, 3, 5, 9, 0);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 3, 6, 10, 15);\n        BigDecimal amount = new BigDecimal(\"12.345\");\n        DosageSchedule schedule = DosageSchedule.values()[0];\n        String notes = \"<b>raw & unsanitized</b> notes\";\n\n        MedicationDosage entity = new MedicationDosage();\n        entity.setId(id);\n        entity.setPatientId(patientId);\n        entity.setMedicationId(medicationId);\n        entity.setAdministrationTime(administrationTime);\n        entity.setDosageAmount(amount);\n        entity.setDosageUnit(\"mg\");\n        entity.setSchedule(schedule);\n        entity.setAdministered(true);\n        entity.setNotes(notes);\n        entity.setCreatedAt(createdAt);\n        entity.setUpdatedAt(updatedAt);\n\n        MedicationDosageResponse response = mapper.mapToResponse(entity);\n\n        assertEquals(id, response.id());\n        assertEquals(patientId, response.patientId());\n        assertEquals(medicationId, response.medicationId());\n        assertEquals(administrationTime, response.administrationTime());\n        assertEquals(amount, response.dosageAmount());\n        assertEquals(\"mg\", response.dosageUnit());\n        assertSame(schedule, response.schedule());\n        assertTrue(response.administered());\n        assertEquals(notes, response.notes());\n        assertEquals(createdAt, response.createdAt());\n        assertEquals(updatedAt, response.updatedAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 864,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1477,
+        "thinking_tokens": 497
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientCreateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MapperServiceImplMutaGate4Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> textInputs = new ArrayList<>();\n        final List<Integer> noteMaxLengths = new ArrayList<>();\n\n        @Override\n        public String sanitizeText(String input) {\n            textInputs.add(input);\n            return \"T(\" + input + \")\";\n        }\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            noteMaxLengths.add(maxLength);\n            return \"N(\" + notes + \")\";\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return \"M(\" + medicalText + \")\";\n        }\n    }\n\n    @Test\n    void mapToEntityPatientSanitizesFieldsAndCopiesOthers() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"J\", \"D\");\n        LocalDate dob = LocalDate.of(1990, 5, 17);\n        BigDecimal weight = new BigDecimal(\"72.50\");\n        BigDecimal height = new BigDecimal(\"180.25\");\n\n        PatientCreateRequest request = new PatientCreateRequest(\n                \"Alice\", \"Smith\", dob, Patient.Gender.FEMALE, weight, height, \"some notes\");\n\n        Patient patient = service.mapToEntity(request, user);\n\n        assertEquals(\"T(Alice)\", patient.getFirstName());\n        assertEquals(\"T(Smith)\", patient.getLastName());\n        assertEquals(List.of(\"Alice\", \"Smith\"), sanitizer.textInputs);\n        assertEquals(\"N(some notes)\", patient.getNotes());\n        assertEquals(List.of(500), sanitizer.noteMaxLengths);\n        assertEquals(dob, patient.getDateOfBirth());\n        assertEquals(Patient.Gender.FEMALE, patient.getGender());\n        assertEquals(weight, patient.getWeightKg());\n        assertEquals(height, patient.getHeightCm());\n        assertSame(user, patient.getUser());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 875,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1413,
+        "thinking_tokens": 362
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicalEventRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MapperServiceImplMutaGate5Test {\n\n    private static class RecordingSanitizer extends InputSanitizer {\n        final List<String> medicalInputs = new ArrayList<>();\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalInputs.add(medicalText);\n            return \"MED[\" + medicalText + \"]\";\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return \"TEXT[\" + input + \"]\";\n        }\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            return \"NOTES[\" + notes + \"]\";\n        }\n    }\n\n    @Test\n    void mapToEntityFromCreateMedicalEventRequestSanitizesTextAndCopiesOtherFields() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl mapper = new MapperServiceImpl(sanitizer);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime eventTime = LocalDateTime.of(2024, 5, 17, 8, 30, 15);\n        BigDecimal weight = new BigDecimal(\"72.50\");\n        BigDecimal height = new BigDecimal(\"180.25\");\n        BigDecimal dosage = new BigDecimal(\"12.75\");\n\n        CreateMedicalEventRequest request = new CreateMedicalEventRequest(\n                patientId, medicationId, eventTime,\n                \"Headache\", \"Mild pain\",\n                null, null,\n                weight, height, dosage);\n\n        MedicalEvent event = mapper.mapToEntity(request);\n\n        assertNull(event.getId());\n        assertEquals(patientId, event.getPatientId());\n        assertEquals(medicationId, event.getMedicationId());\n        assertEquals(eventTime, event.getEventTime());\n        assertEquals(\"MED[Headache]\", event.getTitle());\n        assertEquals(\"MED[Mild pain]\", event.getDescription());\n        assertEquals(List.of(\"Headache\", \"Mild pain\"), sanitizer.medicalInputs);\n        assertNull(event.getSeverity());\n        assertNull(event.getCategory());\n        assertSame(weight, event.getWeightKg());\n        assertSame(height, event.getHeightCm());\n        assertSame(dosage, event.getDosageGiven());\n\n        CreateMedicalEventRequest sparse = new CreateMedicalEventRequest(\n                patientId, null, eventTime,\n                \"Title\", null,\n                null, null,\n                weight, null, BigDecimal.ZERO);\n\n        MedicalEvent sparseEvent = mapper.mapToEntity(sparse);\n\n        assertNull(sparseEvent.getMedicationId());\n        assertNull(sparseEvent.getHeightCm());\n        assertEquals(\"MED[null]\", sparseEvent.getDescription());\n        assertEquals(BigDecimal.ZERO, sparseEvent.getDosageGiven());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 935,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1777,
+        "thinking_tokens": 446
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.*;\nimport com.ciaranmckenna.medical_event_tracker.entity.*;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\n\nclass MapperServiceImplMutaGate6Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> notesInputs = new ArrayList<>();\n        final List<Integer> maxLengths = new ArrayList<>();\n        int textCalls = 0;\n        int medicalCalls = 0;\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            notesInputs.add(notes);\n            maxLengths.add(maxLength);\n            return \"SANITIZED:\" + notes;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            textCalls++;\n            return \"TEXT:\" + input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalCalls++;\n            return \"MED:\" + medicalText;\n        }\n    }\n\n    @Test\n    void mapsUpdateDosageRequestFieldsAndSanitizesNotesOnly() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        UUID id = UUID.randomUUID();\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2024, 3, 5, 14, 30, 15);\n        BigDecimal amount = new BigDecimal(\"12.345\");\n        DosageSchedule schedule = DosageSchedule.values()[0];\n\n        UpdateMedicationDosageRequest request = new UpdateMedicationDosageRequest(\n                id, patientId, medicationId, time, amount, \"mg\", schedule, true, \"raw notes\");\n\n        MedicationDosage result = service.mapToEntity(request);\n\n        assertEquals(id, result.getId());\n        assertEquals(patientId, result.getPatientId());\n        assertEquals(medicationId, result.getMedicationId());\n        assertEquals(time, result.getAdministrationTime());\n        assertEquals(amount, result.getDosageAmount());\n        assertEquals(schedule, result.getSchedule());\n        assertEquals(\"SANITIZED:raw notes\", result.getNotes());\n\n        assertEquals(List.of(\"raw notes\"), sanitizer.notesInputs);\n        assertEquals(List.of(1000), sanitizer.maxLengths);\n        assertEquals(0, sanitizer.textCalls);\n        assertEquals(0, sanitizer.medicalCalls);\n\n        // The method does not copy the unit or administered flag from the request\n        assertNotEquals(\"mg\", result.getDosageUnit());\n        assertFalse(result.isAdministered());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 893,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1768,
+        "thinking_tokens": 561
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationDosageRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicationDosage;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MapperServiceImplMutaGate7Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        String receivedNotes;\n        int receivedMaxLength = -1;\n        int notesCalls = 0;\n        int textCalls = 0;\n        int medicalCalls = 0;\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            notesCalls++;\n            receivedNotes = notes;\n            receivedMaxLength = maxLength;\n            return \"SANITIZED:\" + notes;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            textCalls++;\n            return \"TEXT:\" + input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalCalls++;\n            return \"MED:\" + medicalText;\n        }\n    }\n\n    @Test\n    void mapToEntityForCreateDosageSanitizesNotesWithLimitAndMapsFields() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        UUID patientId = UUID.randomUUID();\n        UUID medicationId = UUID.randomUUID();\n        LocalDateTime time = LocalDateTime.of(2024, 3, 5, 10, 30);\n        BigDecimal amount = new BigDecimal(\"2.500\");\n\n        CreateMedicationDosageRequest request = new CreateMedicationDosageRequest(\n                patientId, medicationId, time, amount, \"mg\", null, true, \"raw notes\");\n\n        MedicationDosage result = service.mapToEntity(request);\n\n        assertEquals(patientId, result.getPatientId());\n        assertEquals(medicationId, result.getMedicationId());\n        assertEquals(time, result.getAdministrationTime());\n        assertEquals(amount, result.getDosageAmount());\n        assertNull(result.getSchedule());\n\n        assertEquals(\"SANITIZED:raw notes\", result.getNotes());\n        assertEquals(\"raw notes\", sanitizer.receivedNotes);\n        assertEquals(1000, sanitizer.receivedMaxLength);\n        assertEquals(1, sanitizer.notesCalls);\n        assertEquals(0, sanitizer.textCalls);\n        assertEquals(0, sanitizer.medicalCalls);\n\n        // Fields not copied by this mapping stay at defaults\n        assertNull(result.getId());\n        assertNull(result.getDosageUnit());\n        assertFalse(result.isAdministered());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 880,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1550,
+        "thinking_tokens": 394
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientUpdateRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MapperServiceImplMutaGate8Test {\n\n    static class RecordingSanitizer extends InputSanitizer {\n        final List<String> textInputs = new ArrayList<>();\n        final List<String> notesInputs = new ArrayList<>();\n        final List<Integer> notesMaxLengths = new ArrayList<>();\n\n        @Override\n        public String sanitizeText(String input) {\n            textInputs.add(input);\n            return \"T[\" + input + \"]\";\n        }\n\n        @Override\n        public String sanitizePatientNotes(String notes, int maxLength) {\n            notesInputs.add(notes);\n            notesMaxLengths.add(maxLength);\n            return \"N[\" + notes + \"]\";\n        }\n    }\n\n    @Test\n    void updateEntityFromRequestOverwritesAllFieldsUsingSanitizedValues() {\n        RecordingSanitizer sanitizer = new RecordingSanitizer();\n        MapperServiceImpl service = new MapperServiceImpl(sanitizer);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"John\", \"Doe\");\n        Patient patient = new Patient(\"OldFirst\", \"OldLast\", LocalDate.of(2000, 1, 1),\n                Patient.Gender.MALE, user);\n        patient.setWeightKg(new BigDecimal(\"70.5\"));\n        patient.setHeightCm(new BigDecimal(\"180.0\"));\n        patient.setNotes(\"old notes\");\n\n        PatientUpdateRequest request = new PatientUpdateRequest(\n                \"NewFirst\", \"NewLast\", LocalDate.of(1990, 5, 20),\n                Patient.Gender.FEMALE, null, null, \"new notes\");\n\n        service.updateEntityFromRequest(patient, request);\n\n        assertEquals(\"T[NewFirst]\", patient.getFirstName());\n        assertEquals(\"T[NewLast]\", patient.getLastName());\n        assertEquals(LocalDate.of(1990, 5, 20), patient.getDateOfBirth());\n        assertEquals(Patient.Gender.FEMALE, patient.getGender());\n        assertNull(patient.getWeightKg());\n        assertNull(patient.getHeightCm());\n        assertEquals(\"N[new notes]\", patient.getNotes());\n\n        assertEquals(List.of(\"NewFirst\", \"NewLast\"), sanitizer.textInputs);\n        assertEquals(List.of(\"new notes\"), sanitizer.notesInputs);\n        assertEquals(List.of(500), sanitizer.notesMaxLengths);\n        assertEquals(user, patient.getUser());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 888,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1405,
+        "thinking_tokens": 246
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.PatientResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.Patient;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDate;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MapperServiceImplMutaGate9Test {\n\n    @Test\n    void mapToResponseCopiesPatientFieldsIntoResponse() {\n        MapperServiceImpl mapper = new MapperServiceImpl(new InputSanitizer());\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        LocalDate dob = LocalDate.now().minusYears(30);\n        Patient patient = new Patient(\"Jane\", \"Smith\", dob, Patient.Gender.FEMALE, user);\n        patient.setWeightKg(new BigDecimal(\"65.50\"));\n        patient.setHeightCm(new BigDecimal(\"170.00\"));\n        patient.setNotes(\"Some notes\");\n\n        PatientResponse response = mapper.mapToResponse(patient);\n\n        assertNotNull(response);\n        assertEquals(patient.getId(), response.id());\n        assertEquals(\"Jane\", response.firstName());\n        assertEquals(\"Smith\", response.lastName());\n        assertEquals(patient.getFullName(), response.fullName());\n        assertEquals(dob, response.dateOfBirth());\n        assertEquals(30, response.ageInYears());\n        assertEquals(Patient.Gender.FEMALE, response.gender());\n        assertEquals(new BigDecimal(\"65.50\"), response.weightKg());\n        assertEquals(new BigDecimal(\"170.00\"), response.heightCm());\n        assertEquals(\"Some notes\", response.notes());\n        assertEquals(patient.isActive(), response.active());\n        assertTrue(response.activeMedicationCount() >= 0);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 737,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 829,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.AuthResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MapperServiceImplMutaGate10Test {\n\n    @Test\n    void mapToAuthResponseCopiesUserFieldsTokenAndExpiry() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n\n        LocalDateTime expiresAt = LocalDateTime.of(2030, 5, 17, 10, 30, 15);\n        String token = \"token-abc-123\";\n\n        AuthResponse response = mapper.mapToAuthResponse(user, token, expiresAt);\n\n        assertNotNull(response);\n        assertEquals(id, response.id());\n        assertEquals(\"jdoe\", response.username());\n        assertEquals(\"jdoe@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(token, response.token());\n        assertEquals(expiresAt, response.expiresAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 737,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 797,
+        "thinking_tokens": 195
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate11Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.UserProfileResponse;\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass MapperServiceImplMutaGate11Test {\n\n    @Test\n    void mapToUserProfileResponseCopiesAllUserFields() {\n        MapperServiceImpl mapper = new MapperServiceImpl(null);\n\n        UUID id = UUID.randomUUID();\n        LocalDateTime createdAt = LocalDateTime.of(2024, 1, 2, 3, 4, 5);\n        LocalDateTime updatedAt = LocalDateTime.of(2024, 6, 7, 8, 9, 10);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"secret\", \"John\", \"Doe\");\n        user.setId(id);\n        user.setRole(User.Role.ADMIN);\n        user.setEnabled(Boolean.FALSE);\n        user.setCreatedAt(createdAt);\n        user.setUpdatedAt(updatedAt);\n\n        UserProfileResponse response = mapper.mapToUserProfileResponse(user);\n\n        assertEquals(id, response.id());\n        assertEquals(\"jdoe\", response.username());\n        assertEquals(\"jdoe@example.com\", response.email());\n        assertEquals(\"John\", response.firstName());\n        assertEquals(\"Doe\", response.lastName());\n        assertEquals(User.Role.ADMIN, response.role());\n        assertEquals(Boolean.FALSE, response.enabled());\n        assertEquals(createdAt, response.createdAt());\n        assertEquals(updatedAt, response.updatedAt());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 719,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 869,
+        "thinking_tokens": 199
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.MapperServiceImplMutaGate12Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicalEventRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport org.junit.jupiter.api.Test;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MapperServiceImplMutaGate12Test {\n\n    static class MarkingSanitizer extends InputSanitizer {\n        int medicalCalls = 0;\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            medicalCalls++;\n            return \"SANITIZED:\" + medicalText;\n        }\n    }\n\n    @Test\n    void constructorStoresInjectedSanitizerAndMapperUsesIt() {\n        MarkingSanitizer sanitizer = new MarkingSanitizer();\n        MapperServiceImpl mapper = new MapperServiceImpl(sanitizer);\n        assertNotNull(mapper);\n\n        CreateMedicalEventRequest request = new CreateMedicalEventRequest(\n                UUID.randomUUID(),\n                null,\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                \"headache\",\n                \"mild pain\",\n                null,\n                null,\n                new BigDecimal(\"70.5\"),\n                null,\n                BigDecimal.ZERO\n        );\n\n        MedicalEvent event = mapper.mapToEntity(request);\n\n        assertEquals(\"SANITIZED:headache\", event.getTitle());\n        assertEquals(\"SANITIZED:mild pain\", event.getDescription());\n        assertEquals(2, sanitizer.medicalCalls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 721,
+        "cache_read_input_tokens": 10890,
+        "output_tokens": 1073,
+        "thinking_tokens": 371
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

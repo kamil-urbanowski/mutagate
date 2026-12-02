@@ -1,0 +1,1626 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.2857142857142857,
+  "score_after": 1.0,
+  "mutants_total": 14,
+  "undetected_before": 10,
+  "newly_detected": 10,
+  "candidates": 10,
+  "kept": 10,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 14216,
+    "cache_read_input_tokens": 12654,
+    "output_tokens": 15226,
+    "thinking_tokens": 5225
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate1Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 43,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          44
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            44
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            44
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            97
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.Payload;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate1Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n    }\n\n    private static class StubAnnotation implements SanitizedInput {\n        private final boolean allowHtml;\n        private final int maxLength;\n\n        StubAnnotation(boolean allowHtml, int maxLength) {\n            this.allowHtml = allowHtml;\n            this.maxLength = maxLength;\n        }\n\n        @Override\n        public String message() {\n            return \"msg\";\n        }\n\n        @Override\n        public Class<?>[] groups() {\n            return new Class<?>[0];\n        }\n\n        @SuppressWarnings(\"unchecked\")\n        @Override\n        public Class<? extends Payload>[] payload() {\n            return (Class<? extends Payload>[]) new Class<?>[0];\n        }\n\n        @Override\n        public boolean allowHtml() {\n            return allowHtml;\n        }\n\n        @Override\n        public int maxLength() {\n            return maxLength;\n        }\n\n        @Override\n        public Class<? extends Annotation> annotationType() {\n            return SanitizedInput.class;\n        }\n    }\n\n    @Test\n    void maxLengthZeroDisablesLengthCheck() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new StubSanitizer());\n\n        validator.initialize(new StubAnnotation(false, 0));\n\n        // With maxLength == 0 the length check must be skipped, so non-empty input is valid.\n        assertTrue(validator.isValid(\"some medical text\", null));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate2Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 48,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+        "indexes": [
+          73
+        ],
+        "description": "changed conditional boundary",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            73
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            97
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate2Test {\n\n    private static class FixedSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n    }\n\n    private static class FixedAnnotation implements SanitizedInput {\n        private final int max;\n\n        FixedAnnotation(int max) {\n            this.max = max;\n        }\n\n        @Override\n        public String message() {\n            return \"msg\";\n        }\n\n        @Override\n        public Class<?>[] groups() {\n            return new Class<?>[0];\n        }\n\n        @Override\n        @SuppressWarnings(\"unchecked\")\n        public Class<? extends Payload>[] payload() {\n            return (Class<? extends Payload>[]) new Class<?>[0];\n        }\n\n        @Override\n        public boolean allowHtml() {\n            return false;\n        }\n\n        @Override\n        public int maxLength() {\n            return max;\n        }\n\n        @Override\n        public Class<? extends Annotation> annotationType() {\n            return SanitizedInput.class;\n        }\n    }\n\n    @Test\n    void inputExactlyAtMaxLengthIsValid() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new FixedSanitizer());\n\n        validator.initialize(new FixedAnnotation(5));\n\n        ConstraintValidatorContext context = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                (proxy, method, args) -> null);\n\n        // Sanitized length (5) equals maxLength (5): must be valid.\n        assertTrue(validator.isValid(\"abcde\", context));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate3Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 29,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate3Test {\n\n    private static class UnsafeSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return false;\n        }\n    }\n\n    private static ConstraintValidatorContext newContext() {\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n        InvocationHandler builderHandler = (proxy, method, args) -> {\n            if (method.getReturnType().isAssignableFrom(ConstraintValidatorContext.class)\n                    && method.getReturnType() != Object.class) {\n                return holder[0];\n            }\n            return null;\n        };\n        InvocationHandler contextHandler = (proxy, method, args) -> {\n            if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                return Proxy.newProxyInstance(\n                        SanitizedInputValidatorMutaGate3Test.class.getClassLoader(),\n                        new Class<?>[]{method.getReturnType()},\n                        builderHandler);\n            }\n            return null;\n        };\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                SanitizedInputValidatorMutaGate3Test.class.getClassLoader(),\n                new Class<?>[]{ConstraintValidatorContext.class},\n                contextHandler);\n        return holder[0];\n    }\n\n    @Test\n    void nullAndBlankAreValidWhileNonBlankIsCheckedForSafety() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new UnsafeSanitizer());\n\n        ConstraintValidatorContext context = newContext();\n\n        assertTrue(validator.isValid(null, context));\n        assertTrue(validator.isValid(\"\", context));\n        assertTrue(validator.isValid(\"   \", context));\n        assertFalse(validator.isValid(\"some unsafe text\", context));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate4Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 43,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          44
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            44
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            44
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            97
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate4Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n    }\n\n    private static SanitizedInput annotation(boolean allowHtml, int maxLength) {\n        return new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return allowHtml;\n            }\n\n            @Override\n            public int maxLength() {\n                return maxLength;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        };\n    }\n\n    private static ConstraintValidatorContext context() {\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n        Object builder = Proxy.newProxyInstance(\n                ConstraintValidatorContext.class.getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"addConstraintViolation\")) {\n                        return holder[0];\n                    }\n                    return null;\n                });\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                ConstraintValidatorContext.class.getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                        return builder;\n                    }\n                    return null;\n                });\n        return holder[0];\n    }\n\n    private static SanitizedInputValidator validator(boolean allowHtml, int maxLength) throws Exception {\n        SanitizedInputValidator v = new SanitizedInputValidator();\n        Field f = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        f.setAccessible(true);\n        f.set(v, new StubSanitizer());\n        v.initialize(annotation(allowHtml, maxLength));\n        return v;\n    }\n\n    @Test\n    void lengthCheckAppliesOnlyWhenMaxLengthIsPositive() throws Exception {\n        String longValue = \"abcdefghij\";\n\n        // maxLength positive: too-long input must be rejected\n        assertFalse(validator(false, 5).isValid(longValue, context()));\n        assertFalse(validator(true, 5).isValid(longValue, context()));\n\n        // maxLength positive and input within limit: valid\n        assertTrue(validator(false, 20).isValid(longValue, context()));\n\n        // maxLength not positive (default -1 or 0): no length check\n        assertTrue(validator(false, -1).isValid(longValue, context()));\n        assertTrue(validator(false, 0).isValid(longValue, context()));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate5Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 44,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          49
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            44
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            97
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate5Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return \"TEXT-TEXT-TEXT-TEXT-TEXT-TEXT-TEXT-TEXT\";\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return \"med\";\n        }\n    }\n\n    private static SanitizedInput annotation(boolean allowHtml, int maxLength) {\n        return new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return allowHtml;\n            }\n\n            @Override\n            public int maxLength() {\n                return maxLength;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        };\n    }\n\n    private static ConstraintValidatorContext context() {\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n        Object builder = Proxy.newProxyInstance(\n                SanitizedInputValidatorMutaGate5Test.class.getClassLoader(),\n                new Class<?>[]{ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"addConstraintViolation\")) {\n                        return holder[0];\n                    }\n                    return null;\n                });\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                SanitizedInputValidatorMutaGate5Test.class.getClassLoader(),\n                new Class<?>[]{ConstraintValidatorContext.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                        return builder;\n                    }\n                    return null;\n                });\n        return holder[0];\n    }\n\n    private static SanitizedInputValidator validator(boolean allowHtml, int maxLength) throws Exception {\n        SanitizedInputValidator v = new SanitizedInputValidator();\n        Field f = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        f.setAccessible(true);\n        f.set(v, new StubSanitizer());\n        v.initialize(annotation(allowHtml, maxLength));\n        return v;\n    }\n\n    @Test\n    void chooseSanitizerDependingOnAllowHtml() throws Exception {\n        // allowHtml=false -> sanitizeMedicalData (\"med\", short) -> valid\n        assertTrue(validator(false, 10).isValid(\"some input\", context()));\n\n        // allowHtml=true -> sanitizeText (long) -> too long -> invalid\n        assertFalse(validator(true, 10).isValid(\"some input\", context()));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate6Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 35,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          25
+        ],
+        "description": "removed call to jakarta/validation/ConstraintValidatorContext::disableDefaultConstraintViolation",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 35,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            25
+          ],
+          "description": "removed call to jakarta/validation/ConstraintValidatorContext::disableDefaultConstraintViolation",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate6Test {\n\n    @Test\n    void unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n\n        InputSanitizer unsafeSanitizer = new InputSanitizer() {\n            @Override\n            public boolean isSafeInput(String input) {\n                return false;\n            }\n        };\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, unsafeSanitizer);\n\n        List<String> calls = new ArrayList<>();\n        ConstraintValidatorContext[] contextHolder = new ConstraintValidatorContext[1];\n\n        InvocationHandler builderHandler = (proxy, method, args) -> {\n            if (method.getName().equals(\"addConstraintViolation\")) {\n                calls.add(\"add\");\n                return contextHolder[0];\n            }\n            return null;\n        };\n\n        InvocationHandler contextHandler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"disableDefaultConstraintViolation\":\n                    calls.add(\"disable\");\n                    return null;\n                case \"buildConstraintViolationWithTemplate\":\n                    calls.add(\"build\");\n                    return Proxy.newProxyInstance(\n                            getClass().getClassLoader(),\n                            new Class<?>[] {method.getReturnType()},\n                            builderHandler);\n                default:\n                    return null;\n            }\n        };\n\n        contextHolder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                contextHandler);\n\n        boolean result = validator.isValid(\"<script>alert(1)</script>\", contextHolder[0]);\n\n        assertFalse(result);\n        assertEquals(List.of(\"disable\", \"build\", \"add\"), calls);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate7Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 49,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          77
+        ],
+        "description": "removed call to jakarta/validation/ConstraintValidatorContext::disableDefaultConstraintViolation",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            44
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            77
+          ],
+          "description": "removed call to jakarta/validation/ConstraintValidatorContext::disableDefaultConstraintViolation",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate7Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n    }\n\n    @Test\n    void tooLongInputDisablesDefaultViolationAndAddsCustomOne() throws Exception {\n        final List<String> calls = new ArrayList<>();\n        final List<String> templates = new ArrayList<>();\n\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n\n        final Object builder = Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"addConstraintViolation\")) {\n                        calls.add(\"add\");\n                        return holder[0];\n                    }\n                    return null;\n                });\n\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"disableDefaultConstraintViolation\":\n                            calls.add(\"disable\");\n                            return null;\n                        case \"buildConstraintViolationWithTemplate\":\n                            calls.add(\"build\");\n                            templates.add((String) args[0]);\n                            return builder;\n                        default:\n                            return null;\n                    }\n                });\n\n        SanitizedInput annotation = new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return false;\n            }\n\n            @Override\n            public int maxLength() {\n                return 5;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        };\n\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new StubSanitizer());\n        validator.initialize(annotation);\n\n        boolean result = validator.isValid(\"abcdefghij\", holder[0]);\n\n        assertFalse(result);\n        assertEquals(List.of(\"disable\", \"build\", \"add\"), calls);\n        assertEquals(1, templates.size());\n        assertEquals(\"Input is too long after sanitization (max 5 characters)\", templates.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate8Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 30,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          13
+        ],
+        "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate8Test {\n\n    @Test\n    void nullEmptyAndBlankInputsAreValid() {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n\n        // The sanitizer is never injected; these inputs must return before it is used.\n        assertTrue(validator.isValid(null, null));\n        assertTrue(validator.isValid(\"\", null));\n        assertTrue(validator.isValid(\"   \\t\\n \", null));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate9Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 39,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+        "indexes": [
+          38
+        ],
+        "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 34,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 39,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass SanitizedInputValidatorMutaGate9Test {\n\n    @Test\n    void unsafeInputIsRejectedAndViolationIsBuilt() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n\n        InputSanitizer unsafeSanitizer = new InputSanitizer() {\n            @Override\n            public boolean isSafeInput(String input) {\n                return false;\n            }\n        };\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, unsafeSanitizer);\n\n        List<String> templates = new ArrayList<>();\n        ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n\n        InvocationHandler builderHandler = (proxy, method, args) -> {\n            if (method.getReturnType() == ConstraintValidatorContext.class) {\n                return holder[0];\n            }\n            return null;\n        };\n        Class<?> builderType = ConstraintValidatorContext.ConstraintViolationBuilder.class;\n        Object builder = Proxy.newProxyInstance(\n                getClass().getClassLoader(), new Class<?>[] {builderType}, builderHandler);\n\n        InvocationHandler contextHandler = (proxy, method, args) -> {\n            if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                templates.add((String) args[0]);\n                return builder;\n            }\n            return null;\n        };\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                contextHandler);\n\n        boolean result = validator.isValid(\"<script>alert(1)</script>\", holder[0]);\n\n        assertFalse(result);\n        assertEquals(1, templates.size());\n        assertEquals(\n                \"Input contains potentially dangerous content that could pose security risks\",\n                templates.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidatorMutaGate10Test.java",
+      "target": {
+        "source_file": "SanitizedInputValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 53,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+        "indexes": [
+          92
+        ],
+        "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 29,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test#unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test#unsafeInputIsRejectedAndViolationIsBuilt"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 43,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            44
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test#maxLengthZeroDisablesLengthCheck",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 48,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            73
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#getMedicalEventsByPatientId_ReturnsEvents",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test#inputExactlyAtMaxLengthIsValid",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 30,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test#nullAndBlankAreValidWhileNonBlankIsCheckedForSafety",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test#nullEmptyAndBlankInputsAreValid"
+          ]
+        },
+        {
+          "source_file": "SanitizedInputValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Ljava/lang/String;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 53,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            92
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/validation/SanitizedInputValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test#returnsFalseWhenSanitizedInputExceedsMaxLength",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test#lengthCheckAppliesOnlyWhenMaxLengthIsPositive",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test#chooseSanitizerDependingOnAllowHtml",
+            "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test#tooLongInputDisablesDefaultViolationAndAddsCustomOne"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate10Test {\n\n    @Test\n    void returnsFalseWhenSanitizedInputExceedsMaxLength() throws Exception {\n        InputSanitizer sanitizer = new InputSanitizer() {\n            @Override\n            public boolean isSafeInput(String input) {\n                return true;\n            }\n\n            @Override\n            public String sanitizeMedicalData(String medicalText) {\n                return \"this-is-way-too-long\";\n            }\n\n            @Override\n            public String sanitizeText(String input) {\n                return \"this-is-way-too-long\";\n            }\n        };\n\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, sanitizer);\n\n        validator.initialize(new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return false;\n            }\n\n            @Override\n            public int maxLength() {\n                return 5;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        });\n\n        final ConstraintValidatorContext[] ctxHolder = new ConstraintValidatorContext[1];\n        final ConstraintValidatorContext.ConstraintViolationBuilder builder =\n            (ConstraintValidatorContext.ConstraintViolationBuilder) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getReturnType() == ConstraintValidatorContext.class) {\n                        return ctxHolder[0];\n                    }\n                    return null;\n                });\n        ctxHolder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n            getClass().getClassLoader(),\n            new Class<?>[] {ConstraintValidatorContext.class},\n            (proxy, method, args) -> {\n                if (method.getReturnType() == ConstraintValidatorContext.ConstraintViolationBuilder.class) {\n                    return builder;\n                }\n                return null;\n            });\n\n        boolean result = validator.isValid(\"some input\", ctxHolder[0]);\n\n        assertFalse(result);\n        assertTrue(validator.isValid(\"   \", ctxHolder[0]));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.Payload;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate1Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n    }\n\n    private static class StubAnnotation implements SanitizedInput {\n        private final boolean allowHtml;\n        private final int maxLength;\n\n        StubAnnotation(boolean allowHtml, int maxLength) {\n            this.allowHtml = allowHtml;\n            this.maxLength = maxLength;\n        }\n\n        @Override\n        public String message() {\n            return \"msg\";\n        }\n\n        @Override\n        public Class<?>[] groups() {\n            return new Class<?>[0];\n        }\n\n        @SuppressWarnings(\"unchecked\")\n        @Override\n        public Class<? extends Payload>[] payload() {\n            return (Class<? extends Payload>[]) new Class<?>[0];\n        }\n\n        @Override\n        public boolean allowHtml() {\n            return allowHtml;\n        }\n\n        @Override\n        public int maxLength() {\n            return maxLength;\n        }\n\n        @Override\n        public Class<? extends Annotation> annotationType() {\n            return SanitizedInput.class;\n        }\n    }\n\n    @Test\n    void maxLengthZeroDisablesLengthCheck() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new StubSanitizer());\n\n        validator.initialize(new StubAnnotation(false, 0));\n\n        // With maxLength == 0 the length check must be skipped, so non-empty input is valid.\n        assertTrue(validator.isValid(\"some medical text\", null));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2669,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1405,
+        "thinking_tokens": 576
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate2Test {\n\n    private static class FixedSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n    }\n\n    private static class FixedAnnotation implements SanitizedInput {\n        private final int max;\n\n        FixedAnnotation(int max) {\n            this.max = max;\n        }\n\n        @Override\n        public String message() {\n            return \"msg\";\n        }\n\n        @Override\n        public Class<?>[] groups() {\n            return new Class<?>[0];\n        }\n\n        @Override\n        @SuppressWarnings(\"unchecked\")\n        public Class<? extends Payload>[] payload() {\n            return (Class<? extends Payload>[]) new Class<?>[0];\n        }\n\n        @Override\n        public boolean allowHtml() {\n            return false;\n        }\n\n        @Override\n        public int maxLength() {\n            return max;\n        }\n\n        @Override\n        public Class<? extends Annotation> annotationType() {\n            return SanitizedInput.class;\n        }\n    }\n\n    @Test\n    void inputExactlyAtMaxLengthIsValid() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new FixedSanitizer());\n\n        validator.initialize(new FixedAnnotation(5));\n\n        ConstraintValidatorContext context = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                (proxy, method, args) -> null);\n\n        // Sanitized length (5) equals maxLength (5): must be valid.\n        assertTrue(validator.isValid(\"abcde\", context));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1302,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1542,
+        "thinking_tokens": 641
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate3Test {\n\n    private static class UnsafeSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return false;\n        }\n    }\n\n    private static ConstraintValidatorContext newContext() {\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n        InvocationHandler builderHandler = (proxy, method, args) -> {\n            if (method.getReturnType().isAssignableFrom(ConstraintValidatorContext.class)\n                    && method.getReturnType() != Object.class) {\n                return holder[0];\n            }\n            return null;\n        };\n        InvocationHandler contextHandler = (proxy, method, args) -> {\n            if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                return Proxy.newProxyInstance(\n                        SanitizedInputValidatorMutaGate3Test.class.getClassLoader(),\n                        new Class<?>[]{method.getReturnType()},\n                        builderHandler);\n            }\n            return null;\n        };\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                SanitizedInputValidatorMutaGate3Test.class.getClassLoader(),\n                new Class<?>[]{ConstraintValidatorContext.class},\n                contextHandler);\n        return holder[0];\n    }\n\n    @Test\n    void nullAndBlankAreValidWhileNonBlankIsCheckedForSafety() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new UnsafeSanitizer());\n\n        ConstraintValidatorContext context = newContext();\n\n        assertTrue(validator.isValid(null, context));\n        assertTrue(validator.isValid(\"\", context));\n        assertTrue(validator.isValid(\"   \", context));\n        assertFalse(validator.isValid(\"some unsafe text\", context));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1248,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1625,
+        "thinking_tokens": 687
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate4Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n    }\n\n    private static SanitizedInput annotation(boolean allowHtml, int maxLength) {\n        return new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return allowHtml;\n            }\n\n            @Override\n            public int maxLength() {\n                return maxLength;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        };\n    }\n\n    private static ConstraintValidatorContext context() {\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n        Object builder = Proxy.newProxyInstance(\n                ConstraintValidatorContext.class.getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"addConstraintViolation\")) {\n                        return holder[0];\n                    }\n                    return null;\n                });\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                ConstraintValidatorContext.class.getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                        return builder;\n                    }\n                    return null;\n                });\n        return holder[0];\n    }\n\n    private static SanitizedInputValidator validator(boolean allowHtml, int maxLength) throws Exception {\n        SanitizedInputValidator v = new SanitizedInputValidator();\n        Field f = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        f.setAccessible(true);\n        f.set(v, new StubSanitizer());\n        v.initialize(annotation(allowHtml, maxLength));\n        return v;\n    }\n\n    @Test\n    void lengthCheckAppliesOnlyWhenMaxLengthIsPositive() throws Exception {\n        String longValue = \"abcdefghij\";\n\n        // maxLength positive: too-long input must be rejected\n        assertFalse(validator(false, 5).isValid(longValue, context()));\n        assertFalse(validator(true, 5).isValid(longValue, context()));\n\n        // maxLength positive and input within limit: valid\n        assertTrue(validator(false, 20).isValid(longValue, context()));\n\n        // maxLength not positive (default -1 or 0): no length check\n        assertTrue(validator(false, -1).isValid(longValue, context()));\n        assertTrue(validator(false, 0).isValid(longValue, context()));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1260,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1979,
+        "thinking_tokens": 581
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate5Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return \"TEXT-TEXT-TEXT-TEXT-TEXT-TEXT-TEXT-TEXT\";\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return \"med\";\n        }\n    }\n\n    private static SanitizedInput annotation(boolean allowHtml, int maxLength) {\n        return new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return allowHtml;\n            }\n\n            @Override\n            public int maxLength() {\n                return maxLength;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        };\n    }\n\n    private static ConstraintValidatorContext context() {\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n        Object builder = Proxy.newProxyInstance(\n                SanitizedInputValidatorMutaGate5Test.class.getClassLoader(),\n                new Class<?>[]{ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"addConstraintViolation\")) {\n                        return holder[0];\n                    }\n                    return null;\n                });\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                SanitizedInputValidatorMutaGate5Test.class.getClassLoader(),\n                new Class<?>[]{ConstraintValidatorContext.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                        return builder;\n                    }\n                    return null;\n                });\n        return holder[0];\n    }\n\n    private static SanitizedInputValidator validator(boolean allowHtml, int maxLength) throws Exception {\n        SanitizedInputValidator v = new SanitizedInputValidator();\n        Field f = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        f.setAccessible(true);\n        f.set(v, new StubSanitizer());\n        v.initialize(annotation(allowHtml, maxLength));\n        return v;\n    }\n\n    @Test\n    void chooseSanitizerDependingOnAllowHtml() throws Exception {\n        // allowHtml=false -> sanitizeMedicalData (\"med\", short) -> valid\n        assertTrue(validator(false, 10).isValid(\"some input\", context()));\n\n        // allowHtml=true -> sanitizeText (long) -> too long -> invalid\n        assertFalse(validator(true, 10).isValid(\"some input\", context()));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1259,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1969,
+        "thinking_tokens": 621
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate6Test {\n\n    @Test\n    void unsafeInputDisablesDefaultViolationBeforeBuildingCustomOne() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n\n        InputSanitizer unsafeSanitizer = new InputSanitizer() {\n            @Override\n            public boolean isSafeInput(String input) {\n                return false;\n            }\n        };\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, unsafeSanitizer);\n\n        List<String> calls = new ArrayList<>();\n        ConstraintValidatorContext[] contextHolder = new ConstraintValidatorContext[1];\n\n        InvocationHandler builderHandler = (proxy, method, args) -> {\n            if (method.getName().equals(\"addConstraintViolation\")) {\n                calls.add(\"add\");\n                return contextHolder[0];\n            }\n            return null;\n        };\n\n        InvocationHandler contextHandler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"disableDefaultConstraintViolation\":\n                    calls.add(\"disable\");\n                    return null;\n                case \"buildConstraintViolationWithTemplate\":\n                    calls.add(\"build\");\n                    return Proxy.newProxyInstance(\n                            getClass().getClassLoader(),\n                            new Class<?>[] {method.getReturnType()},\n                            builderHandler);\n                default:\n                    return null;\n            }\n        };\n\n        contextHolder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                contextHandler);\n\n        boolean result = validator.isValid(\"<script>alert(1)</script>\", contextHolder[0]);\n\n        assertFalse(result);\n        assertEquals(List.of(\"disable\", \"build\", \"add\"), calls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1308,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1407,
+        "thinking_tokens": 486
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate7Test {\n\n    private static class StubSanitizer extends InputSanitizer {\n        @Override\n        public boolean isSafeInput(String input) {\n            return true;\n        }\n\n        @Override\n        public String sanitizeText(String input) {\n            return input;\n        }\n\n        @Override\n        public String sanitizeMedicalData(String medicalText) {\n            return medicalText;\n        }\n    }\n\n    @Test\n    void tooLongInputDisablesDefaultViolationAndAddsCustomOne() throws Exception {\n        final List<String> calls = new ArrayList<>();\n        final List<String> templates = new ArrayList<>();\n\n        final ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n\n        final Object builder = Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"addConstraintViolation\")) {\n                        calls.add(\"add\");\n                        return holder[0];\n                    }\n                    return null;\n                });\n\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"disableDefaultConstraintViolation\":\n                            calls.add(\"disable\");\n                            return null;\n                        case \"buildConstraintViolationWithTemplate\":\n                            calls.add(\"build\");\n                            templates.add((String) args[0]);\n                            return builder;\n                        default:\n                            return null;\n                    }\n                });\n\n        SanitizedInput annotation = new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return false;\n            }\n\n            @Override\n            public int maxLength() {\n                return 5;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        };\n\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, new StubSanitizer());\n        validator.initialize(annotation);\n\n        boolean result = validator.isValid(\"abcdefghij\", holder[0]);\n\n        assertFalse(result);\n        assertEquals(List.of(\"disable\", \"build\", \"add\"), calls);\n        assertEquals(1, templates.size());\n        assertEquals(\"Input is too long after sanitization (max 5 characters)\", templates.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1313,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1852,
+        "thinking_tokens": 547
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport org.junit.jupiter.api.Test;\n\nclass SanitizedInputValidatorMutaGate8Test {\n\n    @Test\n    void nullEmptyAndBlankInputsAreValid() {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n\n        // The sanitizer is never injected; these inputs must return before it is used.\n        assertTrue(validator.isValid(null, null));\n        assertTrue(validator.isValid(\"\", null));\n        assertTrue(validator.isValid(\"   \\t\\n \", null));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1303,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 386,
+        "thinking_tokens": 144
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n\nclass SanitizedInputValidatorMutaGate9Test {\n\n    @Test\n    void unsafeInputIsRejectedAndViolationIsBuilt() throws Exception {\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n\n        InputSanitizer unsafeSanitizer = new InputSanitizer() {\n            @Override\n            public boolean isSafeInput(String input) {\n                return false;\n            }\n        };\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, unsafeSanitizer);\n\n        List<String> templates = new ArrayList<>();\n        ConstraintValidatorContext[] holder = new ConstraintValidatorContext[1];\n\n        InvocationHandler builderHandler = (proxy, method, args) -> {\n            if (method.getReturnType() == ConstraintValidatorContext.class) {\n                return holder[0];\n            }\n            return null;\n        };\n        Class<?> builderType = ConstraintValidatorContext.ConstraintViolationBuilder.class;\n        Object builder = Proxy.newProxyInstance(\n                getClass().getClassLoader(), new Class<?>[] {builderType}, builderHandler);\n\n        InvocationHandler contextHandler = (proxy, method, args) -> {\n            if (method.getName().equals(\"buildConstraintViolationWithTemplate\")) {\n                templates.add((String) args[0]);\n                return builder;\n            }\n            return null;\n        };\n        holder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.class},\n                contextHandler);\n\n        boolean result = validator.isValid(\"<script>alert(1)</script>\", holder[0]);\n\n        assertFalse(result);\n        assertEquals(1, templates.size());\n        assertEquals(\n                \"Input contains potentially dangerous content that could pose security risks\",\n                templates.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1280,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1408,
+        "thinking_tokens": 482
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.SanitizedInputValidatorMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport com.ciaranmckenna.medical_event_tracker.util.InputSanitizer;\nimport jakarta.validation.ConstraintValidatorContext;\nimport jakarta.validation.Payload;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.annotation.Annotation;\nimport java.lang.reflect.Field;\nimport java.lang.reflect.Proxy;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass SanitizedInputValidatorMutaGate10Test {\n\n    @Test\n    void returnsFalseWhenSanitizedInputExceedsMaxLength() throws Exception {\n        InputSanitizer sanitizer = new InputSanitizer() {\n            @Override\n            public boolean isSafeInput(String input) {\n                return true;\n            }\n\n            @Override\n            public String sanitizeMedicalData(String medicalText) {\n                return \"this-is-way-too-long\";\n            }\n\n            @Override\n            public String sanitizeText(String input) {\n                return \"this-is-way-too-long\";\n            }\n        };\n\n        SanitizedInputValidator validator = new SanitizedInputValidator();\n        Field field = SanitizedInputValidator.class.getDeclaredField(\"inputSanitizer\");\n        field.setAccessible(true);\n        field.set(validator, sanitizer);\n\n        validator.initialize(new SanitizedInput() {\n            @Override\n            public String message() {\n                return \"msg\";\n            }\n\n            @Override\n            public Class<?>[] groups() {\n                return new Class<?>[0];\n            }\n\n            @SuppressWarnings(\"unchecked\")\n            @Override\n            public Class<? extends Payload>[] payload() {\n                return (Class<? extends Payload>[]) new Class<?>[0];\n            }\n\n            @Override\n            public boolean allowHtml() {\n                return false;\n            }\n\n            @Override\n            public int maxLength() {\n                return 5;\n            }\n\n            @Override\n            public Class<? extends Annotation> annotationType() {\n                return SanitizedInput.class;\n            }\n        });\n\n        final ConstraintValidatorContext[] ctxHolder = new ConstraintValidatorContext[1];\n        final ConstraintValidatorContext.ConstraintViolationBuilder builder =\n            (ConstraintValidatorContext.ConstraintViolationBuilder) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[] {ConstraintValidatorContext.ConstraintViolationBuilder.class},\n                (proxy, method, args) -> {\n                    if (method.getReturnType() == ConstraintValidatorContext.class) {\n                        return ctxHolder[0];\n                    }\n                    return null;\n                });\n        ctxHolder[0] = (ConstraintValidatorContext) Proxy.newProxyInstance(\n            getClass().getClassLoader(),\n            new Class<?>[] {ConstraintValidatorContext.class},\n            (proxy, method, args) -> {\n                if (method.getReturnType() == ConstraintValidatorContext.ConstraintViolationBuilder.class) {\n                    return builder;\n                }\n                return null;\n            });\n\n        boolean result = validator.isValid(\"some input\", ctxHolder[0]);\n\n        assertFalse(result);\n        assertTrue(validator.isValid(\"   \", ctxHolder[0]));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1274,
+        "cache_read_input_tokens": 1406,
+        "output_tokens": 1653,
+        "thinking_tokens": 460
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

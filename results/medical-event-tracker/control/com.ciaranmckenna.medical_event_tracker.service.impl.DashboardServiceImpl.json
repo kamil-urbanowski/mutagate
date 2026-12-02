@@ -1,0 +1,612 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.42857142857142855,
+  "score_after": 0.9285714285714286,
+  "mutants_total": 14,
+  "undetected_before": 8,
+  "newly_detected": 7,
+  "candidates": 7,
+  "kept": 7,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 13824,
+    "cache_read_input_tokens": 46566,
+    "output_tokens": 12203,
+    "thinking_tokens": 2623
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "calculateKeyMetrics",
+          "method_description": "(Ljava/util/UUID;)[J",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::calculateKeyMetrics",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateDashboardSummary",
+          "method_description": "(Ljava/util/UUID;)Lcom/ciaranmckenna/medical_event_tracker/dto/DashboardSummary;",
+          "line": 35,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            5
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::validatePatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateDashboardSummary",
+          "method_description": "(Ljava/util/UUID;)Lcom/ciaranmckenna/medical_event_tracker/dto/DashboardSummary;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            67
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::generateDashboardSummary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getEventsByCategory",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 89,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with Collections.emptyMap for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getEventsByCategory",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate3Test#getEventsByCategoryMapsRowsToCountsAndPassesPatientId"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getEventsBySeverity",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with Collections.emptyMap for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getEventsBySeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate4Test#getEventsBySeverityMapsEachRowAndForwardsPatientId"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getRecentEventsCount",
+          "method_description": "(Ljava/util/UUID;I)J",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getRecentEventsCount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate7Test#getRecentEventsCountUsesCutoffDaysBackAndReturnsRepositoryCount"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "validatePatientId",
+          "method_description": "(Ljava/util/UUID;)V",
+          "line": 124,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate1Test {\n\n    private final List<UUID> seenPatientIds = new ArrayList<>();\n    private LocalDateTime capturedCutoff;\n\n    @Test\n    void generateDashboardSummaryMapsRepositoryResultsIntoSummary() {\n        UUID patientId = UUID.randomUUID();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"countByPatientId\":\n                            seenPatientIds.add((UUID) args[0]);\n                            return 11L;\n                        case \"countByPatientIdAndEventTimeAfter\":\n                            seenPatientIds.add((UUID) args[0]);\n                            capturedCutoff = (LocalDateTime) args[1];\n                            return 3L;\n                        case \"countByPatientIdGroupByCategory\": {\n                            seenPatientIds.add((UUID) args[0]);\n                            List<Object[]> rows = new ArrayList<>();\n                            rows.add(new Object[]{MedicalEventCategory.SYMPTOM, 4L});\n                            rows.add(new Object[]{MedicalEventCategory.TEST, 7L});\n                            return rows;\n                        }\n                        case \"countByPatientIdGroupBySeverity\": {\n                            seenPatientIds.add((UUID) args[0]);\n                            List<Object[]> rows = new ArrayList<>();\n                            rows.add(new Object[]{MedicalEventSeverity.MILD, 6L});\n                            rows.add(new Object[]{MedicalEventSeverity.CRITICAL, 5L});\n                            return rows;\n                        }\n                        case \"toString\":\n                            return \"eventRepoStub\";\n                        case \"hashCode\":\n                            return 1;\n                        case \"equals\":\n                            return proxy == args[0];\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"countByPatientId\":\n                            seenPatientIds.add((UUID) args[0]);\n                            return 22L;\n                        case \"toString\":\n                            return \"dosageRepoStub\";\n                        case \"hashCode\":\n                            return 2;\n                        case \"equals\":\n                            return proxy == args[0];\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        LocalDateTime before = LocalDateTime.now();\n        DashboardSummary summary = service.generateDashboardSummary(patientId);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(patientId, summary.patientId());\n        assertEquals(Long.valueOf(11L), summary.totalEvents());\n        assertEquals(Long.valueOf(22L), summary.totalDosages());\n        assertEquals(Long.valueOf(3L), summary.recentEventsLast7Days());\n\n        Map<MedicalEventCategory, Long> byCategory = summary.eventsByCategory();\n        assertEquals(2, byCategory.size());\n        assertEquals(Long.valueOf(4L), byCategory.get(MedicalEventCategory.SYMPTOM));\n        assertEquals(Long.valueOf(7L), byCategory.get(MedicalEventCategory.TEST));\n\n        Map<MedicalEventSeverity, Long> bySeverity = summary.eventsBySeverity();\n        assertEquals(2, bySeverity.size());\n        assertEquals(Long.valueOf(6L), bySeverity.get(MedicalEventSeverity.MILD));\n        assertEquals(Long.valueOf(5L), bySeverity.get(MedicalEventSeverity.CRITICAL));\n\n        // Generation timestamp is \"now\"\n        assertFalse(summary.generatedAt().isBefore(before));\n        assertFalse(summary.generatedAt().isAfter(after));\n\n        // Recent events cutoff is 7 days back\n        assertFalse(capturedCutoff.isBefore(before.minusDays(7)));\n        assertFalse(capturedCutoff.isAfter(after.minusDays(7)));\n\n        // Every repository call used the supplied patient id\n        assertFalse(seenPatientIds.isEmpty());\n        for (UUID seen : seenPatientIds) {\n            assertEquals(patientId, seen);\n        }\n        assertTrue(seenPatientIds.size() >= 5);\n\n        // Null patient id is rejected\n        assertThrows(IllegalArgumentException.class, () -> service.generateDashboardSummary(null));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateWeeklySummaries",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 66,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            24
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateWeeklySummaries",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            30
+          ],
+          "description": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateWeeklySummaries",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 71,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            53
+          ],
+          "description": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateWeeklySummaries",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 66,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            24
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateWeeklySummaries",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            71
+          ],
+          "description": "replaced return value with Collections.emptyMap for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::generateWeeklySummaries",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "generateWeeklySummary",
+          "method_description": "(Ljava/util/UUID;Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lcom/ciaranmckenna/medical_event_tracker/dto/DashboardSummary;",
+          "line": 137,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::generateWeeklySummary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "validatePatientId",
+          "method_description": "(Ljava/util/UUID;)V",
+          "line": 124,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getWeeklyTrends_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test#generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate2Test {\n\n    private static final class Call {\n        final UUID patientId;\n        final LocalDateTime start;\n        final LocalDateTime end;\n\n        Call(UUID patientId, LocalDateTime start, LocalDateTime end) {\n            this.patientId = patientId;\n            this.start = start;\n            this.end = end;\n        }\n    }\n\n    @Test\n    void generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder() {\n        List<Call> eventCalls = new ArrayList<>();\n        List<Call> dosageCalls = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"countByPatientIdAndEventTimeBetween\")) {\n                        eventCalls.add(new Call((UUID) args[0], (LocalDateTime) args[1], (LocalDateTime) args[2]));\n                        return 100L + eventCalls.size() - 1;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"countByPatientIdAndAdministrationTimeBetween\")) {\n                        dosageCalls.add(new Call((UUID) args[0], (LocalDateTime) args[1], (LocalDateTime) args[2]));\n                        return 200L + dosageCalls.size() - 1;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n        UUID patientId = UUID.randomUUID();\n\n        LocalDateTime before = LocalDateTime.now();\n        Map<String, DashboardSummary> result = service.generateWeeklySummaries(patientId);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(8, result.size());\n        assertEquals(8, eventCalls.size());\n        assertEquals(8, dosageCalls.size());\n\n        List<String> keys = new ArrayList<>(result.keySet());\n        for (int i = 0; i < 8; i++) {\n            assertEquals(\"Week \" + (i + 1), keys.get(i));\n        }\n\n        // First window ends at \"now\"\n        Call first = eventCalls.get(0);\n        assertFalse(first.end.isBefore(before));\n        assertFalse(first.end.isAfter(after));\n\n        for (int i = 0; i < 8; i++) {\n            Call ec = eventCalls.get(i);\n            Call dc = dosageCalls.get(i);\n\n            assertEquals(patientId, ec.patientId);\n            assertEquals(patientId, dc.patientId);\n\n            // each window is exactly one week long\n            assertEquals(ec.end.minusWeeks(1), ec.start);\n            // dosage window matches event window\n            assertEquals(ec.start, dc.start);\n            assertEquals(ec.end, dc.end);\n\n            // windows are contiguous going back in time\n            if (i > 0) {\n                assertEquals(eventCalls.get(i - 1).start, ec.end);\n            }\n\n            DashboardSummary summary = result.get(\"Week \" + (i + 1));\n            assertEquals(patientId, summary.patientId());\n            assertEquals(100L + i, summary.totalEvents());\n            assertEquals(200L + i, summary.totalDosages());\n            assertEquals(100L + i, summary.recentEventsLast7Days());\n            assertTrue(summary.eventsByCategory().isEmpty());\n            assertTrue(summary.eventsBySeverity().isEmpty());\n        }\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getEventsByCategory",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 89,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with Collections.emptyMap for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getEventsByCategory",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate3Test#getEventsByCategoryMapsRowsToCountsAndPassesPatientId"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate3Test {\n\n    @Test\n    void getEventsByCategoryMapsRowsToCountsAndPassesPatientId() {\n        UUID patientId = UUID.randomUUID();\n        List<Object[]> rows = new ArrayList<>();\n        rows.add(new Object[]{MedicalEventCategory.SYMPTOM, 5L});\n        rows.add(new Object[]{MedicalEventCategory.EMERGENCY, 2L});\n        rows.add(new Object[]{MedicalEventCategory.TEST, 11L});\n\n        List<UUID> receivedIds = new ArrayList<>();\n        List<String> calledMethods = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    calledMethods.add(method.getName());\n                    if (method.getName().equals(\"countByPatientIdGroupByCategory\")) {\n                        receivedIds.add((UUID) args[0]);\n                        return rows;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        Map<MedicalEventCategory, Long> result = service.getEventsByCategory(patientId);\n\n        assertNotNull(result);\n        assertEquals(3, result.size());\n        assertEquals(5L, result.get(MedicalEventCategory.SYMPTOM));\n        assertEquals(2L, result.get(MedicalEventCategory.EMERGENCY));\n        assertEquals(11L, result.get(MedicalEventCategory.TEST));\n        assertFalse(result.containsKey(MedicalEventCategory.MEDICATION));\n        assertEquals(List.of(patientId), receivedIds);\n        assertEquals(List.of(\"countByPatientIdGroupByCategory\"), calledMethods);\n\n        // Empty repository result yields an empty map\n        rows.clear();\n        Map<MedicalEventCategory, Long> empty = service.getEventsByCategory(patientId);\n        assertNotNull(empty);\n        assertTrue(empty.isEmpty());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getEventsBySeverity",
+          "method_description": "(Ljava/util/UUID;)Ljava/util/Map;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with Collections.emptyMap for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getEventsBySeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate4Test#getEventsBySeverityMapsEachRowAndForwardsPatientId"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate4Test {\n\n    @Test\n    void getEventsBySeverityMapsEachRowAndForwardsPatientId() {\n        List<Object[]> rows = new ArrayList<>();\n        List<Object> receivedArgs = new ArrayList<>();\n        List<String> calledMethods = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    calledMethods.add(method.getName());\n                    if (method.getName().equals(\"countByPatientIdGroupBySeverity\")) {\n                        receivedArgs.add(args[0]);\n                        return rows;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n        UUID patientId = UUID.randomUUID();\n\n        rows.add(new Object[]{MedicalEventSeverity.MILD, 5L});\n        rows.add(new Object[]{MedicalEventSeverity.SEVERE, 2L});\n        rows.add(new Object[]{MedicalEventSeverity.CRITICAL, 1L});\n\n        Map<MedicalEventSeverity, Long> result = service.getEventsBySeverity(patientId);\n\n        assertNotNull(result);\n        assertEquals(3, result.size());\n        assertEquals(5L, result.get(MedicalEventSeverity.MILD));\n        assertEquals(2L, result.get(MedicalEventSeverity.SEVERE));\n        assertEquals(1L, result.get(MedicalEventSeverity.CRITICAL));\n        assertFalse(result.containsKey(MedicalEventSeverity.MODERATE));\n        assertEquals(1, receivedArgs.size());\n        assertEquals(patientId, receivedArgs.get(0));\n        assertEquals(List.of(\"countByPatientIdGroupBySeverity\"), calledMethods);\n\n        rows.clear();\n        Map<MedicalEventSeverity, Long> empty = service.getEventsBySeverity(patientId);\n        assertNotNull(empty);\n        assertTrue(empty.isEmpty());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "calculateKeyMetrics",
+          "method_description": "(Ljava/util/UUID;)[J",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::calculateKeyMetrics",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getRecentEventsCount",
+          "method_description": "(Ljava/util/UUID;I)J",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getRecentEventsCount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate7Test#getRecentEventsCountUsesCutoffDaysBackAndReturnsRepositoryCount"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertArrayEquals;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate5Test {\n\n    private static class Call {\n        final String method;\n        final Object[] args;\n\n        Call(String method, Object[] args) {\n            this.method = method;\n            this.args = args;\n        }\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T stub(Class<T> type, List<Call> calls, long countByPatientId, long recentCount) {\n        InvocationHandler handler = (proxy, method, args) -> {\n            String name = method.getName();\n            if (name.equals(\"toString\")) {\n                return type.getSimpleName() + \"Stub\";\n            }\n            if (name.equals(\"hashCode\")) {\n                return System.identityHashCode(proxy);\n            }\n            if (name.equals(\"equals\")) {\n                return proxy == args[0];\n            }\n            calls.add(new Call(name, args));\n            if (name.equals(\"countByPatientId\")) {\n                return countByPatientId;\n            }\n            if (name.equals(\"countByPatientIdAndEventTimeAfter\")) {\n                return recentCount;\n            }\n            throw new UnsupportedOperationException(name);\n        };\n        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler);\n    }\n\n    @Test\n    void calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff() {\n        UUID patientId = UUID.randomUUID();\n        List<Call> eventCalls = new ArrayList<>();\n        List<Call> dosageCalls = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = stub(MedicalEventRepository.class, eventCalls, 42L, 5L);\n        MedicationDosageRepository dosageRepo = stub(MedicationDosageRepository.class, dosageCalls, 17L, -1L);\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        LocalDateTime before = LocalDateTime.now().minusDays(7);\n        long[] metrics = service.calculateKeyMetrics(patientId);\n        LocalDateTime after = LocalDateTime.now().minusDays(7);\n\n        assertArrayEquals(new long[]{42L, 17L, 5L}, metrics);\n\n        // Event repository: total count then recent count, both for the same patient\n        assertEquals(2, eventCalls.size());\n        assertEquals(\"countByPatientId\", eventCalls.get(0).method);\n        assertEquals(patientId, eventCalls.get(0).args[0]);\n        assertEquals(\"countByPatientIdAndEventTimeAfter\", eventCalls.get(1).method);\n        assertEquals(patientId, eventCalls.get(1).args[0]);\n\n        LocalDateTime cutoff = (LocalDateTime) eventCalls.get(1).args[1];\n        assertFalse(cutoff.isBefore(before), \"cutoff should not be earlier than 7 days before call start\");\n        assertFalse(cutoff.isAfter(after), \"cutoff should not be later than 7 days before call end\");\n\n        // Dosage repository: only the total count for the patient\n        assertEquals(1, dosageCalls.size());\n        assertEquals(\"countByPatientId\", dosageCalls.get(0).method);\n        assertEquals(patientId, dosageCalls.get(0).args[0]);\n        assertTrue(metrics.length == 3);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "calculateKeyMetrics",
+          "method_description": "(Ljava/util/UUID;)[J",
+          "line": 112,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            38
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::calculateKeyMetrics",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getAnalyticsOverview_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AnalyticsIntegrationTest#getDashboardSummary_Success",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles"
+          ]
+        },
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getRecentEventsCount",
+          "method_description": "(Ljava/util/UUID;I)J",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getRecentEventsCount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate7Test#getRecentEventsCountUsesCutoffDaysBackAndReturnsRepositoryCount"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertArrayEquals;\n\nclass DashboardServiceImplMutaGate6Test {\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T stub(Class<T> type, long totalCount, long afterCount) {\n        InvocationHandler handler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"countByPatientId\":\n                    return totalCount;\n                case \"countByPatientIdAndEventTimeAfter\":\n                    return afterCount;\n                case \"toString\":\n                    return \"stub-\" + type.getSimpleName();\n                case \"hashCode\":\n                    return System.identityHashCode(proxy);\n                case \"equals\":\n                    return proxy == args[0];\n                default:\n                    throw new UnsupportedOperationException(method.getName());\n            }\n        };\n        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler);\n    }\n\n    @Test\n    void constructorWiresEventAndDosageRepositoriesToTheCorrectRoles() {\n        MedicalEventRepository eventRepo = stub(MedicalEventRepository.class, 11L, 33L);\n        MedicationDosageRepository dosageRepo = stub(MedicationDosageRepository.class, 22L, -1L);\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        long[] metrics = service.calculateKeyMetrics(UUID.randomUUID());\n\n        // [0] total events from event repo, [1] total dosages from dosage repo, [2] recent events from event repo\n        assertArrayEquals(new long[]{11L, 22L, 33L}, metrics);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImplMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImpl",
+          "mutated_method": "getRecentEventsCount",
+          "method_description": "(Ljava/util/UUID;I)J",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced long return with 0 for com/ciaranmckenna/medical_event_tracker/service/impl/DashboardServiceImpl::getRecentEventsCount",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test#generateDashboardSummaryMapsRepositoryResultsIntoSummary",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test#calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test#constructorWiresEventAndDosageRepositoriesToTheCorrectRoles",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate7Test#getRecentEventsCountUsesCutoffDaysBackAndReturnsRepositoryCount"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\nimport java.util.concurrent.atomic.AtomicReference;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass DashboardServiceImplMutaGate7Test {\n\n    @Test\n    void getRecentEventsCountUsesCutoffDaysBackAndReturnsRepositoryCount() {\n        AtomicReference<UUID> capturedPatientId = new AtomicReference<>();\n        AtomicReference<LocalDateTime> capturedCutoff = new AtomicReference<>();\n        AtomicReference<Integer> callCount = new AtomicReference<>(0);\n\n        MedicalEventRepository repository = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"countByPatientIdAndEventTimeAfter\")) {\n                        capturedPatientId.set((UUID) args[0]);\n                        capturedCutoff.set((LocalDateTime) args[1]);\n                        callCount.set(callCount.get() + 1);\n                        return 42L;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(repository, null);\n        UUID patientId = UUID.randomUUID();\n        int daysBack = 10;\n\n        LocalDateTime before = LocalDateTime.now();\n        long result = service.getRecentEventsCount(patientId, daysBack);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(42L, result);\n        assertEquals(1, callCount.get());\n        assertEquals(patientId, capturedPatientId.get());\n        assertNotNull(capturedCutoff.get());\n\n        LocalDateTime lowerBound = before.minusDays(daysBack);\n        LocalDateTime upperBound = after.minusDays(daysBack);\n        assertFalse(capturedCutoff.get().isBefore(lowerBound),\n                \"cutoff must not be earlier than now - daysBack\");\n        assertFalse(capturedCutoff.get().isAfter(upperBound),\n                \"cutoff must not be later than now - daysBack\");\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate1Test {\n\n    private final List<UUID> seenPatientIds = new ArrayList<>();\n    private LocalDateTime capturedCutoff;\n\n    @Test\n    void generateDashboardSummaryMapsRepositoryResultsIntoSummary() {\n        UUID patientId = UUID.randomUUID();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"countByPatientId\":\n                            seenPatientIds.add((UUID) args[0]);\n                            return 11L;\n                        case \"countByPatientIdAndEventTimeAfter\":\n                            seenPatientIds.add((UUID) args[0]);\n                            capturedCutoff = (LocalDateTime) args[1];\n                            return 3L;\n                        case \"countByPatientIdGroupByCategory\": {\n                            seenPatientIds.add((UUID) args[0]);\n                            List<Object[]> rows = new ArrayList<>();\n                            rows.add(new Object[]{MedicalEventCategory.SYMPTOM, 4L});\n                            rows.add(new Object[]{MedicalEventCategory.TEST, 7L});\n                            return rows;\n                        }\n                        case \"countByPatientIdGroupBySeverity\": {\n                            seenPatientIds.add((UUID) args[0]);\n                            List<Object[]> rows = new ArrayList<>();\n                            rows.add(new Object[]{MedicalEventSeverity.MILD, 6L});\n                            rows.add(new Object[]{MedicalEventSeverity.CRITICAL, 5L});\n                            return rows;\n                        }\n                        case \"toString\":\n                            return \"eventRepoStub\";\n                        case \"hashCode\":\n                            return 1;\n                        case \"equals\":\n                            return proxy == args[0];\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    switch (method.getName()) {\n                        case \"countByPatientId\":\n                            seenPatientIds.add((UUID) args[0]);\n                            return 22L;\n                        case \"toString\":\n                            return \"dosageRepoStub\";\n                        case \"hashCode\":\n                            return 2;\n                        case \"equals\":\n                            return proxy == args[0];\n                        default:\n                            throw new UnsupportedOperationException(method.getName());\n                    }\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        LocalDateTime before = LocalDateTime.now();\n        DashboardSummary summary = service.generateDashboardSummary(patientId);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(patientId, summary.patientId());\n        assertEquals(Long.valueOf(11L), summary.totalEvents());\n        assertEquals(Long.valueOf(22L), summary.totalDosages());\n        assertEquals(Long.valueOf(3L), summary.recentEventsLast7Days());\n\n        Map<MedicalEventCategory, Long> byCategory = summary.eventsByCategory();\n        assertEquals(2, byCategory.size());\n        assertEquals(Long.valueOf(4L), byCategory.get(MedicalEventCategory.SYMPTOM));\n        assertEquals(Long.valueOf(7L), byCategory.get(MedicalEventCategory.TEST));\n\n        Map<MedicalEventSeverity, Long> bySeverity = summary.eventsBySeverity();\n        assertEquals(2, bySeverity.size());\n        assertEquals(Long.valueOf(6L), bySeverity.get(MedicalEventSeverity.MILD));\n        assertEquals(Long.valueOf(5L), bySeverity.get(MedicalEventSeverity.CRITICAL));\n\n        // Generation timestamp is \"now\"\n        assertFalse(summary.generatedAt().isBefore(before));\n        assertFalse(summary.generatedAt().isAfter(after));\n\n        // Recent events cutoff is 7 days back\n        assertFalse(capturedCutoff.isBefore(before.minusDays(7)));\n        assertFalse(capturedCutoff.isAfter(after.minusDays(7)));\n\n        // Every repository call used the supplied patient id\n        assertFalse(seenPatientIds.isEmpty());\n        for (UUID seen : seenPatientIds) {\n            assertEquals(patientId, seen);\n        }\n        assertTrue(seenPatientIds.size() >= 5);\n\n        // Null patient id is rejected\n        assertThrows(IllegalArgumentException.class, () -> service.generateDashboardSummary(null));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8742,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 2694,
+        "thinking_tokens": 538
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate2Test {\n\n    private static final class Call {\n        final UUID patientId;\n        final LocalDateTime start;\n        final LocalDateTime end;\n\n        Call(UUID patientId, LocalDateTime start, LocalDateTime end) {\n            this.patientId = patientId;\n            this.start = start;\n            this.end = end;\n        }\n    }\n\n    @Test\n    void generateWeeklySummaries_buildsEightContiguousWeeklyWindowsInOrder() {\n        List<Call> eventCalls = new ArrayList<>();\n        List<Call> dosageCalls = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"countByPatientIdAndEventTimeBetween\")) {\n                        eventCalls.add(new Call((UUID) args[0], (LocalDateTime) args[1], (LocalDateTime) args[2]));\n                        return 100L + eventCalls.size() - 1;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"countByPatientIdAndAdministrationTimeBetween\")) {\n                        dosageCalls.add(new Call((UUID) args[0], (LocalDateTime) args[1], (LocalDateTime) args[2]));\n                        return 200L + dosageCalls.size() - 1;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n        UUID patientId = UUID.randomUUID();\n\n        LocalDateTime before = LocalDateTime.now();\n        Map<String, DashboardSummary> result = service.generateWeeklySummaries(patientId);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(8, result.size());\n        assertEquals(8, eventCalls.size());\n        assertEquals(8, dosageCalls.size());\n\n        List<String> keys = new ArrayList<>(result.keySet());\n        for (int i = 0; i < 8; i++) {\n            assertEquals(\"Week \" + (i + 1), keys.get(i));\n        }\n\n        // First window ends at \"now\"\n        Call first = eventCalls.get(0);\n        assertFalse(first.end.isBefore(before));\n        assertFalse(first.end.isAfter(after));\n\n        for (int i = 0; i < 8; i++) {\n            Call ec = eventCalls.get(i);\n            Call dc = dosageCalls.get(i);\n\n            assertEquals(patientId, ec.patientId);\n            assertEquals(patientId, dc.patientId);\n\n            // each window is exactly one week long\n            assertEquals(ec.end.minusWeeks(1), ec.start);\n            // dosage window matches event window\n            assertEquals(ec.start, dc.start);\n            assertEquals(ec.end, dc.end);\n\n            // windows are contiguous going back in time\n            if (i > 0) {\n                assertEquals(eventCalls.get(i - 1).start, ec.end);\n            }\n\n            DashboardSummary summary = result.get(\"Week \" + (i + 1));\n            assertEquals(patientId, summary.patientId());\n            assertEquals(100L + i, summary.totalEvents());\n            assertEquals(200L + i, summary.totalDosages());\n            assertEquals(100L + i, summary.recentEventsLast7Days());\n            assertTrue(summary.eventsByCategory().isEmpty());\n            assertTrue(summary.eventsBySeverity().isEmpty());\n        }\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 976,
+        "cache_read_input_tokens": 7761,
+        "output_tokens": 2357,
+        "thinking_tokens": 654
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate3Test {\n\n    @Test\n    void getEventsByCategoryMapsRowsToCountsAndPassesPatientId() {\n        UUID patientId = UUID.randomUUID();\n        List<Object[]> rows = new ArrayList<>();\n        rows.add(new Object[]{MedicalEventCategory.SYMPTOM, 5L});\n        rows.add(new Object[]{MedicalEventCategory.EMERGENCY, 2L});\n        rows.add(new Object[]{MedicalEventCategory.TEST, 11L});\n\n        List<UUID> receivedIds = new ArrayList<>();\n        List<String> calledMethods = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    calledMethods.add(method.getName());\n                    if (method.getName().equals(\"countByPatientIdGroupByCategory\")) {\n                        receivedIds.add((UUID) args[0]);\n                        return rows;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        Map<MedicalEventCategory, Long> result = service.getEventsByCategory(patientId);\n\n        assertNotNull(result);\n        assertEquals(3, result.size());\n        assertEquals(5L, result.get(MedicalEventCategory.SYMPTOM));\n        assertEquals(2L, result.get(MedicalEventCategory.EMERGENCY));\n        assertEquals(11L, result.get(MedicalEventCategory.TEST));\n        assertFalse(result.containsKey(MedicalEventCategory.MEDICATION));\n        assertEquals(List.of(patientId), receivedIds);\n        assertEquals(List.of(\"countByPatientIdGroupByCategory\"), calledMethods);\n\n        // Empty repository result yields an empty map\n        rows.clear();\n        Map<MedicalEventCategory, Long> empty = service.getEventsByCategory(patientId);\n        assertNotNull(empty);\n        assertTrue(empty.isEmpty());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 864,
+        "cache_read_input_tokens": 7761,
+        "output_tokens": 1483,
+        "thinking_tokens": 234
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate4Test {\n\n    @Test\n    void getEventsBySeverityMapsEachRowAndForwardsPatientId() {\n        List<Object[]> rows = new ArrayList<>();\n        List<Object> receivedArgs = new ArrayList<>();\n        List<String> calledMethods = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    calledMethods.add(method.getName());\n                    if (method.getName().equals(\"countByPatientIdGroupBySeverity\")) {\n                        receivedArgs.add(args[0]);\n                        return rows;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        MedicationDosageRepository dosageRepo = (MedicationDosageRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicationDosageRepository.class},\n                (proxy, method, args) -> {\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n        UUID patientId = UUID.randomUUID();\n\n        rows.add(new Object[]{MedicalEventSeverity.MILD, 5L});\n        rows.add(new Object[]{MedicalEventSeverity.SEVERE, 2L});\n        rows.add(new Object[]{MedicalEventSeverity.CRITICAL, 1L});\n\n        Map<MedicalEventSeverity, Long> result = service.getEventsBySeverity(patientId);\n\n        assertNotNull(result);\n        assertEquals(3, result.size());\n        assertEquals(5L, result.get(MedicalEventSeverity.MILD));\n        assertEquals(2L, result.get(MedicalEventSeverity.SEVERE));\n        assertEquals(1L, result.get(MedicalEventSeverity.CRITICAL));\n        assertFalse(result.containsKey(MedicalEventSeverity.MODERATE));\n        assertEquals(1, receivedArgs.size());\n        assertEquals(patientId, receivedArgs.get(0));\n        assertEquals(List.of(\"countByPatientIdGroupBySeverity\"), calledMethods);\n\n        rows.clear();\n        Map<MedicalEventSeverity, Long> empty = service.getEventsBySeverity(patientId);\n        assertNotNull(empty);\n        assertTrue(empty.isEmpty());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 870,
+        "cache_read_input_tokens": 7761,
+        "output_tokens": 1566,
+        "thinking_tokens": 310
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertArrayEquals;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardServiceImplMutaGate5Test {\n\n    private static class Call {\n        final String method;\n        final Object[] args;\n\n        Call(String method, Object[] args) {\n            this.method = method;\n            this.args = args;\n        }\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T stub(Class<T> type, List<Call> calls, long countByPatientId, long recentCount) {\n        InvocationHandler handler = (proxy, method, args) -> {\n            String name = method.getName();\n            if (name.equals(\"toString\")) {\n                return type.getSimpleName() + \"Stub\";\n            }\n            if (name.equals(\"hashCode\")) {\n                return System.identityHashCode(proxy);\n            }\n            if (name.equals(\"equals\")) {\n                return proxy == args[0];\n            }\n            calls.add(new Call(name, args));\n            if (name.equals(\"countByPatientId\")) {\n                return countByPatientId;\n            }\n            if (name.equals(\"countByPatientIdAndEventTimeAfter\")) {\n                return recentCount;\n            }\n            throw new UnsupportedOperationException(name);\n        };\n        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler);\n    }\n\n    @Test\n    void calculateKeyMetricsReturnsEventsDosagesAndRecentInOrderUsingSevenDayCutoff() {\n        UUID patientId = UUID.randomUUID();\n        List<Call> eventCalls = new ArrayList<>();\n        List<Call> dosageCalls = new ArrayList<>();\n\n        MedicalEventRepository eventRepo = stub(MedicalEventRepository.class, eventCalls, 42L, 5L);\n        MedicationDosageRepository dosageRepo = stub(MedicationDosageRepository.class, dosageCalls, 17L, -1L);\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        LocalDateTime before = LocalDateTime.now().minusDays(7);\n        long[] metrics = service.calculateKeyMetrics(patientId);\n        LocalDateTime after = LocalDateTime.now().minusDays(7);\n\n        assertArrayEquals(new long[]{42L, 17L, 5L}, metrics);\n\n        // Event repository: total count then recent count, both for the same patient\n        assertEquals(2, eventCalls.size());\n        assertEquals(\"countByPatientId\", eventCalls.get(0).method);\n        assertEquals(patientId, eventCalls.get(0).args[0]);\n        assertEquals(\"countByPatientIdAndEventTimeAfter\", eventCalls.get(1).method);\n        assertEquals(patientId, eventCalls.get(1).args[0]);\n\n        LocalDateTime cutoff = (LocalDateTime) eventCalls.get(1).args[1];\n        assertFalse(cutoff.isBefore(before), \"cutoff should not be earlier than 7 days before call start\");\n        assertFalse(cutoff.isAfter(after), \"cutoff should not be later than 7 days before call end\");\n\n        // Dosage repository: only the total count for the patient\n        assertEquals(1, dosageCalls.size());\n        assertEquals(\"countByPatientId\", dosageCalls.get(0).method);\n        assertEquals(patientId, dosageCalls.get(0).args[0]);\n        assertTrue(metrics.length == 3);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 812,
+        "cache_read_input_tokens": 7761,
+        "output_tokens": 1737,
+        "thinking_tokens": 253
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicationDosageRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.InvocationHandler;\nimport java.lang.reflect.Proxy;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertArrayEquals;\n\nclass DashboardServiceImplMutaGate6Test {\n\n    @SuppressWarnings(\"unchecked\")\n    private static <T> T stub(Class<T> type, long totalCount, long afterCount) {\n        InvocationHandler handler = (proxy, method, args) -> {\n            switch (method.getName()) {\n                case \"countByPatientId\":\n                    return totalCount;\n                case \"countByPatientIdAndEventTimeAfter\":\n                    return afterCount;\n                case \"toString\":\n                    return \"stub-\" + type.getSimpleName();\n                case \"hashCode\":\n                    return System.identityHashCode(proxy);\n                case \"equals\":\n                    return proxy == args[0];\n                default:\n                    throw new UnsupportedOperationException(method.getName());\n            }\n        };\n        return (T) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler);\n    }\n\n    @Test\n    void constructorWiresEventAndDosageRepositoriesToTheCorrectRoles() {\n        MedicalEventRepository eventRepo = stub(MedicalEventRepository.class, 11L, 33L);\n        MedicationDosageRepository dosageRepo = stub(MedicationDosageRepository.class, 22L, -1L);\n\n        DashboardServiceImpl service = new DashboardServiceImpl(eventRepo, dosageRepo);\n\n        long[] metrics = service.calculateKeyMetrics(UUID.randomUUID());\n\n        // [0] total events from event repo, [1] total dosages from dosage repo, [2] recent events from event repo\n        assertArrayEquals(new long[]{11L, 22L, 33L}, metrics);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 777,
+        "cache_read_input_tokens": 7761,
+        "output_tokens": 1136,
+        "thinking_tokens": 369
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.DashboardServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.repository.MedicalEventRepository;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Proxy;\nimport java.time.LocalDateTime;\nimport java.util.UUID;\nimport java.util.concurrent.atomic.AtomicReference;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass DashboardServiceImplMutaGate7Test {\n\n    @Test\n    void getRecentEventsCountUsesCutoffDaysBackAndReturnsRepositoryCount() {\n        AtomicReference<UUID> capturedPatientId = new AtomicReference<>();\n        AtomicReference<LocalDateTime> capturedCutoff = new AtomicReference<>();\n        AtomicReference<Integer> callCount = new AtomicReference<>(0);\n\n        MedicalEventRepository repository = (MedicalEventRepository) Proxy.newProxyInstance(\n                getClass().getClassLoader(),\n                new Class<?>[]{MedicalEventRepository.class},\n                (proxy, method, args) -> {\n                    if (method.getName().equals(\"countByPatientIdAndEventTimeAfter\")) {\n                        capturedPatientId.set((UUID) args[0]);\n                        capturedCutoff.set((LocalDateTime) args[1]);\n                        callCount.set(callCount.get() + 1);\n                        return 42L;\n                    }\n                    throw new UnsupportedOperationException(method.getName());\n                });\n\n        DashboardServiceImpl service = new DashboardServiceImpl(repository, null);\n        UUID patientId = UUID.randomUUID();\n        int daysBack = 10;\n\n        LocalDateTime before = LocalDateTime.now();\n        long result = service.getRecentEventsCount(patientId, daysBack);\n        LocalDateTime after = LocalDateTime.now();\n\n        assertEquals(42L, result);\n        assertEquals(1, callCount.get());\n        assertEquals(patientId, capturedPatientId.get());\n        assertNotNull(capturedCutoff.get());\n\n        LocalDateTime lowerBound = before.minusDays(daysBack);\n        LocalDateTime upperBound = after.minusDays(daysBack);\n        assertFalse(capturedCutoff.get().isBefore(lowerBound),\n                \"cutoff must not be earlier than now - daysBack\");\n        assertFalse(capturedCutoff.get().isAfter(upperBound),\n                \"cutoff must not be later than now - daysBack\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 783,
+        "cache_read_input_tokens": 7761,
+        "output_tokens": 1230,
+        "thinking_tokens": 265
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

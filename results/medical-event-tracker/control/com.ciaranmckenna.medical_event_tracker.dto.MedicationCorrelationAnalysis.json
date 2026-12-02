@@ -1,0 +1,439 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 18,
+  "undetected_before": 18,
+  "newly_detected": 18,
+  "candidates": 4,
+  "kept": 4,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17741,
+    "cache_read_input_tokens": 43617,
+    "output_tokens": 4087,
+    "thinking_tokens": 178
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysisMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "getMostCommonEventCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate1Test#getMostCommonEventCategory_returnsCategoryWithHighestCount"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "getMostCommonEventCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate1Test#getMostCommonEventCategory_returnsCategoryWithHighestCount"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "getMostCommonEventCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            37
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysis::getMostCommonEventCategory",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate1Test#getMostCommonEventCategory_returnsCategoryWithHighestCount"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MedicationCorrelationAnalysisMutaGate1Test {\n\n    private MedicationCorrelationAnalysis build(Map<MedicalEventCategory, Long> categories) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                5L,\n                50.0,\n                0.5,\n                categories,\n                Map.of(MedicalEventSeverity.MILD, 1L),\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventCategory_returnsCategoryWithHighestCount() {\n        Map<MedicalEventCategory, Long> counts = new EnumMap<>(MedicalEventCategory.class);\n        counts.put(MedicalEventCategory.SYMPTOM, 3L);\n        counts.put(MedicalEventCategory.EMERGENCY, 9L);\n        counts.put(MedicalEventCategory.ADVERSE_REACTION, 5L);\n        counts.put(MedicalEventCategory.TEST, 1L);\n\n        assertEquals(MedicalEventCategory.EMERGENCY, build(counts).getMostCommonEventCategory());\n\n        assertNull(build(null).getMostCommonEventCategory());\n        assertNull(build(Map.of()).getMostCommonEventCategory());\n\n        assertEquals(MedicalEventCategory.TEST,\n                build(Map.of(MedicalEventCategory.TEST, 4L)).getMostCommonEventCategory());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysisMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "getMostCommonEventSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate2Test#getMostCommonEventSeverity_behaviors"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "getMostCommonEventSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate2Test#getMostCommonEventSeverity_behaviors"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "getMostCommonEventSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 97,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            37
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysis::getMostCommonEventSeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate2Test#getMostCommonEventSeverity_behaviors"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MedicationCorrelationAnalysisMutaGate2Test {\n\n    private MedicationCorrelationAnalysis build(Map<MedicalEventSeverity, Long> severities) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                5L,\n                50.0,\n                0.5,\n                Map.of(),\n                severities,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventSeverity_behaviors() {\n        // null map\n        assertNull(build(null).getMostCommonEventSeverity());\n\n        // empty map\n        assertNull(build(Map.of()).getMostCommonEventSeverity());\n\n        // single entry\n        assertEquals(MedicalEventSeverity.CRITICAL,\n                build(Map.of(MedicalEventSeverity.CRITICAL, 1L)).getMostCommonEventSeverity());\n\n        // max is the last declared enum\n        Map<MedicalEventSeverity, Long> lastMax = new EnumMap<>(MedicalEventSeverity.class);\n        lastMax.put(MedicalEventSeverity.MILD, 1L);\n        lastMax.put(MedicalEventSeverity.MODERATE, 2L);\n        lastMax.put(MedicalEventSeverity.SEVERE, 3L);\n        lastMax.put(MedicalEventSeverity.CRITICAL, 9L);\n        assertEquals(MedicalEventSeverity.CRITICAL,\n                build(lastMax).getMostCommonEventSeverity());\n\n        // max is the first declared enum, not determined by key ordering\n        Map<MedicalEventSeverity, Long> firstMax = new EnumMap<>(MedicalEventSeverity.class);\n        firstMax.put(MedicalEventSeverity.MILD, 50L);\n        firstMax.put(MedicalEventSeverity.MODERATE, 2L);\n        firstMax.put(MedicalEventSeverity.SEVERE, 3L);\n        firstMax.put(MedicalEventSeverity.CRITICAL, 1L);\n        assertEquals(MedicalEventSeverity.MILD,\n                build(firstMax).getMostCommonEventSeverity());\n\n        // max in the middle\n        Map<MedicalEventSeverity, Long> middleMax = new EnumMap<>(MedicalEventSeverity.class);\n        middleMax.put(MedicalEventSeverity.MILD, 4L);\n        middleMax.put(MedicalEventSeverity.MODERATE, 7L);\n        middleMax.put(MedicalEventSeverity.SEVERE, 6L);\n        assertEquals(MedicalEventSeverity.MODERATE,\n                build(middleMax).getMostCommonEventSeverity());\n\n        // zero counts mixed with a positive count\n        Map<MedicalEventSeverity, Long> zeros = new EnumMap<>(MedicalEventSeverity.class);\n        zeros.put(MedicalEventSeverity.MILD, 0L);\n        zeros.put(MedicalEventSeverity.SEVERE, 1L);\n        zeros.put(MedicalEventSeverity.CRITICAL, 0L);\n        assertEquals(MedicalEventSeverity.SEVERE,\n                build(zeros).getMostCommonEventSeverity());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysisMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            43
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            40
+          ],
+          "description": "Replaced double division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            43
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysis::hasConcerningAdverseReactions",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasConcerningAdverseReactions",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            51
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysis::hasConcerningAdverseReactions",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test#hasConcerningAdverseReactions_boundaryAndEdgeCases"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationCorrelationAnalysisMutaGate3Test {\n\n    private static MedicationCorrelationAnalysis build(Long totalEvents,\n                                                       Map<MedicalEventCategory, Long> categories) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                totalEvents,\n                50.0,\n                0.5,\n                categories,\n                Map.<MedicalEventSeverity, Long>of(),\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void hasConcerningAdverseReactions_boundaryAndEdgeCases() {\n        // Exactly 20% is not above the threshold\n        assertFalse(build(10L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 2L))\n                .hasConcerningAdverseReactions());\n\n        // Just above 20%\n        assertTrue(build(10L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 3L))\n                .hasConcerningAdverseReactions());\n\n        // Just below 20%\n        assertFalse(build(10L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 1L))\n                .hasConcerningAdverseReactions());\n\n        // All events adverse\n        assertTrue(build(4L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 4L))\n                .hasConcerningAdverseReactions());\n\n        // Other categories dominate, no adverse reactions present\n        assertFalse(build(10L, Map.of(MedicalEventCategory.SYMPTOM, 10L))\n                .hasConcerningAdverseReactions());\n\n        // Non-adverse categories are ignored even when large\n        assertFalse(build(10L, Map.of(\n                MedicalEventCategory.SYMPTOM, 8L,\n                MedicalEventCategory.ADVERSE_REACTION, 2L))\n                .hasConcerningAdverseReactions());\n\n        // Zero total events\n        assertFalse(build(0L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 5L))\n                .hasConcerningAdverseReactions());\n\n        // Null total events\n        assertFalse(build(null, Map.of(MedicalEventCategory.ADVERSE_REACTION, 5L))\n                .hasConcerningAdverseReactions());\n\n        // Null category map\n        assertFalse(build(10L, null).hasConcerningAdverseReactions());\n\n        // Empty category map\n        assertFalse(build(10L, Map.of()).hasConcerningAdverseReactions());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysisMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasStrongCorrelation",
+          "method_description": "()Z",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            11
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate4Test#hasStrongCorrelation_boundaryAndNull"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasStrongCorrelation",
+          "method_description": "()Z",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate4Test#hasStrongCorrelation_boundaryAndNull"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasStrongCorrelation",
+          "method_description": "()Z",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate4Test#hasStrongCorrelation_boundaryAndNull"
+          ]
+        },
+        {
+          "source_file": "MedicationCorrelationAnalysis.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysis",
+          "mutated_method": "hasStrongCorrelation",
+          "method_description": "()Z",
+          "line": 54,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/MedicationCorrelationAnalysis::hasStrongCorrelation",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate4Test#hasStrongCorrelation_boundaryAndNull"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationCorrelationAnalysisMutaGate4Test {\n\n    private MedicationCorrelationAnalysis create(Double strength) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                5L,\n                50.0,\n                strength,\n                Map.<MedicalEventCategory, Long>of(),\n                Map.<MedicalEventSeverity, Long>of(),\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void hasStrongCorrelation_boundaryAndNull() {\n        // exactly at threshold is strong\n        assertTrue(create(0.7).hasStrongCorrelation());\n        // just below threshold is not strong\n        assertFalse(create(0.6999999).hasStrongCorrelation());\n        // just above threshold is strong\n        assertTrue(create(0.7000001).hasStrongCorrelation());\n        // maximum value\n        assertTrue(create(1.0).hasStrongCorrelation());\n        // negative value\n        assertFalse(create(-0.9).hasStrongCorrelation());\n        // null strength is handled without exception\n        assertFalse(create(null).hasStrongCorrelation());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MedicationCorrelationAnalysisMutaGate1Test {\n\n    private MedicationCorrelationAnalysis build(Map<MedicalEventCategory, Long> categories) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                5L,\n                50.0,\n                0.5,\n                categories,\n                Map.of(MedicalEventSeverity.MILD, 1L),\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventCategory_returnsCategoryWithHighestCount() {\n        Map<MedicalEventCategory, Long> counts = new EnumMap<>(MedicalEventCategory.class);\n        counts.put(MedicalEventCategory.SYMPTOM, 3L);\n        counts.put(MedicalEventCategory.EMERGENCY, 9L);\n        counts.put(MedicalEventCategory.ADVERSE_REACTION, 5L);\n        counts.put(MedicalEventCategory.TEST, 1L);\n\n        assertEquals(MedicalEventCategory.EMERGENCY, build(counts).getMostCommonEventCategory());\n\n        assertNull(build(null).getMostCommonEventCategory());\n        assertNull(build(Map.of()).getMostCommonEventCategory());\n\n        assertEquals(MedicalEventCategory.TEST,\n                build(Map.of(MedicalEventCategory.TEST, 4L)).getMostCommonEventCategory());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 15354,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 755,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MedicationCorrelationAnalysisMutaGate2Test {\n\n    private MedicationCorrelationAnalysis build(Map<MedicalEventSeverity, Long> severities) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                5L,\n                50.0,\n                0.5,\n                Map.of(),\n                severities,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventSeverity_behaviors() {\n        // null map\n        assertNull(build(null).getMostCommonEventSeverity());\n\n        // empty map\n        assertNull(build(Map.of()).getMostCommonEventSeverity());\n\n        // single entry\n        assertEquals(MedicalEventSeverity.CRITICAL,\n                build(Map.of(MedicalEventSeverity.CRITICAL, 1L)).getMostCommonEventSeverity());\n\n        // max is the last declared enum\n        Map<MedicalEventSeverity, Long> lastMax = new EnumMap<>(MedicalEventSeverity.class);\n        lastMax.put(MedicalEventSeverity.MILD, 1L);\n        lastMax.put(MedicalEventSeverity.MODERATE, 2L);\n        lastMax.put(MedicalEventSeverity.SEVERE, 3L);\n        lastMax.put(MedicalEventSeverity.CRITICAL, 9L);\n        assertEquals(MedicalEventSeverity.CRITICAL,\n                build(lastMax).getMostCommonEventSeverity());\n\n        // max is the first declared enum, not determined by key ordering\n        Map<MedicalEventSeverity, Long> firstMax = new EnumMap<>(MedicalEventSeverity.class);\n        firstMax.put(MedicalEventSeverity.MILD, 50L);\n        firstMax.put(MedicalEventSeverity.MODERATE, 2L);\n        firstMax.put(MedicalEventSeverity.SEVERE, 3L);\n        firstMax.put(MedicalEventSeverity.CRITICAL, 1L);\n        assertEquals(MedicalEventSeverity.MILD,\n                build(firstMax).getMostCommonEventSeverity());\n\n        // max in the middle\n        Map<MedicalEventSeverity, Long> middleMax = new EnumMap<>(MedicalEventSeverity.class);\n        middleMax.put(MedicalEventSeverity.MILD, 4L);\n        middleMax.put(MedicalEventSeverity.MODERATE, 7L);\n        middleMax.put(MedicalEventSeverity.SEVERE, 6L);\n        assertEquals(MedicalEventSeverity.MODERATE,\n                build(middleMax).getMostCommonEventSeverity());\n\n        // zero counts mixed with a positive count\n        Map<MedicalEventSeverity, Long> zeros = new EnumMap<>(MedicalEventSeverity.class);\n        zeros.put(MedicalEventSeverity.MILD, 0L);\n        zeros.put(MedicalEventSeverity.SEVERE, 1L);\n        zeros.put(MedicalEventSeverity.CRITICAL, 0L);\n        assertEquals(MedicalEventSeverity.SEVERE,\n                build(zeros).getMostCommonEventSeverity());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 818,
+        "cache_read_input_tokens": 14539,
+        "output_tokens": 1391,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationCorrelationAnalysisMutaGate3Test {\n\n    private static MedicationCorrelationAnalysis build(Long totalEvents,\n                                                       Map<MedicalEventCategory, Long> categories) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                totalEvents,\n                50.0,\n                0.5,\n                categories,\n                Map.<MedicalEventSeverity, Long>of(),\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void hasConcerningAdverseReactions_boundaryAndEdgeCases() {\n        // Exactly 20% is not above the threshold\n        assertFalse(build(10L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 2L))\n                .hasConcerningAdverseReactions());\n\n        // Just above 20%\n        assertTrue(build(10L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 3L))\n                .hasConcerningAdverseReactions());\n\n        // Just below 20%\n        assertFalse(build(10L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 1L))\n                .hasConcerningAdverseReactions());\n\n        // All events adverse\n        assertTrue(build(4L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 4L))\n                .hasConcerningAdverseReactions());\n\n        // Other categories dominate, no adverse reactions present\n        assertFalse(build(10L, Map.of(MedicalEventCategory.SYMPTOM, 10L))\n                .hasConcerningAdverseReactions());\n\n        // Non-adverse categories are ignored even when large\n        assertFalse(build(10L, Map.of(\n                MedicalEventCategory.SYMPTOM, 8L,\n                MedicalEventCategory.ADVERSE_REACTION, 2L))\n                .hasConcerningAdverseReactions());\n\n        // Zero total events\n        assertFalse(build(0L, Map.of(MedicalEventCategory.ADVERSE_REACTION, 5L))\n                .hasConcerningAdverseReactions());\n\n        // Null total events\n        assertFalse(build(null, Map.of(MedicalEventCategory.ADVERSE_REACTION, 5L))\n                .hasConcerningAdverseReactions());\n\n        // Null category map\n        assertFalse(build(10L, null).hasConcerningAdverseReactions());\n\n        // Empty category map\n        assertFalse(build(10L, Map.of()).hasConcerningAdverseReactions());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 845,
+        "cache_read_input_tokens": 14539,
+        "output_tokens": 1304,
+        "thinking_tokens": 178
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.MedicationCorrelationAnalysisMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass MedicationCorrelationAnalysisMutaGate4Test {\n\n    private MedicationCorrelationAnalysis create(Double strength) {\n        return new MedicationCorrelationAnalysis(\n                UUID.randomUUID(),\n                UUID.randomUUID(),\n                \"Med\",\n                10L,\n                5L,\n                50.0,\n                strength,\n                Map.<MedicalEventCategory, Long>of(),\n                Map.<MedicalEventSeverity, Long>of(),\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void hasStrongCorrelation_boundaryAndNull() {\n        // exactly at threshold is strong\n        assertTrue(create(0.7).hasStrongCorrelation());\n        // just below threshold is not strong\n        assertFalse(create(0.6999999).hasStrongCorrelation());\n        // just above threshold is strong\n        assertTrue(create(0.7000001).hasStrongCorrelation());\n        // maximum value\n        assertTrue(create(1.0).hasStrongCorrelation());\n        // negative value\n        assertFalse(create(-0.9).hasStrongCorrelation());\n        // null strength is handled without exception\n        assertFalse(create(null).hasStrongCorrelation());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 724,
+        "cache_read_input_tokens": 14539,
+        "output_tokens": 637,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

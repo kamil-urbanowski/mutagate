@@ -1,0 +1,917 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.3076923076923077,
+  "score_after": 1.0,
+  "mutants_total": 39,
+  "undetected_before": 27,
+  "newly_detected": 27,
+  "candidates": 7,
+  "kept": 7,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.1428571428571428,
+  "tokens": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 18536,
+    "cache_read_input_tokens": 68348,
+    "output_tokens": 18303,
+    "thinking_tokens": 8059
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "createSpecification",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 28,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::createSpecification",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithAllFilters",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_Success_WithTextSearchOnly",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#searchMedicalEvents_WorksWithNullPatientId"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 32,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            29
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            86
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 47,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            90
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 52,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            107
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 52,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            111
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            128
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithDateRangeFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 57,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            132
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 62,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            149
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 67,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            171
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithPagination",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$createSpecification$343271c$1",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 72,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            198
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$createSpecification$343271c$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithCategoryFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithSeverityFilter",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_Success_WithTextSearch",
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test#createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicalEventSearchRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Expression;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.stubbing.Answer;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.HashMap;\nimport java.util.IdentityHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\n\nclass MedicalEventSpecificationMutaGate1Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern() {\n        UUID patientId = UUID.randomUUID();\n        List<MedicalEventCategory> categories = List.of(MedicalEventCategory.SYMPTOM);\n        List<MedicalEventSeverity> severities = List.of(MedicalEventSeverity.SEVERE);\n        List<UUID> medicationIds = List.of(UUID.randomUUID());\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 12, 31, 23, 59);\n\n        MedicalEventSearchRequest request = new MedicalEventSearchRequest(\n                patientId, \" HeAdAche \", categories, severities, medicationIds,\n                start, end, 0, 10, \"eventTime\", \"DESC\");\n\n        Map<String, Predicate> byMethod = new HashMap<>();\n        List<Object[]> likeCalls = new ArrayList<>();\n        Map<Object, Expression> lowered = new IdentityHashMap<>();\n        List<Object> andArgs = new ArrayList<>();\n\n        Answer<Object> cbAnswer = inv -> {\n            String name = inv.getMethod().getName();\n            if (name.equals(\"lower\")) {\n                Object arg = inv.getArgument(0);\n                Expression e = lowered.get(arg);\n                if (e == null) {\n                    e = mock(Expression.class);\n                    lowered.put(arg, e);\n                }\n                return e;\n            }\n            if (inv.getMethod().getReturnType() == Predicate.class) {\n                Predicate p = mock(Predicate.class);\n                if (name.equals(\"like\")) {\n                    likeCalls.add(inv.getArguments());\n                } else if (name.equals(\"and\")) {\n                    andArgs.addAll(Arrays.asList(inv.getArguments()));\n                } else {\n                    byMethod.put(name, p);\n                }\n                return p;\n            }\n            return null;\n        };\n\n        Map<Object, Predicate> inPredicates = new IdentityHashMap<>();\n        Answer<Object> pathAnswer = inv -> {\n            if (inv.getMethod().getName().equals(\"in\")\n                    && inv.getMethod().getReturnType() == Predicate.class) {\n                Predicate p = mock(Predicate.class);\n                inPredicates.put(inv.getMock(), p);\n                return p;\n            }\n            return null;\n        };\n\n        CriteriaBuilder cb = mock(CriteriaBuilder.class, cbAnswer);\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n\n        Path patientPath = mock(Path.class, pathAnswer);\n        Path titlePath = mock(Path.class, pathAnswer);\n        Path descriptionPath = mock(Path.class, pathAnswer);\n        Path categoryPath = mock(Path.class, pathAnswer);\n        Path severityPath = mock(Path.class, pathAnswer);\n        Path medicationPath = mock(Path.class, pathAnswer);\n        Path eventTimePath = mock(Path.class, pathAnswer);\n\n        doReturn(patientPath).when(root).get(\"patientId\");\n        doReturn(titlePath).when(root).get(\"title\");\n        doReturn(descriptionPath).when(root).get(\"description\");\n        doReturn(categoryPath).when(root).get(\"category\");\n        doReturn(severityPath).when(root).get(\"severity\");\n        doReturn(medicationPath).when(root).get(\"medicationId\");\n        doReturn(eventTimePath).when(root).get(\"eventTime\");\n\n        Specification<MedicalEvent> spec = MedicalEventSpecification.createSpecification(request);\n        Predicate result = spec.toPredicate(root, query, cb);\n\n        assertThat(result).isNotNull();\n\n        // Text search: lowercased, but not trimmed, applied to both title and description\n        assertThat(likeCalls).hasSize(2);\n        assertThat(likeCalls.get(0)[0]).isSameAs(lowered.get(titlePath));\n        assertThat(likeCalls.get(0)[1]).isEqualTo(\"% headache %\");\n        assertThat(likeCalls.get(1)[0]).isSameAs(lowered.get(descriptionPath));\n        assertThat(likeCalls.get(1)[1]).isEqualTo(\"% headache %\");\n\n        verify(cb).equal(patientPath, patientId);\n        verify(categoryPath).in(categories);\n        verify(severityPath).in(severities);\n        verify(medicationPath).in(medicationIds);\n        verify(cb).greaterThanOrEqualTo(eventTimePath, start);\n        verify(cb).lessThanOrEqualTo(eventTimePath, end);\n\n        // All seven predicates are combined with AND, in declared order\n        assertThat(andArgs).hasSize(7);\n        assertThat(andArgs).containsExactly(\n                byMethod.get(\"equal\"),\n                byMethod.get(\"or\"),\n                inPredicates.get(categoryPath),\n                inPredicates.get(severityPath),\n                inPredicates.get(medicationPath),\n                byMethod.get(\"greaterThanOrEqualTo\"),\n                byMethod.get(\"lessThanOrEqualTo\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "hasDateRange",
+          "method_description": "(Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 162,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            6
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::hasDateRange",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate2Test#hasDateRange_combinesOnlyProvidedBoundsOnEventTime"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasDateRange$c6a06eda$1",
+          "method_description": "(Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 165,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate2Test#hasDateRange_combinesOnlyProvidedBoundsOnEventTime"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasDateRange$c6a06eda$1",
+          "method_description": "(Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 170,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            30
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate2Test#hasDateRange_combinesOnlyProvidedBoundsOnEventTime"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasDateRange$c6a06eda$1",
+          "method_description": "(Ljava/time/LocalDateTime;Ljava/time/LocalDateTime;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 175,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasDateRange$c6a06eda$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate2Test#hasDateRange_combinesOnlyProvidedBoundsOnEventTime"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\n\nclass MedicalEventSpecificationMutaGate2Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void hasDateRange_combinesOnlyProvidedBoundsOnEventTime() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path<LocalDateTime> eventTimePath = mock(Path.class);\n        Predicate gePredicate = mock(Predicate.class);\n        Predicate lePredicate = mock(Predicate.class);\n        Predicate bothResult = mock(Predicate.class);\n        Predicate startOnlyResult = mock(Predicate.class);\n        Predicate endOnlyResult = mock(Predicate.class);\n        Predicate noneResult = mock(Predicate.class);\n\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 8, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 31, 18, 30);\n\n        doReturn(eventTimePath).when(root).get(\"eventTime\");\n        doReturn(gePredicate).when(cb).greaterThanOrEqualTo(eventTimePath, start);\n        doReturn(lePredicate).when(cb).lessThanOrEqualTo(eventTimePath, end);\n        doReturn(bothResult).when(cb).and(new Predicate[]{gePredicate, lePredicate});\n        doReturn(startOnlyResult).when(cb).and(new Predicate[]{gePredicate});\n        doReturn(endOnlyResult).when(cb).and(new Predicate[]{lePredicate});\n        doReturn(noneResult).when(cb).and(new Predicate[0]);\n\n        // Both bounds: start predicate first, end predicate second\n        Predicate both = MedicalEventSpecification.hasDateRange(start, end)\n                .toPredicate(root, query, cb);\n        assertSame(bothResult, both);\n\n        // Only start bound\n        Predicate startOnly = MedicalEventSpecification.hasDateRange(start, null)\n                .toPredicate(root, query, cb);\n        assertSame(startOnlyResult, startOnly);\n\n        // Only end bound\n        Predicate endOnly = MedicalEventSpecification.hasDateRange(null, end)\n                .toPredicate(root, query, cb);\n        assertSame(endOnlyResult, endOnly);\n\n        // No bounds: and() with no predicates\n        Predicate none = MedicalEventSpecification.hasDateRange(null, null)\n                .toPredicate(root, query, cb);\n        assertSame(noneResult, none);\n\n        // Comparisons were only ever made for the dates supplied in each case\n        verify(cb, org.mockito.Mockito.times(2)).greaterThanOrEqualTo(eventTimePath, start);\n        verify(cb, org.mockito.Mockito.times(2)).lessThanOrEqualTo(eventTimePath, end);\n        verify(cb, never()).or(new Predicate[0]);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 5 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "containsText",
+          "method_description": "(Ljava/lang/String;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 94,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::containsText",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test#containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$containsText$293026b2$1",
+          "method_description": "(Ljava/lang/String;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test#containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$containsText$293026b2$1",
+          "method_description": "(Ljava/lang/String;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 95,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test#containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$containsText$293026b2$1",
+          "method_description": "(Ljava/lang/String;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 96,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$containsText$293026b2$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test#containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$containsText$293026b2$1",
+          "method_description": "(Ljava/lang/String;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 105,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            58
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$containsText$293026b2$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test#containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Expression;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate3Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n\n        Path<String> titlePath = mock(Path.class);\n        Path<String> descPath = mock(Path.class);\n        Expression<String> lowerTitle = mock(Expression.class);\n        Expression<String> lowerDesc = mock(Expression.class);\n        Predicate titlePred = mock(Predicate.class);\n        Predicate descPred = mock(Predicate.class);\n        Predicate orPred = mock(Predicate.class);\n        Predicate conjunction = mock(Predicate.class);\n\n        when(root.<String>get(\"title\")).thenReturn(titlePath);\n        when(root.<String>get(\"description\")).thenReturn(descPath);\n        when(cb.lower(titlePath)).thenReturn(lowerTitle);\n        when(cb.lower(descPath)).thenReturn(lowerDesc);\n        when(cb.like(lowerTitle, \"%  head  %\")).thenReturn(titlePred);\n        when(cb.like(lowerDesc, \"%  head  %\")).thenReturn(descPred);\n        when(cb.or(titlePred, descPred)).thenReturn(orPred);\n        when(cb.conjunction()).thenReturn(conjunction);\n\n        // Non-blank text: lowercased, surrounding whitespace preserved in pattern\n        Predicate result = MedicalEventSpecification.containsText(\"  HeAd  \")\n                .toPredicate(root, query, cb);\n\n        assertThat(result).isSameAs(orPred);\n        verify(cb).like(lowerTitle, \"%  head  %\");\n        verify(cb).like(lowerDesc, \"%  head  %\");\n        verify(cb).or(titlePred, descPred);\n\n        // Whitespace-only text: conjunction, no field access\n        Root<MedicalEvent> root2 = mock(Root.class);\n        CriteriaBuilder cb2 = mock(CriteriaBuilder.class);\n        Predicate conjunction2 = mock(Predicate.class);\n        when(cb2.conjunction()).thenReturn(conjunction2);\n\n        Specification<MedicalEvent> blankSpec = MedicalEventSpecification.containsText(\"   \\t \");\n        Predicate blankResult = blankSpec.toPredicate(root2, query, cb2);\n\n        assertThat(blankResult).isSameAs(conjunction2);\n        verifyNoInteractions(root2);\n        verify(cb2).conjunction();\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate4Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 5 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "hasCategories",
+          "method_description": "(Ljava/util/List;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::hasCategories",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test#hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasCategories$5133cd9$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test#hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasCategories$5133cd9$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test#hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasCategories$5133cd9$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 118,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasCategories$5133cd9$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test#hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasCategories$5133cd9$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 120,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasCategories$5133cd9$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test#hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate4Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path categoryPath = mock(Path.class);\n        Predicate conjunction = mock(Predicate.class);\n        Predicate inPredicate = mock(Predicate.class);\n\n        when(cb.conjunction()).thenReturn(conjunction);\n        when(root.get(\"category\")).thenReturn(categoryPath);\n\n        List<MedicalEventCategory> categories =\n                List.of(MedicalEventCategory.SYMPTOM, MedicalEventCategory.EMERGENCY);\n        when(categoryPath.in(categories)).thenReturn(inPredicate);\n\n        // null list -> conjunction, no attribute access\n        Predicate nullResult = MedicalEventSpecification.hasCategories(null)\n                .toPredicate(root, query, cb);\n        assertSame(conjunction, nullResult);\n        verify(root, never()).get(\"category\");\n\n        // empty list -> conjunction, no attribute access\n        Predicate emptyResult = MedicalEventSpecification.hasCategories(new ArrayList<>())\n                .toPredicate(root, query, cb);\n        assertSame(conjunction, emptyResult);\n        verify(root, never()).get(\"category\");\n\n        // non-empty list -> IN predicate on \"category\"\n        Specification<MedicalEvent> spec = MedicalEventSpecification.hasCategories(categories);\n        Predicate result = spec.toPredicate(root, query, cb);\n        assertSame(inPredicate, result);\n        verify(root).get(\"category\");\n        verify(categoryPath).in(categories);\n        // conjunction was used exactly twice: once for null, once for empty\n        verify(cb, times(2)).conjunction();\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 5 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "hasSeverities",
+          "method_description": "(Ljava/util/List;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 131,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::hasSeverities",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test#hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasSeverities$3dc62e1a$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 132,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test#hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasSeverities$3dc62e1a$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 132,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test#hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasSeverities$3dc62e1a$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 133,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasSeverities$3dc62e1a$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test#hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasSeverities$3dc62e1a$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 135,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasSeverities$3dc62e1a$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test#hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\n\nclass MedicalEventSpecificationMutaGate5Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path<Object> severityPath = mock(Path.class);\n        Predicate inPredicate = mock(Predicate.class);\n        Predicate conjunction = mock(Predicate.class);\n\n        List<MedicalEventSeverity> severities =\n                List.of(MedicalEventSeverity.SEVERE, MedicalEventSeverity.CRITICAL);\n\n        doReturn(severityPath).when(root).get(\"severity\");\n        doReturn(inPredicate).when(severityPath).in(severities);\n        doReturn(conjunction).when(cb).conjunction();\n\n        // Populated list: IN predicate on \"severity\", no conjunction\n        Predicate populated = MedicalEventSpecification.hasSeverities(severities)\n                .toPredicate(root, null, cb);\n        assertSame(inPredicate, populated);\n        verify(root).get(\"severity\");\n        verify(severityPath).in(severities);\n        verify(cb, never()).conjunction();\n\n        // Null list: conjunction, root untouched further\n        Root<MedicalEvent> rootForNull = mock(Root.class);\n        Predicate nullResult = MedicalEventSpecification.hasSeverities(null)\n                .toPredicate(rootForNull, null, cb);\n        assertSame(conjunction, nullResult);\n        verifyNoInteractions(rootForNull);\n\n        // Empty list: conjunction, root untouched\n        Root<MedicalEvent> rootForEmpty = mock(Root.class);\n        Predicate emptyResult = MedicalEventSpecification.hasSeverities(List.of())\n                .toPredicate(rootForEmpty, null, cb);\n        assertSame(conjunction, emptyResult);\n        verifyNoInteractions(rootForEmpty);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 5 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "hasMedicationIds",
+          "method_description": "(Ljava/util/List;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 146,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::hasMedicationIds",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test#hasMedicationIds_usesInPredicateOnlyWhenListHasElements"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasMedicationIds$24abdf76$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 147,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test#hasMedicationIds_usesInPredicateOnlyWhenListHasElements"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasMedicationIds$24abdf76$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 147,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test#hasMedicationIds_usesInPredicateOnlyWhenListHasElements"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasMedicationIds$24abdf76$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 148,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            13
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasMedicationIds$24abdf76$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test#hasMedicationIds_usesInPredicateOnlyWhenListHasElements"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasMedicationIds$24abdf76$1",
+          "method_description": "(Ljava/util/List;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 150,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasMedicationIds$24abdf76$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test#hasMedicationIds_usesInPredicateOnlyWhenListHasElements"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\n\nclass MedicalEventSpecificationMutaGate6Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasMedicationIds_usesInPredicateOnlyWhenListHasElements() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path<Object> medicationPath = mock(Path.class);\n        Predicate inPredicate = mock(Predicate.class);\n        Predicate conjunction = mock(Predicate.class);\n\n        List<UUID> ids = List.of(UUID.randomUUID(), UUID.randomUUID());\n\n        doReturn(medicationPath).when(root).get(\"medicationId\");\n        doReturn(inPredicate).when(medicationPath).in(ids);\n        doReturn(conjunction).when(cb).conjunction();\n\n        // Non-empty list: the \"in\" predicate on medicationId is returned\n        Predicate result = MedicalEventSpecification.hasMedicationIds(ids)\n                .toPredicate(root, query, cb);\n        assertSame(inPredicate, result);\n        verify(root).get(\"medicationId\");\n        verify(medicationPath).in(ids);\n\n        // Null list: conjunction returned, root not touched\n        Root<MedicalEvent> root2 = mock(Root.class);\n        Predicate nullResult = MedicalEventSpecification.hasMedicationIds(null)\n                .toPredicate(root2, query, cb);\n        assertSame(conjunction, nullResult);\n        verifyNoInteractions(root2);\n\n        // Empty list: conjunction returned, root not touched\n        Root<MedicalEvent> root3 = mock(Root.class);\n        Predicate emptyResult = MedicalEventSpecification.hasMedicationIds(new ArrayList<>())\n                .toPredicate(root3, query, cb);\n        assertSame(conjunction, emptyResult);\n        verifyNoInteractions(root3);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecificationMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "hasPatientId",
+          "method_description": "(Ljava/util/UUID;)Lorg/springframework/data/jpa/domain/Specification;",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::hasPatientId",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate7Test#hasPatientId_buildsEqualityPredicateOnPatientIdAttribute",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.MedicalEventAdvancedSearchTest#getMedicalEventsByPatientIdPaginated_Success"
+          ]
+        },
+        {
+          "source_file": "MedicalEventSpecification.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecification",
+          "mutated_method": "lambda$hasPatientId$c9c3ba1d$1",
+          "method_description": "(Ljava/util/UUID;Ljakarta/persistence/criteria/Root;Ljakarta/persistence/criteria/CriteriaQuery;Ljakarta/persistence/criteria/CriteriaBuilder;)Ljakarta/persistence/criteria/Predicate;",
+          "line": 84,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/repository/MedicalEventSpecification::lambda$hasPatientId$c9c3ba1d$1",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate7Test#hasPatientId_buildsEqualityPredicateOnPatientIdAttribute"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate7Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasPatientId_buildsEqualityPredicateOnPatientIdAttribute() {\n        UUID patientId = UUID.randomUUID();\n\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder criteriaBuilder = mock(CriteriaBuilder.class);\n        Path patientIdPath = mock(Path.class);\n        Predicate expected = mock(Predicate.class);\n\n        when(root.get(\"patientId\")).thenReturn(patientIdPath);\n        when(criteriaBuilder.equal(patientIdPath, (Object) patientId)).thenReturn(expected);\n\n        Specification<MedicalEvent> specification = MedicalEventSpecification.hasPatientId(patientId);\n        assertNotNull(specification);\n\n        Predicate actual = specification.toPredicate(root, query, criteriaBuilder);\n\n        assertSame(expected, actual);\n        verify(root).get(\"patientId\");\n        verify(criteriaBuilder).equal(patientIdPath, (Object) patientId);\n        verifyNoMoreInteractions(criteriaBuilder);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicalEventSearchRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Expression;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.stubbing.Answer;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.HashMap;\nimport java.util.IdentityHashMap;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\n\nclass MedicalEventSpecificationMutaGate1Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void createSpecification_withAllFilters_combinesAllPredicatesInOrderWithLowercasedUntrimmedPattern() {\n        UUID patientId = UUID.randomUUID();\n        List<MedicalEventCategory> categories = List.of(MedicalEventCategory.SYMPTOM);\n        List<MedicalEventSeverity> severities = List.of(MedicalEventSeverity.SEVERE);\n        List<UUID> medicationIds = List.of(UUID.randomUUID());\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 0, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 12, 31, 23, 59);\n\n        MedicalEventSearchRequest request = new MedicalEventSearchRequest(\n                patientId, \" HeAdAche \", categories, severities, medicationIds,\n                start, end, 0, 10, \"eventTime\", \"DESC\");\n\n        Map<String, Predicate> byMethod = new HashMap<>();\n        List<Object[]> likeCalls = new ArrayList<>();\n        Map<Object, Expression> lowered = new IdentityHashMap<>();\n        List<Object> andArgs = new ArrayList<>();\n\n        Answer<Object> cbAnswer = inv -> {\n            String name = inv.getMethod().getName();\n            if (name.equals(\"lower\")) {\n                Object arg = inv.getArgument(0);\n                Expression e = lowered.get(arg);\n                if (e == null) {\n                    e = mock(Expression.class);\n                    lowered.put(arg, e);\n                }\n                return e;\n            }\n            if (inv.getMethod().getReturnType() == Predicate.class) {\n                Predicate p = mock(Predicate.class);\n                if (name.equals(\"like\")) {\n                    likeCalls.add(inv.getArguments());\n                } else if (name.equals(\"and\")) {\n                    andArgs.addAll(Arrays.asList(inv.getArguments()));\n                } else {\n                    byMethod.put(name, p);\n                }\n                return p;\n            }\n            return null;\n        };\n\n        Map<Object, Predicate> inPredicates = new IdentityHashMap<>();\n        Answer<Object> pathAnswer = inv -> {\n            if (inv.getMethod().getName().equals(\"in\")\n                    && inv.getMethod().getReturnType() == Predicate.class) {\n                Predicate p = mock(Predicate.class);\n                inPredicates.put(inv.getMock(), p);\n                return p;\n            }\n            return null;\n        };\n\n        CriteriaBuilder cb = mock(CriteriaBuilder.class, cbAnswer);\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n\n        Path patientPath = mock(Path.class, pathAnswer);\n        Path titlePath = mock(Path.class, pathAnswer);\n        Path descriptionPath = mock(Path.class, pathAnswer);\n        Path categoryPath = mock(Path.class, pathAnswer);\n        Path severityPath = mock(Path.class, pathAnswer);\n        Path medicationPath = mock(Path.class, pathAnswer);\n        Path eventTimePath = mock(Path.class, pathAnswer);\n\n        doReturn(patientPath).when(root).get(\"patientId\");\n        doReturn(titlePath).when(root).get(\"title\");\n        doReturn(descriptionPath).when(root).get(\"description\");\n        doReturn(categoryPath).when(root).get(\"category\");\n        doReturn(severityPath).when(root).get(\"severity\");\n        doReturn(medicationPath).when(root).get(\"medicationId\");\n        doReturn(eventTimePath).when(root).get(\"eventTime\");\n\n        Specification<MedicalEvent> spec = MedicalEventSpecification.createSpecification(request);\n        Predicate result = spec.toPredicate(root, query, cb);\n\n        assertThat(result).isNotNull();\n\n        // Text search: lowercased, but not trimmed, applied to both title and description\n        assertThat(likeCalls).hasSize(2);\n        assertThat(likeCalls.get(0)[0]).isSameAs(lowered.get(titlePath));\n        assertThat(likeCalls.get(0)[1]).isEqualTo(\"% headache %\");\n        assertThat(likeCalls.get(1)[0]).isSameAs(lowered.get(descriptionPath));\n        assertThat(likeCalls.get(1)[1]).isEqualTo(\"% headache %\");\n\n        verify(cb).equal(patientPath, patientId);\n        verify(categoryPath).in(categories);\n        verify(severityPath).in(severities);\n        verify(medicationPath).in(medicationIds);\n        verify(cb).greaterThanOrEqualTo(eventTimePath, start);\n        verify(cb).lessThanOrEqualTo(eventTimePath, end);\n\n        // All seven predicates are combined with AND, in declared order\n        assertThat(andArgs).hasSize(7);\n        assertThat(andArgs).containsExactly(\n                byMethod.get(\"equal\"),\n                byMethod.get(\"or\"),\n                inPredicates.get(categoryPath),\n                inPredicates.get(severityPath),\n                inPredicates.get(medicationPath),\n                byMethod.get(\"greaterThanOrEqualTo\"),\n                byMethod.get(\"lessThanOrEqualTo\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11244,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 5946,
+        "thinking_tokens": 3518
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\n\nclass MedicalEventSpecificationMutaGate2Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void hasDateRange_combinesOnlyProvidedBoundsOnEventTime() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path<LocalDateTime> eventTimePath = mock(Path.class);\n        Predicate gePredicate = mock(Predicate.class);\n        Predicate lePredicate = mock(Predicate.class);\n        Predicate bothResult = mock(Predicate.class);\n        Predicate startOnlyResult = mock(Predicate.class);\n        Predicate endOnlyResult = mock(Predicate.class);\n        Predicate noneResult = mock(Predicate.class);\n\n        LocalDateTime start = LocalDateTime.of(2024, 1, 1, 8, 0);\n        LocalDateTime end = LocalDateTime.of(2024, 1, 31, 18, 30);\n\n        doReturn(eventTimePath).when(root).get(\"eventTime\");\n        doReturn(gePredicate).when(cb).greaterThanOrEqualTo(eventTimePath, start);\n        doReturn(lePredicate).when(cb).lessThanOrEqualTo(eventTimePath, end);\n        doReturn(bothResult).when(cb).and(new Predicate[]{gePredicate, lePredicate});\n        doReturn(startOnlyResult).when(cb).and(new Predicate[]{gePredicate});\n        doReturn(endOnlyResult).when(cb).and(new Predicate[]{lePredicate});\n        doReturn(noneResult).when(cb).and(new Predicate[0]);\n\n        // Both bounds: start predicate first, end predicate second\n        Predicate both = MedicalEventSpecification.hasDateRange(start, end)\n                .toPredicate(root, query, cb);\n        assertSame(bothResult, both);\n\n        // Only start bound\n        Predicate startOnly = MedicalEventSpecification.hasDateRange(start, null)\n                .toPredicate(root, query, cb);\n        assertSame(startOnlyResult, startOnly);\n\n        // Only end bound\n        Predicate endOnly = MedicalEventSpecification.hasDateRange(null, end)\n                .toPredicate(root, query, cb);\n        assertSame(endOnlyResult, endOnly);\n\n        // No bounds: and() with no predicates\n        Predicate none = MedicalEventSpecification.hasDateRange(null, null)\n                .toPredicate(root, query, cb);\n        assertSame(noneResult, none);\n\n        // Comparisons were only ever made for the dates supplied in each case\n        verify(cb, org.mockito.Mockito.times(2)).greaterThanOrEqualTo(eventTimePath, start);\n        verify(cb, org.mockito.Mockito.times(2)).lessThanOrEqualTo(eventTimePath, end);\n        verify(cb, never()).or(new Predicate[0]);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 915,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 2497,
+        "thinking_tokens": 1097
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Expression;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate3Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void containsText_lowercasesPatternWithoutTrimming_andBlankReturnsConjunction() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n\n        Path<String> titlePath = mock(Path.class);\n        Path<String> descPath = mock(Path.class);\n        Expression<String> lowerTitle = mock(Expression.class);\n        Expression<String> lowerDesc = mock(Expression.class);\n        Predicate titlePred = mock(Predicate.class);\n        Predicate descPred = mock(Predicate.class);\n        Predicate orPred = mock(Predicate.class);\n        Predicate conjunction = mock(Predicate.class);\n\n        when(root.<String>get(\"title\")).thenReturn(titlePath);\n        when(root.<String>get(\"description\")).thenReturn(descPath);\n        when(cb.lower(titlePath)).thenReturn(lowerTitle);\n        when(cb.lower(descPath)).thenReturn(lowerDesc);\n        when(cb.like(lowerTitle, \"%  head  %\")).thenReturn(titlePred);\n        when(cb.like(lowerDesc, \"%  head  %\")).thenReturn(descPred);\n        when(cb.or(titlePred, descPred)).thenReturn(orPred);\n        when(cb.conjunction()).thenReturn(conjunction);\n\n        // Non-blank text: lowercased, surrounding whitespace preserved in pattern\n        Predicate result = MedicalEventSpecification.containsText(\"  HeAd  \")\n                .toPredicate(root, query, cb);\n\n        assertThat(result).isSameAs(orPred);\n        verify(cb).like(lowerTitle, \"%  head  %\");\n        verify(cb).like(lowerDesc, \"%  head  %\");\n        verify(cb).or(titlePred, descPred);\n\n        // Whitespace-only text: conjunction, no field access\n        Root<MedicalEvent> root2 = mock(Root.class);\n        CriteriaBuilder cb2 = mock(CriteriaBuilder.class);\n        Predicate conjunction2 = mock(Predicate.class);\n        when(cb2.conjunction()).thenReturn(conjunction2);\n\n        Specification<MedicalEvent> blankSpec = MedicalEventSpecification.containsText(\"   \\t \");\n        Predicate blankResult = blankSpec.toPredicate(root2, query, cb2);\n\n        assertThat(blankResult).isSameAs(conjunction2);\n        verifyNoInteractions(root2);\n        verify(cb2).conjunction();\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 929,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 2383,
+        "thinking_tokens": 1082
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate4Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path categoryPath = mock(Path.class);\n        Predicate conjunction = mock(Predicate.class);\n        Predicate inPredicate = mock(Predicate.class);\n\n        when(cb.conjunction()).thenReturn(conjunction);\n        when(root.get(\"category\")).thenReturn(categoryPath);\n\n        List<MedicalEventCategory> categories =\n                List.of(MedicalEventCategory.SYMPTOM, MedicalEventCategory.EMERGENCY);\n        when(categoryPath.in(categories)).thenReturn(inPredicate);\n\n        // null list -> conjunction, no attribute access\n        Predicate nullResult = MedicalEventSpecification.hasCategories(null)\n                .toPredicate(root, query, cb);\n        assertSame(conjunction, nullResult);\n        verify(root, never()).get(\"category\");\n\n        // empty list -> conjunction, no attribute access\n        Predicate emptyResult = MedicalEventSpecification.hasCategories(new ArrayList<>())\n                .toPredicate(root, query, cb);\n        assertSame(conjunction, emptyResult);\n        verify(root, never()).get(\"category\");\n\n        // non-empty list -> IN predicate on \"category\"\n        Specification<MedicalEvent> spec = MedicalEventSpecification.hasCategories(categories);\n        Predicate result = spec.toPredicate(root, query, cb);\n        assertSame(inPredicate, result);\n        verify(root).get(\"category\");\n        verify(categoryPath).in(categories);\n        verify(cb).conjunction();\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 789,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 1666,
+        "thinking_tokens": 607
+      },
+      "reused": false,
+      "screen": "FAILED_ON_UNMODIFIED_CODE",
+      "detail": "Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: [time] <<< FAILURE! -- in com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test\ncom.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test.hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise -- Time elapsed: [time] <<< FAILURE!\nFailures:\nMedicalEventSpecificationMutaGate4Test.hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise:59\nTests run: 1, Failures: 1, Errors: 0, Skipped: 0\nFailed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project medical-event-tracker: There are test failures.\nSee target/surefire-reports for the individual test results.\nSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate4Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.times;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate4Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasCategories_usesConjunctionForNullOrEmpty_andInPredicateOtherwise() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path categoryPath = mock(Path.class);\n        Predicate conjunction = mock(Predicate.class);\n        Predicate inPredicate = mock(Predicate.class);\n\n        when(cb.conjunction()).thenReturn(conjunction);\n        when(root.get(\"category\")).thenReturn(categoryPath);\n\n        List<MedicalEventCategory> categories =\n                List.of(MedicalEventCategory.SYMPTOM, MedicalEventCategory.EMERGENCY);\n        when(categoryPath.in(categories)).thenReturn(inPredicate);\n\n        // null list -> conjunction, no attribute access\n        Predicate nullResult = MedicalEventSpecification.hasCategories(null)\n                .toPredicate(root, query, cb);\n        assertSame(conjunction, nullResult);\n        verify(root, never()).get(\"category\");\n\n        // empty list -> conjunction, no attribute access\n        Predicate emptyResult = MedicalEventSpecification.hasCategories(new ArrayList<>())\n                .toPredicate(root, query, cb);\n        assertSame(conjunction, emptyResult);\n        verify(root, never()).get(\"category\");\n\n        // non-empty list -> IN predicate on \"category\"\n        Specification<MedicalEvent> spec = MedicalEventSpecification.hasCategories(categories);\n        Predicate result = spec.toPredicate(root, query, cb);\n        assertSame(inPredicate, result);\n        verify(root).get(\"category\");\n        verify(categoryPath).in(categories);\n        // conjunction was used exactly twice: once for null, once for empty\n        verify(cb, times(2)).conjunction();\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2317,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 1225,
+        "thinking_tokens": 122
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.List;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.never;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\n\nclass MedicalEventSpecificationMutaGate5Test {\n\n    @Test\n    @SuppressWarnings(\"unchecked\")\n    void hasSeverities_usesInPredicateWhenPopulated_andConjunctionWhenNullOrEmpty() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path<Object> severityPath = mock(Path.class);\n        Predicate inPredicate = mock(Predicate.class);\n        Predicate conjunction = mock(Predicate.class);\n\n        List<MedicalEventSeverity> severities =\n                List.of(MedicalEventSeverity.SEVERE, MedicalEventSeverity.CRITICAL);\n\n        doReturn(severityPath).when(root).get(\"severity\");\n        doReturn(inPredicate).when(severityPath).in(severities);\n        doReturn(conjunction).when(cb).conjunction();\n\n        // Populated list: IN predicate on \"severity\", no conjunction\n        Predicate populated = MedicalEventSpecification.hasSeverities(severities)\n                .toPredicate(root, null, cb);\n        assertSame(inPredicate, populated);\n        verify(root).get(\"severity\");\n        verify(severityPath).in(severities);\n        verify(cb, never()).conjunction();\n\n        // Null list: conjunction, root untouched further\n        Root<MedicalEvent> rootForNull = mock(Root.class);\n        Predicate nullResult = MedicalEventSpecification.hasSeverities(null)\n                .toPredicate(rootForNull, null, cb);\n        assertSame(conjunction, nullResult);\n        verifyNoInteractions(rootForNull);\n\n        // Empty list: conjunction, root untouched\n        Root<MedicalEvent> rootForEmpty = mock(Root.class);\n        Predicate emptyResult = MedicalEventSpecification.hasSeverities(List.of())\n                .toPredicate(rootForEmpty, null, cb);\n        assertSame(conjunction, emptyResult);\n        verifyNoInteractions(rootForEmpty);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 790,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 1733,
+        "thinking_tokens": 654
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.doReturn;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoInteractions;\n\nclass MedicalEventSpecificationMutaGate6Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasMedicationIds_usesInPredicateOnlyWhenListHasElements() {\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder cb = mock(CriteriaBuilder.class);\n        Path<Object> medicationPath = mock(Path.class);\n        Predicate inPredicate = mock(Predicate.class);\n        Predicate conjunction = mock(Predicate.class);\n\n        List<UUID> ids = List.of(UUID.randomUUID(), UUID.randomUUID());\n\n        doReturn(medicationPath).when(root).get(\"medicationId\");\n        doReturn(inPredicate).when(medicationPath).in(ids);\n        doReturn(conjunction).when(cb).conjunction();\n\n        // Non-empty list: the \"in\" predicate on medicationId is returned\n        Predicate result = MedicalEventSpecification.hasMedicationIds(ids)\n                .toPredicate(root, query, cb);\n        assertSame(inPredicate, result);\n        verify(root).get(\"medicationId\");\n        verify(medicationPath).in(ids);\n\n        // Null list: conjunction returned, root not touched\n        Root<MedicalEvent> root2 = mock(Root.class);\n        Predicate nullResult = MedicalEventSpecification.hasMedicationIds(null)\n                .toPredicate(root2, query, cb);\n        assertSame(conjunction, nullResult);\n        verifyNoInteractions(root2);\n\n        // Empty list: conjunction returned, root not touched\n        Root<MedicalEvent> root3 = mock(Root.class);\n        Predicate emptyResult = MedicalEventSpecification.hasMedicationIds(new ArrayList<>())\n                .toPredicate(root3, query, cb);\n        assertSame(conjunction, emptyResult);\n        verifyNoInteractions(root3);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 801,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 1617,
+        "thinking_tokens": 556
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.repository.MedicalEventSpecificationMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.repository;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEvent;\nimport jakarta.persistence.criteria.CriteriaBuilder;\nimport jakarta.persistence.criteria.CriteriaQuery;\nimport jakarta.persistence.criteria.Path;\nimport jakarta.persistence.criteria.Predicate;\nimport jakarta.persistence.criteria.Root;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.data.jpa.domain.Specification;\n\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.verify;\nimport static org.mockito.Mockito.verifyNoMoreInteractions;\nimport static org.mockito.Mockito.when;\n\nclass MedicalEventSpecificationMutaGate7Test {\n\n    @Test\n    @SuppressWarnings({\"unchecked\", \"rawtypes\"})\n    void hasPatientId_buildsEqualityPredicateOnPatientIdAttribute() {\n        UUID patientId = UUID.randomUUID();\n\n        Root<MedicalEvent> root = mock(Root.class);\n        CriteriaQuery<?> query = mock(CriteriaQuery.class);\n        CriteriaBuilder criteriaBuilder = mock(CriteriaBuilder.class);\n        Path patientIdPath = mock(Path.class);\n        Predicate expected = mock(Predicate.class);\n\n        when(root.get(\"patientId\")).thenReturn(patientIdPath);\n        when(criteriaBuilder.equal(patientIdPath, (Object) patientId)).thenReturn(expected);\n\n        Specification<MedicalEvent> specification = MedicalEventSpecification.hasPatientId(patientId);\n        assertNotNull(specification);\n\n        Predicate actual = specification.toPredicate(root, query, criteriaBuilder);\n\n        assertSame(expected, actual);\n        verify(root).get(\"patientId\");\n        verify(criteriaBuilder).equal(patientIdPath, (Object) patientId);\n        verifyNoMoreInteractions(criteriaBuilder);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 751,
+        "cache_read_input_tokens": 9764,
+        "output_tokens": 1236,
+        "thinking_tokens": 423
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 25,
+  "undetected_before": 25,
+  "newly_detected": 25,
+  "candidates": 6,
+  "kept": 6,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.1666666666666667,
+  "tokens": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19631,
+    "cache_read_input_tokens": 84486,
+    "output_tokens": 6344,
+    "thinking_tokens": 0
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/DashboardSummaryMutaGate1Test.java",
+      "target": null,
+      "attempts": 2,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getMostCommonEventCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate1Test#getMostCommonEventCategory_coversNullEmptySingleAndMaxSelection"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getMostCommonEventCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 77,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate1Test#getMostCommonEventCategory_coversNullEmptySingleAndMaxSelection"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getMostCommonEventCategory",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventCategory;",
+          "line": 81,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            37
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/DashboardSummary::getMostCommonEventCategory",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate1Test#getMostCommonEventCategory_coversNullEmptySingleAndMaxSelection"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass DashboardSummaryMutaGate1Test {\n\n    private DashboardSummary summaryWith(Map<MedicalEventCategory, Long> categories) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                10L,\n                5L,\n                categories,\n                Map.<MedicalEventSeverity, Long>of(),\n                2L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventCategory_coversNullEmptySingleAndMaxSelection() {\n        // null map\n        assertNull(summaryWith(null).getMostCommonEventCategory());\n\n        // empty map\n        assertNull(summaryWith(new HashMap<>()).getMostCommonEventCategory());\n\n        // single entry\n        Map<MedicalEventCategory, Long> single = new EnumMap<>(MedicalEventCategory.class);\n        single.put(MedicalEventCategory.TEST, 1L);\n        assertEquals(MedicalEventCategory.TEST, summaryWith(single).getMostCommonEventCategory());\n\n        // maximum is in the middle, not first or last by enum order\n        Map<MedicalEventCategory, Long> middle = new EnumMap<>(MedicalEventCategory.class);\n        middle.put(MedicalEventCategory.SYMPTOM, 3L);\n        middle.put(MedicalEventCategory.APPOINTMENT, 50L);\n        middle.put(MedicalEventCategory.ADVERSE_REACTION, 7L);\n        middle.put(MedicalEventCategory.EMERGENCY, 20L);\n        assertEquals(MedicalEventCategory.APPOINTMENT, summaryWith(middle).getMostCommonEventCategory());\n\n        // maximum is the last enum entry\n        Map<MedicalEventCategory, Long> last = new EnumMap<>(MedicalEventCategory.class);\n        last.put(MedicalEventCategory.SYMPTOM, 1L);\n        last.put(MedicalEventCategory.MEDICATION, 2L);\n        last.put(MedicalEventCategory.ADVERSE_REACTION, 9L);\n        assertEquals(MedicalEventCategory.ADVERSE_REACTION, summaryWith(last).getMostCommonEventCategory());\n\n        // maximum is the first enum entry\n        Map<MedicalEventCategory, Long> first = new EnumMap<>(MedicalEventCategory.class);\n        first.put(MedicalEventCategory.SYMPTOM, 100L);\n        first.put(MedicalEventCategory.MEDICATION, 2L);\n        first.put(MedicalEventCategory.TEST, 99L);\n        assertEquals(MedicalEventCategory.SYMPTOM, summaryWith(first).getMostCommonEventCategory());\n\n        // zero counts alongside a positive count\n        Map<MedicalEventCategory, Long> zeros = new EnumMap<>(MedicalEventCategory.class);\n        zeros.put(MedicalEventCategory.SYMPTOM, 0L);\n        zeros.put(MedicalEventCategory.OBSERVATION, 4L);\n        zeros.put(MedicalEventCategory.TEST, 0L);\n        assertEquals(MedicalEventCategory.OBSERVATION, summaryWith(zeros).getMostCommonEventCategory());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/DashboardSummaryMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getMostCommonEventSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate2Test#getMostCommonEventSeverity_coversNullEmptySingleAndMaxSelection"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getMostCommonEventSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            9
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate2Test#getMostCommonEventSeverity_coversNullEmptySingleAndMaxSelection"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getMostCommonEventSeverity",
+          "method_description": "()Lcom/ciaranmckenna/medical_event_tracker/entity/MedicalEventSeverity;",
+          "line": 97,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            37
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/dto/DashboardSummary::getMostCommonEventSeverity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate2Test#getMostCommonEventSeverity_coversNullEmptySingleAndMaxSelection"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass DashboardSummaryMutaGate2Test {\n\n    private DashboardSummary summaryWith(Map<MedicalEventSeverity, Long> bySeverity) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                10L,\n                5L,\n                Map.of(),\n                bySeverity,\n                2L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventSeverity_coversNullEmptySingleAndMaxSelection() {\n        // null map\n        assertNull(summaryWith(null).getMostCommonEventSeverity());\n\n        // empty map\n        assertNull(summaryWith(Map.of()).getMostCommonEventSeverity());\n\n        // single entry\n        assertEquals(MedicalEventSeverity.CRITICAL,\n                summaryWith(Map.of(MedicalEventSeverity.CRITICAL, 1L)).getMostCommonEventSeverity());\n\n        // max is the last enum constant (not first)\n        Map<MedicalEventSeverity, Long> lastMax = new EnumMap<>(MedicalEventSeverity.class);\n        lastMax.put(MedicalEventSeverity.MILD, 1L);\n        lastMax.put(MedicalEventSeverity.MODERATE, 2L);\n        lastMax.put(MedicalEventSeverity.SEVERE, 3L);\n        lastMax.put(MedicalEventSeverity.CRITICAL, 9L);\n        assertEquals(MedicalEventSeverity.CRITICAL, summaryWith(lastMax).getMostCommonEventSeverity());\n\n        // max is the first enum constant\n        Map<MedicalEventSeverity, Long> firstMax = new EnumMap<>(MedicalEventSeverity.class);\n        firstMax.put(MedicalEventSeverity.MILD, 50L);\n        firstMax.put(MedicalEventSeverity.MODERATE, 2L);\n        firstMax.put(MedicalEventSeverity.SEVERE, 3L);\n        assertEquals(MedicalEventSeverity.MILD, summaryWith(firstMax).getMostCommonEventSeverity());\n\n        // max in the middle, with a zero count present\n        Map<MedicalEventSeverity, Long> middleMax = new EnumMap<>(MedicalEventSeverity.class);\n        middleMax.put(MedicalEventSeverity.MILD, 0L);\n        middleMax.put(MedicalEventSeverity.MODERATE, 7L);\n        middleMax.put(MedicalEventSeverity.SEVERE, 4L);\n        middleMax.put(MedicalEventSeverity.CRITICAL, 1L);\n        assertEquals(MedicalEventSeverity.MODERATE, summaryWith(middleMax).getMostCommonEventSeverity());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/DashboardSummaryMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 7 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            47
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            53
+          ],
+          "description": "Replaced double division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            55
+          ],
+          "description": "Replaced double multiplication with division",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getHighSeverityEventPercentage",
+          "method_description": "()D",
+          "line": 116,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator",
+          "indexes": [
+            56
+          ],
+          "description": "replaced double return with 0.0d for com/ciaranmckenna/medical_event_tracker/dto/DashboardSummary::getHighSeverityEventPercentage",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test#highSeverityPercentage_behaviour"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass DashboardSummaryMutaGate3Test {\n\n    private DashboardSummary build(Long totalEvents, Map<MedicalEventSeverity, Long> severity) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                totalEvents,\n                0L,\n                Map.<MedicalEventCategory, Long>of(),\n                severity,\n                0L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void highSeverityPercentage_behaviour() {\n        // severe + critical combined\n        assertEquals(30.0, build(100L, Map.of(\n                MedicalEventSeverity.MILD, 50L,\n                MedicalEventSeverity.MODERATE, 20L,\n                MedicalEventSeverity.SEVERE, 10L,\n                MedicalEventSeverity.CRITICAL, 20L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // only severe\n        assertEquals(25.0, build(40L, Map.of(\n                MedicalEventSeverity.SEVERE, 10L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // only critical\n        assertEquals(50.0, build(20L, Map.of(\n                MedicalEventSeverity.CRITICAL, 10L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // no high severity entries\n        assertEquals(0.0, build(10L, Map.of(\n                MedicalEventSeverity.MILD, 5L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // empty map\n        assertEquals(0.0, build(10L, Map.of()).getHighSeverityEventPercentage(), 1e-9);\n\n        // zero total\n        assertEquals(0.0, build(0L, Map.of(\n                MedicalEventSeverity.SEVERE, 5L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // null total\n        assertEquals(0.0, build(null, Map.of(\n                MedicalEventSeverity.SEVERE, 5L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // null map\n        assertEquals(0.0, build(10L, null).getHighSeverityEventPercentage(), 1e-9);\n\n        // non-integer result\n        assertEquals(100.0 / 3.0, build(3L, Map.of(\n                MedicalEventSeverity.CRITICAL, 1L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // all high severity can reach 100\n        assertEquals(100.0, build(7L, Map.of(\n                MedicalEventSeverity.SEVERE, 3L,\n                MedicalEventSeverity.CRITICAL, 4L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // high severity exceeding total is not capped\n        assertEquals(200.0, build(5L, Map.of(\n                MedicalEventSeverity.SEVERE, 5L,\n                MedicalEventSeverity.CRITICAL, 5L)).getHighSeverityEventPercentage(), 1e-9);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/DashboardSummaryMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator",
+          "indexes": [
+            34
+          ],
+          "description": "changed conditional boundary",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            31
+          ],
+          "description": "Replaced double division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 65,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            14
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            34
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 66,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/DashboardSummary::hasIncreasedRecentActivity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "hasIncreasedRecentActivity",
+          "method_description": "()Z",
+          "line": 68,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            42
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/dto/DashboardSummary::hasIncreasedRecentActivity",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test#hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardSummaryMutaGate4Test {\n\n    private DashboardSummary summary(Long totalEvents, Long recent) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                totalEvents,\n                0L,\n                Map.of(),\n                Map.of(),\n                recent,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases() {\n        // null total events\n        assertFalse(summary(null, 5L).hasIncreasedRecentActivity());\n        // zero total events\n        assertFalse(summary(0L, 5L).hasIncreasedRecentActivity());\n        // null recent events\n        assertFalse(summary(10L, null).hasIncreasedRecentActivity());\n\n        // exactly 30% (3/10 = 0.3 is not strictly greater than 0.3 in double arithmetic)\n        assertFalse(summary(10L, 3L).hasIncreasedRecentActivity());\n        // below threshold\n        assertFalse(summary(10L, 2L).hasIncreasedRecentActivity());\n        assertFalse(summary(10L, 0L).hasIncreasedRecentActivity());\n\n        // just above threshold\n        assertTrue(summary(10L, 4L).hasIncreasedRecentActivity());\n        assertTrue(summary(100L, 31L).hasIncreasedRecentActivity());\n        // all events recent\n        assertTrue(summary(10L, 10L).hasIncreasedRecentActivity());\n        // recent greater than total still computed by ratio\n        assertTrue(summary(10L, 20L).hasIncreasedRecentActivity());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/DashboardSummaryMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getAverageEventsPerDay",
+          "method_description": "()D",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            11
+          ],
+          "description": "Replaced double division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate5Test#getAverageEventsPerDay_dividesTotalEventsByThirty"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getAverageEventsPerDay",
+          "method_description": "()D",
+          "line": 46,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate5Test#getAverageEventsPerDay_dividesTotalEventsByThirty"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass DashboardSummaryMutaGate5Test {\n\n    private DashboardSummary summaryWithTotalEvents(Long totalEvents) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                totalEvents,\n                0L,\n                Map.of(),\n                Map.of(),\n                0L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getAverageEventsPerDay_dividesTotalEventsByThirty() {\n        assertEquals(5.0, summaryWithTotalEvents(150L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithTotalEvents(0L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(1.0 / 30.0, summaryWithTotalEvents(1L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(0.5, summaryWithTotalEvents(15L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithTotalEvents(null).getAverageEventsPerDay(), 1e-9);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/dto/DashboardSummaryMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getAverageDosagesPerDay",
+          "method_description": "()D",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            11
+          ],
+          "description": "Replaced double division with multiplication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate6Test#getAverageDosagesPerDay_dividesTotalDosagesByThirty"
+          ]
+        },
+        {
+          "source_file": "DashboardSummary.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummary",
+          "mutated_method": "getAverageDosagesPerDay",
+          "method_description": "()D",
+          "line": 56,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            5
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate6Test#getAverageDosagesPerDay_dividesTotalDosagesByThirty"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass DashboardSummaryMutaGate6Test {\n\n    private DashboardSummary summaryWithDosages(Long totalDosages) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                100L,\n                totalDosages,\n                Map.of(),\n                Map.of(),\n                5L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getAverageDosagesPerDay_dividesTotalDosagesByThirty() {\n        assertEquals(2.0, summaryWithDosages(60L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithDosages(0L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(1.0 / 30.0, summaryWithDosages(1L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(3.5, summaryWithDosages(105L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithDosages(null).getAverageDosagesPerDay(), 1e-9);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate1Test",
+      "attempt": 1,
+      "reply": "package com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass DashboardSummaryMutaGate1Test {\n\n    private DashboardSummary summaryWith(Map<MedicalEventCategory, Long> categories) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                10L,\n                5L,\n                categories,\n                Map.of(),\n                2L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventCategory_returnsHighestCountAndNullForEmptyOrNull() {\n        // Highest count is neither first nor last in enum order\n        Map<MedicalEventCategory, Long> counts = new EnumMap<>(MedicalEventCategory.class);\n        counts.put(MedicalEventCategory.SYMPTOM, 3L);\n        counts.put(MedicalEventCategory.APPOINTMENT, 12L);\n        counts.put(MedicalEventCategory.TEST, 7L);\n        counts.put(MedicalEventCategory.ADVERSE_REACTION, 1L);\n        assertEquals(MedicalEventCategory.APPOINTMENT, summaryWith(counts).getMostCommonEventCategory());\n\n        // Single entry\n        assertEquals(MedicalEventCategory.EMERGENCY,\n                summaryWith(Map.of(MedicalEventCategory.EMERGENCY, 1L)).getMostCommonEventCategory());\n\n        // Zero counts still yield an entry\n        assertEquals(MedicalEventCategory.OBSERVATION,\n                summaryWith(Map.of(MedicalEventCategory.OBSERVATION, 0L)).getMostCommonEventCategory());\n\n        // Empty map\n        assertNull(summaryWith(Map.of()).getMostCommonEventCategory());\n\n        // Null map\n        assertNull(summaryWith(null).getMostCommonEventCategory());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 14874,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 817,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": "NO_USABLE_TEST",
+      "detail": "the reply held no usable test",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate1Test",
+      "attempt": 2,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass DashboardSummaryMutaGate1Test {\n\n    private DashboardSummary summaryWith(Map<MedicalEventCategory, Long> categories) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                10L,\n                5L,\n                categories,\n                Map.<MedicalEventSeverity, Long>of(),\n                2L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventCategory_coversNullEmptySingleAndMaxSelection() {\n        // null map\n        assertNull(summaryWith(null).getMostCommonEventCategory());\n\n        // empty map\n        assertNull(summaryWith(new HashMap<>()).getMostCommonEventCategory());\n\n        // single entry\n        Map<MedicalEventCategory, Long> single = new EnumMap<>(MedicalEventCategory.class);\n        single.put(MedicalEventCategory.TEST, 1L);\n        assertEquals(MedicalEventCategory.TEST, summaryWith(single).getMostCommonEventCategory());\n\n        // maximum is in the middle, not first or last by enum order\n        Map<MedicalEventCategory, Long> middle = new EnumMap<>(MedicalEventCategory.class);\n        middle.put(MedicalEventCategory.SYMPTOM, 3L);\n        middle.put(MedicalEventCategory.APPOINTMENT, 50L);\n        middle.put(MedicalEventCategory.ADVERSE_REACTION, 7L);\n        middle.put(MedicalEventCategory.EMERGENCY, 20L);\n        assertEquals(MedicalEventCategory.APPOINTMENT, summaryWith(middle).getMostCommonEventCategory());\n\n        // maximum is the last enum entry\n        Map<MedicalEventCategory, Long> last = new EnumMap<>(MedicalEventCategory.class);\n        last.put(MedicalEventCategory.SYMPTOM, 1L);\n        last.put(MedicalEventCategory.MEDICATION, 2L);\n        last.put(MedicalEventCategory.ADVERSE_REACTION, 9L);\n        assertEquals(MedicalEventCategory.ADVERSE_REACTION, summaryWith(last).getMostCommonEventCategory());\n\n        // maximum is the first enum entry\n        Map<MedicalEventCategory, Long> first = new EnumMap<>(MedicalEventCategory.class);\n        first.put(MedicalEventCategory.SYMPTOM, 100L);\n        first.put(MedicalEventCategory.MEDICATION, 2L);\n        first.put(MedicalEventCategory.TEST, 99L);\n        assertEquals(MedicalEventCategory.SYMPTOM, summaryWith(first).getMostCommonEventCategory());\n\n        // zero counts alongside a positive count\n        Map<MedicalEventCategory, Long> zeros = new EnumMap<>(MedicalEventCategory.class);\n        zeros.put(MedicalEventCategory.SYMPTOM, 0L);\n        zeros.put(MedicalEventCategory.OBSERVATION, 4L);\n        zeros.put(MedicalEventCategory.TEST, 0L);\n        assertEquals(MedicalEventCategory.OBSERVATION, summaryWith(zeros).getMostCommonEventCategory());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 906,
+        "cache_read_input_tokens": 14081,
+        "output_tokens": 1389,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.EnumMap;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass DashboardSummaryMutaGate2Test {\n\n    private DashboardSummary summaryWith(Map<MedicalEventSeverity, Long> bySeverity) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                10L,\n                5L,\n                Map.of(),\n                bySeverity,\n                2L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getMostCommonEventSeverity_coversNullEmptySingleAndMaxSelection() {\n        // null map\n        assertNull(summaryWith(null).getMostCommonEventSeverity());\n\n        // empty map\n        assertNull(summaryWith(Map.of()).getMostCommonEventSeverity());\n\n        // single entry\n        assertEquals(MedicalEventSeverity.CRITICAL,\n                summaryWith(Map.of(MedicalEventSeverity.CRITICAL, 1L)).getMostCommonEventSeverity());\n\n        // max is the last enum constant (not first)\n        Map<MedicalEventSeverity, Long> lastMax = new EnumMap<>(MedicalEventSeverity.class);\n        lastMax.put(MedicalEventSeverity.MILD, 1L);\n        lastMax.put(MedicalEventSeverity.MODERATE, 2L);\n        lastMax.put(MedicalEventSeverity.SEVERE, 3L);\n        lastMax.put(MedicalEventSeverity.CRITICAL, 9L);\n        assertEquals(MedicalEventSeverity.CRITICAL, summaryWith(lastMax).getMostCommonEventSeverity());\n\n        // max is the first enum constant\n        Map<MedicalEventSeverity, Long> firstMax = new EnumMap<>(MedicalEventSeverity.class);\n        firstMax.put(MedicalEventSeverity.MILD, 50L);\n        firstMax.put(MedicalEventSeverity.MODERATE, 2L);\n        firstMax.put(MedicalEventSeverity.SEVERE, 3L);\n        assertEquals(MedicalEventSeverity.MILD, summaryWith(firstMax).getMostCommonEventSeverity());\n\n        // max in the middle, with a zero count present\n        Map<MedicalEventSeverity, Long> middleMax = new EnumMap<>(MedicalEventSeverity.class);\n        middleMax.put(MedicalEventSeverity.MILD, 0L);\n        middleMax.put(MedicalEventSeverity.MODERATE, 7L);\n        middleMax.put(MedicalEventSeverity.SEVERE, 4L);\n        middleMax.put(MedicalEventSeverity.CRITICAL, 1L);\n        assertEquals(MedicalEventSeverity.MODERATE, summaryWith(middleMax).getMostCommonEventSeverity());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 797,
+        "cache_read_input_tokens": 14081,
+        "output_tokens": 1162,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventCategory;\nimport com.ciaranmckenna.medical_event_tracker.entity.MedicalEventSeverity;\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass DashboardSummaryMutaGate3Test {\n\n    private DashboardSummary build(Long totalEvents, Map<MedicalEventSeverity, Long> severity) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                totalEvents,\n                0L,\n                Map.<MedicalEventCategory, Long>of(),\n                severity,\n                0L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void highSeverityPercentage_behaviour() {\n        // severe + critical combined\n        assertEquals(30.0, build(100L, Map.of(\n                MedicalEventSeverity.MILD, 50L,\n                MedicalEventSeverity.MODERATE, 20L,\n                MedicalEventSeverity.SEVERE, 10L,\n                MedicalEventSeverity.CRITICAL, 20L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // only severe\n        assertEquals(25.0, build(40L, Map.of(\n                MedicalEventSeverity.SEVERE, 10L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // only critical\n        assertEquals(50.0, build(20L, Map.of(\n                MedicalEventSeverity.CRITICAL, 10L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // no high severity entries\n        assertEquals(0.0, build(10L, Map.of(\n                MedicalEventSeverity.MILD, 5L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // empty map\n        assertEquals(0.0, build(10L, Map.of()).getHighSeverityEventPercentage(), 1e-9);\n\n        // zero total\n        assertEquals(0.0, build(0L, Map.of(\n                MedicalEventSeverity.SEVERE, 5L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // null total\n        assertEquals(0.0, build(null, Map.of(\n                MedicalEventSeverity.SEVERE, 5L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // null map\n        assertEquals(0.0, build(10L, null).getHighSeverityEventPercentage(), 1e-9);\n\n        // non-integer result\n        assertEquals(100.0 / 3.0, build(3L, Map.of(\n                MedicalEventSeverity.CRITICAL, 1L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // all high severity can reach 100\n        assertEquals(100.0, build(7L, Map.of(\n                MedicalEventSeverity.SEVERE, 3L,\n                MedicalEventSeverity.CRITICAL, 4L)).getHighSeverityEventPercentage(), 1e-9);\n\n        // high severity exceeding total is not capped\n        assertEquals(200.0, build(5L, Map.of(\n                MedicalEventSeverity.SEVERE, 5L,\n                MedicalEventSeverity.CRITICAL, 5L)).getHighSeverityEventPercentage(), 1e-9);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 862,
+        "cache_read_input_tokens": 14081,
+        "output_tokens": 1251,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass DashboardSummaryMutaGate4Test {\n\n    private DashboardSummary summary(Long totalEvents, Long recent) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                totalEvents,\n                0L,\n                Map.of(),\n                Map.of(),\n                recent,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void hasIncreasedRecentActivity_coversThresholdAndNullAndZeroCases() {\n        // null total events\n        assertFalse(summary(null, 5L).hasIncreasedRecentActivity());\n        // zero total events\n        assertFalse(summary(0L, 5L).hasIncreasedRecentActivity());\n        // null recent events\n        assertFalse(summary(10L, null).hasIncreasedRecentActivity());\n\n        // exactly 30% (3/10 = 0.3 is not strictly greater than 0.3 in double arithmetic)\n        assertFalse(summary(10L, 3L).hasIncreasedRecentActivity());\n        // below threshold\n        assertFalse(summary(10L, 2L).hasIncreasedRecentActivity());\n        assertFalse(summary(10L, 0L).hasIncreasedRecentActivity());\n\n        // just above threshold\n        assertTrue(summary(10L, 4L).hasIncreasedRecentActivity());\n        assertTrue(summary(100L, 31L).hasIncreasedRecentActivity());\n        // all events recent\n        assertTrue(summary(10L, 10L).hasIncreasedRecentActivity());\n        // recent greater than total still computed by ratio\n        assertTrue(summary(10L, 20L).hasIncreasedRecentActivity());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 764,
+        "cache_read_input_tokens": 14081,
+        "output_tokens": 718,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass DashboardSummaryMutaGate5Test {\n\n    private DashboardSummary summaryWithTotalEvents(Long totalEvents) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                totalEvents,\n                0L,\n                Map.of(),\n                Map.of(),\n                0L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getAverageEventsPerDay_dividesTotalEventsByThirty() {\n        assertEquals(5.0, summaryWithTotalEvents(150L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithTotalEvents(0L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(1.0 / 30.0, summaryWithTotalEvents(1L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(0.5, summaryWithTotalEvents(15L).getAverageEventsPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithTotalEvents(null).getAverageEventsPerDay(), 1e-9);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 714,
+        "cache_read_input_tokens": 14081,
+        "output_tokens": 509,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.dto.DashboardSummaryMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.dto;\n\nimport org.junit.jupiter.api.Test;\n\nimport java.time.LocalDateTime;\nimport java.util.Map;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass DashboardSummaryMutaGate6Test {\n\n    private DashboardSummary summaryWithDosages(Long totalDosages) {\n        return new DashboardSummary(\n                UUID.randomUUID(),\n                100L,\n                totalDosages,\n                Map.of(),\n                Map.of(),\n                5L,\n                LocalDateTime.now()\n        );\n    }\n\n    @Test\n    void getAverageDosagesPerDay_dividesTotalDosagesByThirty() {\n        assertEquals(2.0, summaryWithDosages(60L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithDosages(0L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(1.0 / 30.0, summaryWithDosages(1L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(3.5, summaryWithDosages(105L).getAverageDosagesPerDay(), 1e-9);\n        assertEquals(0.0, summaryWithDosages(null).getAverageDosagesPerDay(), 1e-9);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 714,
+        "cache_read_input_tokens": 14081,
+        "output_tokens": 498,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

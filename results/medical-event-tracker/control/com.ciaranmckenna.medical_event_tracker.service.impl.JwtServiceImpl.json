@@ -1,0 +1,1506 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.23076923076923078,
+  "score_after": 0.9230769230769231,
+  "mutants_total": 13,
+  "undetected_before": 10,
+  "newly_detected": 9,
+  "candidates": 7,
+  "kept": 7,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 7418,
+    "cache_read_input_tokens": 13038,
+    "output_tokens": 7649,
+    "thinking_tokens": 670
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 7 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractExpiration",
+          "method_description": "(Ljava/lang/String;)Ljava/time/LocalDateTime;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractExpiration",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenExpired",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::isTokenExpired",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.Claims;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate1Test {\n\n    @Test\n    void generateTokenContainsUserClaimsSubjectAndExpiration() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\",\n                \"mySecretKey1234567890123456789012345678901234567890\");\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 3600000L);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 604800000L);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"John\", \"Doe\");\n        user.setRole(User.Role.ADMIN);\n\n        long before = System.currentTimeMillis();\n        String token = service.generateToken(user);\n        long after = System.currentTimeMillis();\n\n        assertNotNull(token);\n        Claims claims = service.extractAllClaims(token);\n\n        assertEquals(\"jdoe\", claims.getSubject());\n        assertEquals(\"ADMIN\", claims.get(\"role\", String.class));\n        assertEquals(\"jdoe@example.com\", claims.get(\"email\", String.class));\n        assertEquals(\"John\", claims.get(\"firstName\", String.class));\n        assertEquals(\"Doe\", claims.get(\"lastName\", String.class));\n        assertNull(claims.get(\"tokenType\"));\n\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        long lifetime = claims.getExpiration().getTime() - claims.getIssuedAt().getTime();\n        // JWT dates are truncated to seconds, so allow a 1s tolerance\n        assertTrue(Math.abs(lifetime - 3600000L) <= 1000L, \"lifetime was \" + lifetime);\n        assertTrue(claims.getIssuedAt().getTime() >= before - 1000L);\n        assertTrue(claims.getIssuedAt().getTime() <= after + 1000L);\n\n        assertEquals(\"jdoe\", service.extractUsername(token));\n        assertTrue(service.isTokenValid(token, \"jdoe\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 3 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateRefreshToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateRefreshToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport javax.crypto.SecretKey;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Date;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate2Test {\n\n    @Test\n    void extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        String secret = \"mySecretKey1234567890123456789012345678901234567890\";\n        ReflectionTestUtils.setField(service, \"jwtSecret\", secret);\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 86400000L);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 604800000L);\n\n        User user = new User(\"alice\", \"alice@example.com\", \"pw\", \"Alice\", \"Smith\");\n        user.setRole(User.Role.ADMIN);\n\n        String token = service.generateToken(user);\n        Claims claims = service.extractAllClaims(token);\n\n        assertNotNull(claims);\n        assertEquals(\"alice\", claims.getSubject());\n        assertEquals(\"ADMIN\", claims.get(\"role\", String.class));\n        assertEquals(\"alice@example.com\", claims.get(\"email\", String.class));\n        assertEquals(\"Alice\", claims.get(\"firstName\", String.class));\n        assertEquals(\"Smith\", claims.get(\"lastName\", String.class));\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        assertTrue(claims.getExpiration().after(claims.getIssuedAt()));\n\n        // Refresh token carries its own claim\n        Claims refreshClaims = service.extractAllClaims(service.generateRefreshToken(user));\n        assertEquals(\"refresh\", refreshClaims.get(\"tokenType\", String.class));\n        assertEquals(\"alice\", refreshClaims.getSubject());\n\n        // Token signed with a different key must be rejected\n        SecretKey otherKey = Keys.hmacShaKeyFor(\n                \"anotherDifferentSecretKey12345678901234567890123456\".getBytes(StandardCharsets.UTF_8));\n        String foreignToken = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(System.currentTimeMillis() + 60000))\n                .signWith(otherKey)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractAllClaims(foreignToken));\n\n        // Tampered payload must be rejected\n        String[] parts = token.split(\"\\\\.\");\n        String tampered = parts[0] + \".\" + parts[1] + \"A.\" + parts[2];\n        assertThrows(JwtException.class, () -> service.extractAllClaims(tampered));\n\n        // Expired token signed with the correct key must be rejected\n        SecretKey rightKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));\n        String expiredToken = Jwts.builder()\n                .subject(\"alice\")\n                .issuedAt(new Date(System.currentTimeMillis() - 120000))\n                .expiration(new Date(System.currentTimeMillis() - 60000))\n                .signWith(rightKey)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractAllClaims(expiredToken));\n\n        // Unsigned token must be rejected\n        String unsigned = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(System.currentTimeMillis() + 60000))\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractAllClaims(unsigned));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 8 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractExpiration",
+          "method_description": "(Ljava/lang/String;)Ljava/time/LocalDateTime;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractExpiration",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateRefreshToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateRefreshToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenExpired",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::isTokenExpired",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.Claims;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.util.Date;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate3Test {\n\n    @Test\n    void generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\",\n                \"mySecretKey1234567890123456789012345678901234567890\");\n        long accessExpirationMs = 1_000_000L;\n        long refreshExpirationMs = 50_000_000L;\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", accessExpirationMs);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", refreshExpirationMs);\n\n        User user = new User(\"refreshUser\", \"refresh@example.com\", \"pw\", \"First\", \"Last\");\n        user.setRole(User.Role.ADMIN);\n\n        long before = System.currentTimeMillis();\n        String token = service.generateRefreshToken(user);\n        long after = System.currentTimeMillis();\n\n        assertNotNull(token);\n        Claims claims = service.extractAllClaims(token);\n\n        assertEquals(\"refreshUser\", claims.getSubject());\n        assertEquals(\"refresh\", claims.get(\"tokenType\"));\n\n        // user profile claims belong to access tokens only\n        assertNull(claims.get(\"role\"));\n        assertNull(claims.get(\"email\"));\n        assertNull(claims.get(\"firstName\"));\n        assertNull(claims.get(\"lastName\"));\n\n        Date issuedAt = claims.getIssuedAt();\n        Date expiration = claims.getExpiration();\n        assertNotNull(issuedAt);\n        assertNotNull(expiration);\n\n        // JWT dates have second precision, so allow 1s tolerance either side\n        assertTrue(issuedAt.getTime() >= before - 1000);\n        assertTrue(issuedAt.getTime() <= after + 1000);\n\n        long lifetime = expiration.getTime() - issuedAt.getTime();\n        assertTrue(Math.abs(lifetime - refreshExpirationMs) <= 1000,\n                \"lifetime should match refresh expiration but was \" + lifetime);\n        assertFalse(Math.abs(lifetime - accessExpirationMs) <= 1000);\n\n        assertTrue(service.isTokenValid(token, \"refreshUser\"));\n        assertFalse(service.isTokenExpired(token));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractExpiration",
+          "method_description": "(Ljava/lang/String;)Ljava/time/LocalDateTime;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractExpiration",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateRefreshToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateRefreshToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.time.Duration;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\npublic class JwtServiceImplMutaGate4Test {\n\n    @Test\n    void extractExpirationReflectsConfiguredExpirationInLocalTime() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\",\n                \"mySecretKey1234567890123456789012345678901234567890\");\n        long expirationMs = 3_600_000L;\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", expirationMs);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 7_200_000L);\n\n        User user = new User(\"john\", \"john@example.com\", \"pw\", \"John\", \"Doe\");\n        user.setRole(User.Role.PRIMARY_USER);\n\n        LocalDateTime before = LocalDateTime.now();\n        String token = service.generateToken(user);\n        LocalDateTime after = LocalDateTime.now();\n\n        LocalDateTime expiration = service.extractExpiration(token);\n\n        // JWT expiration has second precision, so allow a margin of 2 seconds.\n        LocalDateTime lowerBound = before.plus(Duration.ofMillis(expirationMs)).minusSeconds(2);\n        LocalDateTime upperBound = after.plus(Duration.ofMillis(expirationMs)).plusSeconds(2);\n\n        assertTrue(!expiration.isBefore(lowerBound),\n                \"Expiration \" + expiration + \" should not be before \" + lowerBound);\n        assertTrue(!expiration.isAfter(upperBound),\n                \"Expiration \" + expiration + \" should not be after \" + upperBound);\n\n        // Refresh token should expire later than the access token.\n        String refreshToken = service.generateRefreshToken(user);\n        LocalDateTime refreshExpiration = service.extractExpiration(refreshToken);\n        assertTrue(refreshExpiration.isAfter(expiration),\n                \"Refresh token expiration should be after access token expiration\");\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 9 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractExpiration",
+          "method_description": "(Ljava/lang/String;)Ljava/time/LocalDateTime;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractExpiration",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateRefreshToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateRefreshToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenExpired",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::isTokenExpired",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            12
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenValid",
+          "method_description": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "line": 70,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            24
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::isTokenValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.ExpiredJwtException;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate5Test {\n\n    private static void setField(Object target, String name, Object value) throws Exception {\n        Field f = JwtServiceImpl.class.getDeclaredField(name);\n        f.setAccessible(true);\n        f.set(target, value);\n    }\n\n    @Test\n    void isTokenValidChecksUsernameMatchAndExpiry() throws Exception {\n        JwtServiceImpl service = new JwtServiceImpl();\n        setField(service, \"jwtSecret\", \"mySecretKey1234567890123456789012345678901234567890\");\n        setField(service, \"jwtExpirationMs\", 3_600_000L);\n        setField(service, \"refreshExpirationMs\", 7_200_000L);\n\n        User user = new User(\"alice\", \"alice@example.com\", \"pw\", \"Alice\", \"Smith\");\n        user.setRole(User.Role.PRIMARY_USER);\n\n        String token = service.generateToken(user);\n\n        // matching username, unexpired token\n        assertTrue(service.isTokenValid(token, \"alice\"));\n\n        // mismatched usernames (including case difference)\n        assertFalse(service.isTokenValid(token, \"bob\"));\n        assertFalse(service.isTokenValid(token, \"Alice\"));\n        assertFalse(service.isTokenValid(token, \"\"));\n\n        // refresh token for same user is also valid for that username\n        String refresh = service.generateRefreshToken(user);\n        assertTrue(service.isTokenValid(refresh, \"alice\"));\n\n        // expired token: parser rejects it, so validation throws\n        setField(service, \"jwtExpirationMs\", -60_000L);\n        String expired = service.generateToken(user);\n        assertThrows(ExpiredJwtException.class, () -> service.isTokenValid(expired, \"alice\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 4 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractUsername",
+          "method_description": "(Ljava/lang/String;)Ljava/lang/String;",
+          "line": 58,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            7
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractUsername",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateRefreshToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateRefreshToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.JwtException;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass JwtServiceImplMutaGate6Test {\n\n    @Test\n    void extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\", \"mySecretKey1234567890123456789012345678901234567890\");\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 86400000L);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 604800000L);\n\n        User user = new User(\"alice\", \"alice@example.com\", \"pw\", \"Alice\", \"Smith\");\n        user.setRole(User.Role.ADMIN);\n\n        String accessToken = service.generateToken(user);\n        String refreshToken = service.generateRefreshToken(user);\n\n        assertEquals(\"alice\", service.extractUsername(accessToken));\n        assertEquals(\"alice\", service.extractUsername(refreshToken));\n\n        User other = new User(\"bob\", \"bob@example.com\", \"pw\", \"Bob\", \"Jones\");\n        other.setRole(User.Role.PRIMARY_USER);\n        String otherToken = service.generateToken(other);\n        assertEquals(\"bob\", service.extractUsername(otherToken));\n        assertNotEquals(service.extractUsername(accessToken), service.extractUsername(otherToken));\n\n        // A token signed with a different key must be rejected\n        JwtServiceImpl foreign = new JwtServiceImpl();\n        ReflectionTestUtils.setField(foreign, \"jwtSecret\", \"aDifferentSecretKey12345678901234567890123456789012345\");\n        ReflectionTestUtils.setField(foreign, \"jwtExpirationMs\", 86400000L);\n        ReflectionTestUtils.setField(foreign, \"refreshExpirationMs\", 604800000L);\n        String foreignToken = foreign.generateToken(user);\n        assertThrows(JwtException.class, () -> service.extractUsername(foreignToken));\n\n        // A tampered payload must be rejected\n        String[] parts = accessToken.split(\"\\\\.\");\n        String tampered = parts[0] + \".\" + otherToken.split(\"\\\\.\")[1] + \".\" + parts[2];\n        assertThrows(JwtException.class, () -> service.extractUsername(tampered));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImplMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 5 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 80,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.MathMutator",
+          "indexes": [
+            14
+          ],
+          "description": "Replaced long addition with subtraction",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "createToken",
+          "method_description": "(Ljava/util/Map;Ljava/lang/String;J)Ljava/lang/String;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            46
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::createToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractAllClaims",
+          "method_description": "(Ljava/lang/String;)Lio/jsonwebtoken/Claims;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractAllClaims",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "extractExpiration",
+          "method_description": "(Ljava/lang/String;)Ljava/time/LocalDateTime;",
+          "line": 64,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            15
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::extractExpiration",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateRefreshToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 44,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateRefreshToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "generateToken",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/User;)Ljava/lang/String;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator",
+          "indexes": [
+            49
+          ],
+          "description": "replaced return value with \"\" for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::generateToken",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "getSignInKey",
+          "method_description": "()Ljavax/crypto/SecretKey;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            11
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::getSignInKey",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_Success",
+            "com.ciaranmckenna.medical_event_tracker.integration.AuthenticationIntegrationTest#testCompleteAuthenticationFlow",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test#extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test#extractExpirationReflectsConfiguredExpirationInLocalTime",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test#extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        },
+        {
+          "source_file": "JwtServiceImpl.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImpl",
+          "mutated_method": "isTokenExpired",
+          "method_description": "(Ljava/lang/String;)Z",
+          "line": 75,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with true for com/ciaranmckenna/medical_event_tracker/service/impl/JwtServiceImpl::isTokenExpired",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test#generateTokenContainsUserClaimsSubjectAndExpiration",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test#generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test#isTokenValidChecksUsernameMatchAndExpiry",
+            "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test#isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.ExpiredJwtException;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass JwtServiceImplMutaGate7Test {\n\n    private static void setField(Object target, String name, Object value) throws Exception {\n        Field field = JwtServiceImpl.class.getDeclaredField(name);\n        field.setAccessible(true);\n        field.set(target, value);\n    }\n\n    @Test\n    void isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken() throws Exception {\n        JwtServiceImpl service = new JwtServiceImpl();\n        setField(service, \"jwtSecret\", \"testSecretKey12345678901234567890123456789012345\");\n        setField(service, \"jwtExpirationMs\", 3_600_000L);\n        setField(service, \"refreshExpirationMs\", 7_200_000L);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"John\", \"Doe\");\n        user.setRole(User.Role.ADMIN);\n\n        String accessToken = service.generateToken(user);\n        String refreshToken = service.generateRefreshToken(user);\n\n        assertFalse(service.isTokenExpired(accessToken));\n        assertFalse(service.isTokenExpired(refreshToken));\n\n        JwtServiceImpl expiredService = new JwtServiceImpl();\n        setField(expiredService, \"jwtSecret\", \"testSecretKey12345678901234567890123456789012345\");\n        setField(expiredService, \"jwtExpirationMs\", -60_000L);\n        setField(expiredService, \"refreshExpirationMs\", -60_000L);\n\n        String expiredToken = expiredService.generateToken(user);\n\n        assertThrows(ExpiredJwtException.class, () -> expiredService.isTokenExpired(expiredToken));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.Claims;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate1Test {\n\n    @Test\n    void generateTokenContainsUserClaimsSubjectAndExpiration() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\",\n                \"mySecretKey1234567890123456789012345678901234567890\");\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 3600000L);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 604800000L);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"John\", \"Doe\");\n        user.setRole(User.Role.ADMIN);\n\n        long before = System.currentTimeMillis();\n        String token = service.generateToken(user);\n        long after = System.currentTimeMillis();\n\n        assertNotNull(token);\n        Claims claims = service.extractAllClaims(token);\n\n        assertEquals(\"jdoe\", claims.getSubject());\n        assertEquals(\"ADMIN\", claims.get(\"role\", String.class));\n        assertEquals(\"jdoe@example.com\", claims.get(\"email\", String.class));\n        assertEquals(\"John\", claims.get(\"firstName\", String.class));\n        assertEquals(\"Doe\", claims.get(\"lastName\", String.class));\n        assertNull(claims.get(\"tokenType\"));\n\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        long lifetime = claims.getExpiration().getTime() - claims.getIssuedAt().getTime();\n        // JWT dates are truncated to seconds, so allow a 1s tolerance\n        assertTrue(Math.abs(lifetime - 3600000L) <= 1000L, \"lifetime was \" + lifetime);\n        assertTrue(claims.getIssuedAt().getTime() >= before - 1000L);\n        assertTrue(claims.getIssuedAt().getTime() <= after + 1000L);\n\n        assertEquals(\"jdoe\", service.extractUsername(token));\n        assertTrue(service.isTokenValid(token, \"jdoe\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2981,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 955,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.Claims;\nimport io.jsonwebtoken.JwtException;\nimport io.jsonwebtoken.Jwts;\nimport io.jsonwebtoken.security.Keys;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport javax.crypto.SecretKey;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Date;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate2Test {\n\n    @Test\n    void extractAllClaimsReturnsClaimsForValidTokenAndRejectsTamperedOrForeignOrExpiredTokens() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        String secret = \"mySecretKey1234567890123456789012345678901234567890\";\n        ReflectionTestUtils.setField(service, \"jwtSecret\", secret);\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 86400000L);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 604800000L);\n\n        User user = new User(\"alice\", \"alice@example.com\", \"pw\", \"Alice\", \"Smith\");\n        user.setRole(User.Role.ADMIN);\n\n        String token = service.generateToken(user);\n        Claims claims = service.extractAllClaims(token);\n\n        assertNotNull(claims);\n        assertEquals(\"alice\", claims.getSubject());\n        assertEquals(\"ADMIN\", claims.get(\"role\", String.class));\n        assertEquals(\"alice@example.com\", claims.get(\"email\", String.class));\n        assertEquals(\"Alice\", claims.get(\"firstName\", String.class));\n        assertEquals(\"Smith\", claims.get(\"lastName\", String.class));\n        assertNotNull(claims.getIssuedAt());\n        assertNotNull(claims.getExpiration());\n        assertTrue(claims.getExpiration().after(claims.getIssuedAt()));\n\n        // Refresh token carries its own claim\n        Claims refreshClaims = service.extractAllClaims(service.generateRefreshToken(user));\n        assertEquals(\"refresh\", refreshClaims.get(\"tokenType\", String.class));\n        assertEquals(\"alice\", refreshClaims.getSubject());\n\n        // Token signed with a different key must be rejected\n        SecretKey otherKey = Keys.hmacShaKeyFor(\n                \"anotherDifferentSecretKey12345678901234567890123456\".getBytes(StandardCharsets.UTF_8));\n        String foreignToken = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(System.currentTimeMillis() + 60000))\n                .signWith(otherKey)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractAllClaims(foreignToken));\n\n        // Tampered payload must be rejected\n        String[] parts = token.split(\"\\\\.\");\n        String tampered = parts[0] + \".\" + parts[1] + \"A.\" + parts[2];\n        assertThrows(JwtException.class, () -> service.extractAllClaims(tampered));\n\n        // Expired token signed with the correct key must be rejected\n        SecretKey rightKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));\n        String expiredToken = Jwts.builder()\n                .subject(\"alice\")\n                .issuedAt(new Date(System.currentTimeMillis() - 120000))\n                .expiration(new Date(System.currentTimeMillis() - 60000))\n                .signWith(rightKey)\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractAllClaims(expiredToken));\n\n        // Unsigned token must be rejected\n        String unsigned = Jwts.builder()\n                .subject(\"alice\")\n                .expiration(new Date(System.currentTimeMillis() + 60000))\n                .compact();\n        assertThrows(JwtException.class, () -> service.extractAllClaims(unsigned));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 748,
+        "cache_read_input_tokens": 2173,
+        "output_tokens": 1531,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.Claims;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.util.Date;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate3Test {\n\n    @Test\n    void generateRefreshToken_usesRefreshExpirationAndContainsOnlyRefreshClaims() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\",\n                \"mySecretKey1234567890123456789012345678901234567890\");\n        long accessExpirationMs = 1_000_000L;\n        long refreshExpirationMs = 50_000_000L;\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", accessExpirationMs);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", refreshExpirationMs);\n\n        User user = new User(\"refreshUser\", \"refresh@example.com\", \"pw\", \"First\", \"Last\");\n        user.setRole(User.Role.ADMIN);\n\n        long before = System.currentTimeMillis();\n        String token = service.generateRefreshToken(user);\n        long after = System.currentTimeMillis();\n\n        assertNotNull(token);\n        Claims claims = service.extractAllClaims(token);\n\n        assertEquals(\"refreshUser\", claims.getSubject());\n        assertEquals(\"refresh\", claims.get(\"tokenType\"));\n\n        // user profile claims belong to access tokens only\n        assertNull(claims.get(\"role\"));\n        assertNull(claims.get(\"email\"));\n        assertNull(claims.get(\"firstName\"));\n        assertNull(claims.get(\"lastName\"));\n\n        Date issuedAt = claims.getIssuedAt();\n        Date expiration = claims.getExpiration();\n        assertNotNull(issuedAt);\n        assertNotNull(expiration);\n\n        // JWT dates have second precision, so allow 1s tolerance either side\n        assertTrue(issuedAt.getTime() >= before - 1000);\n        assertTrue(issuedAt.getTime() <= after + 1000);\n\n        long lifetime = expiration.getTime() - issuedAt.getTime();\n        assertTrue(Math.abs(lifetime - refreshExpirationMs) <= 1000,\n                \"lifetime should match refresh expiration but was \" + lifetime);\n        assertFalse(Math.abs(lifetime - accessExpirationMs) <= 1000);\n\n        assertTrue(service.isTokenValid(token, \"refreshUser\"));\n        assertFalse(service.isTokenExpired(token));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 758,
+        "cache_read_input_tokens": 2173,
+        "output_tokens": 1086,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport java.time.Duration;\nimport java.time.LocalDateTime;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\npublic class JwtServiceImplMutaGate4Test {\n\n    @Test\n    void extractExpirationReflectsConfiguredExpirationInLocalTime() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\",\n                \"mySecretKey1234567890123456789012345678901234567890\");\n        long expirationMs = 3_600_000L;\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", expirationMs);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 7_200_000L);\n\n        User user = new User(\"john\", \"john@example.com\", \"pw\", \"John\", \"Doe\");\n        user.setRole(User.Role.PRIMARY_USER);\n\n        LocalDateTime before = LocalDateTime.now();\n        String token = service.generateToken(user);\n        LocalDateTime after = LocalDateTime.now();\n\n        LocalDateTime expiration = service.extractExpiration(token);\n\n        // JWT expiration has second precision, so allow a margin of 2 seconds.\n        LocalDateTime lowerBound = before.plus(Duration.ofMillis(expirationMs)).minusSeconds(2);\n        LocalDateTime upperBound = after.plus(Duration.ofMillis(expirationMs)).plusSeconds(2);\n\n        assertTrue(!expiration.isBefore(lowerBound),\n                \"Expiration \" + expiration + \" should not be before \" + lowerBound);\n        assertTrue(!expiration.isAfter(upperBound),\n                \"Expiration \" + expiration + \" should not be after \" + upperBound);\n\n        // Refresh token should expire later than the access token.\n        String refreshToken = service.generateRefreshToken(user);\n        LocalDateTime refreshExpiration = service.extractExpiration(refreshToken);\n        assertTrue(refreshExpiration.isAfter(expiration),\n                \"Refresh token expiration should be after access token expiration\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 759,
+        "cache_read_input_tokens": 2173,
+        "output_tokens": 838,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.ExpiredJwtException;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nclass JwtServiceImplMutaGate5Test {\n\n    private static void setField(Object target, String name, Object value) throws Exception {\n        Field f = JwtServiceImpl.class.getDeclaredField(name);\n        f.setAccessible(true);\n        f.set(target, value);\n    }\n\n    @Test\n    void isTokenValidChecksUsernameMatchAndExpiry() throws Exception {\n        JwtServiceImpl service = new JwtServiceImpl();\n        setField(service, \"jwtSecret\", \"mySecretKey1234567890123456789012345678901234567890\");\n        setField(service, \"jwtExpirationMs\", 3_600_000L);\n        setField(service, \"refreshExpirationMs\", 7_200_000L);\n\n        User user = new User(\"alice\", \"alice@example.com\", \"pw\", \"Alice\", \"Smith\");\n        user.setRole(User.Role.PRIMARY_USER);\n\n        String token = service.generateToken(user);\n\n        // matching username, unexpired token\n        assertTrue(service.isTokenValid(token, \"alice\"));\n\n        // mismatched usernames (including case difference)\n        assertFalse(service.isTokenValid(token, \"bob\"));\n        assertFalse(service.isTokenValid(token, \"Alice\"));\n        assertFalse(service.isTokenValid(token, \"\"));\n\n        // refresh token for same user is also valid for that username\n        String refresh = service.generateRefreshToken(user);\n        assertTrue(service.isTokenValid(refresh, \"alice\"));\n\n        // expired token: parser rejects it, so validation throws\n        setField(service, \"jwtExpirationMs\", -60_000L);\n        String expired = service.generateToken(user);\n        assertThrows(ExpiredJwtException.class, () -> service.isTokenValid(expired, \"alice\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 743,
+        "cache_read_input_tokens": 2173,
+        "output_tokens": 1118,
+        "thinking_tokens": 320
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.JwtException;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.test.util.ReflectionTestUtils;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass JwtServiceImplMutaGate6Test {\n\n    @Test\n    void extractUsernameReturnsSubjectForAccessAndRefreshTokensAndRejectsTamperedOrForeignKeyTokens() {\n        JwtServiceImpl service = new JwtServiceImpl();\n        ReflectionTestUtils.setField(service, \"jwtSecret\", \"mySecretKey1234567890123456789012345678901234567890\");\n        ReflectionTestUtils.setField(service, \"jwtExpirationMs\", 86400000L);\n        ReflectionTestUtils.setField(service, \"refreshExpirationMs\", 604800000L);\n\n        User user = new User(\"alice\", \"alice@example.com\", \"pw\", \"Alice\", \"Smith\");\n        user.setRole(User.Role.ADMIN);\n\n        String accessToken = service.generateToken(user);\n        String refreshToken = service.generateRefreshToken(user);\n\n        assertEquals(\"alice\", service.extractUsername(accessToken));\n        assertEquals(\"alice\", service.extractUsername(refreshToken));\n\n        User other = new User(\"bob\", \"bob@example.com\", \"pw\", \"Bob\", \"Jones\");\n        other.setRole(User.Role.PRIMARY_USER);\n        String otherToken = service.generateToken(other);\n        assertEquals(\"bob\", service.extractUsername(otherToken));\n        assertNotEquals(service.extractUsername(accessToken), service.extractUsername(otherToken));\n\n        // A token signed with a different key must be rejected\n        JwtServiceImpl foreign = new JwtServiceImpl();\n        ReflectionTestUtils.setField(foreign, \"jwtSecret\", \"aDifferentSecretKey12345678901234567890123456789012345\");\n        ReflectionTestUtils.setField(foreign, \"jwtExpirationMs\", 86400000L);\n        ReflectionTestUtils.setField(foreign, \"refreshExpirationMs\", 604800000L);\n        String foreignToken = foreign.generateToken(user);\n        assertThrows(JwtException.class, () -> service.extractUsername(foreignToken));\n\n        // A tampered payload must be rejected\n        String[] parts = accessToken.split(\"\\\\.\");\n        String tampered = parts[0] + \".\" + otherToken.split(\"\\\\.\")[1] + \".\" + parts[2];\n        assertThrows(JwtException.class, () -> service.extractUsername(tampered));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 708,
+        "cache_read_input_tokens": 2173,
+        "output_tokens": 1017,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.service.impl.JwtServiceImplMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.service.impl;\n\nimport com.ciaranmckenna.medical_event_tracker.entity.User;\nimport io.jsonwebtoken.ExpiredJwtException;\nimport org.junit.jupiter.api.Test;\n\nimport java.lang.reflect.Field;\n\nimport static org.junit.jupiter.api.Assertions.assertFalse;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass JwtServiceImplMutaGate7Test {\n\n    private static void setField(Object target, String name, Object value) throws Exception {\n        Field field = JwtServiceImpl.class.getDeclaredField(name);\n        field.setAccessible(true);\n        field.set(target, value);\n    }\n\n    @Test\n    void isTokenExpired_returnsFalseForFreshTokensAndRejectsAlreadyExpiredToken() throws Exception {\n        JwtServiceImpl service = new JwtServiceImpl();\n        setField(service, \"jwtSecret\", \"testSecretKey12345678901234567890123456789012345\");\n        setField(service, \"jwtExpirationMs\", 3_600_000L);\n        setField(service, \"refreshExpirationMs\", 7_200_000L);\n\n        User user = new User(\"jdoe\", \"jdoe@example.com\", \"pw\", \"John\", \"Doe\");\n        user.setRole(User.Role.ADMIN);\n\n        String accessToken = service.generateToken(user);\n        String refreshToken = service.generateRefreshToken(user);\n\n        assertFalse(service.isTokenExpired(accessToken));\n        assertFalse(service.isTokenExpired(refreshToken));\n\n        JwtServiceImpl expiredService = new JwtServiceImpl();\n        setField(expiredService, \"jwtSecret\", \"testSecretKey12345678901234567890123456789012345\");\n        setField(expiredService, \"jwtExpirationMs\", -60_000L);\n        setField(expiredService, \"refreshExpirationMs\", -60_000L);\n\n        String expiredToken = expiredService.generateToken(user);\n\n        assertThrows(ExpiredJwtException.class, () -> expiredService.isTokenExpired(expiredToken));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 721,
+        "cache_read_input_tokens": 2173,
+        "output_tokens": 1104,
+        "thinking_tokens": 350
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

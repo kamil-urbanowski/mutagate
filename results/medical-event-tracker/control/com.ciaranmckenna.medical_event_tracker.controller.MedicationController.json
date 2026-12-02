@@ -1,0 +1,497 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+  "kind": "CONTROL",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.0,
+  "score_after": 1.0,
+  "mutants_total": 10,
+  "undetected_before": 10,
+  "newly_detected": 10,
+  "candidates": 10,
+  "kept": 10,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 12212,
+    "cache_read_input_tokens": 37737,
+    "output_tokens": 15012,
+    "thinking_tokens": 1626
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate1Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "createMedication",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/CreateMedicationRequest;)Lorg/springframework/http/ResponseEntity;",
+          "line": 40,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            22
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::createMedication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate1Test#createMedicationReturnsCreatedWithServiceResponseAndPropagatesIllegalArgument"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass MedicationControllerMutaGate1Test {\n\n    private static class StubService implements MedicationService {\n        CreateMedicationRequest received;\n        int createCalls = 0;\n        MedicationResponse toReturn;\n        RuntimeException toThrow;\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            createCalls++;\n            received = request;\n            if (toThrow != null) {\n                throw toThrow;\n            }\n            return toReturn;\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            return List.of();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            return null;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            return null;\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            return List.of();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            return List.of();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            return List.of();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            return false;\n        }\n    }\n\n    @Test\n    void createMedicationReturnsCreatedWithServiceResponseAndPropagatesIllegalArgument() {\n        StubService service = new StubService();\n        MedicationController controller = new MedicationController(service);\n\n        CreateMedicationRequest request = new CreateMedicationRequest(\n                \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"ACME\", \"Pain relief\");\n        MedicationResponse expected = new MedicationResponse(\n                UUID.randomUUID(), \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"ACME\", \"Pain relief\", true,\n                LocalDateTime.now(), LocalDateTime.now());\n        service.toReturn = expected;\n\n        ResponseEntity<MedicationResponse> result = controller.createMedication(request);\n\n        assertEquals(HttpStatus.CREATED, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertSame(request, service.received);\n        assertEquals(1, service.createCalls);\n\n        IllegalArgumentException failure = new IllegalArgumentException(\"duplicate medication\");\n        service.toThrow = failure;\n\n        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,\n                () -> controller.createMedication(request));\n        assertSame(failure, thrown);\n        assertEquals(2, service.createCalls);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate2Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "getAllMedications",
+          "method_description": "(II)Lorg/springframework/http/ResponseEntity;",
+          "line": 55,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            23
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::getAllMedications",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate2Test#getAllMedicationsWrapsServiceResultsInPaginatedOkResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PaginatedResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MedicationControllerMutaGate2Test {\n\n    private static class StubService implements MedicationService {\n        private final List<MedicationResponse> active;\n        int activeCalls = 0;\n\n        StubService(List<MedicationResponse> active) {\n            this.active = active;\n        }\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            activeCalls++;\n            return active;\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    private static MedicationResponse response(String name) {\n        return new MedicationResponse(UUID.randomUUID(), name, null,\n                Medication.MedicationType.TABLET, new BigDecimal(\"10\"), \"mg\",\n                null, null, true, LocalDateTime.now(), LocalDateTime.now());\n    }\n\n    @Test\n    void getAllMedicationsWrapsServiceResultsInPaginatedOkResponse() {\n        List<MedicationResponse> meds = List.of(response(\"A\"), response(\"B\"));\n        StubService service = new StubService(meds);\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<PaginatedResponse<MedicationResponse>> result =\n                controller.getAllMedications(0, 20);\n\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        PaginatedResponse<MedicationResponse> body = result.getBody();\n        assertNotNull(body);\n        assertEquals(1, service.activeCalls);\n        assertEquals(meds, body.content());\n        assertEquals(2, body.totalElements());\n        assertEquals(0, body.page());\n        assertEquals(20, body.size());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate3Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "updateMedication",
+          "method_description": "(Ljava/util/UUID;Lcom/ciaranmckenna/medical_event_tracker/dto/UpdateMedicationRequest;)Lorg/springframework/http/ResponseEntity;",
+          "line": 74,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::updateMedication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate3Test#updateMedicationDelegatesToServiceAndReturnsOkWithServiceResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate3Test {\n\n    private static class StubService implements MedicationService {\n        UUID receivedId;\n        UpdateMedicationRequest receivedRequest;\n        int updateCalls;\n        MedicationResponse toReturn;\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            updateCalls++;\n            receivedId = id;\n            receivedRequest = request;\n            return toReturn;\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void updateMedicationDelegatesToServiceAndReturnsOkWithServiceResponse() {\n        StubService service = new StubService();\n        UUID id = UUID.randomUUID();\n        UpdateMedicationRequest request = new UpdateMedicationRequest(\n                \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"Acme\", \"Pain relief\");\n        MedicationResponse expected = new MedicationResponse(\n                id, \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"Acme\", \"Pain relief\", true,\n                LocalDateTime.of(2026, 1, 1, 10, 0), LocalDateTime.of(2026, 1, 2, 10, 0));\n        service.toReturn = expected;\n\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<MedicationResponse> result = controller.updateMedication(id, request);\n\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertEquals(1, service.updateCalls);\n        assertSame(id, service.receivedId);\n        assertSame(request, service.receivedRequest);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate4Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 2 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "deleteMedication",
+          "method_description": "(Ljava/util/UUID;)Lorg/springframework/http/ResponseEntity;",
+          "line": 82,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            12
+          ],
+          "description": "removed call to com/ciaranmckenna/medical_event_tracker/service/MedicationService::deleteMedication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate4Test#deleteMedicationDelegatesToServiceAndReturnsNoContent"
+          ]
+        },
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "deleteMedication",
+          "method_description": "(Ljava/util/UUID;)Lorg/springframework/http/ResponseEntity;",
+          "line": 83,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            17
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::deleteMedication",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate4Test#deleteMedicationDelegatesToServiceAndReturnsNoContent"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MedicationControllerMutaGate4Test {\n\n    private static class RecordingService implements MedicationService {\n        final List<UUID> deleted = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            deleted.add(id);\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void deleteMedicationDelegatesToServiceAndReturnsNoContent() {\n        RecordingService service = new RecordingService();\n        MedicationController controller = new MedicationController(service);\n        UUID id = UUID.randomUUID();\n\n        ResponseEntity<Void> response = controller.deleteMedication(id);\n\n        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(1, service.deleted.size());\n        assertEquals(id, service.deleted.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate5Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "searchMedications",
+          "method_description": "(Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;",
+          "line": 92,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::searchMedications",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate5Test#searchMedicationsDelegatesQueryToServiceAndReturnsOkWithServiceResult"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate5Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<String> searchTerms = new ArrayList<>();\n        List<MedicationResponse> result = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            searchTerms.add(searchTerm);\n            return result;\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void searchMedicationsDelegatesQueryToServiceAndReturnsOkWithServiceResult() {\n        StubMedicationService service = new StubMedicationService();\n        MedicationResponse response = new MedicationResponse(\n                UUID.randomUUID(), \"Aspirin\", \"Acetylsalicylic acid\",\n                Medication.MedicationType.TABLET, new BigDecimal(\"100.000\"), \"mg\",\n                \"Bayer\", \"Pain relief\", true,\n                LocalDateTime.of(2024, 1, 1, 10, 0), LocalDateTime.of(2024, 1, 2, 10, 0));\n        List<MedicationResponse> expected = List.of(response);\n        service.result = expected;\n\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<List<MedicationResponse>> result = controller.searchMedications(\"aspirin\");\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertEquals(1, service.searchTerms.size());\n        assertEquals(\"aspirin\", service.searchTerms.get(0));\n\n        ResponseEntity<List<MedicationResponse>> nullResult = controller.searchMedications(null);\n\n        assertEquals(HttpStatus.OK, nullResult.getStatusCode());\n        assertSame(expected, nullResult.getBody());\n        assertEquals(2, service.searchTerms.size());\n        assertNull(service.searchTerms.get(1));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate6Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "getMedicationsByType",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/entity/Medication$MedicationType;)Lorg/springframework/http/ResponseEntity;",
+          "line": 101,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::getMedicationsByType",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate6Test#getMedicationsByTypeDelegatesToServiceAndReturnsOkWithSameList"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate6Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<Medication.MedicationType> requestedTypes = new ArrayList<>();\n        List<MedicationResponse> toReturn = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            requestedTypes.add(type);\n            return toReturn;\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void getMedicationsByTypeDelegatesToServiceAndReturnsOkWithSameList() {\n        StubMedicationService service = new StubMedicationService();\n        MedicationResponse capsule = new MedicationResponse(\n                UUID.randomUUID(), \"Amoxil\", \"Amoxicillin\",\n                Medication.MedicationType.CAPSULE, new BigDecimal(\"250.000\"),\n                \"mg\", \"Acme\", \"Antibiotic\", true,\n                LocalDateTime.now(), LocalDateTime.now());\n        service.toReturn = List.of(capsule);\n\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<List<MedicationResponse>> response =\n                controller.getMedicationsByType(Medication.MedicationType.CAPSULE);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(service.toReturn, response.getBody());\n        assertEquals(1, response.getBody().size());\n        assertSame(capsule, response.getBody().get(0));\n        assertEquals(1, service.requestedTypes.size());\n        assertEquals(Medication.MedicationType.CAPSULE, service.requestedTypes.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate7Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "getMedicationById",
+          "method_description": "(Ljava/util/UUID;)Lorg/springframework/http/ResponseEntity;",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::getMedicationById",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate10Test#constructorWiresGivenServiceAsDelegate",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate7Test#getMedicationByIdReturnsOkWithServiceResultForRequestedId"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate7Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<UUID> requestedIds = new ArrayList<>();\n        MedicationResponse toReturn;\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            requestedIds.add(id);\n            return toReturn;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void getMedicationByIdReturnsOkWithServiceResultForRequestedId() {\n        UUID id = UUID.randomUUID();\n        MedicationResponse expected = new MedicationResponse(\n                id,\n                \"Ibuprofen\",\n                \"Ibuprofen generic\",\n                Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"),\n                \"mg\",\n                \"ACME\",\n                \"Pain relief\",\n                true,\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                LocalDateTime.of(2024, 1, 2, 11, 0));\n\n        StubMedicationService service = new StubMedicationService();\n        service.toReturn = expected;\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<MedicationResponse> response = controller.getMedicationById(id);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertEquals(1, service.requestedIds.size());\n        assertEquals(id, service.requestedIds.get(0));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate8Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "getMostCommonlyUsedMedications",
+          "method_description": "()Lorg/springframework/http/ResponseEntity;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            16
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::getMostCommonlyUsedMedications",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate8Test#getMostCommonlyUsedMedications_returnsOkWithServiceListUnchanged"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate8Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<MedicationResponse> popular;\n        int popularCalls = 0;\n        int otherCalls = 0;\n\n        StubMedicationService(List<MedicationResponse> popular) {\n            this.popular = popular;\n        }\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            otherCalls++;\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            popularCalls++;\n            return popular;\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            otherCalls++;\n            return false;\n        }\n    }\n\n    @Test\n    void getMostCommonlyUsedMedications_returnsOkWithServiceListUnchanged() {\n        LocalDateTime now = LocalDateTime.of(2026, 1, 1, 10, 0);\n        MedicationResponse first = new MedicationResponse(\n                UUID.randomUUID(), \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"ACME\", \"Pain relief\", true, now, now);\n        MedicationResponse second = new MedicationResponse(\n                UUID.randomUUID(), \"Amoxicillin\", null, Medication.MedicationType.CAPSULE,\n                new BigDecimal(\"500.000\"), \"mg\", \"Pharma\", \"Antibiotic\", true, now, now);\n        List<MedicationResponse> expected = List.of(first, second);\n\n        StubMedicationService service = new StubMedicationService(expected);\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<List<MedicationResponse>> response = controller.getMostCommonlyUsedMedications();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertEquals(2, response.getBody().size());\n        assertSame(first, response.getBody().get(0));\n        assertSame(second, response.getBody().get(1));\n        assertEquals(1, service.popularCalls);\n        assertEquals(0, service.otherCalls);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate9Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate9Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "checkMedicationExists",
+          "method_description": "(Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;",
+          "line": 117,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            19
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::checkMedicationExists",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate9Test#checkMedicationExistsDelegatesNameAndReturnsServiceResultWithOkStatus"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MedicationControllerMutaGate9Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<String> receivedNames = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            receivedNames.add(name);\n            return \"Aspirin\".equals(name);\n        }\n    }\n\n    @Test\n    void checkMedicationExistsDelegatesNameAndReturnsServiceResultWithOkStatus() {\n        StubMedicationService service = new StubMedicationService();\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<Boolean> found = controller.checkMedicationExists(\"Aspirin\");\n        ResponseEntity<Boolean> missing = controller.checkMedicationExists(\"Unknown\");\n\n        assertEquals(HttpStatus.OK, found.getStatusCode());\n        assertNotNull(found.getBody());\n        assertEquals(Boolean.TRUE, found.getBody());\n\n        assertEquals(HttpStatus.OK, missing.getStatusCode());\n        assertNotNull(missing.getBody());\n        assertEquals(Boolean.FALSE, missing.getBody());\n\n        assertEquals(List.of(\"Aspirin\", \"Unknown\"), service.receivedNames);\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate10Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/controller/MedicationControllerMutaGate10Test.java",
+      "target": null,
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed 1 of the class's undetected mutants",
+      "mutants_killed": [
+        {
+          "source_file": "MedicationController.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationController",
+          "mutated_method": "getMedicationById",
+          "method_description": "(Ljava/util/UUID;)Lorg/springframework/http/ResponseEntity;",
+          "line": 63,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            18
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/controller/MedicationController::getMedicationById",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate10Test#constructorWiresGivenServiceAsDelegate",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate7Test#getMedicationByIdReturnsOkWithServiceResultForRequestedId"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate10Test {\n\n    private static class StubService implements MedicationService {\n        private final MedicationResponse response;\n        private final String label;\n        UUID receivedId;\n        int calls;\n\n        StubService(String label, MedicationResponse response) {\n            this.label = label;\n            this.response = response;\n        }\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            calls++;\n            receivedId = id;\n            return response;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException(label);\n        }\n    }\n\n    private static MedicationResponse responseFor(UUID id, String name) {\n        return new MedicationResponse(id, name, null, Medication.MedicationType.TABLET,\n                null, null, null, null, true, null, null);\n    }\n\n    @Test\n    void constructorWiresGivenServiceAsDelegate() {\n        UUID idA = UUID.randomUUID();\n        UUID idB = UUID.randomUUID();\n        StubService serviceA = new StubService(\"A\", responseFor(idA, \"Aspirin\"));\n        StubService serviceB = new StubService(\"B\", responseFor(idB, \"Ibuprofen\"));\n\n        MedicationController controllerA = new MedicationController(serviceA);\n        MedicationController controllerB = new MedicationController(serviceB);\n\n        ResponseEntity<MedicationResponse> resultA = controllerA.getMedicationById(idA);\n        ResponseEntity<MedicationResponse> resultB = controllerB.getMedicationById(idB);\n\n        assertEquals(HttpStatus.OK, resultA.getStatusCode());\n        assertSame(serviceA.response, resultA.getBody());\n        assertEquals(idA, serviceA.receivedId);\n        assertEquals(1, serviceA.calls);\n\n        assertEquals(HttpStatus.OK, resultB.getStatusCode());\n        assertSame(serviceB.response, resultB.getBody());\n        assertEquals(idB, serviceB.receivedId);\n        assertEquals(1, serviceB.calls);\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nclass MedicationControllerMutaGate1Test {\n\n    private static class StubService implements MedicationService {\n        CreateMedicationRequest received;\n        int createCalls = 0;\n        MedicationResponse toReturn;\n        RuntimeException toThrow;\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            createCalls++;\n            received = request;\n            if (toThrow != null) {\n                throw toThrow;\n            }\n            return toReturn;\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            return List.of();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            return null;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            return null;\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            return List.of();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            return List.of();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            return List.of();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            return false;\n        }\n    }\n\n    @Test\n    void createMedicationReturnsCreatedWithServiceResponseAndPropagatesIllegalArgument() {\n        StubService service = new StubService();\n        MedicationController controller = new MedicationController(service);\n\n        CreateMedicationRequest request = new CreateMedicationRequest(\n                \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"ACME\", \"Pain relief\");\n        MedicationResponse expected = new MedicationResponse(\n                UUID.randomUUID(), \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"ACME\", \"Pain relief\", true,\n                LocalDateTime.now(), LocalDateTime.now());\n        service.toReturn = expected;\n\n        ResponseEntity<MedicationResponse> result = controller.createMedication(request);\n\n        assertEquals(HttpStatus.CREATED, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertSame(request, service.received);\n        assertEquals(1, service.createCalls);\n\n        IllegalArgumentException failure = new IllegalArgumentException(\"duplicate medication\");\n        service.toThrow = failure;\n\n        IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,\n                () -> controller.createMedication(request));\n        assertSame(failure, thrown);\n        assertEquals(2, service.createCalls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5078,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 1599,
+        "thinking_tokens": 203
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.PaginatedResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MedicationControllerMutaGate2Test {\n\n    private static class StubService implements MedicationService {\n        private final List<MedicationResponse> active;\n        int activeCalls = 0;\n\n        StubService(List<MedicationResponse> active) {\n            this.active = active;\n        }\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            activeCalls++;\n            return active;\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    private static MedicationResponse response(String name) {\n        return new MedicationResponse(UUID.randomUUID(), name, null,\n                Medication.MedicationType.TABLET, new BigDecimal(\"10\"), \"mg\",\n                null, null, true, LocalDateTime.now(), LocalDateTime.now());\n    }\n\n    @Test\n    void getAllMedicationsWrapsServiceResultsInPaginatedOkResponse() {\n        List<MedicationResponse> meds = List.of(response(\"A\"), response(\"B\"));\n        StubService service = new StubService(meds);\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<PaginatedResponse<MedicationResponse>> result =\n                controller.getAllMedications(0, 20);\n\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        PaginatedResponse<MedicationResponse> body = result.getBody();\n        assertNotNull(body);\n        assertEquals(1, service.activeCalls);\n        assertEquals(meds, body.content());\n        assertEquals(2, body.totalElements());\n        assertEquals(0, body.page());\n        assertEquals(20, body.size());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 854,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1656,
+        "thinking_tokens": 326
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate3Test {\n\n    private static class StubService implements MedicationService {\n        UUID receivedId;\n        UpdateMedicationRequest receivedRequest;\n        int updateCalls;\n        MedicationResponse toReturn;\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            updateCalls++;\n            receivedId = id;\n            receivedRequest = request;\n            return toReturn;\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void updateMedicationDelegatesToServiceAndReturnsOkWithServiceResponse() {\n        StubService service = new StubService();\n        UUID id = UUID.randomUUID();\n        UpdateMedicationRequest request = new UpdateMedicationRequest(\n                \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"Acme\", \"Pain relief\");\n        MedicationResponse expected = new MedicationResponse(\n                id, \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"Acme\", \"Pain relief\", true,\n                LocalDateTime.of(2026, 1, 1, 10, 0), LocalDateTime.of(2026, 1, 2, 10, 0));\n        service.toReturn = expected;\n\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<MedicationResponse> result = controller.updateMedication(id, request);\n\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertEquals(1, service.updateCalls);\n        assertSame(id, service.receivedId);\n        assertSame(request, service.receivedRequest);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 841,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1552,
+        "thinking_tokens": 170
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNull;\n\nclass MedicationControllerMutaGate4Test {\n\n    private static class RecordingService implements MedicationService {\n        final List<UUID> deleted = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            deleted.add(id);\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void deleteMedicationDelegatesToServiceAndReturnsNoContent() {\n        RecordingService service = new RecordingService();\n        MedicationController controller = new MedicationController(service);\n        UUID id = UUID.randomUUID();\n\n        ResponseEntity<Void> response = controller.deleteMedication(id);\n\n        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());\n        assertNull(response.getBody());\n        assertEquals(1, service.deleted.size());\n        assertEquals(id, service.deleted.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 806,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1040,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate5Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<String> searchTerms = new ArrayList<>();\n        List<MedicationResponse> result = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            searchTerms.add(searchTerm);\n            return result;\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void searchMedicationsDelegatesQueryToServiceAndReturnsOkWithServiceResult() {\n        StubMedicationService service = new StubMedicationService();\n        MedicationResponse response = new MedicationResponse(\n                UUID.randomUUID(), \"Aspirin\", \"Acetylsalicylic acid\",\n                Medication.MedicationType.TABLET, new BigDecimal(\"100.000\"), \"mg\",\n                \"Bayer\", \"Pain relief\", true,\n                LocalDateTime.of(2024, 1, 1, 10, 0), LocalDateTime.of(2024, 1, 2, 10, 0));\n        List<MedicationResponse> expected = List.of(response);\n        service.result = expected;\n\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<List<MedicationResponse>> result = controller.searchMedications(\"aspirin\");\n\n        assertNotNull(result);\n        assertEquals(HttpStatus.OK, result.getStatusCode());\n        assertSame(expected, result.getBody());\n        assertEquals(1, service.searchTerms.size());\n        assertEquals(\"aspirin\", service.searchTerms.get(0));\n\n        ResponseEntity<List<MedicationResponse>> nullResult = controller.searchMedications(null);\n\n        assertEquals(HttpStatus.OK, nullResult.getStatusCode());\n        assertSame(expected, nullResult.getBody());\n        assertEquals(2, service.searchTerms.size());\n        assertNull(service.searchTerms.get(1));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 788,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1752,
+        "thinking_tokens": 266
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate6Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<Medication.MedicationType> requestedTypes = new ArrayList<>();\n        List<MedicationResponse> toReturn = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            requestedTypes.add(type);\n            return toReturn;\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void getMedicationsByTypeDelegatesToServiceAndReturnsOkWithSameList() {\n        StubMedicationService service = new StubMedicationService();\n        MedicationResponse capsule = new MedicationResponse(\n                UUID.randomUUID(), \"Amoxil\", \"Amoxicillin\",\n                Medication.MedicationType.CAPSULE, new BigDecimal(\"250.000\"),\n                \"mg\", \"Acme\", \"Antibiotic\", true,\n                LocalDateTime.now(), LocalDateTime.now());\n        service.toReturn = List.of(capsule);\n\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<List<MedicationResponse>> response =\n                controller.getMedicationsByType(Medication.MedicationType.CAPSULE);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(service.toReturn, response.getBody());\n        assertEquals(1, response.getBody().size());\n        assertSame(capsule, response.getBody().get(0));\n        assertEquals(1, service.requestedTypes.size());\n        assertEquals(Medication.MedicationType.CAPSULE, service.requestedTypes.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 802,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1513,
+        "thinking_tokens": 135
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate7Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<UUID> requestedIds = new ArrayList<>();\n        MedicationResponse toReturn;\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            requestedIds.add(id);\n            return toReturn;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException();\n        }\n    }\n\n    @Test\n    void getMedicationByIdReturnsOkWithServiceResultForRequestedId() {\n        UUID id = UUID.randomUUID();\n        MedicationResponse expected = new MedicationResponse(\n                id,\n                \"Ibuprofen\",\n                \"Ibuprofen generic\",\n                Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"),\n                \"mg\",\n                \"ACME\",\n                \"Pain relief\",\n                true,\n                LocalDateTime.of(2024, 1, 1, 10, 0),\n                LocalDateTime.of(2024, 1, 2, 11, 0));\n\n        StubMedicationService service = new StubMedicationService();\n        service.toReturn = expected;\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<MedicationResponse> response = controller.getMedicationById(id);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertEquals(1, service.requestedIds.size());\n        assertEquals(id, service.requestedIds.get(0));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 782,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1451,
+        "thinking_tokens": 134
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.math.BigDecimal;\nimport java.time.LocalDateTime;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate8Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<MedicationResponse> popular;\n        int popularCalls = 0;\n        int otherCalls = 0;\n\n        StubMedicationService(List<MedicationResponse> popular) {\n            this.popular = popular;\n        }\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            otherCalls++;\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            otherCalls++;\n            return null;\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            popularCalls++;\n            return popular;\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            otherCalls++;\n            return false;\n        }\n    }\n\n    @Test\n    void getMostCommonlyUsedMedications_returnsOkWithServiceListUnchanged() {\n        LocalDateTime now = LocalDateTime.of(2026, 1, 1, 10, 0);\n        MedicationResponse first = new MedicationResponse(\n                UUID.randomUUID(), \"Ibuprofen\", \"Ibuprofen generic\", Medication.MedicationType.TABLET,\n                new BigDecimal(\"200.000\"), \"mg\", \"ACME\", \"Pain relief\", true, now, now);\n        MedicationResponse second = new MedicationResponse(\n                UUID.randomUUID(), \"Amoxicillin\", null, Medication.MedicationType.CAPSULE,\n                new BigDecimal(\"500.000\"), \"mg\", \"Pharma\", \"Antibiotic\", true, now, now);\n        List<MedicationResponse> expected = List.of(first, second);\n\n        StubMedicationService service = new StubMedicationService(expected);\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<List<MedicationResponse>> response = controller.getMostCommonlyUsedMedications();\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.OK, response.getStatusCode());\n        assertSame(expected, response.getBody());\n        assertEquals(2, response.getBody().size());\n        assertSame(first, response.getBody().get(0));\n        assertSame(second, response.getBody().get(1));\n        assertEquals(1, service.popularCalls);\n        assertEquals(0, service.otherCalls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 786,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1555,
+        "thinking_tokens": 97
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate9Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass MedicationControllerMutaGate9Test {\n\n    private static class StubMedicationService implements MedicationService {\n        final List<String> receivedNames = new ArrayList<>();\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException();\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            receivedNames.add(name);\n            return \"Aspirin\".equals(name);\n        }\n    }\n\n    @Test\n    void checkMedicationExistsDelegatesNameAndReturnsServiceResultWithOkStatus() {\n        StubMedicationService service = new StubMedicationService();\n        MedicationController controller = new MedicationController(service);\n\n        ResponseEntity<Boolean> found = controller.checkMedicationExists(\"Aspirin\");\n        ResponseEntity<Boolean> missing = controller.checkMedicationExists(\"Unknown\");\n\n        assertEquals(HttpStatus.OK, found.getStatusCode());\n        assertNotNull(found.getBody());\n        assertEquals(Boolean.TRUE, found.getBody());\n\n        assertEquals(HttpStatus.OK, missing.getStatusCode());\n        assertNotNull(missing.getBody());\n        assertEquals(Boolean.FALSE, missing.getBody());\n\n        assertEquals(List.of(\"Aspirin\", \"Unknown\"), service.receivedNames);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 776,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1345,
+        "thinking_tokens": 162
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.controller.MedicationControllerMutaGate10Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.controller;\n\nimport com.ciaranmckenna.medical_event_tracker.dto.CreateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.dto.MedicationResponse;\nimport com.ciaranmckenna.medical_event_tracker.dto.UpdateMedicationRequest;\nimport com.ciaranmckenna.medical_event_tracker.entity.Medication;\nimport com.ciaranmckenna.medical_event_tracker.service.MedicationService;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport java.util.List;\nimport java.util.UUID;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertSame;\n\nclass MedicationControllerMutaGate10Test {\n\n    private static class StubService implements MedicationService {\n        private final MedicationResponse response;\n        private final String label;\n        UUID receivedId;\n        int calls;\n\n        StubService(String label, MedicationResponse response) {\n            this.label = label;\n            this.response = response;\n        }\n\n        @Override\n        public MedicationResponse createMedication(CreateMedicationRequest request) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> getAllActiveMedications() {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public MedicationResponse getMedicationById(UUID id) {\n            calls++;\n            receivedId = id;\n            return response;\n        }\n\n        @Override\n        public MedicationResponse updateMedication(UUID id, UpdateMedicationRequest request) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public void deleteMedication(UUID id) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> searchMedications(String searchTerm) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> getMedicationsByType(Medication.MedicationType type) {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public List<MedicationResponse> getMostCommonlyUsedMedications() {\n            throw new UnsupportedOperationException(label);\n        }\n\n        @Override\n        public boolean medicationExistsByName(String name) {\n            throw new UnsupportedOperationException(label);\n        }\n    }\n\n    private static MedicationResponse responseFor(UUID id, String name) {\n        return new MedicationResponse(id, name, null, Medication.MedicationType.TABLET,\n                null, null, null, null, true, null, null);\n    }\n\n    @Test\n    void constructorWiresGivenServiceAsDelegate() {\n        UUID idA = UUID.randomUUID();\n        UUID idB = UUID.randomUUID();\n        StubService serviceA = new StubService(\"A\", responseFor(idA, \"Aspirin\"));\n        StubService serviceB = new StubService(\"B\", responseFor(idB, \"Ibuprofen\"));\n\n        MedicationController controllerA = new MedicationController(serviceA);\n        MedicationController controllerB = new MedicationController(serviceB);\n\n        ResponseEntity<MedicationResponse> resultA = controllerA.getMedicationById(idA);\n        ResponseEntity<MedicationResponse> resultB = controllerB.getMedicationById(idB);\n\n        assertEquals(HttpStatus.OK, resultA.getStatusCode());\n        assertSame(serviceA.response, resultA.getBody());\n        assertEquals(idA, serviceA.receivedId);\n        assertEquals(1, serviceA.calls);\n\n        assertEquals(HttpStatus.OK, resultB.getStatusCode());\n        assertSame(serviceB.response, resultB.getBody());\n        assertEquals(idB, serviceB.receivedId);\n        assertEquals(1, serviceB.calls);\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 699,
+        "cache_read_input_tokens": 4193,
+        "output_tokens": 1549,
+        "thinking_tokens": 133
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

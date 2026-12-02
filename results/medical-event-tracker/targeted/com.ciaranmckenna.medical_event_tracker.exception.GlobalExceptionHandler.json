@@ -1,0 +1,575 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.2727272727272727,
+  "score_after": 1.0,
+  "mutants_total": 11,
+  "undetected_before": 8,
+  "newly_detected": 8,
+  "candidates": 8,
+  "kept": 8,
+  "acceptance_rate": 1.0,
+  "attempts_per_kept_test": 1.0,
+  "tokens": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 12975,
+    "cache_read_input_tokens": 27398,
+    "output_tokens": 5015,
+    "thinking_tokens": 741
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate1Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleAccessDenied",
+        "method_description": "(Lorg/springframework/security/access/AccessDeniedException;)Lorg/springframework/http/ResponseEntity;",
+        "line": 61,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          25
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleAccessDenied",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleAccessDenied",
+          "method_description": "(Lorg/springframework/security/access/AccessDeniedException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 61,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleAccessDenied",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate1Test#handleAccessDeniedReturnsForbiddenResponseWithErrorBody"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.access.AccessDeniedException;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate1Test {\n\n    @Test\n    void handleAccessDeniedReturnsForbiddenResponseWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleAccessDenied(new AccessDeniedException(\"nope\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"ACCESS_DENIED\", body.code());\n        assertEquals(\"Insufficient permissions to access this resource\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate2Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleAuthenticationFailure",
+        "method_description": "(Ljava/lang/Exception;)Lorg/springframework/http/ResponseEntity;",
+        "line": 37,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          25
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleAuthenticationFailure",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleAuthenticationFailure",
+          "method_description": "(Ljava/lang/Exception;)Lorg/springframework/http/ResponseEntity;",
+          "line": 37,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleAuthenticationFailure",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate2Test#handleAuthenticationFailureReturnsUnauthorizedResponseWithErrorBody"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate2Test {\n\n    @Test\n    void handleAuthenticationFailureReturnsUnauthorizedResponseWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleAuthenticationFailure(new AuthenticationException(\"bad login\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"AUTHENTICATION_FAILED\", body.code());\n        assertEquals(\"Invalid credentials or user not found\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate3Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate3Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleGenericException",
+        "method_description": "(Ljava/lang/Exception;)Lorg/springframework/http/ResponseEntity;",
+        "line": 143,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          24
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleGenericException",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleGenericException",
+          "method_description": "(Ljava/lang/Exception;)Lorg/springframework/http/ResponseEntity;",
+          "line": 143,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            24
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleGenericException",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate3Test#handleGenericExceptionReturnsInternalServerErrorResponse"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate3Test {\n\n    @Test\n    void handleGenericExceptionReturnsInternalServerErrorResponse() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleGenericException(new RuntimeException(\"boom\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"INTERNAL_SERVER_ERROR\", body.code());\n        assertEquals(\"An unexpected error occurred. Please try again later.\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate4Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate4Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleIllegalArgument",
+        "method_description": "(Ljava/lang/IllegalArgumentException;)Lorg/springframework/http/ResponseEntity;",
+        "line": 103,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          21
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleIllegalArgument",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleIllegalArgument",
+          "method_description": "(Ljava/lang/IllegalArgumentException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 103,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleIllegalArgument",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate4Test#handleIllegalArgumentReturnsBadRequestWithErrorBody"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate4Test {\n\n    @Test\n    void handleIllegalArgumentReturnsBadRequestWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleIllegalArgument(new IllegalArgumentException(\"bad input\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"INVALID_REQUEST\", body.code());\n        assertEquals(\"bad input\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate5Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate5Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleMedicationNotFound",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/exception/MedicationNotFoundException;)Lorg/springframework/http/ResponseEntity;",
+        "line": 93,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          21
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleMedicationNotFound",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleMedicationNotFound",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/exception/MedicationNotFoundException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 93,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            21
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleMedicationNotFound",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate5Test#handleMedicationNotFoundReturnsNotFoundResponseWithErrorBody"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate5Test {\n\n    @Test\n    void handleMedicationNotFoundReturnsNotFoundResponseWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n        MedicationNotFoundException ex = new MedicationNotFoundException(\"Medication 42 not found\");\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response = handler.handleMedicationNotFound(ex);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"MEDICATION_NOT_FOUND\", body.code());\n        assertEquals(\"Medication 42 not found\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate6Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate6Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleUserRegistration",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/exception/UserRegistrationException;)Lorg/springframework/http/ResponseEntity;",
+        "line": 49,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+        "indexes": [
+          25
+        ],
+        "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleUserRegistration",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleUserRegistration",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/exception/UserRegistrationException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 49,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            25
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleUserRegistration",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate6Test#handleUserRegistrationReturnsBadRequestWithGenericErrorBody"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate6Test {\n\n    @Test\n    void handleUserRegistrationReturnsBadRequestWithGenericErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleUserRegistration(new UserRegistrationException(\"email already taken\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"REGISTRATION_FAILED\", body.code());\n        assertEquals(\"User registration failed due to invalid data\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate7Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "handleValidationErrors",
+        "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ResponseEntity;",
+        "line": 109,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          14
+        ],
+        "description": "removed call to java/util/List::forEach",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidationErrors",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            14
+          ],
+          "description": "removed call to java/util/List::forEach",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test#handleValidationErrorsCollectsFieldAndObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test#validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidationErrors",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 130,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleValidationErrors",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_InvalidInput",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test#handleValidationErrorsCollectsFieldAndObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test#validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "lambda$handleValidationErrors$0",
+          "method_description": "(Ljava/util/Map;Lorg/springframework/validation/ObjectError;)V",
+          "line": 113,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test#handleValidationErrorsCollectsFieldAndObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test#validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.validation.ObjectError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport java.util.Map;\n\nclass GlobalExceptionHandlerMutaGate7Test {\n\n    private static class Target {\n        String name;\n    }\n\n    @Test\n    void handleValidationErrorsCollectsFieldAndObjectErrors() throws Exception {\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Target(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"Name is required\"));\n        bindingResult.addError(new ObjectError(\"target\", \"Class level problem\"));\n\n        MethodArgumentNotValidException ex = new MethodArgumentNotValidException(\n                (org.springframework.core.MethodParameter) null, bindingResult) {\n        };\n\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n        ResponseEntity<GlobalExceptionHandler.ValidationErrorResponse> response =\n                handler.handleValidationErrors(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ValidationErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"VALIDATION_FAILED\", body.code());\n        Map<String, String> fieldErrors = body.fieldErrors();\n        assertEquals(2, fieldErrors.size());\n        assertEquals(\"Name is required\", fieldErrors.get(\"name\"));\n        assertEquals(\"Class level problem\", fieldErrors.get(\"target\"));\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandlerMutaGate8Test.java",
+      "target": {
+        "source_file": "GlobalExceptionHandler.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+        "mutated_method": "lambda$handleValidationErrors$0",
+        "method_description": "(Ljava/util/Map;Lorg/springframework/validation/ObjectError;)V",
+        "line": 113,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+        "indexes": [
+          10
+        ],
+        "description": "negated conditional",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidationErrors",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 109,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+          "indexes": [
+            14
+          ],
+          "description": "removed call to java/util/List::forEach",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test#handleValidationErrorsCollectsFieldAndObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test#validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "handleValidationErrors",
+          "method_description": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ResponseEntity;",
+          "line": 130,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator",
+          "indexes": [
+            33
+          ],
+          "description": "replaced return value with null for com/ciaranmckenna/medical_event_tracker/exception/GlobalExceptionHandler::handleValidationErrors",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.controller.AuthControllerTest#registerUser_InvalidInput",
+            "com.ciaranmckenna.medical_event_tracker.controller.MedicalEventControllerTest#createMedicalEvent_InvalidInput_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test#handleValidationErrorsCollectsFieldAndObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test#validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventIntegrationTest#createMedicalEvent_InvalidData_ReturnsBadRequest",
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.integration.PatientIntegrationTest#createPatient_InvalidData_ReturnsBadRequest"
+          ]
+        },
+        {
+          "source_file": "GlobalExceptionHandler.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandler",
+          "mutated_method": "lambda$handleValidationErrors$0",
+          "method_description": "(Ljava/util/Map;Lorg/springframework/validation/ObjectError;)V",
+          "line": 113,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            10
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test#handleValidationErrorsCollectsFieldAndObjectErrors",
+            "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test#validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.validation.ObjectError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nimport java.lang.reflect.Method;\nimport java.util.Map;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate8Test {\n\n    @SuppressWarnings(\"unused\")\n    void sample(String value) {\n    }\n\n    @Test\n    void validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors() throws Exception {\n        Method method = GlobalExceptionHandlerMutaGate8Test.class.getDeclaredMethod(\"sample\", String.class);\n        MethodParameter parameter = new MethodParameter(method, 0);\n\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(\"target\", \"requestObject\");\n        bindingResult.addError(new FieldError(\"requestObject\", \"someField\", \"field message\"));\n        bindingResult.addError(new ObjectError(\"classLevelObject\", \"class message\"));\n\n        MethodArgumentNotValidException ex = new MethodArgumentNotValidException(parameter, bindingResult);\n\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n        ResponseEntity<GlobalExceptionHandler.ValidationErrorResponse> response =\n                handler.handleValidationErrors(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ValidationErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"VALIDATION_FAILED\", body.code());\n\n        Map<String, String> expected = Map.of(\n                \"someField\", \"field message\",\n                \"classLevelObject\", \"class message\");\n        assertEquals(expected, body.fieldErrors());\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.security.access.AccessDeniedException;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate1Test {\n\n    @Test\n    void handleAccessDeniedReturnsForbiddenResponseWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleAccessDenied(new AccessDeniedException(\"nope\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"ACCESS_DENIED\", body.code());\n        assertEquals(\"Insufficient permissions to access this resource\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4993,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 461,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate2Test {\n\n    @Test\n    void handleAuthenticationFailureReturnsUnauthorizedResponseWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleAuthenticationFailure(new AuthenticationException(\"bad login\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"AUTHENTICATION_FAILED\", body.code());\n        assertEquals(\"Invalid credentials or user not found\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1136,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 451,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate3Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate3Test {\n\n    @Test\n    void handleGenericExceptionReturnsInternalServerErrorResponse() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleGenericException(new RuntimeException(\"boom\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"INTERNAL_SERVER_ERROR\", body.code());\n        assertEquals(\"An unexpected error occurred. Please try again later.\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1106,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 449,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate4Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate4Test {\n\n    @Test\n    void handleIllegalArgumentReturnsBadRequestWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleIllegalArgument(new IllegalArgumentException(\"bad input\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"INVALID_REQUEST\", body.code());\n        assertEquals(\"bad input\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1061,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 432,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate5Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate5Test {\n\n    @Test\n    void handleMedicationNotFoundReturnsNotFoundResponseWithErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n        MedicationNotFoundException ex = new MedicationNotFoundException(\"Medication 42 not found\");\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response = handler.handleMedicationNotFound(ex);\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"MEDICATION_NOT_FOUND\", body.code());\n        assertEquals(\"Medication 42 not found\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1064,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 467,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate6Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate6Test {\n\n    @Test\n    void handleUserRegistrationReturnsBadRequestWithGenericErrorBody() {\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n\n        ResponseEntity<GlobalExceptionHandler.ErrorResponse> response =\n                handler.handleUserRegistration(new UserRegistrationException(\"email already taken\"));\n\n        assertNotNull(response);\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"REGISTRATION_FAILED\", body.code());\n        assertEquals(\"User registration failed due to invalid data\", body.message());\n        assertNotNull(body.timestamp());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1088,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 443,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate7Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.validation.ObjectError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nimport java.util.Map;\n\nclass GlobalExceptionHandlerMutaGate7Test {\n\n    private static class Target {\n        String name;\n    }\n\n    @Test\n    void handleValidationErrorsCollectsFieldAndObjectErrors() throws Exception {\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(new Target(), \"target\");\n        bindingResult.addError(new FieldError(\"target\", \"name\", \"Name is required\"));\n        bindingResult.addError(new ObjectError(\"target\", \"Class level problem\"));\n\n        MethodArgumentNotValidException ex = new MethodArgumentNotValidException(\n                (org.springframework.core.MethodParameter) null, bindingResult) {\n        };\n\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n        ResponseEntity<GlobalExceptionHandler.ValidationErrorResponse> response =\n                handler.handleValidationErrors(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ValidationErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"VALIDATION_FAILED\", body.code());\n        Map<String, String> fieldErrors = body.fieldErrors();\n        assertEquals(2, fieldErrors.size());\n        assertEquals(\"Name is required\", fieldErrors.get(\"name\"));\n        assertEquals(\"Class level problem\", fieldErrors.get(\"target\"));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1304,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 748,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.exception.GlobalExceptionHandlerMutaGate8Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.exception;\n\nimport org.junit.jupiter.api.Test;\nimport org.springframework.core.MethodParameter;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.validation.BeanPropertyBindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.validation.ObjectError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\n\nimport java.lang.reflect.Method;\nimport java.util.Map;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertNotNull;\n\nclass GlobalExceptionHandlerMutaGate8Test {\n\n    @SuppressWarnings(\"unused\")\n    void sample(String value) {\n    }\n\n    @Test\n    void validationErrorsUseFieldNameForFieldErrorsAndObjectNameForObjectErrors() throws Exception {\n        Method method = GlobalExceptionHandlerMutaGate8Test.class.getDeclaredMethod(\"sample\", String.class);\n        MethodParameter parameter = new MethodParameter(method, 0);\n\n        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(\"target\", \"requestObject\");\n        bindingResult.addError(new FieldError(\"requestObject\", \"someField\", \"field message\"));\n        bindingResult.addError(new ObjectError(\"classLevelObject\", \"class message\"));\n\n        MethodArgumentNotValidException ex = new MethodArgumentNotValidException(parameter, bindingResult);\n\n        GlobalExceptionHandler handler = new GlobalExceptionHandler();\n        ResponseEntity<GlobalExceptionHandler.ValidationErrorResponse> response =\n                handler.handleValidationErrors(ex);\n\n        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());\n        GlobalExceptionHandler.ValidationErrorResponse body = response.getBody();\n        assertNotNull(body);\n        assertEquals(\"VALIDATION_FAILED\", body.code());\n\n        Map<String, String> expected = Map.of(\n                \"someField\", \"field message\",\n                \"classLevelObject\", \"class message\");\n        assertEquals(expected, body.fieldErrors());\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1223,
+        "cache_read_input_tokens": 3914,
+        "output_tokens": 1564,
+        "thinking_tokens": 741
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}

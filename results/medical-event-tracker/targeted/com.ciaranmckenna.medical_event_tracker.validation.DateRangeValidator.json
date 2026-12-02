@@ -1,0 +1,153 @@
+{
+  "repo": "medical-event-tracker",
+  "class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+  "kind": "TARGETED",
+  "setup": {
+    "repo_commit": "16a04e011777f292578e7ab49c0e46975fb65760",
+    "date": "2026-12-01",
+    "java": "21.0.12.1",
+    "maven": "3.9.16",
+    "pitest_maven": "1.30.0",
+    "pitest_junit5_plugin": "1.2.3",
+    "mutagate_commit": "8e23d349eb7889b0bae7748451852cb212497b12",
+    "provider": "claude-code",
+    "provider_version": "2.1.333",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "system_prompt": "the shared part of each request"
+  },
+  "score_before": 0.7777777777777778,
+  "score_after": 0.8888888888888888,
+  "mutants_total": 9,
+  "undetected_before": 2,
+  "newly_detected": 1,
+  "candidates": 2,
+  "kept": 1,
+  "acceptance_rate": 0.5,
+  "attempts_per_kept_test": 2.0,
+  "tokens": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3301,
+    "cache_read_input_tokens": 1304,
+    "output_tokens": 3902,
+    "thinking_tokens": 2442
+  },
+  "ledger": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidatorMutaGate1Test.java",
+      "target": {
+        "source_file": "DateRangeValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+        "mutated_method": "initialize",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/validation/ValidDateRange;)V",
+        "line": 15,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator",
+        "indexes": [
+          5
+        ],
+        "description": "removed call to jakarta/validation/ConstraintValidator::initialize",
+        "status": "SURVIVED",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "MISSED_TARGET",
+      "detail": "target ended SURVIVED",
+      "mutants_killed": [],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport java.io.DataInputStream;\nimport java.io.InputStream;\nimport java.nio.ByteBuffer;\n\nimport org.junit.jupiter.api.Test;\n\nclass DateRangeValidatorMutaGate1Test {\n\n    @Test\n    void initializeDelegatesToDefaultInterfaceMethod() throws Exception {\n        String wantedDesc = \"(Lcom/ciaranmckenna/medical_event_tracker/validation/ValidDateRange;)V\";\n        byte[] code = null;\n\n        try (InputStream raw = DateRangeValidator.class.getResourceAsStream(\"DateRangeValidator.class\")) {\n            assertTrue(raw != null, \"class file must be readable\");\n            DataInputStream in = new DataInputStream(raw);\n            in.readInt();\n            in.readUnsignedShort();\n            in.readUnsignedShort();\n            int n = in.readUnsignedShort();\n            String[] utf = new String[n];\n            for (int i = 1; i < n; i++) {\n                int tag = in.readUnsignedByte();\n                switch (tag) {\n                    case 1:\n                        utf[i] = in.readUTF();\n                        break;\n                    case 3: case 4: case 9: case 10: case 11: case 12: case 17: case 18:\n                        in.readNBytes(4);\n                        break;\n                    case 5: case 6:\n                        in.readNBytes(8);\n                        i++;\n                        break;\n                    case 7: case 8: case 16: case 19: case 20:\n                        in.readNBytes(2);\n                        break;\n                    case 15:\n                        in.readNBytes(3);\n                        break;\n                    default:\n                        throw new IllegalStateException(\"Unknown constant pool tag \" + tag);\n                }\n            }\n            in.readNBytes(6);\n            int ic = in.readUnsignedShort();\n            in.readNBytes(2 * ic);\n\n            int fc = in.readUnsignedShort();\n            for (int f = 0; f < fc; f++) {\n                in.readNBytes(6);\n                int ac = in.readUnsignedShort();\n                for (int a = 0; a < ac; a++) {\n                    in.readNBytes(2);\n                    int len = in.readInt();\n                    in.readNBytes(len);\n                }\n            }\n\n            int mc = in.readUnsignedShort();\n            for (int m = 0; m < mc; m++) {\n                in.readUnsignedShort();\n                int nameIdx = in.readUnsignedShort();\n                int descIdx = in.readUnsignedShort();\n                boolean target = \"initialize\".equals(utf[nameIdx]) && wantedDesc.equals(utf[descIdx]);\n                int ac = in.readUnsignedShort();\n                for (int a = 0; a < ac; a++) {\n                    int attrName = in.readUnsignedShort();\n                    int len = in.readInt();\n                    byte[] data = in.readNBytes(len);\n                    if (target && \"Code\".equals(utf[attrName])) {\n                        int codeLen = ByteBuffer.wrap(data).getInt(4);\n                        code = new byte[codeLen];\n                        System.arraycopy(data, 8, code, 0, codeLen);\n                    }\n                }\n            }\n        }\n\n        assertTrue(code != null, \"initialize(ValidDateRange) must exist\");\n        assertTrue(code.length >= 3, \"initialize must contain a call\");\n        // aload_0, aload_1, invokespecial <ConstraintValidator.initialize>, return\n        assertEquals((byte) 0xB7, code[2], \"initialize must call the interface default method\");\n    }\n}\n"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test",
+      "path": "src/test/java/com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidatorMutaGate2Test.java",
+      "target": {
+        "source_file": "DateRangeValidator.java",
+        "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+        "mutated_method": "isValid",
+        "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+        "line": 21,
+        "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+        "indexes": [
+          8
+        ],
+        "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidator::isValid",
+        "status": "NO_COVERAGE",
+        "killing_tests": []
+      },
+      "attempts": 1,
+      "provider": "claude-code",
+      "verdict": "KEPT",
+      "detail": "killed its target",
+      "mutants_killed": [
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 20,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator",
+          "indexes": [
+            4
+          ],
+          "description": "negated conditional",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.integration.MedicalEventSearchIntegrationTest#searchMedicalEvents_BadRequest_WithInvalidDateRange",
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test#nullSearchRequestIsConsideredValid"
+          ]
+        },
+        {
+          "source_file": "DateRangeValidator.java",
+          "mutated_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidator",
+          "mutated_method": "isValid",
+          "method_description": "(Lcom/ciaranmckenna/medical_event_tracker/dto/MedicalEventSearchRequest;Ljakarta/validation/ConstraintValidatorContext;)Z",
+          "line": 21,
+          "mutator": "org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator",
+          "indexes": [
+            8
+          ],
+          "description": "replaced boolean return with false for com/ciaranmckenna/medical_event_tracker/validation/DateRangeValidator::isValid",
+          "status": "KILLED",
+          "killing_tests": [
+            "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test#nullSearchRequestIsConsideredValid"
+          ]
+        }
+      ],
+      "source": "package com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport org.junit.jupiter.api.Test;\n\nclass DateRangeValidatorMutaGate2Test {\n\n    @Test\n    void nullSearchRequestIsConsideredValid() {\n        DateRangeValidator validator = new DateRangeValidator();\n\n        assertTrue(validator.isValid(null, null));\n    }\n}\n"
+    }
+  ],
+  "requests": [
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate1Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport java.io.DataInputStream;\nimport java.io.InputStream;\nimport java.nio.ByteBuffer;\n\nimport org.junit.jupiter.api.Test;\n\nclass DateRangeValidatorMutaGate1Test {\n\n    @Test\n    void initializeDelegatesToDefaultInterfaceMethod() throws Exception {\n        String wantedDesc = \"(Lcom/ciaranmckenna/medical_event_tracker/validation/ValidDateRange;)V\";\n        byte[] code = null;\n\n        try (InputStream raw = DateRangeValidator.class.getResourceAsStream(\"DateRangeValidator.class\")) {\n            assertTrue(raw != null, \"class file must be readable\");\n            DataInputStream in = new DataInputStream(raw);\n            in.readInt();\n            in.readUnsignedShort();\n            in.readUnsignedShort();\n            int n = in.readUnsignedShort();\n            String[] utf = new String[n];\n            for (int i = 1; i < n; i++) {\n                int tag = in.readUnsignedByte();\n                switch (tag) {\n                    case 1:\n                        utf[i] = in.readUTF();\n                        break;\n                    case 3: case 4: case 9: case 10: case 11: case 12: case 17: case 18:\n                        in.readNBytes(4);\n                        break;\n                    case 5: case 6:\n                        in.readNBytes(8);\n                        i++;\n                        break;\n                    case 7: case 8: case 16: case 19: case 20:\n                        in.readNBytes(2);\n                        break;\n                    case 15:\n                        in.readNBytes(3);\n                        break;\n                    default:\n                        throw new IllegalStateException(\"Unknown constant pool tag \" + tag);\n                }\n            }\n            in.readNBytes(6);\n            int ic = in.readUnsignedShort();\n            in.readNBytes(2 * ic);\n\n            int fc = in.readUnsignedShort();\n            for (int f = 0; f < fc; f++) {\n                in.readNBytes(6);\n                int ac = in.readUnsignedShort();\n                for (int a = 0; a < ac; a++) {\n                    in.readNBytes(2);\n                    int len = in.readInt();\n                    in.readNBytes(len);\n                }\n            }\n\n            int mc = in.readUnsignedShort();\n            for (int m = 0; m < mc; m++) {\n                in.readUnsignedShort();\n                int nameIdx = in.readUnsignedShort();\n                int descIdx = in.readUnsignedShort();\n                boolean target = \"initialize\".equals(utf[nameIdx]) && wantedDesc.equals(utf[descIdx]);\n                int ac = in.readUnsignedShort();\n                for (int a = 0; a < ac; a++) {\n                    int attrName = in.readUnsignedShort();\n                    int len = in.readInt();\n                    byte[] data = in.readNBytes(len);\n                    if (target && \"Code\".equals(utf[attrName])) {\n                        int codeLen = ByteBuffer.wrap(data).getInt(4);\n                        code = new byte[codeLen];\n                        System.arraycopy(data, 8, code, 0, codeLen);\n                    }\n                }\n            }\n        }\n\n        assertTrue(code != null, \"initialize(ValidDateRange) must exist\");\n        assertTrue(code.length >= 3, \"initialize must contain a call\");\n        // aload_0, aload_1, invokespecial <ConstraintValidator.initialize>, return\n        assertEquals((byte) 0xB7, code[2], \"initialize must call the interface default method\");\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2211,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 3735,
+        "thinking_tokens": 2442
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    },
+    {
+      "test_class": "com.ciaranmckenna.medical_event_tracker.validation.DateRangeValidatorMutaGate2Test",
+      "attempt": 1,
+      "reply": "```java\npackage com.ciaranmckenna.medical_event_tracker.validation;\n\nimport static org.junit.jupiter.api.Assertions.assertTrue;\n\nimport org.junit.jupiter.api.Test;\n\nclass DateRangeValidatorMutaGate2Test {\n\n    @Test\n    void nullSearchRequestIsConsideredValid() {\n        DateRangeValidator validator = new DateRangeValidator();\n\n        assertTrue(validator.isValid(null, null));\n    }\n}\n```",
+      "tokens": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1090,
+        "cache_read_input_tokens": 1304,
+        "output_tokens": 167,
+        "thinking_tokens": 0
+      },
+      "reused": false,
+      "screen": null,
+      "detail": "",
+      "provider": "claude-code"
+    }
+  ]
+}
