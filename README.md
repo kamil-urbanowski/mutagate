@@ -267,6 +267,12 @@ before Claude's turn.
 - A class's candidate tests are checked together, in one PIT run. If that run
   fails, all of them are rejected, good ones included. A mutant that times out
   earns no credit, since PIT names no test for a timeout.
+- MutaGate never sends an API key. The `api` provider uses the
+  OpenAI-compatible chat format that hosted model APIs also use, and is tested
+  against a free model server running on the same machine. Using a hosted API
+  would mainly add the key, sent in a request header, and a server address on
+  another machine. That part is left out because it couldn't be tested without
+  paying for a key.
 
 ## Running it
 
@@ -277,8 +283,8 @@ before Claude's turn.
   `Java version: 21`. MutaGate stops otherwise; point `JAVA_HOME` at a JDK 21.
 - git.
 - For model calls: [Claude Code](https://claude.com/claude-code), logged in
-  with a Claude subscription. An API key is refused for now. If `claude` is
-  not on your PATH, set `MUTAGATE_CLAUDE` to its path.
+  with a Claude subscription; MutaGate refuses API keys. If `claude` is not
+  on your PATH, set `MUTAGATE_CLAUDE` to its path.
 
 PIT needs no install: Maven downloads it on first use. MutaGate works on a
 temporary copy of the target repository and never modifies the original.
@@ -356,6 +362,7 @@ To choose which model writes the tests, add `--provider`:
 | `claude-code` (default) | Claude, through Claude Code | Yes |
 | `local` | gpt-oss-20b, OpenAI's open-weight model, on your machine | No |
 | `cascade` | The local model first, then Claude for the mutants its kept tests left undetected | Only for Claude's requests |
+| `api` | A model served on your machine through an OpenAI-compatible API | No |
 | `offline` | Any model, with you passing each prompt and reply | No |
 
 - `local` and `cascade` need an Apple Silicon Mac and
@@ -370,6 +377,15 @@ To choose which model writes the tests, add `--provider`:
 - To choose the Claude model for `claude-code` or `cascade`, add
   `--claude-model` with its full name, such as `claude-opus-5-5`. The
   committed runs used the default, `claude-sonnet-5-5`.
+- `api` sends each request to a model server on your own machine
+  (`localhost`, `127.0.0.1`, or `::1`); MutaGate refuses any other address
+  and never sends a key. By default it asks `http://localhost:8080/v1` for
+  `mlx-community/gpt-oss-20b-MXFP4-Q8`, with the local model's settings;
+  `--api-url` and `--api-model` change them. With the `local` install, start
+  the server first, in another terminal:
+  `mlx_lm.server --model mlx-community/gpt-oss-20b-MXFP4-Q8`. `api` runs are
+  development checks, saved in `.mutagate/runs/<repo>/api/`, never in
+  `results/`, and `summarize` does not read them.
 - With `offline`, MutaGate writes each prompt to
   `.mutagate/offline/prompt.txt` and waits for you to save the model's reply
   to `.mutagate/offline/response.txt`.
@@ -404,6 +420,7 @@ class in a package. A `pom.xml` that already declares PIT is not handled yet.
 pytest                          # unit tests: a few seconds, no Java or model
 MUTAGATE_INTEGRATION=1 pytest   # adds real Maven builds and PIT runs; still no model
 MUTAGATE_LOCAL_MODEL=1 pytest tests/test_local_model.py   # one request to the local model
+MUTAGATE_API_SERVER=1 pytest tests/test_api_server.py     # one request to a running model server
 ```
 
 The integration tests need git, Maven, and JDK 21, and take a few minutes.

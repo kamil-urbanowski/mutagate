@@ -1,13 +1,17 @@
 """Whole runs of a small repo's class, with stand-ins for Maven and the model; every
 step between them is real. `test_run_integration.py` makes such runs with real builds."""
 
+import json
 import re
+import threading
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import click
 import pytest
+from click.testing import CliRunner
 
 from mutagate import cli, pit, report
 from mutagate.gate import Verdict
@@ -302,3 +306,55 @@ def test_a_run_from_uncommitted_code_says_so(demo, monkeypatch, capsys):
     metrics = demo.run(Scripted({}))
     assert "uncommitted changes" in capsys.readouterr().out
     assert metrics.setup["mutagate_commit"] == "def-dirty"
+
+
+def test_an_api_run_is_saved_as_a_development_check(demo, monkeypatch):
+    """`mutagate run --provider api`, through a stand-in chat API on this machine
+    that answers as mlx_lm.server does, with gpt-oss's channels."""
+    scripted = Scripted({1: ["kills 7"], 2: ["does not compile", "kills 10"]})
+
+    class ChatApi(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            system, user = (m["content"] for m in body["messages"])
+            content = (
+                "<|channel|>analysis<|message|>Reasoning.<|end|>"
+                "<|start|>assistant<|channel|>final<|message|>" + scripted.complete(system, user)
+            )
+            choice = {"index": 0, "finish_reason": "stop", "message": {"content": content}}
+            usage = {"prompt_tokens": 50, "completion_tokens": 20}
+            data = json.dumps({"model": body["model"], "choices": [choice], "usage": usage})
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data.encode())
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), ChatApi)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.chdir(demo.repo.parent)  # where corpus/ is
+    command = ["run", "--repo", str(demo.repo), "--target", CLASS, "--provider", "api"]
+    command += ["--api-url", f"http://127.0.0.1:{server.server_address[1]}/v1"]
+    try:
+        first = CliRunner().invoke(cli.main, command)
+        again = CliRunner().invoke(cli.main, command)
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert first.exit_code == 0, first.output
+    path = Path(".mutagate/runs/demo/api/targeted/pkg.Counter.json")
+    assert f"Saved {path}" in first.output
+    assert not Path("results").exists()
+    saved = json.loads(path.read_text())
+    assert saved["setup"]["provider"] == "api"
+    assert [e["verdict"] for e in saved["ledger"]] == ["KEPT", "KEPT", "NO_USABLE_TEST"]
+    assert [q["reply"].startswith("```java") for q in saved["requests"]] == [True] * 3 + [False] * 2
+    assert all(q["tokens"] == {"input_tokens": 50, "output_tokens": 20} for q in saved["requests"])
+    assert len(list(path.parent.glob("kept/**/*.java"))) == 2
+    # Run again, every reply is reused from the saved replies: nothing is sent.
+    assert again.exit_code == 0, again.output
+    assert len(scripted.asked) == 5
+    assert "Requests: 0 sent, 5 reused" in again.output

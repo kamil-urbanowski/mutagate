@@ -15,6 +15,10 @@ from .mutants import Mutant, Status, is_detected, select_targets
 
 CORPUS_DIR = Path("corpus")
 RESULTS_DIR = Path("results")
+# API runs are development checks, never measured results: saved here
+# (gitignored), never in `results/`.
+DEV_RUNS_DIR = Path(".mutagate/runs")
+API = "api"
 KEPT_DIR = "kept"
 # A cascade run's `setup["provider"]`. Its two providers' setups follow under
 # the `first_` and `second_` prefixes (`CASCADE_PASSES`).
@@ -22,7 +26,7 @@ CASCADE = "cascade"
 CASCADE_PASSES = ("first", "second")
 # Runs with these providers are saved in a folder of their own, so that they never
 # replace the Claude-only runs, the measured setup.
-SETUP_DIRS = {"local": "local", CASCADE: "cascade"}
+SETUP_DIRS = {"local": "local", CASCADE: "cascade", API: "api"}
 
 # The setup keys a run's replies depend on. Runs summarized together should
 # share them; the summary lists every combination it found.
@@ -316,14 +320,20 @@ def _mutant(m: dict) -> Mutant:
 # --------------------------------------------------------------------------
 
 
-def write_run(metrics: RunMetrics, root: Path = RESULTS_DIR) -> Path:
+def write_run(metrics: RunMetrics, root: Path | None = None) -> Path:
     """Save one run: its metrics, its run ledger and requests, and the source of
     every kept test.
 
-    Replaces the class's earlier run of the same kind in the same folder
-    (`SETUP_DIRS`), kept tests included.
+    By default in `results/`, or an API run in `DEV_RUNS_DIR`. Replaces the
+    class's earlier run of the same kind in the same folder (`SETUP_DIRS`),
+    kept tests included.
     """
-    folder = _folder(root, metrics.repo, metrics.setup.get("provider")) / metrics.kind.value.lower()
+    provider = metrics.setup.get("provider")
+    if root is None:
+        root = DEV_RUNS_DIR if provider == API else RESULTS_DIR
+    if provider == API and root.resolve() == RESULTS_DIR.resolve():
+        raise ValueError("an API run is a development check and is never saved in results/")
+    folder = _folder(root, metrics.repo, provider) / metrics.kind.value.lower()
     path = folder / f"{metrics.target_class}.json"
     if path.is_file():
         for entry in _read_json(path)["ledger"]:

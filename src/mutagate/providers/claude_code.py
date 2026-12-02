@@ -2,8 +2,7 @@
 
 The cost guards keep Kamil's own runs on his Claude Pro plan, which they must
 never exceed: a claude.ai login only, and no API key or cloud-provider switch
-passed on. They are not a rule for every user; relaxing them for another plan,
-an API key, or a company account needs a switch that is not built yet.
+passed on. They apply to every user, since MutaGate refuses API keys.
 """
 
 import json

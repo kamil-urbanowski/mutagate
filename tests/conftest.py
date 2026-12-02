@@ -13,10 +13,12 @@ GAMEZONE_URL = "https://github.com/adbautistar/GameZoneUnicesar.git"
 
 def pytest_collection_modifyitems(config, items):
     # Real builds and PIT runs need git, Maven, and JDK 21, and take minutes; the
-    # real local model needs mlx-lm, its 12 GB of weights, and about 13 GB of memory.
+    # real local model needs mlx-lm, its 12 GB of weights, and about 13 GB of memory;
+    # the API test needs a model server already running on this machine.
     for marker, variable in (
         ("integration", "MUTAGATE_INTEGRATION"),
         ("local_model", "MUTAGATE_LOCAL_MODEL"),
+        ("api_server", "MUTAGATE_API_SERVER"),
     ):
         if os.environ.get(variable) == "1":
             continue

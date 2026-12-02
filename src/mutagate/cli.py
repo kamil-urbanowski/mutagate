@@ -11,8 +11,10 @@ from . import context, gate, generate, mutants, pit, report
 from .context import MutantContext
 from .gate import Candidate, GateResult
 from .mutants import Mutant
+from .providers.api import URL as API_URL
 from .providers.base import REPLIES_DIR, Provider, ProviderError, SavedReplies, load
 from .providers.claude_code import MODEL as CLAUDE_MODEL
+from .providers.local import MODEL as LOCAL_MODEL
 
 RepoPath = click.Path(exists=True, file_okay=False, path_type=Path)
 
@@ -74,7 +76,7 @@ def baseline(repo: Path) -> None:
 @click.option("--control", is_flag=True, help="Untargeted control run")
 @click.option(
     "--provider",
-    type=click.Choice(["claude-code", "local", report.CASCADE, "offline"]),
+    type=click.Choice(["claude-code", "local", report.CASCADE, report.API, "offline"]),
     default="claude-code",
     show_default=True,
 )
@@ -82,7 +84,20 @@ def baseline(repo: Path) -> None:
     "--claude-model",
     help=f"Claude model for claude-code and cascade, by its full name  [default: {CLAUDE_MODEL}]",
 )
-def run(repo: Path, target: str, control: bool, provider: str, claude_model: str | None) -> None:
+@click.option(
+    "--api-url",
+    help=f"The api provider's server, on this machine  [default: {API_URL}]",
+)
+@click.option("--api-model", help=f"The api provider's model  [default: {LOCAL_MODEL}]")
+def run(
+    repo: Path,
+    target: str,
+    control: bool,
+    provider: str,
+    claude_model: str | None,
+    api_url: str | None,
+    api_model: str | None,
+) -> None:
     """Generate tests for one class's undetected mutants and keep the ones that
     pass the gate.
 
@@ -90,8 +105,12 @@ def run(repo: Path, target: str, control: bool, provider: str, claude_model: str
     of the class's methods rather than a mutant, each method at most once.
     With --provider local, the local model writes the tests; with cascade, the
     local model first and Claude for what it left. Both are saved apart from
-    Claude's runs.
+    Claude's runs. With api, a model served on this machine through an
+    OpenAI-compatible API writes them; its runs are development checks, saved
+    in .mutagate/runs/, never in results/.
     """
+    if (api_url is not None or api_model is not None) and provider != report.API:
+        raise click.UsageError("--api-url and --api-model are for --provider api")
     if claude_model is not None:
         if provider not in ("claude-code", report.CASCADE):
             raise click.UsageError("--claude-model is for --provider claude-code or cascade")
@@ -107,6 +126,12 @@ def run(repo: Path, target: str, control: bool, provider: str, claude_model: str
     if provider == report.CASCADE:
         first = SavedReplies(load("local"), replies_dir)
         second = SavedReplies(load("claude-code", claude_model), replies_dir)
+    elif provider == report.API:
+        try:
+            api = load(provider, api_url=api_url, api_model=api_model)
+        except ValueError as e:  # an address not on this machine
+            raise click.UsageError(str(e)) from e
+        first = SavedReplies(api, replies_dir)
     else:
         first = SavedReplies(load(provider, claude_model), replies_dir)
     try:
