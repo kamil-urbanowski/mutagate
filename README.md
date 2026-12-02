@@ -270,7 +270,7 @@ before Claude's turn.
 - MutaGate never sends an API key. The `api` provider uses the
   OpenAI-compatible chat format that hosted model APIs also use, and is tested
   against a free model server running on the same machine. Using a hosted API
-  would only add the key, sent in a request header, and a server address on
+  would mainly add the key, sent in a request header, and a server address on
   another machine. That part is left out because it couldn't be tested without
   paying for a key.
 
