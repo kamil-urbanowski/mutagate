@@ -1,4 +1,4 @@
-"""The gate on a real corpus class, with hand-written candidate tests.
+"""The gate on a real repo's class, with hand-written candidate tests.
 
 Every build and PIT run is real, so this needs git, Maven, and JDK 21, and
 takes about a minute. Opt in with MUTAGATE_INTEGRATION=1. On first use

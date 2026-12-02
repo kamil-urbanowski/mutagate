@@ -1,4 +1,4 @@
-"""Whole runs of a real corpus class, targeted and control, with canned replies.
+"""Whole runs of a real repo's class, targeted and control, with canned replies.
 
 No model: a canned provider answers requests about GameZoneUnicesar's
 `CategoryDiscount` with the gate check's hand-written tests, renamed, and
