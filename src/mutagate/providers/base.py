@@ -37,9 +37,15 @@ class Provider(Protocol):
         ...
 
 
-def load(name: str, claude_model: str | None = None) -> Provider:
+def load(
+    name: str,
+    claude_model: str | None = None,
+    api_url: str | None = None,
+    api_model: str | None = None,
+) -> Provider:
     """The provider of that name, with the settings the measured runs use; for
-    Claude Code, `claude_model` in place of the measured runs' model if given."""
+    Claude Code, `claude_model` in place of the measured runs' model if given;
+    for the API, `api_url` and `api_model` in place of its defaults if given."""
     if name == "claude-code":
         from .claude_code import ClaudeCodeProvider
 
@@ -48,6 +54,11 @@ def load(name: str, claude_model: str | None = None) -> Provider:
         from .local import LocalProvider
 
         return LocalProvider()
+    if name == "api":
+        from .api import ApiProvider
+
+        given = {"url": api_url, "model": api_model}
+        return ApiProvider(**{k: v for k, v in given.items() if v is not None})
     if name == "offline":
         from .offline import OfflineProvider
 

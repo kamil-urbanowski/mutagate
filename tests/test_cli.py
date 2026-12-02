@@ -6,6 +6,7 @@ from click.testing import CliRunner
 from mutagate import cli, report
 from mutagate.gate import Candidate, GateResult, Verdict
 from mutagate.mutants import Mutant, Status
+from mutagate.providers.api import ApiProvider
 from mutagate.providers.base import ProviderError
 from mutagate.providers.claude_code import ClaudeCodeProvider
 from mutagate.providers.local import LocalProvider
@@ -138,3 +139,39 @@ def test_the_cascade_is_the_local_model_then_the_chosen_claude_model(
     assert isinstance(seen["second"], ClaudeCodeProvider)
     assert seen["second"].settings["model"] == "claude-opus-5-5"
     assert "The run stopped" in result.output
+
+
+@pytest.mark.parametrize("control", [False, True], ids=["targeted", "control"])
+def test_the_api_provider_gets_its_address_and_model(tmp_path, monkeypatch, control):
+    seen = {}
+
+    def stop(repo, target, first, second=None):
+        seen["first"], seen["second"] = first.provider, second
+        raise ProviderError("stopped here")
+
+    monkeypatch.setattr(cli, "run_control" if control else "run_targeted", stop)
+    options = ["--provider", "api", "--api-url", "http://127.0.0.1:9000/v1"]
+    options += ["--api-model", "other/model", *(["--control"] if control else [])]
+    result = invoke(tmp_path, *options)
+    assert isinstance(seen["first"], ApiProvider)
+    assert seen["first"].url == "http://127.0.0.1:9000/v1"
+    assert seen["first"].settings["model"] == "other/model"
+    assert seen["second"] is None  # never a cascade stage
+    assert "The run stopped" in result.output
+
+
+def test_an_api_address_not_on_this_machine_is_refused_before_anything_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "run_targeted", lambda *a, **k: pytest.fail("ran"))
+    result = invoke(tmp_path, "--provider", "api", "--api-url", "http://api.example.com/v1")
+    assert result.exit_code == 2 and "a server on this machine" in result.output
+
+
+@pytest.mark.parametrize("option", ["--api-url", "--api-model"])
+def test_the_api_options_are_for_the_api_provider_only(tmp_path, option):
+    result = invoke(tmp_path, "--provider", "local", option, "http://localhost:8080/v1")
+    assert result.exit_code == 2 and "are for --provider api" in result.output
+
+
+def test_the_claude_model_is_not_for_the_api_provider(tmp_path):
+    result = invoke(tmp_path, "--provider", "api", "--claude-model", "claude-opus-5-5")
+    assert result.exit_code == 2 and "--provider claude-code or cascade" in result.output

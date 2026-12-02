@@ -167,6 +167,24 @@ def test_a_local_model_run_is_saved_apart_and_replaces_no_claude_run(tmp_path):
     assert summary == tmp_path / "demo" / "local" / "summary.json"
 
 
+def test_an_api_run_is_a_development_check_never_saved_in_results(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    api = run()
+    api.setup = {**api.setup, "provider": "api"}
+    path = report.write_run(api)
+
+    assert path == Path(".mutagate/runs/demo/api/targeted/pkg.Foo.json")
+    assert (Path(".mutagate/runs/demo/api/targeted/kept") / api.ledger[0].candidate.path).is_file()
+    assert report.read_runs("demo", root=report.DEV_RUNS_DIR, provider="api") == [api]
+    assert not Path("results").exists()
+    with pytest.raises(ValueError, match="never saved in results/"):
+        report.write_run(api, root=report.RESULTS_DIR)
+    with pytest.raises(ValueError, match="never saved in results/"):
+        report.write_run(api, root=tmp_path / "results")
+    assert not Path("results").exists()
+    assert report.write_run(run()) == Path("results/demo/targeted/pkg.Foo.json")
+
+
 def test_headline_scores():
     runs = [run(newly_detected=2), run(newly_detected=1, target_class="pkg.Bar")]
     assert report.headline_scores(BASELINE, runs) == (0.6, 0.9)
