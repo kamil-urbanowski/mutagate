@@ -60,17 +60,31 @@ def target(status=Status.SURVIVED):
     )
 
 
+METHOD = "public long total(long a, long b) {\n    return a + b;\n}"
+
+
 def context(mutant=None):
     return MutantContext(
         mutant=target() if mutant is None else mutant,
         class_name="pkg.Shop",
         class_source=CLASS_SOURCE,
-        method_source="public long total(long a, long b) {\n    return a + b;\n}",
+        method_source=METHOD,
         collaborator_signatures=["package pkg;\nclass Item {\n  long price();\n}"],
         existing_tests=["package pkg;\n\nclass ShopTest {}\n"],
         test_package="pkg",
         test_dir=Path("src/test/java/pkg"),
     )
+
+
+def control(method=METHOD):
+    ctx = context()
+    ctx.mutant, ctx.method_source = None, method
+    return ctx
+
+
+def first(source=TEST):
+    """A first attempt at the targeted request."""
+    return Candidate(NAME, Path("src/test/java/pkg/ShopMutaGate1Test.java"), source, target())
 
 
 class FakeProvider:
@@ -238,15 +252,6 @@ def test_bad_requests_raise():
         generate.build_prompt(control(method=None), NAME)
 
 
-METHOD = "public long total(long a, long b) {\n    return a + b;\n}"
-
-
-def control(method=METHOD):
-    ctx = context()
-    ctx.mutant, ctx.method_source = None, method
-    return ctx
-
-
 def test_control_request_differs_only_in_its_task():
     targeted_shared, _ = generate.build_prompt(context(), NAME)
     shared, task = generate.build_prompt(control(), NAME)
@@ -329,10 +334,6 @@ def test_provider_error_is_not_caught():
 
     with pytest.raises(ProviderError):
         generate.generate_test(context(), Failing(), NAME)
-
-
-def first(source=TEST):
-    return Candidate(NAME, Path("src/test/java/pkg/ShopMutaGate1Test.java"), source, target())
 
 
 def test_repair_shows_the_failed_test_and_the_error():

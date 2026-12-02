@@ -1,11 +1,6 @@
-"""The gate on a real repo's class, with hand-written candidate tests.
-
-Every build and PIT run is real, so this needs git, Maven, and JDK 21, and
-takes about a minute. Opt in with MUTAGATE_INTEGRATION=1. On first use
-`conftest.py` clones GameZoneUnicesar into `work/`, which needs internet. The
-candidates are in `tests/fixtures/gate/`; each file says which verdict it
-should get.
-"""
+"""The gate on a real repo's class, with real builds and PIT runs; about a minute.
+The candidates are in `tests/fixtures/gate/`; each file says which verdict it
+should get."""
 
 from pathlib import Path
 
@@ -28,7 +23,7 @@ def judge(workspace: Path, batch: list[Candidate], targets: list) -> tuple[dict,
     verification = pit.parse_report(pit.run_pit(workspace, CLASS, set()))
     for result in gate.verify(passed, verification, targets):
         results[result.candidate.test_class] = result
-    for name, result in results.items():
+    for name, result in results.items():  # pytest shows these when an assertion fails
         print(f"{name.rsplit('.', 1)[1]}: {result.verdict.value} | {result.detail}")
     return results, verification
 
@@ -79,17 +74,11 @@ def test_gate_on_category_discount(gamezone_repo, corpus, gate_fixtures):
         assert str(workspace) not in compile_error
         assert "passed 3 of 5" in results[f"{PACKAGE}.CategoryDiscountGate5Test"].detail
 
-        # After-score: only kept candidates' kills count. Line 55 was killed
-        # by a rejected candidate, so it stays undetected.
+        # Only kept candidates' kills count. Line 55 was killed by a rejected
+        # candidate, so it stays undetected.
         kept = [name for name, r in results.items() if r.kept]
         newly = mutants.newly_detected(baseline, verification, kept)
         assert sorted(m.line for m in newly) == [37, 81]
-        before = mutants.for_class(baseline, CLASS)
-        detected_before = sum(mutants.is_detected(m) for m in before)
-        print(
-            f"class score: {detected_before}/{len(before)} -> "
-            f"{detected_before + len(newly)}/{len(before)}"
-        )
 
         # Control batch: a separate run, so the targeted candidates leave first.
         for c in batch:

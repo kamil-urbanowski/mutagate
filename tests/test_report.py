@@ -35,6 +35,7 @@ def test_baseline_round_trip(tmp_path):
 
     loaded = report.read_baseline("demo", root=tmp_path)
     assert loaded == mutants
+    # Equality leaves out the outcome fields, so they are compared apart.
     assert [(m.status, m.killing_tests) for m in loaded] == [
         (m.status, m.killing_tests) for m in mutants
     ]
@@ -57,6 +58,10 @@ def test_exclusions_and_failing_tests(tmp_path):
 def mutant(line, status=Status.SURVIVED, cls="pkg.Foo"):
     simple = cls.rpartition(".")[2]
     return Mutant(f"{simple}.java", cls, "get", "()I", line, "M", (1,), "d", status)
+
+
+# Ten mutants of Foo, six of them detected before any run.
+BASELINE = [mutant(i, Status.KILLED) for i in range(6)] + [mutant(i) for i in range(6, 10)]
 
 
 def candidate(index, target, attempts=1, source="class T {}\n"):
@@ -158,24 +163,21 @@ def test_a_local_model_run_is_saved_apart_and_replaces_no_claude_run(tmp_path):
     assert report.read_runs("demo", root=tmp_path) == [claude]
     assert report.read_runs("demo", root=tmp_path, provider="local") == [local]
     assert (tmp_path / "demo" / "targeted" / "kept").is_dir()  # Claude's kept test stays
-    baseline = [mutant(i, Status.KILLED) for i in range(6)] + [mutant(i) for i in range(6, 10)]
-    summary, _ = report.write_summary("demo", baseline, [local], root=tmp_path, provider="local")
+    summary, _ = report.write_summary("demo", BASELINE, [local], root=tmp_path, provider="local")
     assert summary == tmp_path / "demo" / "local" / "summary.json"
 
 
 def test_headline_scores():
-    baseline = [mutant(i, Status.KILLED) for i in range(6)] + [mutant(i) for i in range(6, 10)]
     runs = [run(newly_detected=2), run(newly_detected=1, target_class="pkg.Bar")]
-    assert report.headline_scores(baseline, runs) == (0.6, 0.9)
+    assert report.headline_scores(BASELINE, runs) == (0.6, 0.9)
     with pytest.raises(ValueError):
-        report.headline_scores(baseline, [run(), run()])  # the same class twice
+        report.headline_scores(BASELINE, [run(), run()])  # the same class twice
 
 
 def test_summary(tmp_path):
-    baseline = [mutant(i, Status.KILLED) for i in range(6)] + [mutant(i) for i in range(6, 10)]
     runs = [run(newly_detected=2), run(newly_detected=1, target_class="pkg.Bar")]
     path, summary = report.write_summary(
-        "demo", baseline, runs, ["pkg.Foo", "pkg.Bar", "pkg.Baz"], tmp_path
+        "demo", BASELINE, runs, ["pkg.Foo", "pkg.Bar", "pkg.Baz"], tmp_path
     )
 
     assert json.loads(path.read_text()) == summary  # what is printed is what is saved
