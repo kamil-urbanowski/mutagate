@@ -414,6 +414,43 @@ class in a package. A `pom.xml` that already declares PIT is not handled yet.
    and the classes selected for runs.
 4. `mutagate run` on each selected class, then `mutagate summarize <name>`.
 
+### From a Maven build
+
+The Maven plugin in [`maven-plugin/`](maven-plugin/) runs MutaGate from a
+project's own build, with no Python to install. On first use it downloads a
+pinned Python 3.12 build from
+[python-build-standalone](https://github.com/astral-sh/python-build-standalone),
+refuses it unless its checksum matches the pin, and installs MutaGate with it
+in `~/.mutagate/runtime/`. The plugin is not published; install it from this
+repository with `mvn install` in `maven-plugin/`. Then, in the project's
+folder, with Maven on JDK 21:
+
+```sh
+mvn io.github.kamil-urbanowski:mutagate-maven-plugin:0.1.0:baseline
+mvn io.github.kamil-urbanowski:mutagate-maven-plugin:0.1.0:run -Dmutagate.target=com.example.Pricing
+mvn io.github.kamil-urbanowski:mutagate-maven-plugin:0.1.0:summarize
+```
+
+To shorten these to `mvn mutagate:baseline`, add
+`<pluginGroup>io.github.kamil-urbanowski</pluginGroup>` under `<pluginGroups>`
+in `~/.m2/settings.xml`.
+
+- MutaGate's files for the project go in a `mutagate/` folder at its root,
+  laid out as in this repository. Before the baseline, write
+  `mutagate/corpus/<name>/exclusions.json` and `failing-tests.json`, where
+  `<name>` is the project's folder name (step 2 above). The team can commit the
+  folder; `-Dmutagate.dataDir` moves it. MutaGate still never changes the
+  project's code or tests.
+- `run` takes the command's options as properties: `-Dmutagate.control`,
+  `-Dmutagate.provider`, `-Dmutagate.claudeModel`, `-Dmutagate.apiUrl`,
+  `-Dmutagate.apiModel`. `summarize` takes `-Dmutagate.provider`. The other
+  requirements stay: Claude Code for `claude-code` and `cascade`, an Apple
+  Silicon Mac for `local` and `cascade` (the plugin installs their runtime).
+- MutaGate's builds use the Maven and the JDK the plugin runs on.
+- The first run needs network access to GitHub and PyPI. Pinned Python builds
+  exist for macOS and Linux on x86_64 and arm64; only macOS on Apple Silicon
+  is tested.
+
 ### Tests
 
 ```sh
@@ -421,6 +458,7 @@ pytest                          # unit tests: a few seconds, no Java or model
 MUTAGATE_INTEGRATION=1 pytest   # adds real Maven builds and PIT runs; still no model
 MUTAGATE_LOCAL_MODEL=1 pytest tests/test_local_model.py   # one request to the local model
 MUTAGATE_API_SERVER=1 pytest tests/test_api_server.py     # one request to a running model server
+(cd maven-plugin && mvn test)      # the Maven plugin's tests: no Python, no download
 ```
 
 The integration tests need git, Maven, and JDK 21, and take a few minutes.
